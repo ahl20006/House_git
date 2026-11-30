@@ -81,8 +81,8 @@
   ((1.825, 0), (5.35, 3.975), [the notch: under the first floor's unchanged corner up to its walls x 11.275 / y 3.2 / x 13.311, outside both floors beyond (step 32)]),   // the first floor's north wall also ends at x 11.275 and steps at y 3.2
   // GF step 29: the back garden enclosed (part of the block)
 
-  ((-2.6, 5.1), (0, 8.3), [north liwan · 3.1 deep]),   // GF step 16: plain again · GF step 14: the courtyard's full width · GF step 12: between the riwaq wall and the tower
-  ((-2.6, 8.3), (0, 13.0), [Courtyard]),
+  ((-2.6, 5.1), (0, 7.9), [north liwan · 2.7 deep · upstand edge beam on y 7.9 (step 36)]),   // GF step 16: plain again · GF step 14: the courtyard's full width · GF step 12: between the riwaq wall and the tower
+  ((-2.6, 7.9), (0, 13.0), [Courtyard · sky from y 7.9 (step 36)]),
   ((-2.6, 13.0), (0, 15.0), [Living]),
   ((0, 15.0), (5.35, 17.0), [Dining · 5.125 × 4.05 clear (step 35)]),
 )

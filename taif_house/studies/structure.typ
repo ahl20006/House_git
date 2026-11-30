@@ -68,6 +68,7 @@
 
 // ---------- beams: (id, level, a, b, spans, size assumed, kind, carries / note) · kind: drop · hidden · upturned · edge · trimmer ----------
 #let beams-ff = (
+  ("B2′", (4.25, 7.9), (8.95, 7.9), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 36 (30 Nov 2026, draft): the north liwan's single-storey slab edge on the y 7.9 line with the passage's south wall and the kitchen's north wall (one straight east–west structural line from the riwaq wall x 4.25 to the kitchen); spans 4.7 m riwaq wall → service wall x 8.95, NO middle column; the flush soffit lets the seated eye on the liwan's bench see the sky over the +8.0 parapet (43.8° vs 43.0°)"),
   ("B1", (4.25, 3.0), (8.95, 3.0), "4.70", "0.25×0.40 total = 0.20 below the slab, soffit +3.20; hidden by the women's majlis gypsum ceiling (≈ +3.05, owner decision)", "drop", "FF kids' room / family living wall (y 3.0, nothing below) + the women's majlis roof"),
   ("B2", (4.25, 6.5), (8.95, 6.5), "1.55 + 3.15", "0.25×0.40 hidden / drop", "edge", "FF slab edge on the courtyard (the family living's steel window W2 stands on it, V6.4); over the women's majlis south glazing"),
   ("B3", (5.8, 6.5), (5.8, 19.25), "4.33 + 6.25 (V10.0: the first span to the malqaf core's wall at y 8.667)", "0.25×0.50 total · UPTURNED (owner's preference: 0.30 above the slab = the sill of the gallery window W1, V6.4) or drop (0.30 below; the engineer decides) · § options", "edge", "the 1.35 m projection and the gallery, on C21–C23"),
@@ -107,6 +108,7 @@
 )
 // slab bays: (level, rect x0 y0 x1 y1, type, thickness, direction "EW" | "NS" | "cant W", note)
 #let slabs-ff = (
+  ((4.25, 5.1, 8.95, 7.9), "the north liwan's single-storey slab (idea step 36)", "0.20 solid, soffit +3.40 flush to the edge", "NS", "idea-ne-corner (draft): y 5.1–7.9 between the women's majlis wall and the upstand edge beam B2′ on y 7.9; 4.7 m riwaq wall → service wall, no middle column; the courtyard sky from y 7.9 (the branch's GF; the beams B2 / B3 / B6 of V11 below are not yet redrawn for the idea)"),
   ((0, 0, 2.75, 2.2), "lift: FF slab opening (the lift is installed at construction, V6.3)", "0.20 solid", "NS", "lift"),
   ((0, 2.2, 2.75, 7.9), "stair: L-shaped opening + flight slabs", "0.15 flights", "NS", "flipped (2 Nov 2026): opening x 0.125–1.39 y 3.75–7.80 + x 1.39–2.65 y 5.35–7.80 (about 8.2 m2), the arrival strip y 2.30–3.75 and the slab over the lower flight's treads 1–6 at the north end, see the stair page"),
   ((0, 7.9, 2.75, 10.4), "solid", "0.20", "EW", "utility; shaft opening 1.5×1.2 framed"),
