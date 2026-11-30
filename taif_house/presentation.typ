@@ -32,7 +32,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · FF-1: family living north, owner's loggia south])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · FF-2: on the ground floor only])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -104,7 +104,8 @@
   rect-pts(x - w / 2, y - d / 2, x + w / 2, y + d / 2)
 }
 #let segs(P) = range(P.len()).map(i => (P.at(i), P.at(calc.rem(i + 1, P.len()))))
-#let outer-segs = segs(outline-csv-gf)   // the first floor's outline (unchanged)
+#let ff-outline-2 = ((0, 0), (10.775, 0), (10.775, 3.975), (13.311, 3.975), (13.311, 24.0), (0, 24.0))   // FF-2 (1 Dec 2026): the first floor on the ground floor's roofed area only (no cantilever, bedroom 1 to the GF corner); the roof keeps outline-csv-gf
+#let outer-segs = segs(ff-outline-2)   // the first floor's outline
 #let outer-segs-gf = outer-segs + segs(outline-csv-gf-floor)   // idea-ne-corner: the ground floor's outside walls (the corner out: x 8.95 and y 6.5 are outside walls now)
 
 // ================= colours by use =================
@@ -150,9 +151,9 @@
   light: (((1.25, 19.4), (2.75, 19.4)), ((1.5, 9.2), (1.5, 10.4)), ((0, 9.2), (1.5, 9.2)), ((0, 10.4), (1.5, 10.4))),   // 100 mm partitions: the maid's wing (layout D, 10 Nov 2026; 17 Nov 2026: the bath's west wall x 11.275 at the step); the shaft's own walls
 )
 #let ff-walls = (
-  open: (((2.75, 7.9), (2.75, 9.2)), ((0, 7.9), (2.75, 7.9)), ((4.25, sec.y-living), (sec.pj-edge, sec.y-living)), ((5.8, 16.65), (5.8, 19.25)), ((5.8, 19.25), (8.95, 19.25)), ((sec.pj-edge, 13.0), (sec.x-east, 13.0))),   // step 7: the gallery / family living edge on y 6.5 gone · V7.1: the family living open to the gallery's north end
+  open: (((2.75, 7.9), (2.75, 9.2)), ((0, 7.9), (2.75, 7.9)), ((5.8, 16.65), (5.8, 19.25)), ((5.8, 19.25), (8.95, 19.25)), ((4.25, 13.0), (sec.x-east, 13.0))),   // step 7: the gallery / family living edge on y 6.5 gone · V7.1: the family living open to the gallery's north end
   rail: (),   // V7.0: the gallery edge and the family living edge are walls with the steel windows W1 / W2 (enclosure A)ard edge
-  outer: outer-segs + (((4.25, 7.9), (4.25, 13.0)), ((4.25, 7.9), (8.95, 7.9))),   // FF-1: the family living's south wall on y 7.9 is an outside wall too   // step 7: the gallery's courtyard wall is an outside wall (W1 in it)
+  outer: outer-segs + (((4.25, 7.9), (4.25, 16.65)), ((4.25, 7.9), (8.95, 7.9)), ((4.25, 16.65), (8.95, 16.65))),   // FF-2: the walls onto the courtyard and the void are outside walls   // step 7: the gallery's courtyard wall is an outside wall (W1 in it)
   light: (((2.25, 0.7), (4.25, 0.7)),),                               // linen cupboard front
 )
 #let wall-t(a, b, spec) = {
@@ -235,7 +236,7 @@
 #let ff-windows = fam.windows + suite.windows
 #let ff-furniture = fam.furniture + suite.furniture
 // the projection's edge beam (orange dashed) on the three columns (dark squares, drawn on the ground floor)
-#let beam = (((sec.pj-edge, 13.0), (sec.pj-edge, 16.65)),)   // FF-1: over the void only, to B3′   // step 7: over the living only
+#let beam = ()   // FF-2: no first-floor edge beam over the void (the gallery strip removed) · FF-1: over the void only, to B3′   // step 7: over the living only
 
 // ================= drawing =================
 #let floor-c = rgb("#f7f2e8")
@@ -375,17 +376,17 @@
 #let palm-gap(T) = calc.min(..edges(outline-gf).map(e => seg-dist(T, ..e))) - sec.outer-half - trunk   // outer wall face to the trunk face
 #let court-clear = clear-wd(gf-rooms, gf-walls, court-r.name)
 #let (gx0, gy0, gx1, gy1) = bbox(outline-csv-gf-floor)
-#let (fx0, fy0, fx1, fy1) = bbox(outline-csv-gf)   // step 7: the first floor with its west cantilever
+#let (fx0, fy0, fx1, fy1) = bbox(ff-outline-2)   // FF-2: no cantilever
 // the values the decisions log and the open items quote ({key} in data/decisions.csv and data/open_items.csv)
 #let vals = (
-  "m-gap": n3(sec.pj.m-gap), "env-gap": n2(env-gap), "depth": n2(sec.pj.depth), "col-x": n2(sec.pj.col-x), "spans": sec.pj.spans.map(n2).join(" and "),
+  "m-gap": n3(shift.at(0) - sec.outer-half), "env-gap": n2(env-gap), "depth": n2(sec.pj.depth), "col-x": n2(sec.pj.col-x), "spans": sec.pj.spans.map(n2).join(" and ", default: "none (FF-2)"),
   "sky": n3(sec.pj.sky-court), "ff-level": sec.f2(sec.ff-level), "cant-wall": n2(sec.split.cant-wall), "split-m-gap": n2(sec.split.m-gap),
   "tm-clear": n2(suite.tm-clear), "tm-side": n2(suite.tm-side), "arm-x": n3(suite.arm-x0), "court": n2(area(room-of(ff-rooms, "Suite court (open to the sky)").P)), "winter": sec.pc(sec.light.winter), "maid-clear": "removed (idea-ne-corner)",
 )
 #let fill-in(s) = { let t = s; for (k, v) in vals { t = t.replace("{" + k + "}", v) }; t }
 #let ff-label-at = (
-  "Upper gallery (on the west projection)": (3.5, 11.2), "Bedroom 3": (1.35, 17.9), "Bedroom 2": (0.6, 12.6), "Bedroom 3 bath": (3.3, 15.25), "Suite bedroom": (11.4, 16.6), "Suite bath": (11.2, 9.35), "Suite WC (closet)": (10.9, 7.6), "Bedroom 1 bath": (12.4, 6.75),
-  "Bedroom 1": (10.6, 3.0), "Bedroom 2 bath (en-suite)": (0.0, 14.55), "Family WC (gallery)": (2.15, 8.8), "Owner's office": (11.65, 22.4), "Gym": (1.6, 22.0), "Suite court (open to the sky)": (7.4, 22.1),
+  "Upper gallery (on the west projection)": (3.5, 11.2), "Bedroom 3": (2.1, 17.9), "Bedroom 2": (1.4, 12.6), "Gallery's south end (over the back liwan)": (5.0, 18.6), "Bedroom 3 bath": (3.3, 15.25), "Suite bedroom": (11.4, 16.6), "Suite bath": (11.2, 9.35), "Suite WC (closet)": (10.9, 7.6), "Bedroom 1 bath": (12.4, 6.75),
+  "Bedroom 1": (10.6, 3.0), "Bedroom 2 bath (en-suite)": (1.0, 14.8), "Family WC (gallery)": (2.15, 8.8), "Owner's office": (11.65, 22.4), "Gym": (2.1, 22.4), "Suite court (open to the sky)": (7.4, 22.1),
   "Kids' room (study + gaming)": (5.6, 2.2), "Family living": (5.3, 6.6), "Courtyard (open to the sky)": (7.3, 10.4), "Double-height living (void)": (7.3, 14.8), "Owner's loggia (covered terrace)": (7.4, 18.0),
 )
 #let gf-label-at = ("Laundry": (9.85, 3.3), "Maid bath": (13.6, 5.0), "Maid room": (13.15, 8.6), "Service passage": (11.8, 4.9), "Courtyard": (7.8, 11.0), "Family lobby + riwaq": (3.5, 4.0), "Living (double height)": (6.6, 14.3), "Back liwan (indoor)": (6.6, 17.6), "Living (normal height) · dining": (11.6, 17.0), "Men's majlis": (8.3, 22.6), "Women's majlis": (6.6, 4.2), "Kitchen": (11.6, 13.4), "Utility room (shaft inside)": (2.1, 8.5), "Malqaf tower": (9.85, 5.8), "Family powder room (WC · 2 basins)": (1.75, 13.75), "Guest WC": (1.75, 18.75))
@@ -445,7 +446,7 @@
   [
     #grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, row-gutter: 8pt,
       kpi[#n2(footprint) m²][outside footprint (incl. courtyard)], kpi[#n2(gf-area) m²][ground floor rooms (axes)], kpi[#n2(ff-area) m²][first floor rooms (axes)],
-      kpi[#court-clear m][courtyard, clear · sky #n3(sec.pj.sky-court) m axes above], kpi[#n2(suite-area) m²][master suite (indoors)], kpi[#n3(sec.pj.m-gap) / #n3(0 - sec.m-line - sec.outer-half) m][west face to the M line: FF (step 7, over the driveway) / GF],
+      kpi[#court-clear m][courtyard, clear · sky #n3(sec.pj.sky-court) m axes above], kpi[#n2(suite-area) m²][master suite (indoors)], kpi[#n3(shift.at(0) - sec.outer-half) / #n3(0 - sec.m-line - sec.outer-half) m][west face to the M line: FF (step 7, over the driveway) / GF],
       kpi[#n2(deed-gap) / #n2(built-gap) m][nearest wall face to the setback: deed line / beyond the 2.0 m from the wall as built (17 Nov 2026: the step)], kpi[#n2(palm-gap(T1)) / #n2(palm-gap(T2)) m][palms P1 / P2 to the outer walls], kpi[#n2(sec.ff-level) m][floor to floor (to confirm)],
     )
     #v(6pt)
@@ -475,7 +476,7 @@
 
 // ===================================================================================== SHEET 02 · ground floor
 #pagebreak()
-#sheet-head([Ground floor], [Room numbers G.. | dark squares = the #sec.pj.columns columns, orange dashed = the first-floor edge beam above (over the living only, step 7; the courtyard open) | doors and windows outside the two studied blocks are indicative])
+#sheet-head([Ground floor], [Room numbers G.. | no column in the courtyard or the living and no first-floor edge beam over them (FF-2: the first floor on the ground floor's roofed area only) | doors and windows outside the two studied blocks are indicative])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
@@ -534,7 +535,7 @@
       الخطوة 37 (30 نوفمبر 2026): الليوان الجنوبي. ليوان خلفي (داخلي) في الطرف الجنوبي للصالة ذات الارتفاع المزدوج، مرآة الليوان الشمالي: x 4.25–8.95، 4.5 × 2.5 صافية (#gfa("Back liwan (indoor)") م²)، تحت بلاطة على +3.6 بجسر حافة صاعد B3′ على y 16.65 (سقف مستوٍ +3.40، 4.7 م، بلا عمود)؛ جدار 0.20 على x 8.95 من الجسر إلى y 19.25 يجعله ثلاثي الجوانب؛ فتحة الطعام على الارتفاع المزدوج y 15–16.65؛ دكة U بعمق 0.75 وطاولة منخفضة؛ أُزيلت كوة التلفاز (لاحقًا)؛ الجدار الجنوبي عازل للصوت. الارتفاع المزدوج x 4.25–8.95 × y 13–16.65 (#gfa("Living (double height)") م²، 4.5 × 3.45 صافية). النظر من الدكة: تحت الحافة 46.3°، رأس الزجاج 44.5°، دروة الكتلة الشمالية 28.1°: شريط سماء 16.4°. الدور الأول فوق الليوان الخلفي: ممر إلى جناح المالك (يتبع)؛ السطح فوق الارتفاع المزدوج يُخفض نحو 1 م بلا دروة على جهة الفناء (مرحلة السطح).
       الخطوات 16–36: مجلس النساء بعرض الليوان (#gfa("Women's majlis") م²)؛ الغسيل 1.60 صافٍ (#gfa("Laundry") م²)؛ الملقف على خط الغسيل x 10.775؛ جدار الدرجة على y 3.975؛ جناح الخادمة بالطول على الجدار الشرقي والممر بجانبه 1.00 صافية (#gfa("Service passage") م²)؛ الجدار الشرقي خط واحد x 14.3 (0.99 م خارج الدور الأول، يتبع): المطبخ #gfa("Kitchen") م²، والطعام #gfa("Living (normal height) · dining") م²، ومجلس الرجال #gfa("Men's majlis") م²؛ الليوان الشمالي 4.5 × 2.7 صافية بجسر حافة صاعد على y 7.9. الارتداد: أضيق نقطة (14.3, 3.975): #n2(deed-gap) / #n2(built-gap) م.
       #ah[الأعمدة والرواق]
-      #sec.pj.columns أعمدة على x #n2(sec.pj.col-x) (في جدار مجلس النساء الجنوبي، وبين زجاج الفناء والصالة، وفي جدار الصالة الجنوبي) تحمل جسر حافة البروز في الدور الأول (الخط البرتقالي المتقطع)، فيصبح على حافة الفناء رواق بأعمدة وثلاثة أقواس.
+      لا أعمدة في الفناء ولا في الصالة ولا جسر حافة للدور الأول فوقهما (FF-2: الدور الأول يقف على المساحة المسقوفة من الدور الأرضي فقط).
       #ah[الفناء (معدل V8.3)]
 أرضية مستوية بلا تلفاز؛ السماء المفتوحة x 4.25–8.95 × y 7.9–13 (4.7 × 5.1، الخطوة 36)، والنسيم من مخرج الغرفة عبر الليوان ثم الزيتونة ثم حوض الماء 2.1 × 0.95؛ ممر 1.1 م من باب الرواق.
     ]
@@ -543,24 +544,25 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*Ground floor 0.99 m wider on the east (step 35: one straight east wall x 14.3); first floor to follow.* Room numbers F.. | step 7: the gallery on x 4.25 along the courtyard, the west projection #n2(sec.pj.depth) m over the void only (edge beam, #sec.pj.columns columns), the west cantilever 1.55 m over the driveway | hatched = open below / to the sky | furniture from the two first-floor studies])
+#sheet-head([First floor], [*FF-2 (1 Dec 2026): the first floor on the ground floor's roofed area only: no projection, no cantilever, nothing over the voids.* Room numbers F.. | the FF east wall on x 13.311 (the GF at 14.3: later) | hatched = open below / to the sky | furniture from the two first-floor studies])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
     draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, label-at: ff-label-at)
-    dim((fx0 - sec.outer-half, 0), (fx1 + sec.outer-half, 0), (0, -1.0), [#n3(fx1 - fx0 + 2 * sec.outer-half) m outside (with the cantilever)])
+    dim((fx0 - sec.outer-half, 0), (fx1 + sec.outer-half, 0), (0, -1.0), [#n3(fx1 - fx0 + 2 * sec.outer-half) m outside])
     dim((0, gy0 - sec.outer-half), (0, gy1 + sec.outer-half), (-1.6, 0), [#n2(gy1 - gy0 + 2 * sec.outer-half) m outside])
     dim((sec.x-sky, 11.6), (sec.x-east, 11.6), (0, 0), [#n3(sec.pj.sky-court) m sky])
-    dim((4.25, 18.6), (sec.pj-edge, 18.6), (0, 0), [#n2(sec.pj.gallery-pj)]); dim((sec.pj-wall, 12.4), (4.25, 12.4), (0, 0), [#n2(sec.pj.gallery)]); dim((fx0, 11.0), (0, 11.0), (0, 0), [1.55 cantilever])
-    dim((sec.x-court, 20.9), (sec.pj-edge, 20.9), (0, 0), [#n2(sec.pj.depth)])
+    dim((sec.pj-wall, 12.4), (4.25, 12.4), (0, 0), [#n2(sec.pj.gallery)])   // FF-2: the projection and cantilever dims removed
+
     north-arrow((17.4, 1.0))
     scale-bar((0, 25.6))
   }),
   [
     #en[
-      *FF-1 (30 Nov 2026): family living north, owner's loggia south.* The *family living* extends south over the north liwan to the y 7.9 line (its south wall on the liwan's upstand edge beam B2′, two windows looking south over the courtyard; #ffa("Family living") m²); the courtyard sky x 4.25–8.95 × y 7.9–13. The *double-height void* ends at the south liwan's edge beam B3′ (y 16.65). The *owner's loggia* over the south liwan, x 5.8–8.95 × y 16.65–19.25 (#ffa("Owner's loggia (covered terrace)") m²; the west gallery keeps its strip x 4.25–5.8 and opens into it): a covered terrace, glazed folding doors to the double height on its north side, open to the *suite court* on its south side (kept open to the sky), its door from the suite bedroom. The *malqaf shaft* rises from its chamber through the first floor, 1.4 × 1.0 on axes (1.2 × 0.8 clear, L5's smallest) at x 8.95–10.35 × y 5.5–6.5: it takes the *family link*; bedroom 1 is entered from the family living (its west wall) and the suite door is on x 8.95 from the family living. The FF east wall stays on x 13.311 (the GF at 14.3: later); the roof and the sections study to follow.
+      *FF-1 (30 Nov 2026):* the *family living* over the north liwan to y 7.9 (#ffa("Family living") m², its south wall on B2′, two windows south over the courtyard); the *double-height void* to B3′ (y 16.65); the *owner's loggia* over the south liwan x 5.8–8.95 (#ffa("Owner's loggia (covered terrace)") m²: glazed doors to the double height, open to the suite court, its door from the suite bedroom; the gallery's end opens into it); the *suite court* open to the sky; the *malqaf shaft* 1.4 × 1.0 on axes in the family link's place (bedroom 1 and the suite entered from the family living).
 
-      *Step 7 (25 Nov 2026):* the courtyard open on its west side (sky #n3(sec.pj.sky-court) m wide from the riwaq line), the first floor cantilevered 1.55 m west over the driveway, the west projection #n2(sec.pj.depth) m over the void only.
+      *FF-2 (1 Dec 2026): on the ground floor only.* Everything outside the GF outline and over the voids trimmed: the *west cantilever* removed, the FF west wall on x 0 (bedroom 2 #ffa("Bedroom 2") m², its bath #ffa("Bedroom 2 bath (en-suite)") m², bedroom 3 #ffa("Bedroom 3") m², the gym #ffa("Gym") m²); *bedroom 1* cut back to the GF corner x 10.775 / y 3.975 (#ffa("Bedroom 1") m²); the *gallery strip over the void* removed (gallery #ffa("Upper gallery (on the west projection)") m² + its cut-off south end #ffa("Gallery's south end (over the back liwan)") m² on the back liwan's slab); the edge beam on x 5.8, its W1 window and the two GF columns removed (they only carried the strip). Windows of the trimmed walls on the new outside walls, same sizes. *Access to design:* bedroom 3 (its door is on the gallery's cut-off end), the gallery's south end, the gym (the court is reached through the suite and the loggia now). The FF east wall stays on x 13.311; the roof and the sections unchanged.
+
 
       *North band:* kids' room #ffa("Kids' room (study + gaming)") m² and family living #ffa("Family living") m² on the courtyard edge; bedroom 1 #ffa("Bedroom 1") m², the young children's room next to the master suite, *with its own compact bath F20* #ffa("Bedroom 1 bath") m² (14 Nov 2026, the east wing's M3 adopted with the owner's adjustments: the bath in the corner beside the suite's wet rooms, its shower over the east stack back to back with the suite's; bedroom 1's door on its west wall from the family living (FF-1); two built-in wardrobes; the suite's WC closet re-made 1.0 × 1.3 clear on the shared wall with a glass door into the bath, the suite's shower on its north wall, the basins east, the tub south).
 
@@ -570,8 +572,8 @@
     ]
     #ar[
       #ah[البروز الغربي والممر العلوي]
-      FF-1 (30 نوفمبر 2026): جلسة العائلة شمالًا، لوجيا المالك جنوبًا. تمتد جلسة العائلة جنوبًا فوق الليوان الشمالي إلى خط y 7.9 (جدارها الجنوبي على جسر حافة الليوان الصاعد B2′، ونافذتان تطلان جنوبًا على الفناء؛ #ffa("Family living") م²)؛ سماء الفناء x 4.25–8.95 × y 7.9–13. الفراغ المزدوج الارتفاع ينتهي عند جسر حافة الليوان الجنوبي B3′ (y 16.65). لوجيا المالك فوق الليوان الجنوبي x 5.8–8.95 × y 16.65–19.25 (#ffa("Owner's loggia (covered terrace)") م²؛ الممر الغربي يحتفظ بشريطه x 4.25–5.8 ويفتح عليها): شرفة مسقوفة، أبواب زجاجية قابلة للطي نحو الارتفاع المزدوج في جهتها الشمالية، مفتوحة على فناء الجناح (يبقى مفتوحًا للسماء) في جهتها الجنوبية، وبابها من غرفة نوم الجناح. منور الملقف يصعد من غرفته عبر الدور الأول، 1.4 × 1.0 على المحاور (1.2 × 0.8 صافية، أصغر مقطع لـ L5) عند x 8.95–10.35 × y 5.5–6.5: يأخذ وصلة العائلة؛ غرفة النوم 1 تُدخل من جلسة العائلة وباب الجناح على x 8.95 منها. الجدار الشرقي للدور الأول يبقى على x 13.311 (الأرضي على 14.3: لاحقًا)؛ السطح والقطاعات تتبع.
-      الخطوة 7 (25 نوفمبر 2026): الفناء مفتوح من جهته الغربية، والدور الأول بارز 1.55 م غربًا فوق الممر، والبروز الغربي فوق الفراغ فقط.
+      FF-1 (30 نوفمبر 2026): جلسة العائلة فوق الليوان الشمالي إلى y 7.9 (#ffa("Family living") م²)؛ الفراغ المزدوج إلى B3′؛ لوجيا المالك فوق الليوان الجنوبي x 5.8–8.95 (#ffa("Owner's loggia (covered terrace)") م²؛ أبواب زجاجية نحو الارتفاع المزدوج، مفتوحة على فناء الجناح، بابها من غرفة نوم الجناح)؛ فناء الجناح مفتوح للسماء؛ منور الملقف 1.4 × 1.0 مكان وصلة العائلة (غرفة النوم 1 والجناح يُدخلان من جلسة العائلة).
+      FF-2 (1 ديسمبر 2026): على الدور الأرضي فقط. قُصّ كل ما يقع خارج حدود الدور الأرضي وفوق الفراغات: أُزيل البروز الغربي والجدار الغربي للدور الأول على x 0 (غرفة النوم 2 #ffa("Bedroom 2") م²، حمامها #ffa("Bedroom 2 bath (en-suite)") م²، غرفة النوم 3 #ffa("Bedroom 3") م²، النادي #ffa("Gym") م²)؛ غرفة النوم 1 إلى ركن الدور الأرضي x 10.775 / y 3.975 (#ffa("Bedroom 1") م²)؛ أُزيل شريط الممر فوق الفراغ (الممر #ffa("Upper gallery (on the west projection)") م² وطرفه الجنوبي المقطوع #ffa("Gallery's south end (over the back liwan)") م² على بلاطة الليوان الخلفي)؛ أُزيل جسر الحافة على x 5.8 ونافذته والعمودان في الدور الأرضي. نوافذ الجدران المقصوصة على الجدران الخارجية الجديدة بالمقاسات نفسها. الوصول يُصمَّم لاحقًا: غرفة النوم 3 وطرف الممر الجنوبي والنادي (الفناء يُبلغ عبر الجناح واللوجيا الآن). الجدار الشرقي للدور الأول يبقى على x 13.311؛ السطح والقطاعات لا تتغير.
       #ah[الشريط الشمالي]
       غرفة الأطفال #ffa("Kids' room (study + gaming)") م² وجلسة العائلة #ffa("Family living") م² على حافة الفناء، وغرفة النوم 1 #ffa("Bedroom 1") م² للأطفال الصغار بجوار الجناح مع حمامها المدمج F20 (#ffa("Bedroom 1 bath") م²؛ قرار المالك 14 نوفمبر 2026: الحمام في الزاوية بجانب حمامات الجناح ودُشّه فوق ماسورة الصرف ظهرًا لظهر مع دُش الجناح، وبابها على الجدار الشرقي للممر بزاوية قائمة مع باب الجناح، وخزانتان مدمجتان؛ وغرفة مرحاض الجناح أعيدت 1.0 × 1.3 م على الجدار المشترك بباب زجاجي إلى الحمام).
       #ah[الشريط الغربي]
@@ -724,13 +726,13 @@
   ],
   [
     #en[
-      *A · step 7 (draft):* the cut at y 12 shows the courtyard open to the sky from the riwaq line (#n3(sec.pj.sky-court) m on axes, ≈ #n3(sec.pj.sky-court-clear) clear) and the first floor cantilevered 1.55 m west over the driveway (its west face #n3(sec.pj.m-gap) m from the M line: beyond it; the ground floor's wall on x 0). The #n2(sec.pj.depth) m projection with its edge beam on x #n2(sec.pj.col-x) and #sec.pj.columns columns remains over the double-height void only (y 13–19.25; section B–B in design_ff.typ).
+      *A · step 7 (draft):* the cut at y 12 shows the courtyard open to the sky from the riwaq line (#n3(sec.pj.sky-court) m on axes, ≈ #n3(sec.pj.sky-court-clear) clear) and the first floor cantilevered 1.55 m west over the driveway (its west face #n3(shift.at(0) - sec.outer-half) m from the M line: beyond it; the ground floor's wall on x 0). The #n2(sec.pj.depth) m projection with its edge beam on x #n2(sec.pj.col-x) and #sec.pj.columns columns remains over the double-height void only (y 13–19.25; section B–B in design_ff.typ).
 
       *B · light:* the main light of the double-height living comes from the courtyard; its #sec.clerestory.len() clerestory windows face the suite court, which since V8.0 (south wing v2) runs #n2(sec.strip) m to the south facade. Over the facade's parapet the winter noon sun reaches #sec.pc(sec.light.winter) of the window height and the sky shows on #sec.pc(sec.light.sky) (V7.1, behind the 2.0 m court: 81 %).
     ]
     #ar[
       #ah[المقطع A · البروز الغربي]
-      الخطوة 7: المقطع عند y 12 يُظهر الفناء مفتوحًا للسماء من خط الرواق (#n3(sec.pj.sky-court) م على المحاور) والدور الأول بارزًا 1.55 م غربًا فوق الممر (وجهه #n3(sec.pj.m-gap) م من خط M: يتجاوزه). يبقى البروز #n2(sec.pj.depth) م بجسره وأعمدته (#sec.pj.columns) فوق فراغ الصالة فقط.
+      الخطوة 7: المقطع عند y 12 يُظهر الفناء مفتوحًا للسماء من خط الرواق (#n3(sec.pj.sky-court) م على المحاور) والدور الأول بارزًا 1.55 م غربًا فوق الممر (وجهه #n3(shift.at(0) - sec.outer-half) م من خط M: يتجاوزه). يبقى البروز #n2(sec.pj.depth) م بجسره وأعمدته (#sec.pj.columns) فوق فراغ الصالة فقط.
       #ah[المقطع B · الضوء]
       الضوء الرئيسي للصالة من زجاج الفناء. النوافذ العلوية (#sec.clerestory.len()) تطل على فناء الجناح الممتد #n2(sec.strip) م حتى الواجهة الجنوبية (V8.0)، فتصل شمس ظهر الشتاء إلى #sec.pc(sec.light.winter) من ارتفاع النافذة.
       #ah[الخصوصية]
@@ -775,7 +777,7 @@
 
 // ===================================================================================== SHEET 10 · open items
 #pagebreak()
-#sheet-head([Open items / for the owner and the engineers], [From data/open_items.csv (the same list as docs/OPEN_LIST.md) | orange = the edge beam and the #sec.pj.columns columns, red = the acoustic wall gym ↔ bedroom 3 | the roof ladder in the suite court])
+#sheet-head([Open items / for the owner and the engineers], [From data/open_items.csv (the same list as docs/OPEN_LIST.md) | orange = the edge beam and its columns (V11's record; FF-2: gone), red = the acoustic wall gym ↔ bedroom 3 | the roof ladder in the suite court])
 #let items = csv("data/open_items.csv", row-type: dictionary)
 #let item-no(key) = items.position(o => o.key == key) + 1
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
@@ -786,7 +788,7 @@
     for c in sec.columns { rect(q((c.at(0) - 0.25, c.at(1) - 0.25)), q((c.at(0) + 0.25, c.at(1) + 0.25)), fill: orange, stroke: none) }
     line(q(suite.acoustic-wall.at(0)), q(suite.acoustic-wall.at(1)), stroke: 3pt + rgb("#b5452f"))
     line(q((sec.m-line, -0.5)), q((sec.m-line, gy1 + 0.5)), stroke: (paint: rgb("#b5452f"), thickness: 0.8pt, dash: "dash-dotted"))
-    content(q((sec.m-line - 0.25, 6.0)), angle: 90deg, text(7pt, fill: rgb("#b5452f"))[M line · #n3(sec.pj.m-gap) m])
+    content(q((sec.m-line - 0.25, 6.0)), angle: 90deg, text(7pt, fill: rgb("#b5452f"))[M line · #n3(shift.at(0) - sec.outer-half) m])
     let tag(p, key) = { circle(q(p), radius: 0.6, fill: white, stroke: 0.9pt + accent); content(q(p), text(8pt, weight: "bold", fill: accent)[#item-no(key)]) }
     tag((6.9, 10.0), "edge beam and columns"); tag((7.1, 22.6), "men's majlis"); tag((7.1, 24.9), "suite court south side")
     tag((6.6, 3.0), "off ground-floor lines"); tag((14.3, 7.0), "east-wall stack"); tag((7.3, 19.9), "clerestory privacy"); tag((2.1, 18.6), "acoustic wall"); tag((3.6, 21.3), "roof ladder"); tag((1.1, 1.1), "lift shaft size"); tag((9.8, 2.2), "main ventilation system")
