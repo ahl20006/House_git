@@ -32,7 +32,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · step 34: maid suite north])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · step 35: east wall straight])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -193,22 +193,22 @@
   // GF step 12: the courtyard door (x 8.95, y 6.8–7.7) REMOVED: the malqaf tower stands in front of it (options listed in studies/east_wing.typ)
   // GF step 5: the inner doors of the service area (the maid room's, the laundry's, the bath's) removed: one open space
   G((9.1, 7.9), (10.0, 7.9), (0, 1), "hinged"),          // GF step 28: passage → kitchen on y 7.9 · GF step 26: on y 6.5
-  G((12.175, 7.0), (12.175, 7.8), (1, 0), "hinged"),     // GF step 34: maid room ← the passage, on her west wall x 12.175 · GF step 28: ((10.75, 7.9), (11.55, 7.9)) on y 7.9
+  G((11.975, 7.0), (11.975, 7.8), (1, 0), "hinged"),     // GF step 35: the suite 0.20 west (the passage 1.00 clear) · GF step 34: maid room ← the passage, on her west wall x 12.175
   G((11.0, 3.975), (11.9, 3.975), (0, -1), "hinged"),    // GF step 34: the one outside door back on the step wall (the east wall there is the bath's) · GF step 33: ((13.961, 4.4), (13.961, 5.3)) on the east wall
   // (idea-ne-corner) G((9.7, 4.7), (10.55, 4.7), (0, -1), "hinged"),       // laundry ↔ maid room 0.90 (layout D; 11 Nov 2026: 0.35 m east; her only door, from the laundry)  → removed with the rooms
   // (idea-ne-corner) G((11.275, 3.7), (11.275, 4.4), (1, 0), "hinged"),   // maid room ↔ maid bath 0.70 on the bath's west wall (17 Nov 2026, the step; from her room only)  → removed with the rooms
   G((9.75, 5.1), (10.55, 5.1), (0, 1), "hinged"),       // GF step 30: the malqaf CHAMBER's maintenance door in its north wall from the LAUNDRY · GF step 29: in its east wall from the passage's leg · GF step 28: in its south wall
   G((8.95, 6.6), (8.95, 7.8), (-1, 0), "open"),          // GF step 28: the passage OPEN west into the liwan's south part, 1.2 clear, no door · GF step 19: y 5.2–6.4
   G((10.775, 4.2), (10.775, 5.0), (-1, 0), "hinged"),    // GF step 32: laundry ← the passage, at the south end of its east wall x 10.775 (its only door) · GF step 30: y 3.6–4.4 · GF step 29: on x 11.275 · GF step 28: on y 5.1 into the chamber
-  G((13.4, 6.0), (14.1, 6.0), (0, 1), "hinged"),         // GF step 34: the bath north of her room: its door on y 6.0, opening into the room · GF step 32: ((12.8, 7.9), (13.5, 7.9))
+  G((13.2, 6.0), (13.9, 6.0), (0, 1), "hinged"),         // GF step 35: 0.20 west with the suite · GF step 34: the bath north of her room: its door on y 6.0, opening into the room
   // GF step 6 (superseded): the malqaf chamber's maintenance door from the open space (the L5 door at y 8.667 removed with the chamber)
 )
 #let dw(p) = { let d = gf-doors.find(d => dist(d.a, p) < 1e-6); n2(dist(d.a, d.b)) }   // door width, by its first point
 #let gf-windows = (
   // GF step 23 (clean-up): the list rewritten one window per line; four windows that had slipped behind a // comment in earlier steps are drawn again
-  ((14.5, 7.9), (14.5, 9.04)), ((14.5, 6.6), (14.5, 7.15)),   // GF step 34: the maid room's escape casement and window on the widened east wall x 14.5 · GF step 28: on x 13.961, y 8.2–9.34 / 9.5–10.05
-  ((14.5, 4.6), (14.5, 5.1)),        // GF step 34: the maid bath's small east window on x 14.5 · GF step 32: ((13.961, 6.8), (13.961, 7.3))
-  ((13.961, 13.2), (13.961, 14.4)),  // GF step 25: the kitchen's east window, south of the hob on the blank wall
+  ((14.3, 7.9), (14.3, 9.04)), ((14.3, 6.6), (14.3, 7.15)),   // GF step 35: on the straight east wall x 14.3 · GF step 34: the maid room's escape casement and window on x 14.5
+  ((14.3, 4.6), (14.3, 5.1)),        // GF step 35: x 14.3 · GF step 34: the maid bath's small east window on x 14.5
+  ((14.3, 13.2), (14.3, 14.4)),      // GF step 35: the kitchen's east window out onto the straight east wall x 14.3 · GF step 25: on x 13.961, south of the hob on the blank wall
   ((8.95, 8.9), (8.95, 10.2)),       // GF step 25: the sink window on the courtyard wall south of the lengthwise chamber
   ((9.4, 0), (10.3, 0)),             // GF step 30: the laundry's window on the north facade · GF step 20: ((11.275, 2.0), (11.275, 3.14)) on the east wall onto the notch
   ((8.95, 11.0), (8.95, 12.4)),      // GF step 25: a clear-glass kitchen window onto the courtyard (the old maid room's opening)
@@ -224,7 +224,7 @@
   + gw.fixtures.map(((a, b, c, d, l)) => (a, b + 10.4, c, d + 10.4, l))
   + (
     (5.1, 0.2, 8.1, 0.9, [majlis seating]), (8.1, 0.9, 8.8, 4.7, [majlis seating]), (4.4, 1.9, 5.1, 4.7, [majlis seating]), (6.0, 2.3, 7.2, 3.5, [table]),   // GF step 30: re-placed in x 4.25–8.95 (4.5 clear): seating on three walls, the door's corner free · GF step 20: the majlis x 4.25–9.65 × y 0–5.1 · GF step 13: the majlis 4.5 clear wide, seating on three walls                 // women's majlis (indicative) · GF step 11: inside the majlis x 4.25–7.55 (the old seating ran across the strip and cut the wall x 7.55)
-    (3.3, 23.2, 13.55, 23.88, [majlis seating]), (3.6, 19.37, 13.55, 20.05, [majlis seating]), (6.3, 21.15, 10.3, 22.0, [table]),   // GF step 25: stretched 0.65 east       // men's majlis (indicative)
+    (3.3, 23.2, 13.89, 23.88, [majlis seating]), (3.6, 19.37, 13.89, 20.05, [majlis seating]),   // GF step 35: to the straight east wall x 14.3 (+0.34) (6.3, 21.15, 10.3, 22.0, [table]),   // GF step 25: stretched 0.65 east       // men's majlis (indicative)
     (7.55, 15.0, 8.45, 18.8, [sofa 3.8 · faces the TV]), (6.4, 16.1, 7.2, 17.7, [table]), (4.35, 14.5, 5.05, 14.75, [pier]), (4.35, 15.05, 4.85, 18.85, [TV cabinet 3.8 × 0.5]), (4.35, 15.95, 4.45, 17.85, [TV 85″]), (4.35, 14.75, 4.75, 15.05, [shelves]), (4.35, 18.85, 4.75, 19.15, [shelves]),   // living (V6.3: the arched TV niche 4.40 × 0.70 on the solid west wall; eye-to-screen ≈ 3.45 m)
     (10.4, 16.0, 12.0, 18.0, [dining table]), (9.85, 16.25, 10.3, 16.7, []), (9.85, 17.3, 10.3, 17.75, []), (12.1, 16.25, 12.55, 16.7, []), (12.1, 17.3, 12.55, 17.75, []),   // GF step 9: moved south of the laundry
   )
@@ -387,7 +387,7 @@
   "Bedroom 1": (10.6, 3.0), "Bedroom 2 bath (en-suite)": (0.0, 14.55), "Family WC (gallery)": (2.15, 8.8), "Owner's office": (11.65, 22.4), "Gym": (1.6, 22.0), "Suite court (open to the sky)": (7.4, 22.1),
   "Kids' room (study + gaming)": (5.6, 2.2), "Family living": (5.3, 5.9), "Courtyard (open to the sky)": (7.3, 9.75), "Double-height living (void)": (7.3, 16.0),
 )
-#let gf-label-at = ("Laundry": (9.85, 3.3), "Maid bath": (13.8, 5.0), "Maid room": (13.35, 8.6), "Service passage": (11.9, 4.9), "Courtyard": (7.8, 11.0), "Family lobby + riwaq": (3.5, 4.0), "Living (double height)": (6.6, 14.2), "Living (normal height) · dining": (11.45, 17.0), "Men's majlis": (8.3, 22.6), "Women's majlis": (6.6, 4.2), "Kitchen": (11.4, 13.4), "Utility room (shaft inside)": (2.1, 8.5), "Malqaf tower": (9.85, 5.8), "Family powder room (WC · 2 basins)": (1.75, 13.75), "Guest WC": (1.75, 18.75))
+#let gf-label-at = ("Laundry": (9.85, 3.3), "Maid bath": (13.6, 5.0), "Maid room": (13.15, 8.6), "Service passage": (11.8, 4.9), "Courtyard": (7.8, 11.0), "Family lobby + riwaq": (3.5, 4.0), "Living (double height)": (6.6, 14.2), "Living (normal height) · dining": (11.6, 17.0), "Men's majlis": (8.3, 22.6), "Women's majlis": (6.6, 4.2), "Kitchen": (11.6, 13.4), "Utility room (shaft inside)": (2.1, 8.5), "Malqaf tower": (9.85, 5.8), "Family powder room (WC · 2 basins)": (1.75, 13.75), "Guest WC": (1.75, 18.75))
 #let plan-len = 0.8cm
 #let okit = yaml("3d/params.yaml").outdoor_kitchen   // V8.1: the outdoor kitchen (the counter at the east wall, the grill and tannour apart), drawn on the site and the ground floor
 #let draw-okit(shift: (0, 0), label: true) = {
@@ -486,7 +486,7 @@
     // GF step 6 (draft): the chamber's courtyard wall 0.30 (y 6.35–6.65) with the outlet in it, facing south
     // GF step 12: the tower's outlet in its WEST wall facing the liwan; the alcove to the courtyard wall
     // GF step 16: the chamber inside at the liwan's east end, its outlet in its west wall x 8.95 straight onto the liwan (drawn after the liwan, below)
-    content(q((12.5, 20.5)), align(center, text(3.6pt, fill: rgb("#b5452f"))[FF east wall above (x 13.311):\ GF 0.65 m wider, first floor to follow]))   // GF step 21: the maid room's only window
+    content(q((12.5, 20.5)), align(center, text(3.6pt, fill: rgb("#b5452f"))[FF east wall above (x 13.311):\ GF 0.99 m wider (step 35), first floor to follow]))   // GF step 21: the maid room's only window
     content(q((16.4, 4.9)), align(center, text(3.3pt, fill: rgb("#b5452f"))[malqaf chamber to its roof head:\ FF and roof to follow]))   // GF step 29: the note in the east yard (the garden is a room now)
     content(q((1.05, 15.75)), text(4.6pt, fill: soft)[WC compartment]); content(q((2.0, 17.8)), text(4.2pt, fill: soft)[shower mixer])
     for (a, b) in (((0.0, 14.55), (2.75, 14.55)),) { line(..cut(a, b, half: 0.05).map(q), close: true, fill: dark, stroke: none) }   // the WC compartment's partitions, the shower wall, the WC screen wall (100 mm)
@@ -518,9 +518,9 @@
 
       *Straight walls (owner, 11 Nov 2026):* no jogs between rooms unless structural. *West band (the owner's review, 10 Nov 2026):* the lift (installed at construction), the open stair (flipped, V8.2, the coat cupboard in its start strip); *one utility room with one door from the riwaq*: the west service *shaft* (x 0–1.5, y 9.2–10.4, unchanged; its maintenance door with 0.9 m clear in front), the panel, the heater and the manifold on the walls, and the *low part under the stair's half landing* (1.65 m) for the future batteries and inverter; then the west wash block (sheet 06): the *family powder room* redrawn, *open to the riwaq (a 1.35 m opening, no door)*: *two basins under a large mirror* straight ahead, the *WC compartment across the full width* at the far end (only the WC and one basin, the only door, seen from the riwaq only obliquely); the guest side two rectangles side by side onto the guest passage: the *guest WC* (1.5 × 1.9, its door from the basins room as before; only the WC and a shower mixer on the wall) and next to it the *three guest basins in one straight row* with a mirror (1.5 × 2.0, a 1.8 m opening); all drains into the west run. The riwaq #wd(gf-rooms, "Family lobby + riwaq") m runs along the courtyard.
 
-      *Step 34 (30 Nov 2026): maid suite north.* The ground floor's *east wall 0.54 m wider* (x 14.5) from the step wall to y 9.3 only: the *maid room* lengthwise on the east wall, x 12.175–14.5 × y 6.0–9.3 (#gfa("Maid room") m², *2.1 × 3.1 clear*), casement + window east, its door from the passage on its west wall; her *bath* north of it against the east wall, x 13.075–14.5 × y 3.975–6.0 (#gfa("Maid bath") m², *1.2 × 1.8 clear*), door from inside her room. The *passage* (#gfa("Service passage") m²): 1.2 clear beside the suite, its north part 2.1 × 1.8 clear; the *one outside door back on the step wall* (y 3.975, x 11.0–11.9: the east wall there is the bath's). The *kitchen* takes the old suite's place (#gfa("Kitchen") m², ≈ 30.6 clear): the sink under the courtyard window, the hob on the blank east wall, the dining door kept. *Setback:* the tightest point is the widened corner (14.5, 3.975), #n2(deed-gap) / #n2(built-gap) m (step 32: 1.20 / 0.58).
+      *Step 35 (30 Nov 2026): east wall straight.* The *passage* beside the maid suite *1.00 clear* (was 1.20; #gfa("Service passage") m²), the suite 0.20 m west with its sizes (room #gfa("Maid room") m², *2.1 × 3.1 clear*; bath #gfa("Maid bath") m², *1.2 × 1.8 clear*), its east wall x 14.3 = 0.34 beyond the old x 13.961. The *east wall one straight line x 14.3* from the step wall to the south end: the *kitchen* (#gfa("Kitchen") m², ≈ 32.1 clear; the hob on the blank east wall, the sink under the courtyard window), the *dining* (#gfa("Living (normal height) · dining") m², 5.125 × 4.05 clear) and the *men's majlis* (#gfa("Men's majlis") m², 11.325 × 4.525 clear) extend to it with their doors, windows and fixtures. The one outside door stays on the step wall (the passage touches no east wall). *Setback, the whole east line:* the tightest point is the corner (14.3, 3.975), #n2(deed-gap) / #n2(built-gap) m, positive everywhere (the south corner 8.3 / 7.7). The GF east wall now 0.99 m outside the first floor's (to follow).
 
-      *Steps 16–33:* the *women's majlis* on the liwan's width (#gfa("Women's majlis") m², *4.5 × 4.875 clear*); the *laundry* 1.60 clear (#gfa("Laundry") m²), its door east; the *malqaf* in line with the laundry's wall x 10.775 (inner 1.63 × 1.2: the cooler's space reduced, optional), its outlet onto the liwan and its door from the laundry; the north facade ends at x 10.775, the *step wall* on y 3.975 (the strip y 3.2–3.975 outside under the first floor's unchanged corner); the east band 0.65 m wider (x 13.961; first floor to follow).
+      *Steps 16–34:* the *women's majlis* on the liwan's width (#gfa("Women's majlis") m², *4.5 × 4.875 clear*); the *laundry* 1.60 clear (#gfa("Laundry") m²), its door east; the *malqaf* in line with the laundry's wall x 10.775 (inner 1.63 × 1.2), its outlet onto the liwan, its door from the laundry; the north facade ends at x 10.775, the *step wall* on y 3.975 (the strip y 3.2–3.975 outside under the first floor's unchanged corner); the maid suite lengthwise on the east wall, her bath north of her room up to the step wall.
 
       *Courtyard (step 16):* level, *no TV*; the open sky x 4.25–8.95 × y 8.3–13 (4.7 × 4.7); the breeze from the chamber's outlet across the liwan, then the *olive* (pot Ø 1.0 at x 6.0, y 9.9) and the *water trough* 2.1 × 0.95 (y 11.4–12.35); the 1.1 m path from the riwaq door kept. *Outside (V8.3):* the outdoor counter and sink by the kitchen service door, the grill and tannour apart in the yard's south part (≥ 3 m from every opening, downwind); the yard screen, the gas cabinet, the bins.
     ]
@@ -530,8 +530,8 @@
       #ah[الشريط الغربي والرواق]
       المصعد والدرج المفتوح (معكوس الاتجاه في V8.2)، ثم (مراجعة المالك 10 نوفمبر 2026) غرفة خدمات واحدة بباب واحد من الرواق: الشفت الغربي بحجمه ومكانه (بابه وأمامه 0.9 م)، واللوحة والسخان والمجمّع على الجدران، والجزء المنخفض تحت بسطة الدرج للبطاريات والعاكس مستقبلا . وفي كتلة المغاسل (أعيد رسمها): مغاسل العائلة مفتوحة على الرواق بفتحة 1.35 م بلا باب، وحجرة المرحاض بكامل العرض (مرحاض ومغسلة واحدة، بابها الوحيد لا يُرى من الرواق إلا بزاوية) ومغسلتان بمرآة أمام المدخل؛ وللضيوف مستطيلان متجاوران على الممر: دورة مياه (مرحاض وخلاط دش على الجدار، بابها من المغاسل) وبجوارها ثلاث مغاسل في صف مستقيم خلف فتحة واسعة. الرواق #wd(gf-rooms, "Family lobby + riwaq") م على طول الفناء.
       #ah[الكتلة الشرقية ومجلس الرجال]
-      الخطوة 34 (30 نوفمبر 2026): جناح الخادمة شمالًا. الجدار الشرقي أعرض بـ 0.54 م (x 14.5) من جدار الدرجة إلى y 9.3 فقط: غرفة الخادمة بالطول على الجدار الشرقي x 12.175–14.5 × y 6.0–9.3 (#gfa("Maid room") م²، 2.1 × 3.1 صافية)، نوافذها شرقًا وبابها من الممر؛ حمامها شمالها x 13.075–14.5 × y 3.975–6.0 (#gfa("Maid bath") م²، 1.2 × 1.8 صافية) من داخل غرفتها. الممر (#gfa("Service passage") م²) 1.2 صافية بجانب الجناح؛ الباب الخارجي الوحيد عاد إلى جدار الدرجة (y 3.975). المطبخ يأخذ مكان الجناح القديم (#gfa("Kitchen") م²). الارتداد: أضيق نقطة الركن الموسّع (14.5, 3.975): #n2(deed-gap) / #n2(built-gap) م.
-      الخطوات 16–33: مجلس النساء بعرض الليوان (#gfa("Women's majlis") م²)؛ الغسيل 1.60 صافٍ (#gfa("Laundry") م²)؛ الملقف على خط الغسيل x 10.775 (الداخل 1.63 × 1.2)؛ جدار الدرجة على y 3.975؛ الشريط الشرقي أعرض بـ 0.65 (الدور الأول يتبع).
+      الخطوة 35 (30 نوفمبر 2026): الجدار الشرقي مستقيم. الممر بجانب جناح الخادمة 1.00 صافية (كان 1.20؛ #gfa("Service passage") م²)، والجناح 0.20 م غربًا بمقاساته (الغرفة #gfa("Maid room") م²، 2.1 × 3.1 صافية؛ الحمام #gfa("Maid bath") م²، 1.2 × 1.8 صافية)، جداره الشرقي x 14.3 أي 0.34 وراء الخط القديم x 13.961. الجدار الشرقي خط واحد مستقيم x 14.3 من جدار الدرجة إلى الطرف الجنوبي: المطبخ (#gfa("Kitchen") م²؛ الموقد على الجدار الشرقي المصمت والمغسلة تحت نافذة الفناء) والطعام (#gfa("Living (normal height) · dining") م²) ومجلس الرجال (#gfa("Men's majlis") م²) تمتد إليه بأبوابها ونوافذها وأثاثها. الباب الخارجي الوحيد يبقى على جدار الدرجة. الارتداد على كامل الخط الشرقي: أضيق نقطة الركن (14.3, 3.975): #n2(deed-gap) / #n2(built-gap) م، موجب في كل مكان. الجدار الشرقي للدور الأرضي الآن 0.99 م خارج جدار الدور الأول (يتبع).
+      الخطوات 16–34: مجلس النساء بعرض الليوان (#gfa("Women's majlis") م²)؛ الغسيل 1.60 صافٍ (#gfa("Laundry") م²)؛ الملقف على خط الغسيل x 10.775 (الداخل 1.63 × 1.2)؛ جدار الدرجة على y 3.975؛ جناح الخادمة بالطول على الجدار الشرقي وحمامها شماله.
       #ah[الأعمدة والرواق]
       #sec.pj.columns أعمدة على x #n2(sec.pj.col-x) (في جدار مجلس النساء الجنوبي، وبين زجاج الفناء والصالة، وفي جدار الصالة الجنوبي) تحمل جسر حافة البروز في الدور الأول (الخط البرتقالي المتقطع)، فيصبح على حافة الفناء رواق بأعمدة وثلاثة أقواس.
       #ah[الفناء (معدل V8.3)]
@@ -542,7 +542,7 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*Ground floor 0.65 m wider on the east (step 25); first floor to follow.* Room numbers F.. | step 7: the gallery on x 4.25 along the courtyard, the west projection #n2(sec.pj.depth) m over the void only (edge beam, #sec.pj.columns columns), the west cantilever 1.55 m over the driveway | hatched = open below / to the sky | furniture from the two first-floor studies])
+#sheet-head([First floor], [*Ground floor 0.99 m wider on the east (step 35: one straight east wall x 14.3); first floor to follow.* Room numbers F.. | step 7: the gallery on x 4.25 along the courtyard, the west projection #n2(sec.pj.depth) m over the void only (edge beam, #sec.pj.columns columns), the west cantilever 1.55 m over the driveway | hatched = open below / to the sky | furniture from the two first-floor studies])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
