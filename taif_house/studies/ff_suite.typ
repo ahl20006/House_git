@@ -20,17 +20,17 @@
 #let rect-pts(x0, y0, x1, y1) = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
 
 // ---------- The focus zone (wall centre lines): the suite east of the courtyard / double-height living (x 8.95–13.311, y 6.5–24) + the south wing on the men's majlis roof / the guest block ----------
-#let zone = ((8.95, 6.5), (11.5, 6.5), (11.5, 8.0), (13.311, 8.0), (13.311, 24.0), (-1.55, 24.0), (-1.55, 19.25), (1.5, 19.25), (1.5, 20.55), (5.8, 20.55), (5.8, 19.25), (8.95, 19.25))   // STEP 7 (draft, 25 Nov 2026): the west cantilever 1.55 m (x -1.55) · 15 Nov 2026: bedroom 3's entry strip and the gallery's end (x 1.5–5.8 × y 19.25–20.55) belong to the family part   // 14 Nov 2026: the corner x 11.5–13.311 × y 6.5–8.0 is bedroom 1's bath
+#let zone = ((8.95, 6.5), (11.5, 6.5), (11.5, 8.0), (13.311, 8.0), (13.311, 24.0), (-1.55, 24.0), (-1.55, 19.25), (1.5, 19.25), (1.5, 20.55), (5.8, 20.55), (5.8, 16.65), (8.95, 16.65))   // FF-1 (30 Nov 2026): + the owner's loggia over the GF back liwan, x 5.8–8.95 × y 16.65–19.25 · STEP 7 (draft, 25 Nov 2026): the west cantilever 1.55 m (x -1.55) · 15 Nov 2026: bedroom 3's entry strip and the gallery's end (x 1.5–5.8 × y 19.25–20.55) belong to the family part   // 14 Nov 2026: the corner x 11.5–13.311 × y 6.5–8.0 is bedroom 1's bath
 #let plan-scale = 0.62cm
 
 // ---------- Neighbours (grey; the family part, fixed by studies/ff_family.typ) ----------
 #let neighbours = (
   ("Bedroom 1", ((8.95, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 5.6), (11.5, 5.6), (11.5, 6.5), (10.15, 6.5), (10.15, 5.3), (8.95, 5.3))),   // 17 Nov 2026: the stepped corner
   ("Bedroom 1 bath", rect-pts(11.5, 5.6, 13.311, 8.0)),
-  ("Family link", rect-pts(8.95, 5.3, 10.15, 6.5)),
-  ("Family living", rect-pts(4.25, 3.0, 8.95, 6.5)),
+  ("Malqaf shaft (FF-1)", rect-pts(8.95, 5.5, 10.35, 6.5)),   // FF-1: in the family link's place
+  ("Family living", rect-pts(4.25, 3.0, 8.95, 7.9)),   // FF-1: to y 7.9
   ("Courtyard sky (void)", rect-pts(4.25, 6.5, 8.95, 13.0)),   // step 7
-  ("Double-height living (void)", rect-pts(5.8, 13.0, 8.95, 19.25)),
+  ("Double-height living (void)", rect-pts(5.8, 13.0, 8.95, 16.65)),   // FF-1: to B3′
   ("Gallery on the west projection", rect-pts(4.25, 13.0, 5.8, 20.55)),   // step 7: over the living only   // 15 Nov 2026: to y 20.55 over the old nib
   ("Bedroom 3", ((-1.55, 15.525), (4.25, 15.525), (4.25, 20.55), (1.5, 20.55), (1.5, 19.25), (-1.55, 19.25))),   // step 7   // 15 Nov 2026: with its entry strip taken from the gym
 )
@@ -44,7 +44,8 @@
 
 // ---------- Interfaces with the family part (fixed by studies/ff_family.typ) ----------
 #let interfaces = (
-  (pts: ((8.95, 6.5), (10.15, 6.5)), label: [① suite door: from the family link], at: (8.85, 6.2), anchor: "east"),
+  (pts: ((8.95, 6.5), (8.95, 7.9)), label: [① suite door: from the family living, on x 8.95 (FF-1; the malqaf shaft north of the lobby)], at: (8.85, 6.2), anchor: "east"),
+  (pts: ((5.8, 16.65), (5.8, 19.25)), label: [⑥ the west gallery opens into the owner's loggia where they meet (FF-1)], at: (5.7, 17.95), anchor: "east"),
   (pts: ((10.15, 6.5), (11.5, 6.5)), label: [② the closet's north wall to bedroom 1 (y 6.5, on B6; acoustic); bedroom 1's bath east of it to y 8.0], at: (13.45, 6.5), anchor: "west"),
   (pts: ((4.4, 20.55), (5.5, 20.55)), label: [③ the gallery's end (y 20.55, over the old nib): its glass door onto the court; the gym's door beside it on x 4.25 (15 Nov 2026)], at: (4.4, 18.75), anchor: "west"),
   (pts: ((-1.55, 19.25), (1.5, 19.25)), label: [④ bedroom 3's south wall: the double wall to the gym (Rw ≈ 55 dB) on B22 for x 0–1.5; east of it bedroom 3's entry strip (light walls x 1.5, y 20.55) taken from the gym, 15 Nov 2026], at: (0.1, 18.4), anchor: "west"),
@@ -69,13 +70,14 @@
   R("Suite court (open to the sky)", ((xg, yn), (xn, yn), (xn, 19.25), (xo, 19.25), (xo, 24.0), (xg, 24.0)), "open",   // v2: from the gym to the office; the gallery's end (the old nib) in its north-west corner
     parts: (rect-pts(xn, 19.25, xo, 24.0), rect-pts(xg, yn, xn, 24.0))),
   R("Owner's office", rect-pts(xo, 19.25, 13.311, 24.0), "office"),
+  R("Owner's loggia (covered terrace)", rect-pts(xn, 16.65, 8.95, 19.25), "open"),   // FF-1 (30 Nov 2026): over the GF back liwan (its slab +3.6, edge beam B3′): a covered terrace, glazed folding doors to the double height on its north side, open to the suite court on its south side, its door from the suite bedroom; the west gallery keeps its strip x 4.25–5.8 and opens into it
 )
 
 // ---------- Doors: a, b, label, room, into (unit vector into that room), from ("circ", a room name, or "outside" = the family part), open = no leaf / sliding ----------
 // the gym → court door swings INTO the court, the court → office door INTO the office (simple doors, ordinary privacy locks at most)
 #let D(a, b, label, room, into, from: "circ", open: false, out: false, lock: none) = (a: a, b: b, label: label, room: room, into: into, from: from, open: open, out: out, lock: lock)
 #let doors = (
-  D((9.0, 6.5), (10.1, 6.5), [suite door], "Suite lobby", (0, 1), from: "outside"),
+  D((8.95, 6.7), (8.95, 7.7), [suite door (1.0, from the family living; FF-1)], "Suite lobby", (1, 0), from: "outside"),   // 14 Nov 2026: ((9.0, 6.5), (10.1, 6.5)) from the family link
   D((10.3, 8.8), (10.3, 9.6), [bath (0.80)], "Suite bath", (1, 0)),   // 14 Nov 2026: 2.2 m south of its old place, between the closet door's swing and the tub
   D((10.5, 8.0), (11.2, 8.0), [WC closet: hinged fluted-glass door 0.70, slim black frame, opens OUT into the bath], "Suite WC (closet)", (0, -1), from: "Suite bath", out: true),   // 14 Nov 2026 (owner): in front of the WC, closing tight; its swing (checked) clear of the shower, the basins and the bath door
   D((10.3, 10.6), (10.3, 11.6), [dressing], "Suite dressing", (1, 0)),
@@ -83,6 +85,10 @@
   D((9.05, 19.25), (9.95, 19.25), [court (sliding glass)], "Suite court (open to the sky)", (0, 1), from: "Suite bedroom", open: true),
   D((xg, 20.65), (xg, 21.55), [gym 0.90 (from the court, beside the gallery's end, opening into the gym)], "Gym", (-1, 0), from: "Suite court (open to the sky)"),   // 15 Nov 2026: the extended gallery's west wall at its end is bedroom 3's door, so the gym is entered from the court, one step from the gallery's glass door
   D((xo, 19.5), (xo, 20.35), [office (from the court)], "Owner's office", (1, 0), from: "Suite court (open to the sky)"),   // V8.1: the only door of the office
+  D((8.95, 17.3), (8.95, 18.2), [loggia (0.90, from the suite bedroom)], "Owner's loggia (covered terrace)", (-1, 0), from: "Suite bedroom"),   // FF-1
+  D((6.0, 16.65), (8.75, 16.65), [glazed folding doors 2.75 onto the double height (the loggia's north side)], "Owner's loggia (covered terrace)", (0, -1), from: "Owner's loggia (covered terrace)", open: true),   // FF-1
+  D((6.0, 19.25), (8.75, 19.25), [open to the suite court 2.75 (the loggia's south side)], "Suite court (open to the sky)", (0, 1), from: "Owner's loggia (covered terrace)", open: true),   // FF-1: the winter sun reaches the loggia
+  D((xn, 16.75), (xn, 19.15), [open to the west gallery (where they meet)], "Owner's loggia (covered terrace)", (1, 0), from: "outside", open: true),   // FF-1
 )
 
 // ---------- The gym (15 Nov 2026): the west band south of the strip (4.025 × 3.225 clear) + the pocket; the treadmill along the length on the stiff 2.75 m solid bay next to the outer wall ----------
@@ -182,7 +188,7 @@
 )
 // fire safety (studies/fire_escape.typ): the suite bedroom's east window is its escape window (hinged casements, no screen)
 #let escape-windows = (("Suite bedroom", (13.311, 15.0), (13.311, 18.6)),)   // V8.1: y 15.0–18.6
-#let windows = (((-1.55, 19.6), (-1.55, 20.4)), ((-1.55, 22.0), (-1.55, 23.5)), ((2.0, 24), (3.9, 24)), ((10.5, 24), (12.8, 24)), ((13.311, 22.8), (13.311, 23.7)), ((8.95, 7.6), (8.95, 9.6)), ((13.311, 9.5), (13.311, 10.05)), ((13.311, 15.0), (13.311, 18.6)),
+#let windows = (((-1.55, 19.6), (-1.55, 20.4)), ((-1.55, 22.0), (-1.55, 23.5)), ((2.0, 24), (3.9, 24)), ((10.5, 24), (12.8, 24)), ((13.311, 22.8), (13.311, 23.7)), ((8.95, 8.0), (8.95, 9.6)), ((13.311, 9.5), (13.311, 10.05)), ((13.311, 15.0), (13.311, 18.6)),
   ((6.0, 19.25), (7.0, 19.25)), ((7.6, 19.25), (8.6, 19.25)))   // gym: west (two) and south; office: south and (V8.1) a 0.90 east window at its south-east corner (morning light, cross-ventilation with the court door; a mashrabiya, non-escape); the clerestory windows of the living on the court's north wall
 #let drains = (
   (((10.9, 7.15), (11.4, 7.55), (12.9, 7.55), (13.311, 7.1)), [suite bath (14 Nov 2026): the closet's WC under the kids' shower zone, the shower, the basins and the tub along the east wall, all to the one stack outside the east wall (y 7.05)]),
@@ -199,9 +205,9 @@
   ("Court movement strip (the three doors)", rect-pts(court-strip.at(0), court-strip.at(1), court-strip.at(2), court-strip.at(3)), 0.0, [clear]),
 )
 #let paths = (
-  ("Suite door → bedroom door", ((9.55, 6.5), (9.5, 11.9))),
-  ("Suite door → bath door", ((9.55, 6.5), (9.55, 9.2), (10.3, 9.2))),
-  ("Suite door → dressing door", ((9.55, 6.5), (9.55, 11.05), (10.3, 11.05))),
+  ("Suite door → bedroom door", ((8.95, 7.2), (9.5, 7.2), (9.5, 11.9))),
+  ("Suite door → bath door", ((8.95, 7.2), (9.55, 7.2), (9.55, 9.2), (10.3, 9.2))),
+  ("Suite door → dressing door", ((8.95, 7.2), (9.55, 7.2), (9.55, 11.05), (10.3, 11.05))),
   ("Bedroom door → bath door", ((9.5, 11.9), (9.6, 9.2), (10.3, 9.2))),
   ("Bed → court door", ((11.8, 16.0), (9.5, 17.0), (9.5, 19.25))),
   ("Gallery's glass door → gym door", ((4.95, 20.55), (4.95, 21.1), (xg, 21.1))),
@@ -417,7 +423,7 @@
 #grid(columns: (1fr, 1fr), column-gutter: 18pt,
   [
     #H[Suite lobby, bath, dressing · the wet rooms re-planned (14 Nov 2026, M3 adopted with the owner's adjustments)]
-    - The suite door (from the family link) opens into a distributor: bath, dressing and bedroom each open off it; the bedroom door at the lobby's south end (a bent entry). The lobby, the dressing (#wd("Suite dressing") m) and the bedroom are untouched.
+    - The suite door (from the family living, FF-1) opens into a distributor: bath, dressing and bedroom each open off it; the bedroom door at the lobby's south end (a bent entry). The lobby, the dressing (#wd("Suite dressing") m) and the bedroom are untouched.
     - *The bath* #wd("Suite bath") m on axes (≈ #r2(clear-approx(room("Suite bath").pts)) m² clear), its door from the lobby at y 8.8–9.6: the *shower 1.3 × 0.9 on its north wall*, back to back with bedroom 1's shower on the shared wet wall y 8.0 over the one east stack; the *two basins on the east wall* (0.95 m with their wastes north of y 10.05; the vanity's south end stands dry over the kitchen hood's zone: no drain over it); the *tub* 1.7 × 0.75 along the south wall. *The WC closet* #wd("Suite WC (closet)") m on axes (1.0 × 1.3 clear) on the shared wall to bedroom 1: the wall-hung WC with a concealed cistern on its north wall, a *hinged fluted-glass door 0.70 with a slim black frame on its south wall, opening out into the bath*, closing tight; a ducted extract fan; the north wall acoustic (dense block, insulation, no sockets back to back: bedroom 1 behind it). The glass door's swing (y 8.0–8.7) is clear of the shower, the basins and the bath door's swing (checked). *Lost from today:* the walk-in shower on the east wall and the 1.6 m vanity on the west wall; the bath 3.95 → 2.45 m deep.
     #v(2pt)
     #H[Suite bedroom · #r2(area(room("Suite bedroom").pts)) m² · privacy without a screen]

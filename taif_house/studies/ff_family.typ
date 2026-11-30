@@ -15,7 +15,7 @@
 #let rect-pts(x0, y0, x1, y1) = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
 
 // ---------- The focus zone (wall centre lines): everything but the courtyard / double-height void and the master suite; with the west projection (x 4.25–5.8, y 6.5–19.25; V6.4: 1.55 m, courtyard enclosure option A) on an edge beam and three columns ----------
-#let zone = ((0, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 8.0), (11.5, 8.0), (11.5, 6.5), (8.95, 6.5), (4.25, 6.5), (4.25, 13.0), (5.8, 13.0), (5.8, 20.55), (1.5, 20.55), (1.5, 19.25), (-1.55, 19.25), (-1.55, 9.2), (0, 9.2))   // STEP 7 (draft, 25 Nov 2026, branch idea-ne-corner): no projection over the courtyard (x 4.25 is the edge, y 6.5-13); the west CANTILEVER 1.55 m over the driveway from y 9.2 to the south facade   // 15 Nov 2026: the zone takes bedroom 3's entry strip and the gallery's end (x 1.5–5.8, y 19.25–20.55) from the gym and the old nib   // 14 Nov 2026: the zone takes bedroom 1's bath (x 11.5–13.311, y 6.5–8.0) from the suite
+#let zone = ((0, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 8.0), (11.5, 8.0), (11.5, 6.5), (8.95, 6.5), (8.95, 7.9), (4.25, 7.9), (4.25, 13.0), (5.8, 13.0), (5.8, 20.55), (1.5, 20.55), (1.5, 19.25), (-1.55, 19.25), (-1.55, 9.2), (0, 9.2))   // STEP 7 (draft, 25 Nov 2026, branch idea-ne-corner): no projection over the courtyard (x 4.25 is the edge, y 6.5-13); the west CANTILEVER 1.55 m over the driveway from y 9.2 to the south facade   // 15 Nov 2026: the zone takes bedroom 3's entry strip and the gallery's end (x 1.5–5.8, y 19.25–20.55) from the gym and the old nib   // 14 Nov 2026: the zone takes bedroom 1's bath (x 11.5–13.311, y 6.5–8.0) from the suite
 #let plan-scale = 0.6cm
 #let proj-x = 5.8   // the projection's outer edge (edge beam B3, with the steel window W1 on its upstand): 1.55 m beyond the courtyard wall line x 4.25 (V6.4, enclosure option A)
 // the edge beam (x 5.8) on three columns, each in an existing wall / glass line (ground floor): the women's majlis south wall, the courtyard / living glass, the living's south wall
@@ -26,13 +26,15 @@
   (name: "Stair (arrives at its north end · flipped)", pts: rect-pts(0, 2.2, 2.75, 7.9)),   // stair flip, option B (owner, 2 Nov 2026): the arrival strip y 2.3–3.75 opens onto the gallery beside the lift door
   (name: "Lift shaft", pts: rect-pts(0, 0, 2.25, 2.2)),
   (name: "West shaft", pts: rect-pts(0, 9.2, 1.5, 10.4)),
+  (name: "Air tower", pts: rect-pts(8.95, 5.5, 10.35, 6.5)),   // FF-1 (30 Nov 2026): the MALQAF SHAFT over its GF chamber (x 8.95–10.775 × y 5.1–6.5): 1.4 × 1.0 on axes = 1.2 × 0.8 clear, the smallest L5 section (studies/air_system.typ); it takes the family living's east strip (1.44 m²: the shaft 1.2 + bedroom 1's 0.2 strip east of it; bedroom 1 gets the 0.24 strip y 5.3–5.5 back)
   // step 7: the old malqaf shaft (x 4.25-5.8, y 6.5-7.5) removed: the malqaf moved east in GF step 6; its new shaft to follow   // 14 Nov 2026: the malqaf shaft ≈ 1.35 × 0.8 clear, its west wall on x 4.25 directly over the GF chamber's west wall (design_gf.typ tower-csv, 11 Nov 2026), in line with the family living's west wall: one RC core, the same footprint from the pad to the head, no jog   // V10.0 (L5): the malqaf shaft at the gallery's north end, the head above the roof; the gallery's turn past bedroom 2's bath 1.5 m   // V9.3: the slim shaft along the cut wall (studies/air_system.typ); its polygon is not a box, so it takes no part in the box-overlap test (the rooms round it tile the zone)
 )
 
 // ---------- Neighbours (grey: the courtyard / void and the L, studies/ff_suite.typ) ----------
 #let neighbours = (
-  ("Courtyard sky (void)", rect-pts(4.25, 6.5, 8.95, 13.0)),   // step 7: open from the riwaq line
-  ("Double-height living (void)", rect-pts(5.8, 13.0, 8.95, 19.25)),
+  ("Courtyard sky (void)", rect-pts(4.25, 7.9, 8.95, 13.0)),   // FF-1: from y 7.9 (the family living over the north liwan) · step 7: open from the riwaq line
+  ("Double-height living (void)", rect-pts(5.8, 13.0, 8.95, 16.65)),   // FF-1: the void ends at the back liwan's edge beam B3′
+  ("Owner's loggia (covered terrace)", rect-pts(5.8, 16.65, 8.95, 19.25)),   // FF-1: over the GF back liwan; the gallery strip x 4.25–5.8 opens into it
   ("Suite lobby", rect-pts(8.95, 6.5, 10.3, 11.9)),
   ("Suite WC (closet)", rect-pts(10.3, 6.5, 11.5, 8.0)),
   ("Suite bath", rect-pts(10.3, 8.0, 13.311, 10.45)),
@@ -45,9 +47,9 @@
 #let neighbour-doors = (((9.05, 11.9), (9.95, 11.9), [suite bedroom]), ((10.3, 8.8), (10.3, 9.6), [suite bath]), ((10.5, 8.0), (11.2, 8.0), [suite WC closet (glass, into the bath)]))
 // ground floor below (dotted): the full courtyard and living floors stay; the women's majlis; the wet rooms under the west band; the men's majlis
 #let below = (
-  ([GF courtyard (full floor)], rect-pts(4.25, 6.5, 8.95, 13.0)),
-  ([GF living (full floor)], rect-pts(4.25, 13.0, 8.95, 19.25)),
-  ([GF women's majlis], rect-pts(4.25, 0, 8.95, 6.5)),
+  ([GF north liwan (y 5.1–7.9) + courtyard], rect-pts(4.25, 5.1, 8.95, 13.0)),   // FF-1 / GF step 36
+  ([GF double height (y 13–16.65) + back liwan], rect-pts(4.25, 13.0, 8.95, 19.25)),   // GF step 37
+  ([GF women's majlis], rect-pts(4.25, 0, 8.95, 5.1)),   // GF step 19: to y 5.1
   ([GF family powder room], rect-pts(0, 12.9, 2.75, 16.1)),
   ([GF powder room's WC compartment (the bedroom baths' stack)], rect-pts(0, 14.55, 2.75, 16.1)),
   ([GF guest WC], rect-pts(1.25, 17.5, 2.75, 19.25)),
@@ -56,7 +58,7 @@
 
 // ---------- Interfaces with the master suite study (fixed) ----------
 #let interfaces = (
-  (pts: ((8.95, 6.5), (10.15, 6.5)), label: [① suite door: family link → suite lobby], kind: "door", at: (8.85, 7.6), anchor: "east"),
+  (pts: ((8.95, 6.5), (8.95, 7.9)), label: [① suite door: family living → suite lobby, on x 8.95 (FF-1: the malqaf shaft took the link)], kind: "door", at: (8.85, 8.3), anchor: "east"),
   (pts: ((10.15, 6.5), (11.5, 6.5)), label: [② bedroom 1 / the suite's WC closet: the y 6.5 line (acoustic wall); the kids' bath east of it to y 8.0], kind: "line", at: (13.45, 6.5), anchor: "west"),
   (pts: ((4.4, 20.55), (5.5, 20.55)), label: [③ the gallery's end (y 20.55, over the old nib): a glass door 1.10 onto the suite court; the gym's door beside it on x 4.25 (15 Nov 2026)], kind: "door", at: (5.95, 20.9), anchor: "west"),
   (pts: ((-1.55, 19.25), (1.5, 19.25), (1.5, 20.55), (4.25, 20.55)), label: [④ bedroom 3 / the gym: the DOUBLE wall (Rw ≈ 55 dB) on B22 for x 0–1.5; then the entry strip's light walls x 1.5 and y 20.55 (15 Nov 2026)], kind: "line", at: (0.1, 20.9), anchor: "west"),
@@ -79,10 +81,10 @@
   R("Bedroom 3", ((-1.55, 15.525), (4.25, 15.525), (4.25, 20.55), (1.5, 20.55), (1.5, 19.25), (-1.55, 19.25)), "family",   // step 7: 1.55 m wider to the cantilever's west wall (not re-planned)   // 15 Nov 2026 (twins): a full clean rectangle to y 19.25 (4.03 × 3.52 clear = 14.44 m²) + its entry strip taken from the gym (x 1.5–4.25 × y 19.25–20.55, 2.55 × 1.20 clear; its 0.90 door on x 4.25 from the gallery's end; a 2.55 opening, no leaf, on y 19.25)
     parts: (rect-pts(-1.55, 15.525, 4.25, 19.25), rect-pts(1.5, 19.25, 4.25, 20.55))),
   R("Kids' room (study + gaming)", rect-pts(4.25, 0, 8.95, 3.0), "kids"),
-  R("Family living", rect-pts(4.25, 3.0, 8.95, 6.5), "family"),
-  R("Family link", rect-pts(8.95, 5.3, 10.15, 6.5), "circ"),
-  R("Bedroom 1", ((8.95, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 5.6), (11.5, 5.6), (11.5, 6.5), (10.15, 6.5), (10.15, 5.3), (8.95, 5.3)), "family",   // 17 Nov 2026 (studies/step_corner.typ option 6): the slant replaced by one orthogonal step at x 11.275 / y 3.2; the room otherwise as M3 (16.39 m² clear, +0.69)
-    parts: (((8.95, 0), (13.311, 0), (13.311, 5.3), (8.95, 5.3)), rect-pts(10.15, 5.3, 11.5, 6.5), rect-pts(11.5, 5.3, 13.311, 5.6))),   // 14 Nov 2026 (M3 adopted): the entry strip's east corner is the bath
+  R("Family living", rect-pts(4.25, 3.0, 8.95, 7.9), "family"),   // FF-1 (30 Nov 2026): extended south over the north liwan to the y 7.9 line (its south wall on the liwan's upstand edge beam B2′), the two W2 windows look south over the courtyard
+  // FF-1: the Family link (8.95–10.15 × 5.3–6.5) is the malqaf shaft now (fixed "Air tower"); bedroom 1 is entered from the family living, the suite door is on x 8.95
+  R("Bedroom 1", ((8.95, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 5.6), (11.5, 5.6), (11.5, 6.5), (10.35, 6.5), (10.35, 5.5), (8.95, 5.5)), "family",   // 17 Nov 2026 (studies/step_corner.typ option 6): the slant replaced by one orthogonal step at x 11.275 / y 3.2; the room otherwise as M3 (16.39 m² clear, +0.69)
+    parts: (((8.95, 0), (13.311, 0), (13.311, 5.3), (8.95, 5.3)), rect-pts(8.95, 5.3, 10.35, 5.5), rect-pts(10.35, 5.3, 11.5, 6.5), rect-pts(11.5, 5.3, 13.311, 5.6))),   // FF-1: the shaft x 8.95–10.35 × y 5.5–6.5 east of the living; bedroom 1 keeps y 0–5.5 west of x 10.35   // 14 Nov 2026 (M3 adopted): the entry strip's east corner is the bath
   R("Bedroom 1 bath", rect-pts(11.5, 5.6, 13.311, 8.0), "wet"),   // 14 Nov 2026: the compact en-suite (WC, basin, a wall-mixer shower over a floor drain), half from the entry strip, half from the suite's old WC closet; its door from inside bedroom 1   // V10.0: the malqaf at L5 frees the cut tip: bedroom 1 takes it (its north wall the facade); no slanted inner wall   // V9.3: one straight wall parallel to the cut (the shaft) and its square return
 )
 #let seating = rooms.find(r => r.name.starts-with("Family living"))
@@ -103,7 +105,7 @@
   D((1.6, 19.25), (4.15, 19.25), [bedroom 3's strip → its room: an opening 2.55, no leaf (over the beams B22 + B8)], "Bedroom 3", (0, -1), from: "Bedroom 3", open: true),   // 15 Nov 2026
   D((3.0, 15.525), (3.7, 15.525), [bath 3 (en-suite, 0.70, opening into the bath)], "Bedroom 3 bath (en-suite)", (0, -1), from: "Bedroom 3"),   // 15 Nov 2026 (X3)
   D((4.4, 20.55), (5.5, 20.55), [the gallery's end: a glass door 1.10 onto the suite court (hinged, opening into the court)], "Suite court (open, v2)", (0, 1)),   // 15 Nov 2026: the old nib's sliding door and court door removed
-  D((10.15, 5.4), (10.15, 6.4), [bed 1 (on the link's east wall, a right angle to the suite door)], "Bedroom 1", (1, 0)),   // 14 Nov 2026 (owner): not facing the suite door
+  D((8.95, 4.5), (8.95, 5.4), [bed 1 (0.90, on its west wall from the family living; FF-1: the link is the malqaf shaft)], "Bedroom 1", (1, 0), from: "Family living"),   // 14 Nov 2026: on the link's east wall, a right angle to the suite door
   D((11.5, 5.7), (11.5, 6.4), [bath 1 (en-suite, 0.70)], "Bedroom 1 bath", (1, 0), from: "Bedroom 1"),   // 14 Nov 2026: on the bath's west wall from the entry strip (the 0.9 m of that wall facing bedroom 1 allows 0.70)
 )
 
@@ -128,7 +130,7 @@
   (0.125, 18.05, 0.725, 19.15, [desk 1.1 × 0.6]), (0.8, 18.35, 1.25, 18.8, []), (3.55, 16.625, 4.15, 18.425, [wardrobe 1.8 × 0.6]),
   // bedroom 1 (14 Nov 2026, M3 adopted; 17 Nov 2026: the step): the bed on the north wall, the desk by the step's east window, two BUILT-IN wardrobes (10 cm block sides, a lintel, sliding doors, 0.60 deep): W1 against the bath's north wall, W2 on the west wall
   (9.05, 0.35, 10.45, 2.35, [bed 1.4 × 2.0]), (10.5, 1.95, 10.9, 2.35, []), (10.9, 3.9, 12.0, 4.5, [desk]), (11.2, 3.35, 11.65, 3.8, []),   // V10.0: the bed's head on the north wall   // V9.3: the bed's head on the west wall, clear of the shaft
-  (11.6, 4.9, 12.95, 5.5, [built-in wardrobe W1 · 1.15 × 0.60 clear · sliding]), (9.05, 2.6, 9.65, 5.2, [built-in wardrobe W2 · 2.40 × 0.60 clear · sliding]),
+  (11.6, 4.9, 12.95, 5.5, [built-in wardrobe W1 · 1.15 × 0.60 clear · sliding]), (9.05, 2.6, 9.65, 4.4, [built-in wardrobe W2 · 1.60 × 0.60 clear · sliding]),
   // bedroom 1's bath (14 Nov 2026): the basin by the door on the west wall, the wall-hung WC on the east wall, the wall-mixer shower zone at the south end over the east stack (no tray, a floor drain, a glass panel if wanted)
   (11.6, 6.5, 12.05, 7.1, [basin]), (12.6, 6.0, 13.186, 6.4, [WC]), (11.6, 7.1, 13.186, 7.9, [shower 1.6 × 0.8 · mixer on the south wall · floor drain]),
 )
@@ -136,7 +138,7 @@
 #let escape-windows = (("Bedroom 1", (11.275, 1.4), (11.275, 2.4)), ("Bedroom 2", (-1.55, 10.7), (-1.55, 11.8)), ("Bedroom 3", (-1.55, 16.225), (-1.55, 17.425)), ("Kids' room (a bedroom later)", (5.3, 0), (8.7, 0)))
 #let windows = (((5.3, 0), (8.7, 0)), ((0, 8.3), (0, 8.8)), ((-1.55, 10.7), (-1.55, 11.8)), ((-1.55, 13.125), (-1.55, 13.925)), ((-1.55, 14.275), (-1.55, 14.975)), ((-1.55, 16.225), (-1.55, 17.425)), ((-1.55, 18.0), (-1.55, 18.9)),   // step 7: on the cantilever's west wall   // 15 Nov 2026 (provisional marks; the owner sets the windows with the facades): bedroom 2's two west windows (the bed's, the desk's), bath 2's small high window above its shower (sill ≥ +1.70, obscure), bedroom 3's two (the bed's, the desk's)   // 14 Nov 2026: the family WC compartment's small high window in the west outer wall above the WC (≈ 0.5 × 0.4, sill ≥ +1.70, obscure glass) ((11.275, 1.4), (11.275, 2.4)), ((13.311, 3.7), (13.311, 4.7)), ((9.2, 0), (10.2, 0)), ((13.311, 6.5), (13.311, 6.95)),   // 17 Nov 2026: bedroom 1's escape casement on the step's east face (x 11.275) and a window on the east wall; V10.0: bedroom 1's north window in the freed tip; 14 Nov 2026: bedroom 1's bath, a PROVISIONAL east window (or a fan): the owner sets the windows with the facades
   ((4.25, 7.0), (4.25, 8.6)), ((4.25, 9.2), (4.25, 10.8)), ((4.25, 11.2), (4.25, 12.8)), ((5.8, 13.242), (5.8, 14.842)),   // step 7: three W1 windows on the gallery's courtyard wall x 4.25; ((5.8, 15.325), (5.8, 16.925)), ((5.8, 17.408), (5.8, 19.008)),   // V7.1: W1 as six arched windows 1.60 wide on the gallery edge (three per column bay, over the arcade bays), sill +3.82, springing +5.80, crown +6.60; V10.0: W1-1 (y 6.783–8.383) replaced by a BLIND arched recess beside the malqaf shaft (studies/malqaf_L5.typ Phase 3, F3)
-  ((6, 6.5), (7.3, 6.5)), ((7.55, 6.5), (8.85, 6.5)))   // V7.1: W2 as two arched windows 1.30 wide on the family living's courtyard edge (east of C21), floor to the crown +6.60
+  ((6, 7.9), (7.3, 7.9)), ((7.55, 7.9), (8.85, 7.9)))   // FF-1: W2 on the family living's south wall y 7.9 over the north liwan's edge beam   // V7.1: W2 as two arched windows 1.30 wide on the family living's courtyard edge (east of C21), floor to the crown +6.60
 #let drains = (
   (((0.5, 8.55), (0.5, 9.2), (0.6, 9.5)), [family WC (14 Nov 2026): the wall-hung pan's waste in the floor build-up ≈ 0.5 m south to the west shaft; the basin's waste in the floor build-up / a chase in the partition to the shaft]),
   (((2.1, 8.4), (1.5, 8.6), (1.5, 9.2), (1.3, 9.5)), []),
@@ -157,16 +159,15 @@
   ("Gallery along the courtyard (step 7)", rect-pts(2.75, 9.2, 4.25, 13.0), 0.225, [½ wall (rooms side) + ½ outer wall with W1 (courtyard side)]),
   ("Gallery on the projection", rect-pts(4.25, 13.0, 5.8, 20.55), 0.125, [½ wall (rooms side) + ½ window frame W1 on the B3 upstand (void side)]),
   ("Walk behind the sofa (in the living)", rect-pts(4.25, 3.0, 8.95, 4.1), 0.1, [½ wall on the kids' room side; the sofa side is open]),
-  ("Walk beside the sofa to the family link", rect-pts(7.85, 4.1, 8.95, 6.5), 0.1, [½ wall on the bedroom 1 side; the sofa side is open]),
-  ("Family link", rect-pts(8.95, 5.3, 10.15, 6.5), 0.2, [½ wall each side (bedroom 1 to the north and east)]),
+  ("Walk beside the sofa to bedroom 1's door and the suite door", rect-pts(7.85, 4.1, 8.95, 7.9), 0.1, [½ wall on the bedroom 1 / shaft side; the sofa side is open]),   // FF-1: to the y 7.9 wall; the family living's east strip route gone (the shaft)
 )
 // walking paths for distances (polylines)
 #let paths = (
   // the stair top (flipped, option B): the arrival strip's opening onto the gallery's north part, x 2.75, y 2.3–3.75
   ("Stair top → kids' room door", ((2.9, 3.05), (3.5, 3.05), (3.5, 2.4), (4.25, 2.4))),
   ("Stair top → family living (opening)", ((2.9, 3.05), (3.5, 3.05), (3.5, 3.55), (4.8, 3.55), (4.8, 4.1))),
-  ("Stair top → bedroom 1 door", ((2.9, 3.05), (3.5, 3.05), (3.5, 3.55), (8.4, 3.55), (8.4, 5.9), (10.15, 5.9))),
-  ("Stair top → ① suite door", ((2.9, 3.05), (3.5, 3.05), (3.5, 3.55), (8.4, 3.55), (8.4, 5.9), (9.55, 5.9), (9.55, 6.5))),
+  ("Stair top → bedroom 1 door", ((2.9, 3.05), (3.5, 3.05), (3.5, 3.55), (8.4, 3.55), (8.4, 4.95), (8.95, 4.95))),
+  ("Stair top → ① suite door", ((2.9, 3.05), (3.5, 3.05), (3.5, 3.55), (8.4, 3.55), (8.4, 7.2), (8.95, 7.2))),
   ("Stair top → family WC door", ((2.9, 3.05), (3.5, 3.05), (3.5, 8.65), (2.75, 8.65))),
   ("Stair top → bedroom 2 door", ((2.9, 3.05), (3.5, 3.05), (3.5, 9.8), (2.75, 9.8))),
   ("Stair top → bedroom 3 door", ((2.9, 3.05), (3.5, 3.05), (3.5, 13.3), (4.9, 13.3), (4.9, 19.85), (4.25, 19.85))),
@@ -175,8 +176,8 @@
   ("Bedroom 2 door → its own bath door", ((2.75, 9.8), (2.0, 9.8), (2.0, 10.6), (1.55, 10.6), (1.55, 14.125))),
   ("Family living → family WC door", ((4.25, 3.8), (3.5, 3.8), (3.5, 8.65), (2.75, 8.65))),
   ("Bedroom 3 door → its own bath door", ((4.25, 19.85), (2.9, 19.85), (2.9, 15.525))),
-  ("Bedroom 1 door → family WC door", ((10.15, 5.9), (8.4, 5.9), (8.4, 3.55), (3.5, 3.55), (3.5, 8.65), (2.75, 8.65))),
-  ("Bedroom 1 door → its own bath door", ((10.15, 5.9), (11.0, 5.9), (11.0, 6.05), (11.5, 6.05))),
+  ("Bedroom 1 door → family WC door", ((8.95, 4.95), (8.4, 4.95), (8.4, 3.55), (3.5, 3.55), (3.5, 8.65), (2.75, 8.65))),
+  ("Bedroom 1 door → its own bath door", ((8.95, 4.95), (11.0, 4.95), (11.0, 6.05), (11.5, 6.05))),
 )
 
 // ---------- Helpers ----------
@@ -206,8 +207,8 @@
 #let box-overlap(a, b, eps: 0.001) = calc.min(a.at(2), b.at(2)) - calc.max(a.at(0), b.at(0)) > eps and calc.min(a.at(3), b.at(3)) - calc.max(a.at(1), b.at(1)) > eps
 #let is-rect(P) = P.len() == 4 and calc.abs(P.at(0).at(1) - P.at(1).at(1)) < 1e-6 and calc.abs(P.at(1).at(0) - P.at(2).at(0)) < 1e-6
 // clear ≈ axes minus half a wall on every edge: 250 mm outer walls (the building outline), ≈ 50 mm for the steel window W1 / W2 on the void edges (V6.4), nothing where the edge is open, 200 mm elsewhere
-#let open-edges = (((2.75, 2.2), (2.75, 3.75)), ((8.95, 5.3), (8.95, 6.5)))   // step 7: the gallery no longer meets the family living on y 6.5   // V7.1: the family living open to the gallery's north end (W2 runs only over the courtyard, east of C21)
-#let outer-edges = (((0, 0), (0, 24)), ((-1.55, 9.2), (-1.55, 24)), ((-1.55, 9.2), (0, 9.2)), ((4.25, 6.5), (4.25, 13.0)), ((0, 0), (11.275, 0)), ((11.275, 0), (11.275, 3.2)), ((11.275, 3.2), (13.311, 3.2)), ((13.311, 3.2), (13.311, 24)), ((0, 24), (13.311, 24)))   // 17 Nov 2026: the stepped corner
+#let open-edges = (((2.75, 2.2), (2.75, 3.75)), ((5.8, 16.65), (5.8, 19.25)))   // FF-1: the gallery opens into the owner's loggia; the living / link edge is the shaft's wall now   // step 7: the gallery no longer meets the family living on y 6.5   // V7.1: the family living open to the gallery's north end (W2 runs only over the courtyard, east of C21)
+#let outer-edges = (((0, 0), (0, 24)), ((-1.55, 9.2), (-1.55, 24)), ((-1.55, 9.2), (0, 9.2)), ((4.25, 7.9), (4.25, 13.0)), ((4.25, 7.9), (8.95, 7.9)), ((0, 0), (11.275, 0)), ((11.275, 0), (11.275, 3.2)), ((11.275, 3.2), (13.311, 3.2)), ((13.311, 3.2), (13.311, 24)), ((0, 24), (13.311, 24)))   // 17 Nov 2026: the stepped corner
 #let edge-t(a, b) = {
   if open-edges.any(e => on-seg(a, ..e) and on-seg(b, ..e)) { 0.0 }
   else if outer-edges.any(e => on-seg(a, ..e) and on-seg(b, ..e)) { 0.25 }
@@ -275,7 +276,7 @@
 #text(15pt, weight: "bold", fill: green)[First floor · family part · focus study]
 #h(8pt) #text(8pt, fill: gray)[Taif / Palm House · first floor V6.3 · local = main CSV coordinates (x east, y south) · wall centre lines · north up]
 #v(-2pt)
-#text(10pt, weight: "bold")[V11-idea · STEP 7 (draft, 25 Nov 2026): the courtyard open on its west side (no projection over it), the west rooms in a 1.55 m cantilever over the driveway · First floor V7.1 · part 1 of 2 · W1 as six arched windows (V7.1): family part · west projection 1.55 m on three columns, the gallery and the family living glazed to the courtyard (W1, W2), west rooms 4.25 m wide; 15 Nov 2026: bedrooms 2 and 3 as twins with entry strips and the X3 bath pair between them · part 2 (office, gym, suite court, master suite): studies/ff_suite.typ]
+#text(10pt, weight: "bold")[V11-idea · FF-1 (draft, 30 Nov 2026): the family living over the north liwan to y 7.9, the double-height void to B3′ (y 16.65), the owner's loggia over the south liwan (x 5.8–8.95), the malqaf shaft over its chamber in the family living's east strip's place (bedroom 1 and the suite entered from the family living) · STEP 7 (25 Nov 2026): the courtyard open on its west side (no projection over it), the west rooms in a 1.55 m cantilever over the driveway · First floor V7.1 · part 1 of 2 · W1 as six arched windows (V7.1): family part · west projection 1.55 m on three columns, the gallery and the family living glazed to the courtyard (W1, W2), west rooms 4.25 m wide; 15 Nov 2026: bedrooms 2 and 3 as twins with entry strips and the X3 bath pair between them · part 2 (office, gym, suite court, master suite): studies/ff_suite.typ]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 14pt,
   cetz.canvas(length: plan-scale, {
@@ -326,7 +327,7 @@
     content(q((7.0, 11.6)), box(width: 2.2cm, align(center, text(4.6pt, fill: luma(90))[courtyard sky 4.70 × 6.5 m on axes (step 7: open from the riwaq line)])))
     content(q((7.0, 17.8)), box(width: 2.2cm, align(center, text(4.6pt, fill: luma(90))[double-height void #str(calc.round(8.95 - proj-x, digits: 3)) m on axes])))
     content(q((5.05, 13.0)), anchor: "west", text(4.4pt, fill: luma(90))[◀ projection #r2(proj-x - 4.25) m · edge beam on #columns.len() columns])
-    // walking line through the living to the family link (behind and beside the sofa)
+    // walking line through the living to the family living's east strip (behind and beside the sofa)
     line(q((3.5, 3.55)), q((8.4, 3.55)), q((8.4, 5.9)), q((8.95, 5.9)), stroke: (paint: red, thickness: 0.7pt, dash: "dotted"), mark: (end: ">", fill: red, scale: 0.35))
     // courtyard view from the living
     line(q((5.9, 5.0)), q((5.9, 7.8)), stroke: (paint: rgb("#2f8a3f"), thickness: 0.6pt, dash: "dotted"), mark: (end: ">", fill: rgb("#2f8a3f"), scale: 0.4))
@@ -381,7 +382,7 @@
     #v(3pt)
     #H[Kids' room · family living · bedroom 1]
     - *Kids' room* #r2(area(room("Kids").pts)) m²: two study desks + PC desk under the north window, a gaming corner (TV on the east wall), solid door from the gallery.
-    - *Family living* #r2(area(seating.pts)) m²: a view, not a path; the walk to the family link passes behind and beside the sofa.
+    - *Family living* #r2(area(seating.pts)) m²: a view, not a path; the walk to bedroom 1's door and the suite door passes behind and beside the sofa.
     - *Bedroom 1 (14 Nov 2026, the east wing's M3 adopted with the owner's adjustments, `studies/east_wing_ff.typ` page 7):* the young children's room keeps its shape but for the corner x 11.5–13.311 × y 5.6–6.5 of its entry strip; its *door on the link's east wall* (x 10.15, at a right angle to the suite door, not facing it; nothing at the link's start); its *own compact bath* x 11.5–13.311 × y 5.6–8.0 (#r2(area(room("Bedroom 1 bath").pts)) m², ≈ 1.6 × 2.2 clear): the 0.70 door on the bath's west wall from the entry strip, the basin by it, the wall-hung WC on the east wall, the wall-mixer shower at the south end over the east stack, back to back with the suite's shower on the shared wall y 8.0; a provisional east window or a fan. *Built-in wardrobes* (10 cm block sides, a lintel, sliding doors): W1 1.15 × 0.60 clear against the bath's north wall, W2 2.40 × 0.60 on the west wall. *17 Nov 2026 (`studies/step_corner.typ` option 6):* the slanted cut wall replaced by one orthogonal step at x 11.275 / y 3.2 (the house 1.3 m further south): the room's escape casement on the step's east face, a window on the east wall; nothing else in the room moved. The suite's WC closet (x 10.3–11.5) is behind the y 6.5 wall: an acoustic wall (dense block, no sockets back to back).
     #v(3pt)
     #H[Family WC · #r3(fwc.at(2) - fwc.at(0)) × #r2(fwc.at(3) - fwc.at(1)) m, by the west shaft · as the GF powder room (14 Nov 2026)]
@@ -400,7 +401,7 @@
     - The gallery now ends at y 20.55 (19.85 m long from y 0.7) over the old nib footprint, with a *glass door 1.10* onto the suite court; nothing new east of x 4.25. The *gym* (its door from the court beside the gallery's end; the pocket with the dumbbell rack west of bedroom 3's strip), the court and the suite: studies/ff_suite.typ.
     #v(3pt)
     #H[Interfaces with the L study (fixed)]
-    - ① suite door at the end of the family link (y 6.5); ② bedroom 1 / suite: one straight wall on y 6.5; ③ the gallery's end (y 20.55): the glass door to the court, the gym's door beside it; ④ bedroom 3 / the gym: the double wall on B22 for x 0–1.5, then the strip's light walls x 1.5 and y 20.55.
+    - ① suite door on x 8.95 from the family living (FF-1); ② bedroom 1 / suite: one straight wall on y 6.5; ③ the gallery's end (y 20.55): the glass door to the court, the gym's door beside it; ④ bedroom 3 / the gym: the double wall on B22 for x 0–1.5, then the strip's light walls x 1.5 and y 20.55.
   ],
 )
 
@@ -419,7 +420,7 @@
       [*Walking distance*], [*m*],
       ..paths.map(((n, P)) => ([#n], [#r1(plen(P))])).flatten(),
     )
-    Stair top → every room, the suite door and the gallery's south end runs only on the arrival strip, the gallery, the family link and the walking line through the living (checked: every door's approach is on circulation, no furniture in a route).
+    Stair top → every room, the suite door and the gallery's south end runs only on the arrival strip, the gallery, the family living's east strip and the walking line through the living (checked: every door's approach is on circulation, no furniture in a route).
   ],
   [
     #H[Engineer]
