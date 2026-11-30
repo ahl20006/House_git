@@ -7,7 +7,7 @@
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 8pt)
 
 // ---------- The block (local metres: origin = NW corner, x east, y SOUTH) · NOT a rectangle: the NE corner stepped (17 Nov 2026, studies/step_corner.typ option 6: the slant replaced by ONE orthogonal step) ----------
-#let block = ((0, 0), (1.825, 0), (1.825, 3.2), (5.011, 3.2), (5.011, 15.0), (0, 15.0))   // GF step 30: the laundry x 8.95–10.775 (the majlis ends on x 8.95), the north wall ends at x 10.775 · GF step 29: the back garden enclosed, the step wall on y 3.2 (V11's single step) · GF step 25: the east wall x 13.961
+#let block = ((0, 0), (1.825, 0), (1.825, 3.975), (5.011, 3.975), (5.011, 15.0), (0, 15.0))   // GF step 32: the step wall on y 3.975 · GF step 30: the laundry x 8.95–10.775 (the majlis ends on x 8.95), the north wall ends at x 10.775 · GF step 29: the back garden enclosed, the step wall on y 3.2 (V11's single step) · GF step 25: the east wall x 13.961
 #let scale = 1.05cm   // GF step 18: the block 15 m deep
 
 // ---------- V10.0: the malqaf moved to the courtyard's north-west corner (L5): no air tower in this block; the cut tip is the maid's store ----------
@@ -21,9 +21,9 @@
 // ---------- Rooms at the stepped corner: polygons (name, corner points, colour) · 17 Nov 2026: every room a clean rectangle (the maid room and bath as option 6) ----------
 #let poly-rooms = (
   // GF step 13 (25 Nov 2026, draft): the women's majlis takes local x −1.4–0 (CSV 7.55–8.95); the strip x 0–2.325 holds the bath (facade), the maid room (minimum) and the entry; local = CSV − 8.95
-  ("Service passage", ((0, 6.5), (2.325, 6.5), (2.325, 5.1), (1.825, 5.1), (1.825, 3.2), (5.011, 3.2), (5.011, 5.1), (3.586, 5.1), (3.586, 7.9), (0, 7.9)), "lobby"),   // GF step 30: the north leg west to the laundry's wall x 10.775 between y 3.2 and 5.1 (1.56 clear there) · GF step 29: the north leg to the step wall y 3.2 (x 11.275–12.536, 1.06 clear) with an entrance hall x 12.536–13.961 × y 3.2–5.1 at the outside door; the east–west leg unchanged · GF step 28: the leg to y 5.1
+  ("Service passage", ((0, 6.5), (2.325, 6.5), (2.325, 5.1), (1.825, 5.1), (1.825, 3.975), (5.011, 3.975), (5.011, 6.5), (2.986, 6.5), (2.986, 7.9), (0, 7.9)), "lobby"),   // GF step 32: the north part one rectangle x 11.275–13.961 × y 3.975–6.5 (2.46 × 2.3 clear) + the nook in front of the laundry's door + the leg y 6.5–7.9 to the bath · GF step 30: the north leg west to the laundry's wall x 10.775 between y 3.2 and 5.1 (1.56 clear there) · GF step 29: the north leg to the step wall y 3.2 (x 11.275–12.536, 1.06 clear) with an entrance hall x 12.536–13.961 × y 3.2–5.1 at the outside door; the east–west leg unchanged · GF step 28: the leg to y 5.1
   ("Maid room", ((1.686, 7.9), (5.011, 7.9), (5.011, 10.2), (1.686, 10.2)), "maid"),   // GF step 28: 0.8 south, x 10.636–13.961 × y 7.9–10.2 (3.1 × 2.1 clear): door from the passage, casement + window east · GF step 27: y 7.1–9.4
-  ("Maid bath", ((3.586, 5.1), (5.011, 5.1), (5.011, 7.9), (3.586, 7.9)), "wc"),   // GF step 28: from the step wall down to her room, x 12.536–13.961 × y 5.1–7.9 (1.2 × 2.575 clear, forced by the passage: no sliver), from inside her room only · GF step 27: y 5.1–7.1
+  ("Maid bath", ((2.986, 6.5), (5.011, 6.5), (5.011, 7.9), (2.986, 7.9)), "wc"),   // GF step 32: 1.8 × 1.2 clear laid ALONG her room's north wall, x 11.936–13.961 × y 6.5–7.9, its north wall on the chamber's line y 6.5; door from inside her room (opens into the room) · GF step 28: from the step wall down to her room, x 12.536–13.961 × y 5.1–7.9 (1.2 × 2.575 clear, forced by the passage: no sliver), from inside her room only · GF step 27: y 5.1–7.1
   ("Kitchen", ((0, 7.9), (1.686, 7.9), (1.686, 10.2), (5.011, 10.2), (5.011, 15.0), (0, 15.0)), "kitchen"),   // GF step 28: minus its north strip (the passage): the west part x 8.95–10.636 × y 7.9–10.2 + the rectangle x 8.95–13.961 × y 10.2–15 · GF step 27: from y 6.5
   ("Malqaf chamber", ((0, 5.1), (2.325, 5.1), (2.325, 6.5), (0, 6.5)), "tower"),   // GF step 29: 0.155 wider, its east wall on the laundry's line (inner 2.125 × 1.2); its door from the passage's leg in its east wall · GF step 28: x 8.95–11.12, doors from the laundry and the passage
   ("Laundry", ((0, 0), (1.825, 0), (1.825, 5.1), (0, 5.1)), "laundry"),   // GF step 30: x 8.95–10.775 × y 0–5.1 (1.60 × 4.875 clear), one row on its west wall, the door on its east wall onto the leg, the window on the north facade · GF step 20: the maid's old place, narrow against the east wall: x 9.65–11.275 × y 0–5.1 (1.4 × 4.875 clear), door from the passage, east window + fan · GF step 18: the strip's south end
@@ -41,7 +41,7 @@
   (3.5, 10.3, 4.2, 11.0, [fridge]), (2.8, 10.3, 3.4, 10.9, [ovens · tall]),   // GF step 28: on the maid room's south wall y 10.2
   // GF step 13: the maid room 2.10 × 3.15 clear: the bed on the east wall under the casement, the desk and the wardrobe on the majlis wall; her bath on the facade
   (2.886, 8.7, 4.886, 10.1, [bed 2.0 × 1.4]), (2.7, 8.0, 3.8, 8.6, [wardrobe 1.1 × 0.6]), (1.786, 8.9, 2.386, 10.0, [desk 0.6 × 1.1]),   // GF step 28: 0.8 south with the room
-  (4.4, 5.3, 4.8, 6.0, [WC]), (3.7, 5.3, 4.15, 5.7, [basin]), (3.686, 6.3, 3.836, 6.6, [mixer · drain]),   // GF step 27: the bath in the north-east corner: the WC and the basin at the north end, the mixer at the south-west clear of the door swing · GF step 11: no shower tray
+  (4.4, 6.65, 4.8, 7.35, [WC]), (3.45, 6.65, 3.9, 7.05, [basin]), (3.15, 6.7, 3.3, 7.0, [mixer · drain]),   // GF step 32: along the north wall, west → east: the mixer + drain, the basin, the WC at the east end; the door opens into the room · GF step 27: the bath in the north-east corner: the WC and the basin at the north end, the mixer at the south-west clear of the door swing · GF step 11: no shower tray
   // GF step 18: the laundry 1.4 × 3.9 clear: the washer, the dryer and the sink in a row on the west wall under the high window, the folding counter on the living's wall; 0.8 in front
   (0.1, 0.2, 0.7, 0.85, [washer]), (0.1, 0.85, 0.7, 1.5, [dryer]), (0.1, 1.6, 0.7, 2.1, [sink]), (0.1, 2.2, 0.7, 4.2, [folding counter 0.6])   // GF step 30: ONE row on the WEST wall x 8.95 (the majlis wall), 1.0 clear in front · GF step 20: the laundry 1.4 × 4.875 clear: one row on its west wall, the door swing at its south end
 )
@@ -53,16 +53,16 @@
   ((1.8, 7.9), (2.6, 7.9), [maid room 0.80 from the passage]),
   // GF step 13 (owner): the courtyard door to the entry CANCELLED (the courtyard a closed family haven) · GF step 12: removed, the tower in front of it
   ((0.8, 5.1), (1.6, 5.1), [malqaf door 0.80 from the laundry (north wall, step 30)]),
-  ((3.55, 3.2), (4.45, 3.2), [→ the notch 0.90 · the only outside door (step 29)]),
-  ((1.825, 3.6), (1.825, 4.4), [laundry 0.80 from the passage's leg (east wall x 10.775, step 30)]),
+  ((3.55, 3.975), (4.45, 3.975), [→ the notch 0.90 · the only outside door (step 32: y 3.975)]),
+  ((1.825, 4.2), (1.825, 5.0), [laundry 0.80 from the passage, south end of its east wall (step 32)]),
   ((0.0, 6.6), (0.0, 7.8), [OPEN to the liwan 1.2 · no door (step 28)]),
-  ((3.85, 7.9), (4.55, 7.9), [bath 0.70 from inside her room]),
+  ((3.85, 7.9), (4.55, 7.9), [bath 0.70 from inside her room · opens into the room (step 32)]),
 )
 #let windows = (
   ((0.0, 5.2), (0.0, 6.4), [outlet 1.2 × 1.0 → liwan]),   // GF step 28: in the chamber's WEST wall (the courtyard wall), straight onto the liwan · GF step 26: in the wall x 7.55
   ((0.0, 8.9), (0.0, 10.2), [sink window]),   // GF step 25: south of the chamber
   ((5.011, 8.2), (5.011, 9.34), [escape casement 1.14 × 1.00 (east)]), ((5.011, 9.5), (5.011, 10.05), [window (east)]),   // GF step 28
-  ((5.011, 5.6), (5.011, 6.1), [bath window (east) · obscured]), ((5.011, 13.2), (5.011, 14.4), [kitchen window (east)]),   // GF step 27: the bath's window in the north-east corner
+  ((5.011, 6.8), (5.011, 7.3), [bath window (east) · obscured]), ((5.011, 13.2), (5.011, 14.4), [kitchen window (east)]),   // GF step 27: the bath's window in the north-east corner
   ((0.45, 0), (1.35, 0), [laundry window (north facade)]),   // GF step 30: on the facade (the east wall is gone) · GF step 20: ((2.325, 2.0), (2.325, 3.14)) east onto the notch · the old casement opening serves the laundry
   ((0.0, 11.0), (0.0, 12.4), [kitchen window (courtyard)]),   // GF step 25: the old maid room's opening, clear glass now
   // GF step 21: the maid bath has no window (an exhaust fan)
@@ -78,7 +78,7 @@
 // ---------- Neighbours (grey) ----------
 #let neighbours = (
   ((-2.6, 0), (0, 5.1), [Women's majlis · x 4.25–8.95 (step 30)]),   // GF step 20: the band's west part is the majlis's
-  ((1.825, 0), (5.011, 3.2), [the notch: x 10.775–11.275 under the first floor's unchanged corner, east of it outside both floors (step 30)]),   // the first floor's north wall also ends at x 11.275 and steps at y 3.2
+  ((1.825, 0), (5.011, 3.975), [the notch: under the first floor's unchanged corner up to its walls x 11.275 / y 3.2 / x 13.311, outside both floors beyond (step 32)]),   // the first floor's north wall also ends at x 11.275 and steps at y 3.2
   // GF step 29: the back garden enclosed (part of the block)
 
   ((-2.6, 5.1), (0, 8.3), [north liwan · 3.1 deep]),   // GF step 16: plain again · GF step 14: the courtyard's full width · GF step 12: between the riwaq wall and the tower
@@ -120,9 +120,9 @@
 
 // ---------- Checks (polygon-aware: rectangles and the sloped rooms) ----------
 #let issues = ()
-#let convex-parts = ("Kitchen": (((0, 7.9), (1.686, 7.9), (1.686, 15.0), (0, 15.0)), ((1.686, 10.2), (5.011, 10.2), (5.011, 15.0), (1.686, 15.0))), "Service passage": (((0, 6.5), (3.586, 6.5), (3.586, 7.9), (0, 7.9)), ((2.325, 5.1), (3.586, 5.1), (3.586, 6.5), (2.325, 6.5)), ((1.825, 3.2), (3.586, 3.2), (3.586, 5.1), (1.825, 5.1)), ((3.586, 3.2), (5.011, 3.2), (5.011, 5.1), (3.586, 5.1))))   // GF step 29: the passage's east–west leg, north leg and hall
+#let convex-parts = ("Kitchen": (((0, 7.9), (1.686, 7.9), (1.686, 15.0), (0, 15.0)), ((1.686, 10.2), (5.011, 10.2), (5.011, 15.0), (1.686, 15.0))), "Service passage": (((0, 6.5), (2.986, 6.5), (2.986, 7.9), (0, 7.9)), ((2.325, 5.1), (5.011, 5.1), (5.011, 6.5), (2.325, 6.5)), ((1.825, 3.975), (5.011, 3.975), (5.011, 5.1), (1.825, 5.1))))   // GF step 29: the passage's east–west leg, north leg and hall
 #let shapes = rows.map(r => (r.name, corners(r))) + poly-rooms.map(((n, P, c)) => convex-parts.at(n, default: (P,)).map(Q => (n, Q))).join()
-#let block-parts = (((0, 0), (1.825, 0), (1.825, 5.1), (0, 5.1)), ((1.825, 3.2), (5.011, 3.2), (5.011, 15.0), (1.825, 15.0)), ((0, 5.1), (1.825, 5.1), (1.825, 15.0), (0, 15.0)))   // GF step 29: the laundry's strip, the east band from y 3.2, the west band from y 5.1
+#let block-parts = (((0, 0), (1.825, 0), (1.825, 5.1), (0, 5.1)), ((1.825, 3.975), (5.011, 3.975), (5.011, 15.0), (1.825, 15.0)), ((0, 5.1), (1.825, 5.1), (1.825, 15.0), (0, 15.0)))   // GF step 29: the laundry's strip, the east band from y 3.2, the west band from y 5.1
 #for (n, P) in shapes { if not P.all(p => block-parts.any(B => inside(p, B))) { issues.push(n + " leaves the block") } }
 #for i in range(shapes.len()) {
   for j in range(i + 1, shapes.len()) {
@@ -133,8 +133,8 @@
 #let leftover = area(block) - used
 
 // ---------- Page ----------
-#text(16pt, weight: "bold", fill: rgb("#2f6b4f"))[East service block · V11-idea · NE corner out, GF step 30 (draft): the women's majlis on the liwan's width (x 4.25–8.95), the laundry 1.60 clear right after it (x 8.95–10.775, one row on its west wall, door east onto the passage's leg, window on the facade), the north facade ends at x 10.775: one clean step; the malqaf's door from the laundry; the maid suite, the kitchen, the liwan and the courtyard unchanged]\
-#text(8pt, fill: gray)[Taif / Palm House · Ground floor · IDEA on the branch idea-ne-corner (23 Nov 2026) · block = the laundry in the north band's east part (CSV x 8.95–10.775 × y 0–5.1; the rest of the band is the women's majlis), the malqaf chamber widthwise south of the laundry (x 8.95–11.275 × y 5.1–6.5, blue, not a room), the passage (its east–west leg, its north leg to the step wall y 3.2 and the entrance hall), the maid bath and her room against the east wall x 13.961, the kitchen down to y 15; the notch x 11.275–13.961 × y 0–3.2 is outside both floors · #r2(area(block)) m² · scale 1 m = 1.05 cm · north up · GF step 25: the east wall x 13.961 (local 5.011)]
+#text(16pt, weight: "bold", fill: rgb("#2f6b4f"))[East service block · V11-idea · NE corner out, GF step 32 (draft): the north-east service area as small as possible: the maid bath 1.8 × 1.2 clear along her room's north wall, the step wall from y 3.2 to y 3.975 (what the laundry's door and the outside door need), the passage's north part one clean rectangle 2.46 × 2.3 clear; the maid room, the malqaf, the laundry, the kitchen, the liwan and the first floor unchanged]\
+#text(8pt, fill: gray)[Taif / Palm House · Ground floor · IDEA on the branch idea-ne-corner (23 Nov 2026) · block = the laundry in the north band's east part (CSV x 8.95–10.775 × y 0–5.1; the rest of the band is the women's majlis), the malqaf chamber widthwise south of the laundry (x 8.95–11.275 × y 5.1–6.5, blue, not a room), the passage (its east–west leg, its north part to the step wall y 3.975), the maid bath and her room against the east wall x 13.961, the kitchen down to y 15; the notch x 10.775–13.961 × y 0–3.975 is outside the ground floor · #r2(area(block)) m² · scale 1 m = 1.05 cm · north up · GF step 25: the east wall x 13.961 (local 5.011)]
 #v(6pt)
 #grid(columns: (auto, 1fr), column-gutter: 20pt,
   cetz.canvas(length: scale, {
@@ -192,6 +192,11 @@
     #v(6pt)
     #if issues.len() == 0 { text(fill: rgb("#2f6b4f"), weight: "bold")[✓ All rooms inside the block, no overlaps] } else { std.block(fill: rgb("#fbe3dd"), inset: 5pt, radius: 2pt)[#text(fill: rgb("#b5452f"), weight: "bold")[WARNING]\ #issues.map(i => [• #i]).join(linebreak())] }
     #v(8pt)
+    #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[GF step 32 (30 Nov 2026, branch idea-ne-corner, DRAFT): the maid bath shorter, the north-east step wall moved south]
+    - *Maid bath* ≈ 1.2 × 1.8 clear against her room's north wall, laid *along* the wall: x 11.936–13.961 × y 6.5–7.9 (#r2(area(poly-rooms.at(2).at(1))) m² on axes, *1.8 × 1.2 clear ≈ 2.16 m²*; step 28: 1.2 × 2.575 = 3.09), its north wall on the malqaf chamber's south line y 6.5 (one straight line); the mixer + floor drain, the basin and the WC along the north wall; its door 0.70 from inside her room only, opening into the room; a small obscured east window. Laid along the wall it leaves the passage ≥ 1.2 clear everywhere; lengthwise against the east wall (y 5.9–7.9) it would have kept the 1.06 pinch beside the chamber. *The maid room does not move.*
+    - *Step wall* from y 3.2 to *y 3.975*, the most the two doors allow: the *laundry's door* moved to the south end of its east wall (x 10.775, y 4.2–5.0, 0.1 from the step wall's inner face, 0.1 from the chamber's wall), the *one outside door* on the step wall (y 3.975, x 12.5–13.4) onto the notch. The strip x 10.775–13.961 × y 3.2–3.975 becomes *outside*, under the first floor's unchanged corner up to its east wall x 13.311.
+    - *Passage* (#r2(area(poly-rooms.at(0).at(1))) m² on axes, ≈ 9.5 clear; step 30: 12.84 / ≈ 10.4): its north part one clean rectangle x 11.275–13.961 × y 3.975–6.5 (*2.46 × 2.3 clear*, no pinch) + the nook x 10.775–11.275 × y 3.975–5.1 in front of the laundry's door (0.3 × 0.9 clear) + the east–west leg y 6.5–7.9 from the liwan opening to the bath (x 8.95–11.936, *1.2 clear*): the kitchen's door and the maid room's door on its south side as before.
+    - *Setback* (design_gf.typ, both readings): the step wall's east corner (13.961, 3.975) is the house's tightest point, *1.20 m* from the deed line and *0.58 m* on the as-built reading (the old corner (13.961, 3.2): 0.82 / 0.20); the north-east corner (10.775, 0): 1.50 / 0.88; the inner corner (10.775, 3.975): 3.45 / 3.02. Unchanged: the malqaf, the laundry, the kitchen, the liwan, the courtyard, the first floor.
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[GF step 30 (30 Nov 2026, branch idea-ne-corner, DRAFT): the women's majlis on the liwan's width, the laundry 1.60, the north-east corner pulled back]
     - *Women's majlis* (design_gf.typ) on the same width as the liwan and the courtyard: x 4.25–8.95 × y 0–5.1, 23.97 m² on axes, *4.5 × 4.875 clear ≈ 21.9 m²* (step 20: 5.2 × 4.875 = 25.4); its east wall on the x 8.95 line, one straight line with the liwan's and the courtyard's east wall; its riwaq door and its two liwan panes kept; its two north windows 1.75 on the panes' axes (x 4.6–6.35, 6.85–8.6); the seating re-placed on three walls (presentation). *Smaller:* listed, as the owner asked.
     - *Laundry* right after it: x 8.95–10.775 × y 0–5.1 (#r2(area(poly-rooms.at(4).at(1))) m² on axes, *1.60 × 4.875 clear ≈ 7.8 m²*; step 20: 1.4 × 4.875 = 6.8), the full depth of the north band; the washer, the dryer, the sink and the folding counter in *one row on its west wall* (the majlis wall, acoustic), 1.0 m clear in front; its *door 0.80 on its east wall* x 10.775 (y 3.6–4.4) onto the passage's leg; its *window 0.90 on the north facade* (x 9.4–10.3): its old east wall is gone.
