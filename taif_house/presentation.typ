@@ -13,6 +13,7 @@
 #import "studies/guest_wing.typ" as gw
 #import "studies/sections.typ" as sec
 #import "studies/roof.typ" as rf
+#import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
 
 // ================= sheet look (A3 landscape) =================
@@ -20,7 +21,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 12
+#let sheets-total = 13   // FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -32,7 +33,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · FF-2: on the ground floor only])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · FF-3: first-floor buildable area])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -837,6 +838,29 @@
     #ar[
       #ah[الواجهات وخطوط النظر]
       من حدّ الأرض الشمالي تختفي العِلّية خلف الكورنيش (خُفّضت 2 سم)، ولا شيء فوقها إلا رأس الملقف في ركن الفناء الشمالي الغربي؛ العلية بارتفاع 1.38 م تخفي المعدات، والدروة الجنوبية 0.70 م مع درابزين مرتد لا يُرى من الشارع. الواجهات: لياسة كريمية، حجر عسلي في القاعدة والزوايا والشريط بين الدورين والكورنيش الرئيسي، نوافذ فولاذية سوداء مقسّمة.
+    ]
+  ],
+)
+
+// ===================================================================================== SHEET 13 · the first floor's buildable area (FF-3, 1 Dec 2026)
+#pagebreak()
+#sheet-head([First floor / buildable area], [studies/ff_buildable.typ (V11-idea · FF-3, 1 Dec 2026) | NO rooms, NO walls: only areas | the first floor stands ONLY on the ground floor's roofed area (FF-2) | hatched = buildable; the shafts, the courtyard, the double-height void and, for now, the men's majlis band are not | the stair and the lift as outlines | areas on axes, wall centre lines])
+#grid(columns: (auto, 1fr), column-gutter: 18pt,
+  bl.plan(length: 0.78cm),
+  [
+    #en[
+      *Buildable (hatched):* everything under the ground floor's outline (0, 0) → (10.775, 0) → (10.775, 3.975) → (14.3, 3.975) → (14.3, 24) → (0, 24) except the areas below: the north band to y 7.9 (the north liwan's roof included), the west band x 0–4.25 and the east band x 8.95–14.3 down to the men's majlis band, and the south liwan's roof x 4.25–8.95 × y 16.65–19.25.
+
+      *Not buildable:* the *malqaf shaft* (1.4 × 1.0 over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (x 4.25–8.95 × y 7.9–13); the *double-height void* (y 13–16.65, to the south liwan's edge beam B3′); and, *for now, the whole men's majlis band* y 19.25–24 across x 0–14.3 (the gym, the suite court and the office are therefore not on this sheet).
+
+      *Clear widths* (outside wall face → courtyard wall face): the west band #bl.r2(bl.x-court - bl.wall-o - bl.wall-i) m, the east band #bl.r2(14.3 - bl.x-east - bl.wall-o - bl.wall-i) m; the north band #bl.r2(bl.y-north - bl.wall-o - bl.wall-i) m deep. The stair and the lift (x 0–2.75 × y 0–7.9) are outlines only, inside the buildable area. The ground floor, the first-floor plan and the roof are unchanged by this sheet.
+    ]
+    #table(columns: (1fr, auto), inset: 3.5pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+      ..([Area (on axes)], [m²]).map(c => text(8.5pt, weight: "bold", fill: accent, c)),
+      ..bl.rows.map(((n, a)) => (text(8pt, n), text(8pt)[#bl.r2(a)])).flatten())
+    #ar[
+      #ah[الدور الأول: المساحة القابلة للبناء]
+      FF-3 (1 ديسمبر 2026): لا غرف ولا جدران، مساحات فقط. الدور الأول يقف على المساحة المسقوفة من الدور الأرضي فقط: كل ما تحت حدود الدور الأرضي قابل للبناء (المظلل: #bl.r2(bl.buildable) م² على المحاور، وسطحا الليوانين الشمالي والجنوبي منه)، ما عدا منور الملقف (#bl.r2(1.4) م²) والشفت الغربي (#bl.r2(1.8) م²) والفناء المفتوح للسماء (#bl.r2(23.97) م²) والفراغ المزدوج الارتفاع (#bl.r2(17.155) م²)، وشريط مجلس الرجال كله y 19.25–24 (#bl.r2(67.925) م²: غير قابل للبناء مؤقتًا؛ النادي وفناء الجناح والمكتب ليسوا على هذه اللوحة). المجموع #bl.r2(bl.total) م². الدرج والمصعد بخطوطهما فقط. العرض الصافي: الشريط الغربي #bl.r2(bl.x-court - bl.wall-o - bl.wall-i) م، والشرقي #bl.r2(14.3 - bl.x-east - bl.wall-o - bl.wall-i) م، وعمق الشريط الشمالي #bl.r2(bl.y-north - bl.wall-o - bl.wall-i) م.
     ]
   ],
 )
