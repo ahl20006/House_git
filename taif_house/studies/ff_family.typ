@@ -42,16 +42,16 @@
   R("Hall (top of the stair)", ((2.25, 0), (4.25, 0), (4.25, 7.9), (2.75, 7.9), (2.75, 2.2), (2.25, 2.2)), "circ",   // over the riwaq; the stair arrives on it (x 2.75, y 2.3–3.75), the lift door at x 2.25; doors: the office, the family living, the suite (its south end, y 7.9), the strip in front of the lift
     parts: (rect-pts(2.25, 0, 2.75, 2.2), rect-pts(2.75, 0, 4.25, 7.9))),
   R("Free (to design) · by the courtyard", rect-pts(4.25, 4.9, 8.95, 7.9), "free"),   // FF-7 (owner, 1 Dec 2026): the free area moved SOUTH beside the courtyard, its south face on the north liwan's edge beam y 7.9 over the courtyard; no room, no door, no furniture, no window · FF-6: the office's place x 4.25–8.95 × y 0–3
-  R("Bedroom 3", ((4.25, 0), (8.95, 0), (8.95, 2.7), (7.15, 2.7), (7.15, 4.9), (4.25, 4.9)), "family", parts: (rect-pts(4.25, 0, 8.95, 2.7), rect-pts(4.25, 2.7, 7.15, 4.9))),   // FF-7: bedroom 3 NORTH against the north wall, x 4.25–8.95 × y 0–4.9 (the same size): its windows and the escape casement on the north wall y 0 only, NO window toward the courtyard; door from the hall; its bath inside it on its east wall (x 8.95 side) at the south end
-  R("Bedroom 3 bath", rect-pts(7.15, 2.7, 8.95, 4.9), "wet"),   // FF-7: 1.8 × 2.2 on the x 8.95 wall at the room's south end, its pipes down that wall into the GF laundry (wet over wet)
+  R("Bedroom 3", ((4.25, 0), (8.95, 0), (8.95, 2.2), (10.775, 2.2), (10.775, 3.975), (8.95, 3.975), (8.95, 4.9), (4.25, 4.9)), "family", parts: (rect-pts(4.25, 0, 8.95, 4.9), rect-pts(8.95, 2.2, 10.775, 3.975))),   // FF-8: the old bath corner joins the room (a clean 4.7 × 4.9 rectangle) + the nook x 8.95–10.775 × y 2.2–3.975 south of its bath (the old family WC's place); windows on the north wall only · FF-7: against the north wall
+  R("Bedroom 3 bath", rect-pts(8.95, 0, 10.775, 2.2), "wet"),   // FF-8: in the old family WC's place, directly over the GF laundry (wet over wet); door from inside bedroom 3 only (its nook) · FF-7: on the x 8.95 wall at the room's south end
   R("East hall", ((8.95, 3.975), (11.55, 3.975), (11.55, 7.9), (8.95, 7.9), (8.95, 6.5), (10.35, 6.5), (10.35, 5.5), (8.95, 5.5)), "circ",   // beside the malqaf shaft and WRAPPING it: x 8.95–10.35 north and south of the shaft + a 1.2 band (1.0 clear) east of it x 10.35–11.55, taken from the gym (the shaft fills the 1.4 width); links the family living, the family WC, the gym and the east gallery
     parts: (rect-pts(8.95, 3.975, 10.35, 5.5), rect-pts(10.35, 3.975, 11.55, 7.9), rect-pts(8.95, 6.5, 10.35, 7.9))),
-  R("Family WC", rect-pts(8.95, 0, 10.775, 3.975), "wet"),   // over the GF laundry (wet over wet); door from the east hall
+  // FF-8: the family WC removed from the north-east (bedroom 3 and its bath take the space); the NEW family WC is beside the family living, below
   R("Free (to design) · east", rect-pts(11.55, 3.975, 14.3, 7.9), "free"),   // FF-6: the GYM removed (later over the men's majlis): its area FREE, to design; its walls stay only where they bound the east hall and bedroom 1
   // WEST = the owner's suite, entered only from the hall's south end (y 7.9): dressing → passage → bedroom, the bath off the dressing
-  R("Suite dressing", rect-pts(0, 7.9, 4.25, 10.4), "suite"),   // FF-5: one rectangle, the west shaft removed
-  R("Suite bath", rect-pts(0, 10.4, 3.05, 12.9), "wet"),   // over the GF hospitality kitchen (wet over wet); door from the dressing
-  R("Suite passage", rect-pts(3.05, 10.4, 4.25, 12.9), "circ"),   // 1.0 clear: the dressing → the bedroom without crossing the bath (the three parts "in a row")
+  R("Suite passage", rect-pts(2.75, 7.9, 4.25, 12.9), "circ"),   // FF-8: on the x 2.75 line (over the GF riwaq wall), continuing the hall's line from the hall's south end to the bedroom; 1.3 clear
+  R("Suite bath", rect-pts(0, 7.9, 2.75, 10.4), "wet"),   // FF-8: at the suite's NORTH end, door from the passage; its pipes down into the GF utility room below
+  R("Suite dressing", rect-pts(0, 2.75 * 0 + 10.4, 2.75, 12.9), "suite"),   // FF-8: south of the bath, open to the passage
   R("Suite bedroom", rect-pts(0, 12.9, 4.25, 19.25), "suite"),   // its east wall x 4.25: windows onto the void (y 13–16.65) and the loggia (y 16.65–19.25), NO door to the loggia; small west windows
   // EAST = the children: the gallery 1.0 clear along the courtyard wall, three bedrooms east of it, each with its own bath on the gallery wall (one wet wall x 10.15)
   R("East gallery", rect-pts(8.95, 10.15 - 1.2 + 0.0, 10.15, 19.25), "circ"),   // placeholder, replaced below
@@ -59,7 +59,8 @@
   R("Bedroom 1", ((11.95, 7.9), (14.3, 7.9), (14.3, 11.7), (10.15, 11.7), (10.15, 10.1), (11.95, 10.1)), "family", parts: (rect-pts(11.95, 7.9, 14.3, 10.1), rect-pts(10.15, 10.1, 14.3, 11.7))),
   R("Bedroom 2 bath", rect-pts(10.15, 11.7, 11.95, 13.9), "wet"),
   R("Bedroom 2", ((11.95, 11.7), (14.3, 11.7), (14.3, 15.5), (10.15, 15.5), (10.15, 13.9), (11.95, 13.9)), "family", parts: (rect-pts(11.95, 11.7, 14.3, 13.9), rect-pts(10.15, 13.9, 14.3, 15.5))),
-  R("Family living", rect-pts(8.95, 15.5, 14.3, 19.25), "family"),   // FF-5: EAST of the loggia (bedroom 3's old place + the gallery's south end): the gallery opens straight into it, a door west into the loggia, windows east (x 14.3) and south (y 19.25)
+  R("Family WC", rect-pts(10.15, 15.5, 11.55, 17.5), "wet"),   // FF-8: the NEW family WC beside the gallery's south end, in the family living's north-west part: 1.4 × 2.0 on axes = 1.2 × 1.8 clear (WC + basin), its door from the living (x 10.15, at the gallery's end), its wet wall x 10.15 in line with the bedrooms' baths, its pipes near the GF kitchen's south wall (y 15); bedrooms 1 and 2 untouched
+  R("Family living", ((8.95, 15.5), (10.15, 15.5), (10.15, 17.5), (11.55, 17.5), (11.55, 15.5), (14.3, 15.5), (14.3, 19.25), (8.95, 19.25)), "family", parts: (rect-pts(8.95, 15.5, 10.15, 19.25), rect-pts(10.15, 17.5, 14.3, 19.25), rect-pts(11.55, 15.5, 14.3, 17.5))),   // FF-8: minus the new family WC's corner · FF-5: EAST of the loggia: the gallery opens straight into it, a door west into the loggia, windows onto the void, east and south
   // SOUTH = shared
   R("Loggia (covered terrace)", rect-pts(4.25, 16.65, 8.95, 19.25), "open"),   // over the GF back liwan (slab +3.6 on B3′): glazed folding doors to the void on its north side, open on its south side to the men's majlis roof; entered from the east gallery (x 8.95)
 ).map(r => if r.name == "East gallery" { R("East gallery", rect-pts(8.95, 7.9, 10.15, 15.5), "circ") } else { r })   // FF-5: the east gallery x 8.95–10.15 × y 7.9–15.5: from the east hall to the family living (it opens straight into it; no corridor beside a bedroom any more)
@@ -71,12 +72,12 @@
   D((2.25, 0.9), (2.25, 1.9), [lift (sliding)], "Lift shaft", (-1, 0), open: true),
   D((2.75, 2.3), (2.75, 3.75), [the stair's arrival strip, open onto the hall], "Stair", (-1, 0), open: true),
   D((4.25, 1.0), (4.25, 1.9), [bedroom 3 0.90, from the hall], "Bedroom 3", (1, 0)),   // FF-7: on the hall's north part · FF-5: y 4.0–5.0
-  D((3.0, 7.9), (3.9, 7.9), [the suite 0.90: the hall's south end → the dressing], "Suite dressing", (0, 1)),
-  D((7.15, 3.3), (7.15, 4.0), [bath 3 0.70, from inside bedroom 3], "Bedroom 3 bath", (1, 0), from: "Bedroom 3"),   // FF-5
-  D((9.3, 3.975), (10.1, 3.975), [family WC 0.80, from the east hall], "Family WC", (0, -1)),
+  D((3.0, 7.9), (3.9, 7.9), [the suite 0.90: the hall's south end → the suite passage], "Suite passage", (0, 1)),   // FF-8
+  D((9.3, 2.2), (10.0, 2.2), [bath 3 0.70, from inside bedroom 3 (its nook)], "Bedroom 3 bath", (0, -1), from: "Bedroom 3"),   // FF-8: on the bath's south wall
+  D((10.15, 16.3), (10.15, 17.0), [family WC 0.70, from the family living at the gallery's end], "Family WC", (1, 0), from: "Family living"),   // FF-8
   D((9.2, 7.9), (10.0, 7.9), [east hall → east gallery: an opening 0.80, no leaf], "East gallery", (0, 1), open: true),
-  D((1.2, 10.4), (2.0, 10.4), [suite bath 0.80, from the dressing], "Suite bath", (0, 1), from: "Suite dressing"),
-  D((3.3, 10.4), (4.1, 10.4), [dressing → suite passage: an opening 0.80, no leaf], "Suite passage", (0, 1), from: "Suite dressing", open: true),
+  D((2.75, 8.5), (2.75, 9.3), [suite bath 0.80, from the passage], "Suite bath", (-1, 0)),   // FF-8
+  D((2.75, 11.0), (2.75, 11.8), [suite dressing: open to the passage (an opening 0.80, no leaf)], "Suite dressing", (-1, 0), open: true),   // FF-8
   D((3.3, 12.9), (4.1, 12.9), [suite bedroom 0.80, from the passage], "Suite bedroom", (0, 1)),
   D((10.15, 10.3), (10.15, 11.2), [bedroom 1 0.90, from the gallery], "Bedroom 1", (1, 0)),
   D((11.95, 8.6), (11.95, 9.3), [bath 1 0.70, from inside bedroom 1], "Bedroom 1 bath", (-1, 0), from: "Bedroom 1"),
@@ -92,23 +93,24 @@
 // ---------- Furniture (x0, y0, x1, y1, label): simple only, sizes later ----------
 #let furniture = (
   (4.4, 2.3, 6.4, 3.7, [bed 1.4 × 2.0]), (6.6, 0.15, 7.8, 0.75, [desk · under the window]), (4.4, 4.2, 6.9, 4.8, [wardrobe]),   // bedroom 3 (FF-7, on the north wall)
-  (8.05, 2.8, 8.85, 3.6, [shower]), (7.3, 4.3, 7.8, 4.8, [basin]), (8.3, 4.2, 8.8, 4.8, [WC]),   // bath 3 (FF-7, at the room's south end)
-  (9.2, 0.3, 9.7, 0.95, [WC]), (10.1, 0.3, 10.6, 0.8, [basin]),   // family WC
-  (0.15, 8.0, 0.75, 10.3, [wardrobe]), (1.6, 8.0, 2.9, 8.6, [wardrobe]), (3.3, 8.9, 4.1, 9.5, [make-up]),   // suite dressing (FF-5: the shaft's place is wardrobe)
-  (0.15, 10.5, 1.1, 11.1, [2 basins]), (2.3, 10.5, 2.8, 11.1, [WC]), (0.15, 12.0, 1.05, 12.8, [shower]), (1.3, 12.0, 2.95, 12.75, [tub]),   // suite bath
+  (9.05, 0.15, 9.85, 0.95, [shower]), (10.2, 0.3, 10.65, 0.95, [WC]), (10.1, 1.4, 10.65, 1.9, [basin]),   // bath 3 (FF-8, over the GF laundry)
+  (9.05, 3.3, 10.65, 3.9, [wardrobe · the nook]),   // bedroom 3's nook (FF-8)
+  (10.3, 15.65, 10.8, 16.3, [WC]), (11.0, 16.6, 11.45, 17.1, [basin]),   // family WC (FF-8, beside the living)
+  (0.15, 10.5, 0.75, 12.8, [wardrobe]), (1.9, 10.5, 2.6, 12.0, [wardrobe]), (1.0, 12.2, 2.0, 12.8, [make-up]),   // suite dressing (FF-8: south of the bath)
+  (0.15, 8.0, 1.05, 8.9, [shower]), (1.3, 8.0, 1.8, 8.65, [WC]), (0.15, 9.4, 1.65, 10.3, [tub]), (1.9, 9.75, 2.6, 10.3, [basin]),   // suite bath (FF-8: at the north end)
   (1.2, 14.6, 3.0, 16.6, [king bed 1.8 × 2.0]), (0.15, 14.9, 0.65, 15.4, []), (3.2, 14.9, 3.7, 15.4, []), (0.15, 17.3, 1.75, 18.0, [sofa · sitting]),   // suite bedroom
   (10.25, 8.0, 11.05, 8.8, [shower]), (10.25, 9.3, 10.75, 9.8, [basin]), (11.3, 9.4, 11.8, 10.0, [WC]),   // bath 1
   (12.6, 8.2, 14.0, 10.2, [bed 1.4 × 2.0]), (12.9, 10.9, 14.0, 11.5, [desk]),   // bedroom 1
   (10.25, 11.8, 11.05, 12.6, [shower]), (10.25, 13.1, 10.75, 13.6, [basin]), (11.3, 13.2, 11.8, 13.8, [WC]),   // bath 2
   (12.6, 12.0, 14.0, 14.0, [bed 1.4 × 2.0]), (12.9, 14.7, 14.0, 15.3, [desk]),   // bedroom 2
-  (11.5, 16.3, 13.9, 17.2, [sofa · faces the loggia]), (11.8, 17.5, 13.3, 18.2, [table]), (9.05, 15.7, 9.6, 17.2, [TV wall]),   // family living (FF-5, east of the loggia)
+  (11.7, 16.3, 14.1, 17.2, [sofa · faces the loggia]), (11.8, 17.5, 13.3, 18.2, [table]), (9.05, 17.7, 9.6, 19.1, [TV wall]),   // family living (FF-8: the WC in its north-west corner)
   (4.5, 18.3, 8.6, 19.0, [bench · faces the void and the courtyard]),   // loggia
 )
 
 // ---------- Windows (provisional marks: the owner sets the windows with the facades) ----------
 #let windows = (
   // FF-6: the office's north window and the gym's east window removed with the rooms (free areas)
-  ((9.4, 0), (10.3, 0)),   // family WC: north (small, high)
+  ((9.4, 0), (10.3, 0)),   // bedroom 3's bath (FF-8): north, small, high
   ((4.8, 0), (6.3, 0)), ((6.8, 0), (8.3, 0)),   // bedroom 3 (FF-7): its two windows on the NORTH wall y 0 only (the west one its escape casement); no window toward the courtyard (the W2 panes on y 7.9 removed: the free area is there)
   ((0, 8.2), (0, 8.8)), ((0, 11.2), (0, 11.8)),   // suite dressing and bath: small west windows (high)
   ((4.25, 13.5), (4.25, 16.2)), ((4.25, 16.75), (4.25, 17.25)),   // suite bedroom: onto the void and (FF-5: a small one beside its loggia door) onto the loggia
@@ -122,7 +124,7 @@
 // ---------- Walking routes: (name, rect, wall allowance across it) ≥ 1.0 m clear ----------
 #let routes = (
   ("Hall", rect-pts(2.75, 0, 4.25, 7.9), 0.2), ("East hall north of the shaft", rect-pts(8.95, 3.975, 10.35, 5.5), 0.2), ("East hall's band east of the shaft", rect-pts(10.35, 3.975, 11.55, 7.9), 0.2),
-  ("East hall south of the shaft", rect-pts(8.95, 6.5, 10.35, 7.9), 0.2), ("East gallery", rect-pts(8.95, 7.9, 10.15, 15.5), 0.2), ("Suite passage", rect-pts(3.05, 10.4, 4.25, 12.9), 0.2),
+  ("East hall south of the shaft", rect-pts(8.95, 6.5, 10.35, 7.9), 0.2), ("East gallery", rect-pts(8.95, 7.9, 10.15, 15.5), 0.2), ("Suite passage", rect-pts(2.75, 7.9, 4.25, 12.9), 0.2),
 )
 
 // ---------- Helpers ----------
@@ -143,7 +145,7 @@
 // clear area ≈ axes minus half a wall along every edge: 0.125 on the outer walls (the outline and the walls onto the courtyard, the void and the open roof), 0.10 inside, 0 on an open edge
 #let outer-edges = (((0, 0), (0, 19.25)), ((0, 0), (10.775, 0)), ((10.775, 0), (10.775, 3.975)), ((10.775, 3.975), (14.3, 3.975)), ((14.3, 3.975), (14.3, 19.25)), ((0, 19.25), (4.25, 19.25)), ((8.95, 19.25), (14.3, 19.25)),
   ((4.25, 7.9), (4.25, 16.65)), ((8.95, 7.9), (8.95, 16.65)), ((4.25, 7.9), (8.95, 7.9)), ((4.25, 16.65), (8.95, 16.65)))
-#let open-edges = (((2.75, 2.2), (2.75, 3.75)), ((4.25, 19.25), (8.95, 19.25)), ((3.05, 10.4), (4.25, 10.4)), ((8.95, 15.5), (10.15, 15.5)))   // FF-5: the gallery open into the family living
+#let open-edges = (((2.75, 2.2), (2.75, 3.75)), ((4.25, 19.25), (8.95, 19.25)), ((2.75, 11.0), (2.75, 11.8)), ((8.95, 15.5), (10.15, 15.5)))   // FF-5: the gallery open into the family living
 #let on-seg(p, a, b) = calc.abs(dist(a, p) + dist(p, b) - dist(a, b)) < 1e-6
 #let edge-t(a, b) = { if open-edges.any(((c, d)) => on-seg(a, c, d) and on-seg(b, c, d)) { 0.0 } else if outer-edges.any(((c, d)) => on-seg(a, c, d) and on-seg(b, c, d)) { 0.125 } else { 0.10 } }
 #let clear-approx(P) = area(P) - range(P.len()).map(i => { let a = P.at(i); let b = P.at(calc.rem(i + 1, P.len())); dist(a, b) * edge-t(a, b) / 2 }).sum()
@@ -184,10 +186,10 @@
 #let H(t) = text(9.5pt, weight: "bold", fill: green, t)
 
 // ================= PAGE · plan + rooms + checks =================
-#text(15pt, weight: "bold", fill: green)[First floor · FF-7 · bedroom 3 against the north wall, the free area beside the courtyard]
+#text(15pt, weight: "bold", fill: green)[First floor · FF-8 · the family WC beside the family living, bedroom 3 and its bath in the north-east, the suite bath at the north end]
 #h(8pt) #text(8pt, fill: gray)[Taif / Palm House · V11-idea (branch idea-ne-corner, 1 Dec 2026, DRAFT) · ONLY on the buildable area of studies/ff_buildable.typ · CSV coordinates (x east, y south) · wall centre lines · north up]
 #v(-2pt)
-#text(9.5pt, weight: "bold")[FF-7 (1 Dec 2026): BEDROOM 3 moved NORTH against the north wall (x 4.25–8.95 × y 0–4.9, the same size): its windows and the escape casement on the north wall only, NO window toward the courtyard, door from the hall, its bath on its east wall at the south end (pipes down the x 8.95 wall into the GF laundry); the FREE area south of it beside the courtyard (x 4.25–8.95 × y 4.9–7.9, its south face on y 7.9); nothing else moves · FF-6: the OFFICE (x 4.25–8.95 × y 0–3) and the GYM (x 11.55–14.3 × y 3.975–7.9) REMOVED from the first floor (later on top of the men's majlis, still not buildable for now): their areas FREE, to design: no rooms, no doors, no furniture, hatched light; nothing else moves · FF-5: the WEST SERVICE SHAFT removed on both floors (its area to the suite dressing / the GF utility room); the LOGGIA with two doors (west from the owner's bedroom, east from the family living) and its glazed doors to the void; the FAMILY LIVING east of the loggia (x 8.95–14.3 × y 15.5–19.25, the gallery opens straight into it; windows east and south); BEDROOM 3 north in the family living's old place (x 4.25–8.95 × y 3–7.9, door from the hall, windows south over the courtyard, its bath on its east wall at the north end, pipes down the x 8.95 wall into the GF laundry). Everything else as FF-4; sizes later]
+#text(9.5pt, weight: "bold")[FF-8 (1 Dec 2026): the FAMILY WC removed from the north-east: BEDROOM 3's BATH there (x 8.95–10.775 × y 0–2.2, over the GF laundry, door from inside the room), the rest a nook of bedroom 3 (its old bath corner joins the room: a clean 4.7 × 4.9 + the nook); a NEW FAMILY WC beside the family living's north-west part at the gallery's end (x 10.15–11.55 × y 15.5–17.5, 1.2 × 1.8 clear, its wet wall x 10.15, door from the living); the OWNER'S SUITE re-ordered: the PASSAGE on the x 2.75 line (x 2.75–4.25 × y 7.9–12.9), the BATH at the north end (x 0–2.75 × y 7.9–10.4, pipes into the GF utility room), the DRESSING south of it (y 10.4–12.9, open to the passage), the bedroom unchanged · FF-7 (1 Dec 2026): BEDROOM 3 moved NORTH against the north wall (x 4.25–8.95 × y 0–4.9, the same size): its windows and the escape casement on the north wall only, NO window toward the courtyard, door from the hall, its bath on its east wall at the south end (pipes down the x 8.95 wall into the GF laundry); the FREE area south of it beside the courtyard (x 4.25–8.95 × y 4.9–7.9, its south face on y 7.9); nothing else moves · FF-6: the OFFICE (x 4.25–8.95 × y 0–3) and the GYM (x 11.55–14.3 × y 3.975–7.9) REMOVED from the first floor (later on top of the men's majlis, still not buildable for now): their areas FREE, to design: no rooms, no doors, no furniture, hatched light; nothing else moves · FF-5: the WEST SERVICE SHAFT removed on both floors (its area to the suite dressing / the GF utility room); the LOGGIA with two doors (west from the owner's bedroom, east from the family living) and its glazed doors to the void; the FAMILY LIVING east of the loggia (x 8.95–14.3 × y 15.5–19.25, the gallery opens straight into it; windows east and south); BEDROOM 3 north in the family living's old place (x 4.25–8.95 × y 3–7.9, door from the hall, windows south over the courtyard, its bath on its east wall at the north end, pipes down the x 8.95 wall into the GF laundry). Everything else as FF-4; sizes later]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 14pt,
   cetz.canvas(length: plan-scale, {
@@ -222,7 +224,7 @@
     #H[What moved to fit, and what to look at]
     - *The hall ↔ the east* (FF-5): the family living's old door into the east hall is gone with the living (bedroom 3 is there now, entered from the hall only): the east hall, the family WC, the gym, the gallery and bedrooms 1–2 are reached from the stair only through the owner's bedroom → the loggia → the family living → the gallery. To design (a door, or the east hall reached from the hall).
     - *The east hall* wraps the malqaf shaft with a 1.0 m band east of it (the gym 2.75 wide); *the suite passage* 1.0 clear beside the bath (FF-4). *The east gallery* ends at y 15.5 in the family living.
-    - *Bedroom 3* (FF-7) against the north wall, no courtyard window; its *bath* 1.8 × 2.2 on the x 8.95 wall at the room's south end: over the GF laundry (wet over wet, the pipes down that wall). The *free area* beside the courtyard (y 4.9–7.9) has no window: its south face on the liwan's edge beam y 7.9 is blank until it is designed. The men's majlis roof (y 19.25–24) stays an open roof: the loggia's south side opens onto it; the family living's south window looks over it.
+    - *Bedroom 3* (FF-7, FF-8) against the north wall, no courtyard window; its *bath* in the old family WC's place x 8.95–10.775 × y 0–2.2, directly over the GF laundry (wet over wet), its door from the room's nook. *The new family WC* (FF-8) sits in the family living's north-west corner beside the gallery's end (x 10.15–11.55 × y 15.5–17.5), its door from the living, its wet wall x 10.15 continuing the bedrooms' baths' line, its pipes 0.5 m south of the GF kitchen's south wall (y 15): bedrooms 1 and 2 untouched. *The suite* (FF-8): the passage on the x 2.75 line, the bath north (over the GF utility room), the dressing south of it. The *free area* beside the courtyard (y 4.9–7.9) has no window: its south face on the liwan's edge beam y 7.9 is blank until it is designed. The men's majlis roof (y 19.25–24) stays an open roof: the loggia's south side opens onto it; the family living's south window looks over it.
     - Windows, furniture and the escape casements (bedrooms 1–2 east, bedroom 3 the east W2 pane, the suite's west window) are provisional; sizes later.
   ],
 )
