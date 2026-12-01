@@ -41,13 +41,13 @@
   // NORTH = shared, by the stair
   R("Hall (top of the stair)", ((2.25, 0), (4.25, 0), (4.25, 7.9), (2.75, 7.9), (2.75, 2.2), (2.25, 2.2)), "circ",   // over the riwaq; the stair arrives on it (x 2.75, y 2.3–3.75), the lift door at x 2.25; doors: the office, the family living, the suite (its south end, y 7.9), the strip in front of the lift
     parts: (rect-pts(2.25, 0, 2.75, 2.2), rect-pts(2.75, 0, 4.25, 7.9))),
-  R("Office", rect-pts(4.25, 0, 8.95, 3.0), "office"),   // visitors stay by the stair; door from the hall
+  R("Free (to design) · north", rect-pts(4.25, 0, 8.95, 3.0), "free"),   // FF-6 (owner, 1 Dec 2026): the OFFICE removed (later over the men's majlis): its area FREE, to design: no room, no door, no furniture; its walls stay only where they bound the hall, bedroom 3 and the family WC
   R("Bedroom 3", ((4.25, 3.0), (7.15, 3.0), (7.15, 5.2), (8.95, 5.2), (8.95, 7.9), (4.25, 7.9)), "family", parts: (rect-pts(4.25, 3.0, 7.15, 5.2), rect-pts(4.25, 5.2, 8.95, 7.9))),   // FF-5: bedroom 3 NORTH, in the family living's old place: door from the hall (x 4.25), the two windows south over the courtyard (its south wall on B2′, y 7.9); its bath inside it on its east wall at the north end
   R("Bedroom 3 bath", rect-pts(7.15, 3.0, 8.95, 5.2), "wet"),   // FF-5: 1.8 × 2.2 on the x 8.95 wall, its pipes down that wall into the GF laundry below (wet over wet)
   R("East hall", ((8.95, 3.975), (11.55, 3.975), (11.55, 7.9), (8.95, 7.9), (8.95, 6.5), (10.35, 6.5), (10.35, 5.5), (8.95, 5.5)), "circ",   // beside the malqaf shaft and WRAPPING it: x 8.95–10.35 north and south of the shaft + a 1.2 band (1.0 clear) east of it x 10.35–11.55, taken from the gym (the shaft fills the 1.4 width); links the family living, the family WC, the gym and the east gallery
     parts: (rect-pts(8.95, 3.975, 10.35, 5.5), rect-pts(10.35, 3.975, 11.55, 7.9), rect-pts(8.95, 6.5, 10.35, 7.9))),
   R("Family WC", rect-pts(8.95, 0, 10.775, 3.975), "wet"),   // over the GF laundry (wet over wet); door from the east hall
-  R("Gym", rect-pts(11.55, 3.975, 14.3, 7.9), "gym"),   // door from the east hall; 2.75 on axes (2.525 clear): the east hall's band took 1.2 from x 10.35
+  R("Free (to design) · east", rect-pts(11.55, 3.975, 14.3, 7.9), "free"),   // FF-6: the GYM removed (later over the men's majlis): its area FREE, to design; its walls stay only where they bound the east hall and bedroom 1
   // WEST = the owner's suite, entered only from the hall's south end (y 7.9): dressing → passage → bedroom, the bath off the dressing
   R("Suite dressing", rect-pts(0, 7.9, 4.25, 10.4), "suite"),   // FF-5: one rectangle, the west shaft removed
   R("Suite bath", rect-pts(0, 10.4, 3.05, 12.9), "wet"),   // over the GF hospitality kitchen (wet over wet); door from the dressing
@@ -70,12 +70,10 @@
 #let doors = (
   D((2.25, 0.9), (2.25, 1.9), [lift (sliding)], "Lift shaft", (-1, 0), open: true),
   D((2.75, 2.3), (2.75, 3.75), [the stair's arrival strip, open onto the hall], "Stair", (-1, 0), open: true),
-  D((4.25, 1.0), (4.25, 1.9), [office 0.90, from the hall], "Office", (1, 0)),
   D((4.25, 4.0), (4.25, 5.0), [bedroom 3 1.00, from the hall], "Bedroom 3", (1, 0)),   // FF-5
   D((3.0, 7.9), (3.9, 7.9), [the suite 0.90: the hall's south end → the dressing], "Suite dressing", (0, 1)),
   D((7.15, 3.6), (7.15, 4.3), [bath 3 0.70, from inside bedroom 3], "Bedroom 3 bath", (1, 0), from: "Bedroom 3"),   // FF-5
   D((9.3, 3.975), (10.1, 3.975), [family WC 0.80, from the east hall], "Family WC", (0, -1)),
-  D((11.55, 4.3), (11.55, 5.2), [gym 0.90, from the east hall], "Gym", (1, 0)),
   D((9.2, 7.9), (10.0, 7.9), [east hall → east gallery: an opening 0.80, no leaf], "East gallery", (0, 1), open: true),
   D((1.2, 10.4), (2.0, 10.4), [suite bath 0.80, from the dressing], "Suite bath", (0, 1), from: "Suite dressing"),
   D((3.3, 10.4), (4.1, 10.4), [dressing → suite passage: an opening 0.80, no leaf], "Suite passage", (0, 1), from: "Suite dressing", open: true),
@@ -93,11 +91,9 @@
 
 // ---------- Furniture (x0, y0, x1, y1, label): simple only, sizes later ----------
 #let furniture = (
-  (5.6, 0.6, 7.2, 1.4, [desk 1.6 × 0.8]), (6.2, 1.5, 6.7, 2.0, []), (7.6, 0.3, 8.8, 0.9, [sofa]),   // office
   (5.4, 3.2, 6.8, 5.2, [bed 1.4 × 2.0]), (7.4, 6.6, 8.6, 7.2, [desk]), (4.4, 5.6, 5.0, 7.6, [wardrobe]),   // bedroom 3 (FF-5, north)
   (8.05, 3.1, 8.85, 3.9, [shower]), (7.3, 4.6, 7.8, 5.1, [basin]), (8.3, 4.5, 8.8, 5.1, [WC]),   // bath 3 (FF-5)
   (9.2, 0.3, 9.7, 0.95, [WC]), (10.1, 0.3, 10.6, 0.8, [basin]),   // family WC
-  (12.7, 4.5, 13.5, 6.5, [treadmill]), (13.6, 4.2, 14.15, 7.6, [rack · bike]),   // gym
   (0.15, 8.0, 0.75, 10.3, [wardrobe]), (1.6, 8.0, 2.9, 8.6, [wardrobe]), (3.3, 8.9, 4.1, 9.5, [make-up]),   // suite dressing (FF-5: the shaft's place is wardrobe)
   (0.15, 10.5, 1.1, 11.1, [2 basins]), (2.3, 10.5, 2.8, 11.1, [WC]), (0.15, 12.0, 1.05, 12.8, [shower]), (1.3, 12.0, 2.95, 12.75, [tub]),   // suite bath
   (1.2, 14.6, 3.0, 16.6, [king bed 1.8 × 2.0]), (0.15, 14.9, 0.65, 15.4, []), (3.2, 14.9, 3.7, 15.4, []), (0.15, 17.3, 1.75, 18.0, [sofa · sitting]),   // suite bedroom
@@ -111,10 +107,9 @@
 
 // ---------- Windows (provisional marks: the owner sets the windows with the facades) ----------
 #let windows = (
-  ((5.3, 0), (8.7, 0)),   // office: north
+  // FF-6: the office's north window and the gym's east window removed with the rooms (free areas)
   ((9.4, 0), (10.3, 0)),   // family WC: north (small, high)
   ((6, 7.9), (7.3, 7.9)), ((7.55, 7.9), (8.85, 7.9)),   // bedroom 3 (FF-5): the two W2 windows south over the courtyard, on the north liwan's edge beam (the east one its escape casement)
-  ((14.3, 5.0), (14.3, 6.5)),   // gym: east
   ((0, 8.2), (0, 8.8)), ((0, 11.2), (0, 11.8)),   // suite dressing and bath: small west windows (high)
   ((4.25, 13.5), (4.25, 16.2)), ((4.25, 16.75), (4.25, 17.25)),   // suite bedroom: onto the void and (FF-5: a small one beside its loggia door) onto the loggia
   ((0, 14.0), (0, 14.8)), ((0, 17.0), (0, 17.8)),   // suite bedroom: small west windows (afternoon sun)
@@ -152,7 +147,7 @@
 #let on-seg(p, a, b) = calc.abs(dist(a, p) + dist(p, b) - dist(a, b)) < 1e-6
 #let edge-t(a, b) = { if open-edges.any(((c, d)) => on-seg(a, c, d) and on-seg(b, c, d)) { 0.0 } else if outer-edges.any(((c, d)) => on-seg(a, c, d) and on-seg(b, c, d)) { 0.125 } else { 0.10 } }
 #let clear-approx(P) = area(P) - range(P.len()).map(i => { let a = P.at(i); let b = P.at(calc.rem(i + 1, P.len())); dist(a, b) * edge-t(a, b) / 2 }).sum()
-#let colours = (circ: rgb("#f2efe8"), family: rgb("#f6e3c0"), suite: rgb("#efe0cf"), wet: rgb("#cfe6ef"), gym: rgb("#d9e4f2"), office: rgb("#e3e8d4"), open: rgb("#e4eedb"))
+#let colours = (circ: rgb("#f2efe8"), family: rgb("#f6e3c0"), suite: rgb("#efe0cf"), wet: rgb("#cfe6ef"), gym: rgb("#d9e4f2"), office: rgb("#e3e8d4"), open: rgb("#e4eedb"), free: rgb("#f4f1ea"))
 #let green = rgb("#2f6b4f")
 #let red = rgb("#b5452f")
 
@@ -176,7 +171,7 @@
     let sq = (d.a, d.b, (d.b.at(0) + ix * w, d.b.at(1) + iy * w), (d.a.at(0) + ix * w, d.a.at(1) + iy * w))
     for f in furniture { if box-overlap(bbox(sq), (f.at(0), f.at(1), f.at(2), f.at(3))) { out.push("door " + repr(d.label) + " swing hits " + repr(f.at(4))) } }
   }
-  for r in rooms.filter(r => r.col != "circ") { if not doors.any(d => d.room == r.name) { out.push(r.name + " has no door") } }
+  for r in rooms.filter(r => r.col != "circ" and r.col != "free") { if not doors.any(d => d.room == r.name) { out.push(r.name + " has no door") } }   // FF-6: the free areas have no door
   for d in doors {
     let m = mid(d.a, d.b); let p = (m.at(0) - d.into.at(0) * 0.3, m.at(1) - d.into.at(1) * 0.3)
     let ok = if d.from == "circ" { rooms.filter(r => r.col == "circ").any(r => inside-room(p, r)) } else { inside-room(p, room(d.from)) }
@@ -189,10 +184,10 @@
 #let H(t) = text(9.5pt, weight: "bold", fill: green, t)
 
 // ================= PAGE · plan + rooms + checks =================
-#text(15pt, weight: "bold", fill: green)[First floor · FF-5 · the family living by the loggia (FF-4 + the owner's four changes)]
+#text(15pt, weight: "bold", fill: green)[First floor · FF-6 · the office and the gym removed (their areas free, to design)]
 #h(8pt) #text(8pt, fill: gray)[Taif / Palm House · V11-idea (branch idea-ne-corner, 1 Dec 2026, DRAFT) · ONLY on the buildable area of studies/ff_buildable.typ · CSV coordinates (x east, y south) · wall centre lines · north up]
 #v(-2pt)
-#text(9.5pt, weight: "bold")[FF-5 (1 Dec 2026): the WEST SERVICE SHAFT removed on both floors (its area to the suite dressing / the GF utility room); the LOGGIA with two doors (west from the owner's bedroom, east from the family living) and its glazed doors to the void; the FAMILY LIVING east of the loggia (x 8.95–14.3 × y 15.5–19.25, the gallery opens straight into it; windows east and south); BEDROOM 3 north in the family living's old place (x 4.25–8.95 × y 3–7.9, door from the hall, windows south over the courtyard, its bath on its east wall at the north end, pipes down the x 8.95 wall into the GF laundry). Everything else as FF-4; sizes later]
+#text(9.5pt, weight: "bold")[FF-6 (1 Dec 2026): the OFFICE (x 4.25–8.95 × y 0–3) and the GYM (x 11.55–14.3 × y 3.975–7.9) REMOVED from the first floor (later on top of the men's majlis, still not buildable for now): their areas FREE, to design: no rooms, no doors, no furniture, hatched light; nothing else moves · FF-5: the WEST SERVICE SHAFT removed on both floors (its area to the suite dressing / the GF utility room); the LOGGIA with two doors (west from the owner's bedroom, east from the family living) and its glazed doors to the void; the FAMILY LIVING east of the loggia (x 8.95–14.3 × y 15.5–19.25, the gallery opens straight into it; windows east and south); BEDROOM 3 north in the family living's old place (x 4.25–8.95 × y 3–7.9, door from the hall, windows south over the courtyard, its bath on its east wall at the north end, pipes down the x 8.95 wall into the GF laundry). Everything else as FF-4; sizes later]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 14pt,
   cetz.canvas(length: plan-scale, {
@@ -200,7 +195,7 @@
     let poly(P, ..args) = line(..P.map(q), close: true, ..args)
     for (n, P) in not-buildable { poly(P, fill: luma(238), stroke: (paint: luma(185), dash: "dashed")); let (x0, y0, x1, y1) = bbox(P); content(q(((x0 + x1) / 2, (y0 + y1) / 2)), text(5pt, fill: gray, n)) }
     for (l, P) in below { poly(P, stroke: (paint: rgb("#8a5a2b"), dash: "dotted", thickness: 0.6pt)) }
-    for r in rooms { poly(r.pts, fill: colours.at(r.col), stroke: 0.6pt + rgb("#3d4a45")) }
+    for r in rooms { poly(r.pts, fill: colours.at(r.col), stroke: 0.6pt + rgb("#3d4a45")); if r.col == "free" { let (x0, y0, x1, y1) = bbox(r.pts); let k = 0.4; while k < (x1 - x0) + (y1 - y0) { line(q((calc.min(x0 + k, x1), y0 + calc.max(0, k - (x1 - x0)))), q((x0 + calc.max(0, k - (y1 - y0)), calc.min(y0 + k, y1))), stroke: 0.3pt + luma(170)); k += 0.4 } } }   // FF-6: the free areas hatched light
     for f in fixed { poly(f.pts, fill: luma(205), stroke: 0.6pt + rgb("#3d4a45")); let (x0, y0, x1, y1) = bbox(f.pts); content(q(((x0 + x1) / 2, (y0 + y1) / 2)), box(width: (x1 - x0) * plan-scale * 0.95, align(center, text(4.6pt, f.name)))) }
     for (x0, y0, x1, y1, l) in furniture { rect(q((x0, y0)), q((x1, y1)), fill: white.transparentize(25%), stroke: (paint: luma(110), thickness: 0.4pt, dash: "dashed")); content(q(((x0 + x1) / 2, (y0 + y1) / 2)), angle: if (y1 - y0) > (x1 - x0) * 1.3 { 90deg } else { 0deg }, text(4pt, fill: luma(80), l)) }
     for (a, b) in windows { line(q(a), q(b), stroke: 2.4pt + rgb("#1f7a99")) }
@@ -216,7 +211,8 @@
     #table(columns: (auto, auto, auto, auto), stroke: none, inset: 2pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
       [*Room*], [*w × d (m)*], [*m² axes*], [*≈ clear*],
       ..rooms.map(r => ([#r.name], [#if is-rect(r.pts) { let (x0, y0, x1, y1) = bbox(r.pts); r2(x1 - x0) + " × " + r2(y1 - y0) } else { "polygon" }], [#r2(area(r.pts))], [#r2(clear-approx(r.pts))])).flatten(),
-      [*Rooms (indoor + the loggia)*], [], [*#r2(rooms.map(r => area(r.pts)).sum())*], [],
+      [*Rooms (indoor + the loggia), the free areas included*], [], [*#r2(rooms.map(r => area(r.pts)).sum())*], [],
+      [of which free, to design], [], [#r2(rooms.filter(r => r.col == "free").map(r => area(r.pts)).sum())], [#r2(rooms.filter(r => r.col == "free").map(r => clear-approx(r.pts)).sum())],
       [Stair, lift, the two shafts], [], [#r2(fixed.map(f => area(f.pts)).sum())], [],
       [*Buildable zone*], [], [*#r2(zone-area)*], [],
     )

@@ -54,7 +54,7 @@
   outline: area(ff-outline), void: pj-void, floor: area(ff-outline) - pj-void,
   indoor: ff.filter(r => r.colour not in ("open", "terrace")).map(r => area(r.P)).sum(), court: ff.filter(r => r.colour in ("open", "terrace")).map(r => area(r.P)).sum(),
   circ: ff.filter(r => r.colour == "circ").map(r => area(r.P)).sum(), bath: area(P-of("Suite bath")) + area(P-of("Family WC")), bath-w: calc.max(..xs("Suite bath")) - calc.min(..xs("Suite bath")),   // FF-4 names   // 3 Nov 2026: the F-b bath split into bedroom 2's en-suite and the family WC
-  gym: area(P-of("Gym")), niche: 0.0,   // the wardrobe niche is bedroom 2's vanity niche since 3 Nov 2026
+  gym: 0.0, niche: 0.0,   // FF-6: no gym on the first floor (its place is a free area; the gym later over the men's majlis)   // the wardrobe niche is bedroom 2's vanity niche since 3 Nov 2026
 )
 
 // ---------- Record: the split projection studied in V5.1–V6.0 and reverted in V6.1 (git tag v6.0) ----------
