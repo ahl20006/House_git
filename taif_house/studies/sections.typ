@@ -6,7 +6,6 @@
 #import "@preview/cetz:0.4.2"
 #import "../design_gf.typ": shift, outline-csv-gf
 #import "ff_family.typ" as fam
-#import "ff_suite.typ" as suite
 
 // ---------- Levels and walls (concept, to confirm) ----------
 #let ff-level = 3.6          // floor-to-floor height
@@ -35,15 +34,15 @@
 #let ys(n) = P-of(n).map(p => p.at(1))
 #let x-court = 4.25                                                            // GF courtyard / living west edge (riwaq east wall)
 #let x-east = 8.95                                                             // GF courtyard / living east edge
-#let pj-edge = calc.max(..xs("Upper gallery (on the west projection)"))        // the projection's edge (edge beam)
+#let pj-edge = 4.25                                                            // FF-4 (1 Dec 2026): NO projection: the riwaq line (the old gallery row is gone from the CSV)
 #assert(calc.abs(pj-edge - fam.proj-x) < 1e-6, message: "ERROR: the gallery edge in data/rooms_ff.csv and proj-x in studies/ff_family.typ differ.")
 #let ff-west = calc.min(..ff.map(r => calc.min(..r.P.map(p => p.at(0)))))      // FF west wall
-#let pj-wall = calc.max(..xs("Bedroom 2"))                                      // rooms / gallery wall
+#let pj-wall = 4.25                                                            // FF-4: the suite's east wall = the riwaq line (no gallery on the west)
 #let y-court = 6.5                                                             // step 7: the courtyard's north edge (the gallery no longer starts here)
 #let x-sky = x-court                                                           // step 7: the sky opening's west edge = the riwaq line (no projection over the courtyard)
-#let y-living = calc.min(..ys("Suite court (open to the sky)"))                 // the living's south wall = the suite court's north edge (y 19.25); 15 Nov 2026: the gallery runs 1.3 m further south over the old nib, so its end no longer marks this wall
-#let y-gym = calc.max(..ys("Suite court (open to the sky)"))                  // the suite court's south edge = the south facade (y 24.0, v2)
-#let arm-x = calc.max(..xs("Suite court (open to the sky)"))                    // the office's west wall = the court's east edge (x 10.0)
+#let y-living = 19.25                                                          // FF-4: the loggia's / the suite bedroom's south wall (the men's majlis roof beyond, not buildable for now)                 // the living's south wall = the suite court's north edge (y 19.25); 15 Nov 2026: the gallery runs 1.3 m further south over the old nib, so its end no longer marks this wall
+#let y-gym = 24.0                                                              // FF-4: the south facade                  // the suite court's south edge = the south facade (y 24.0, v2)
+#let arm-x = 10.0                                                              // FF-4: the old court's east edge (record)                    // the office's west wall = the court's east edge (x 10.0)
 #let columns = fam.columns
 #let ff-outline = outline-csv-gf                                                // the first floor stands on the ground-floor walls
 #let pj-void = (x-east - x-sky) * (13.0 - y-court) + (x-east - pj-edge) * (y-living - 13.0)   // step 7
@@ -54,7 +53,7 @@
   m-gap: ff-west - m-line - outer-half, columns: columns.len(), col-x: pj-edge, spans: spans,
   outline: area(ff-outline), void: pj-void, floor: area(ff-outline) - pj-void,
   indoor: ff.filter(r => r.colour not in ("open", "terrace")).map(r => area(r.P)).sum(), court: ff.filter(r => r.colour in ("open", "terrace")).map(r => area(r.P)).sum(),
-  circ: ff.filter(r => r.colour == "circ").map(r => area(r.P)).sum(), bath: area(P-of("Bedroom 2 bath (en-suite)")) + area(P-of("Family WC (gallery)")), bath-w: calc.max(..xs("Bedroom 2 bath (en-suite)")) - calc.min(..xs("Bedroom 2 bath (en-suite)")),   // 3 Nov 2026: the F-b bath split into bedroom 2's en-suite and the family WC
+  circ: ff.filter(r => r.colour == "circ").map(r => area(r.P)).sum(), bath: area(P-of("Suite bath")) + area(P-of("Family WC")), bath-w: calc.max(..xs("Suite bath")) - calc.min(..xs("Suite bath")),   // FF-4 names   // 3 Nov 2026: the F-b bath split into bedroom 2's en-suite and the family WC
   gym: area(P-of("Gym")), niche: 0.0,   // the wardrobe niche is bedroom 2's vanity niche since 3 Nov 2026
 )
 
@@ -94,7 +93,7 @@
 #let w-alt = 90 - latitude - 23.44                    // winter solstice noon sun altitude (from the south)
 #let e-alt = 90 - latitude                            // equinox noon
 #let s-alt = 90 - latitude + 23.44                    // summer solstice noon (> 90: slightly to the north)
-#let clerestory = suite.windows.filter(((a, b)) => calc.abs(a.at(1) - y-living) < 1e-6 and calc.abs(b.at(1) - y-living) < 1e-6 and a.at(0) > pj-edge and b.at(0) < x-east)
+#let clerestory = (((6.0, 19.25), (7.0, 19.25)), ((7.6, 19.25), (8.6, 19.25)))   // V8.1's two clerestory windows: the record for the light check (FF-4: the loggia's south side is open onto the men's majlis roof there)
 #let cl-sill = 5.0
 #let cl-head = 6.0
 #let cl-size = (clerestory.first().at(1).at(0) - clerestory.first().at(0).at(0), cl-head - cl-sill)
