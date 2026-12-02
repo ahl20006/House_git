@@ -113,7 +113,8 @@
   ((place((10.15, 10.4)), place((14.3, 10.4))), [B-H · beam in the GF ceiling (FF-12/13)]),
   ((place((8.95, 12.4)), place((14.3, 12.4))), [B-I · beam in the GF ceiling (FF-12/13)]),
   ((place((11.975, 9.3)), place((11.975, 10.4))), [B-K · beam in the GF ceiling (FF-12/13)]),
-  ((place((11.975, 12.4)), place((11.975, 15.0))), [B-L · beam in the GF ceiling (FF-12/13)]),
+  ((place((4.25, 3.0)), place((8.95, 3.0))), [B1 · the women's majlis ceiling beam, now carrying the FF family WC's north wall (FF-14)]),
+  ((place((7.25, 3.0)), place((7.25, 5.1))), [B-N · beam in the GF ceiling (FF-14)]),
   ((place((8.95, 15.0)), place((8.95, 16.65))), [B-M · beam in the GF ceiling (FF-12/13)]),
   )   // FF-2: the FF projection edge (x 5.8), its columns and the west cantilever marks removed: the first floor stands on the ground floor's roofed area only
 
