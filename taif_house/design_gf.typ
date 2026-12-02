@@ -103,19 +103,18 @@
   ((place((4.25, 16.65)), place((8.95, 16.65))), [back liwan UPSTAND edge beam B3′ on y 16.65 · flush soffit +3.40 · spans 4.7 m riwaq wall → x 8.95 wall · NO middle column · first floor over the back liwan: gallery to the owner's suite (FF redesign to follow) · roof over the double height + gallery to be lowered ≈ 1 m, no parapet on the courtyard side (roof stage)]),   // GF step 37: the mirror of B2′ · replaces the 'ceiling height change' mark on x 8.95 (y 15–19.25): a 0.20 WALL on x 8.95 from the beam's line to y 19.25 (it carries the slab and, later, the first-floor wall above) + the dining's opening y 15–16.65 (east-lines)
   ((place((4.25, 19.25)), place((8.95, 19.25))), [south wall to the men's majlis: solid, acoustic]),   // GF step 37
   // FF-12 (2 Dec 2026): the beams in the GF ceiling under the first-floor walls that have no GF wall below (studies/structure.typ B-A … B-M); no GF room changes
-  ((place((8.95, 1.775)), place((10.775, 1.775))), [B-A · beam in the GF ceiling (FF-12)]),
-  ((place((8.95, 3.975)), place((10.775, 3.975))), [B-B · beam in the GF ceiling (FF-12)]),
-  ((place((8.95, 5.5)), place((11.55, 5.5))), [B-C · beam in the GF ceiling (FF-12)]),
-  ((place((11.55, 3.975)), place((11.55, 5.5))), [B-D · beam in the GF ceiling (FF-12)]),
-  ((place((10.35, 5.5)), place((10.35, 7.9))), [B-E · beam in the GF ceiling (FF-12)]),
-  ((place((11.975, 7.9)), place((14.3, 7.9))), [B-F · beam in the GF ceiling (FF-12)]),
-  ((place((10.15, 7.9)), place((10.15, 15.0))), [B-G · beam in the GF ceiling (FF-12)]),
-  ((place((10.15, 10.1)), place((14.3, 10.1))), [B-H · beam in the GF ceiling (FF-12)]),
-  ((place((8.95, 11.7)), place((14.3, 11.7))), [B-I · beam in the GF ceiling (FF-12)]),
-  ((place((10.15, 13.9)), place((14.3, 13.9))), [B-J · beam in the GF ceiling (FF-12)]),
-  ((place((11.975, 9.3)), place((11.975, 10.1))), [B-K · beam in the GF ceiling (FF-12)]),
-  ((place((11.975, 11.7)), place((11.975, 13.9))), [B-L · beam in the GF ceiling (FF-12)]),
-  ((place((8.95, 15.0)), place((8.95, 16.65))), [B-M · beam in the GF ceiling (FF-12)]),
+  ((place((8.95, 1.775)), place((10.775, 1.775))), [B-A · beam in the GF ceiling (FF-12/13)]),
+  ((place((8.95, 3.975)), place((10.775, 3.975))), [B-B · beam in the GF ceiling (FF-12/13)]),
+  ((place((8.95, 5.5)), place((11.55, 5.5))), [B-C · beam in the GF ceiling (FF-12/13)]),
+  ((place((11.55, 3.975)), place((11.55, 5.5))), [B-D · beam in the GF ceiling (FF-12/13)]),
+  ((place((10.35, 5.5)), place((10.35, 7.9))), [B-E · beam in the GF ceiling (FF-12/13)]),
+  ((place((10.15, 8.2)), place((14.3, 8.2))), [B-F · beam in the GF ceiling (FF-12/13)]),
+  ((place((10.15, 7.9)), place((10.15, 15.0))), [B-G · beam in the GF ceiling (FF-12/13)]),
+  ((place((10.15, 10.4)), place((14.3, 10.4))), [B-H · beam in the GF ceiling (FF-12/13)]),
+  ((place((8.95, 12.4)), place((14.3, 12.4))), [B-I · beam in the GF ceiling (FF-12/13)]),
+  ((place((11.975, 9.3)), place((11.975, 10.4))), [B-K · beam in the GF ceiling (FF-12/13)]),
+  ((place((11.975, 12.4)), place((11.975, 15.0))), [B-L · beam in the GF ceiling (FF-12/13)]),
+  ((place((8.95, 15.0)), place((8.95, 16.65))), [B-M · beam in the GF ceiling (FF-12/13)]),
   )   // FF-2: the FF projection edge (x 5.8), its columns and the west cantilever marks removed: the first floor stands on the ground floor's roofed area only
 
 // ---------- Doors, openings, windows and special walls (CSV): ((x1, y1), (x2, y2), label) · the // comment names each line ----------
