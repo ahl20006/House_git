@@ -133,7 +133,7 @@
   "Living (normal height) · dining": "Dining", "Guest basins (trough · 3 taps)": "Basins (3)",
   "Serving passage (2 doors)": "Serving", "Family powder room (WC · 2 basins)": "Powder room", "Upper gallery (on the west projection)": "Gallery",
   "Kids' room (study + gaming)": "Kids' room", "Suite court (open to the sky)": "Suite court", "Wardrobe niche (bedroom 2)": "niche",
-  "Bedroom 1 bath": "Bath 1", "Bedroom 2 bath": "Bath 2", "Bedroom 3 bath": "Bath 3", "Family WC basin": "basin", "Suite dressing (walk-through)": "Dressing", "Hall (top of the stair)": "Hall", "Loggia (covered terrace)": "Loggia", "Small entry": "Entry", "Service passage": "Passage", "Air tower": "malqaf", "Malqaf tower": "malqaf",
+  "Bedroom 1 bath": "Bath 1", "Bedroom 2 bath": "Bath 2", "Bedroom 3 bath": "Bath 3", "Family WC basin": "basin", "Suite dressing (walk-through)": "Walk-through dressing", "Hall (top of the stair)": "Hall", "Loggia (covered terrace)": "Loggia", "Small entry": "Entry", "Service passage": "Passage", "Air tower": "malqaf", "Malqaf tower": "malqaf",
 )
 #let mk(prefix, rows, extra) = rows.enumerate().map(((i, r)) => (id: prefix + (if i < 9 { "0" } else { "" }) + str(i + 1), name: r.name, kind: kind-of(r.name, r.colour), P: poly-of(r))) + extra
 // step 7: no FF air tower (the malqaf moved east in GF step 6; its shaft to follow)
