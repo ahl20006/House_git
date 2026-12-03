@@ -77,7 +77,7 @@
   ((-car.ro, -car.W / 2), (car.wb + car.fo, -car.W / 2), (car.wb + car.fo, car.W / 2), (-car.ro, car.W / 2)).map(((t, b)) => (x + hx * t + nx * b, y + hy * t + ny * b)) }
 #let poly-d(p, P) = { let m = calc.min(..edges(P).map(e => seg-dist(p, ..e))); if ray(p, P) { -m } else { m } }
 #let faces-at(sy, b2, b3) = ((-0.125, -0.125), (b2, -0.125), (13.436, b3), (13.436, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + sy))
-#let house-face = ((-0.125, -1.125), (10.9, -1.125), (10.9, 3.85), (14.425, 3.85), (14.425, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // N-1 (3 Dec 2026): the idea's outer faces (14.3 × 25 with the step x 10.775 / y 3.975, the north wall at y −1.0) · 17 Nov 2026: the outer faces with the step
+#let house-face = ((-0.125, -1.125), (10.9, -1.125), (10.9, 4.175), (14.425, 4.175), (14.425, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // N-1 (3 Dec 2026): the idea's outer faces (14.3 × 25 with the step x 10.775 / y 3.975, the north wall at y −1.0) · 17 Nov 2026: the outer faces with the step
 #let house-face-v90 = faces-at(5.563, 10.262, 5.716)                  // V9.0 (6 Nov 2026), for the comparison only
 #let post-e = ((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)); #let post-w = ((-4.15, 0.53), (-3.75, 0.53), (-3.75, 0.93), (-4.15, 0.93))
 #let wall-ne = ((0.0, 0.0), (8.64, -1.59), (11.96, 0.17), (15.39, 6.51))

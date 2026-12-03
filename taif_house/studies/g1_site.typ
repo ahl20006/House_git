@@ -52,14 +52,14 @@
 
 // ---------- the fixes for the lane FAIL (scanned, not applied) ----------
 #let yN = idea-csv.first().at(1)   // the idea's north wall (N-1: −1.0)
-#let east-fix = (14.3, 14.2, 14.15, 14.1, 14.0).map(xe => { let r = readings(((0, yN), (10.775, yN), (10.775, 3.975), (xe, 3.975), (xe, 24.0), (0, 24.0))); (xe, r.lane-b.at(0), r.lane.at(0), (14.3 - xe) * (24 - 3.975)) })
-#let step-fix = (3.975, 4.2, 4.3, 4.5).map(ys => { let r = readings(((0, yN), (10.775, yN), (10.775, ys), (14.3, ys), (14.3, 24.0), (0, 24.0))); (ys, r.lane-b.at(0), r.lane.at(0), (ys - 3.975) * (14.3 - 10.775)) })
+#let east-fix = (14.3, 14.2, 14.15, 14.1, 14.0).map(xe => { let r = readings(((0, yN), (10.775, yN), (10.775, 4.3), (xe, 4.3), (xe, 24.0), (0, 24.0))); (xe, r.lane-b.at(0), r.lane.at(0), (14.3 - xe) * (24 - 3.975)) })
+#let step-fix = (3.975, 4.3, 4.5).map(ys => { let r = readings(((0, yN), (10.775, yN), (10.775, ys), (14.3, ys), (14.3, 24.0), (0, 24.0))); (ys, r.lane-b.at(0), r.lane.at(0), (ys - 3.975) * (14.3 - 10.775)) })
 #let first-pass(rows) = rows.find(r => r.at(1) >= built-rule - 1e-9)
 
 // ---------- the maximum envelope without projection ----------
-#let north-max = (0.25, 0.5, 1.0, 1.5).map(dn => { let r = readings(((0, yN - dn), (10.775, yN - dn), (10.775, 3.975), (14.3, 3.975), (14.3, 24.0), (0, 24.0))); (dn, r.north.at(0), r.north-b.at(0), r.inside, dn * 10.775) })   // N-1: beyond the north wall as it is now (y −1.0)
-#let notch = (3.975, 3.5, 3.2, 2.5, 0.0).map(ys => { let r = readings(if ys > 0 { ((0, yN), (10.775, yN), (10.775, ys), (14.3, ys), (14.3, 24.0), (0, 24.0)) } else { ((0, yN), (14.3, yN), (14.3, 24.0), (0, 24.0)) }); (ys, r.lane.at(0), r.lane-b.at(0), r.inside, (3.975 - ys) * (14.3 - 10.775)) })
-#let south-max = (0.25, 0.95, 2.0, 3.5).map(ds => { let r = readings(((0, yN), (10.775, yN), (10.775, 3.975), (14.3, 3.975), (14.3, 24.0 + ds), (0, 24.0 + ds))); (ds, r.south.at(0), r.inside, r.palms, ds * 14.3, ds * (4.25 + 5.35)) })
+#let north-max = (0.25, 0.5, 1.0, 1.5).map(dn => { let r = readings(((0, yN - dn), (10.775, yN - dn), (10.775, 4.3), (14.3, 4.3), (14.3, 24.0), (0, 24.0))); (dn, r.north.at(0), r.north-b.at(0), r.inside, dn * 10.775) })   // N-2: with the step wall at y 4.3 · N-1: beyond the north wall as it is now (y −1.0)
+#let notch = (4.3, 3.975, 3.5, 3.2, 0.0).map(ys => { let r = readings(if ys > 0 { ((0, yN), (10.775, yN), (10.775, ys), (14.3, ys), (14.3, 24.0), (0, 24.0)) } else { ((0, yN), (14.3, yN), (14.3, 24.0), (0, 24.0)) }); (ys, r.lane.at(0), r.lane-b.at(0), r.inside, (4.3 - ys) * (14.3 - 10.775)) })
+#let south-max = (0.25, 0.95, 2.0, 3.5).map(ds => { let r = readings(((0, yN), (10.775, yN), (10.775, 4.3), (14.3, 4.3), (14.3, 24.0 + ds), (0, 24.0 + ds))); (ds, r.south.at(0), r.inside, r.palms, ds * 14.3, ds * (4.25 + 5.35)) })
 #let soak-s-gap = 3.75   // the south soakaway as drawn in studies/site_plan.typ: 3.75 m from the south wall, rule ≥ 3.5 m (17 Nov 2026)
 #let car-clear = 0.99    // N-1: the car test's clearance to the house's north wall after the +1.0 m (site_plan check 1, rule ≥ 0.5; was 1.99)
 
@@ -67,7 +67,7 @@
 #let tbl(cols, head, rows, size: 6.5pt) = table(columns: cols, inset: 2.6pt, stroke: 0.3pt + luma(180), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f3f1ea") },
   ..head.map(c => text(size + 0.3pt, weight: "bold", fill: accent, c)), ..rows.map(r => r.map(c => text(size, c))).flatten())
 #let study-table(size: 6.5pt) = tbl((auto, 1.4fr, 1.2fr, 1.2fr, auto, auto), ([Id], [Study / check · the same criterion as V11], [V11.0], [Idea], [PASS / FAIL], [Winner]), (
-  ([S-02], [Set-out test (setout.typ's method): the tightest outer-face point, reading A ≥ #f2(deed-rule) m from the deed line, reading B ≥ #f2(built-rule) m from the lane wall as built], [A #f2(V.lane.at(0)) m · B #f2(V.lane-b.at(0)) m at #pt(V.lane-b.at(1)) (the north wall's end B2) · OK], [A #f2(I.lane.at(0)) m · B #f2(I.lane-b.at(0)) m at #pt(I.lane-b.at(1)) (the step's east corner) · A OK, B below the rule], [A #verdict(pass-deed(I)) · B #verdict(pass-built(I))], [V11]),
+  ([S-02], [Set-out test (setout.typ's method): the tightest outer-face point, reading A ≥ #f2(deed-rule) m from the deed line, reading B ≥ #f2(built-rule) m from the lane wall as built], [A #f2(V.lane.at(0)) m · B #f2(V.lane-b.at(0)) m at #pt(V.lane-b.at(1)) (the north wall's end B2) · OK], [A #f2(I.lane.at(0)) m · B #f2(I.lane-b.at(0)) m at #pt(I.lane-b.at(1)) (the step's east corner) · #if pass-built(I) [A OK, B OK (N-2: the step wall y 4.30)] else [A OK, B below the rule]], [A #verdict(pass-deed(I)) · B #verdict(pass-built(I))], [#if pass-built(I) [tie (both pass; V11 by 0.15 m deed)] else [V11]]),
   ([S-03], [Envelope asserts in the plans: no outer face crosses the envelope; the west face to the M line], [inside; 0.785 m to the M line], [inside: #if I.inside [yes] else [NO]; #f2(I.west) m to the M line], [#verdict(I.inside)], [tie]),
   ([S-04], [Site and services plan (studies/site_plan.typ, 19 checks compiled on each design): the car test ≥ 0.5 m, the soakaways ≥ 5 / 3.5 m, the gas cabinet, the paths, the tanks, the septic, the fire vehicle, the grill ≥ 3 m from the palms …], [19 / 19 passed], [19 / 19 passed (the east wall 1.0 m further east: every distance re-run by the study)], [#verdict(true)], [tie]),
   ([S-12], [Palms P1 / P2 to the outer walls (trunk face; no threshold, the palms kept; the grill ≥ 3 m from them)], [#f2(V.palms.at(0)) / #f2(V.palms.at(1)) m], [#f2(I.palms.at(0)) / #f2(I.palms.at(1)) m (the east wall 1.0 m nearer)], [— (reported)], [V11]),
@@ -85,14 +85,14 @@
 ), size: size)
 #let corner-table(size: 6.5pt) = tbl((auto, auto, auto, auto, auto, auto, auto, auto), ([Corner (outer face, CSV)], [V11 · A deed], [V11 · B lane], [V11 · B north], [Idea corner], [Idea · A deed], [Idea · B lane], [Idea · B north]),
   range(6).map(i => { let (vc, vd, vl, vn) = V.corners.at(i); let (ic, id, il, inn) = I.corners.at(i); ([#pt(vc)], [#f2(vd)], [#f2(vl)], [#f2(vn)], [#pt(ic)], [#f2(id)], [#if il < built-rule { text(fill: red, weight: "bold")[#f2(il)] } else [#f2(il)]], [#f2(inn)]) }), size: size)
-#let fix-table(size: 6.5pt) = tbl((1.6fr, auto, auto, auto, auto), ([Fix for the lane FAIL (NOT applied; the step's east corner (14.3, 3.975); N-1: the north wall at y −1.0)], [B as built], [A deed], [Cost m² / floor], [Both floors]), (
-  ..east-fix.map(((xe, b, d, c)) => ([(a) the east wall x 14.3 → #f2(xe) (the whole wall y 3.975–24)], [#if b >= built-rule - 1e-9 { text(fill: accent, weight: "bold")[#f2(b)] } else [#f2(b)]], [#f2(d)], [#f2(c)], [#f2(2 * c)])),
-  ..step-fix.map(((ys, b, d, c)) => ([(b) the step wall y 3.975 → #f2(ys) (the notch deeper; the north rooms shorter)], [#if b >= built-rule - 1e-9 { text(fill: accent, weight: "bold")[#f2(b)] } else [#f2(b)]], [#f2(d)], [#f2(c)], [#f2(2 * c)])),
+#let fix-table(size: 6.5pt) = tbl((1.6fr, auto, auto, auto, auto), ([The lane fix: N-2 APPLIED (b) the step wall y 4.30; the alternatives kept for the record (the corner (14.3, 4.3))], [B as built], [A deed], [Cost m² / floor], [Both floors]), (
+  ..east-fix.map(((xe, b, d, c)) => ([(a) the east wall x 14.3 → #f2(xe) (the whole wall y 4.3–24; with the step at y 4.3)], [#if b >= built-rule - 1e-9 { text(fill: accent, weight: "bold")[#f2(b)] } else [#f2(b)]], [#f2(d)], [#f2(c)], [#f2(2 * c)])),
+  ..step-fix.map(((ys, b, d, c)) => ([(b) the step wall y 3.975 → #f2(ys)#if ys == 4.3 [ (N-2: APPLIED)] (the notch deeper)], [#if b >= built-rule - 1e-9 { text(fill: accent, weight: "bold")[#f2(b)] } else [#f2(b)]], [#f2(d)], [#f2(c)], [#f2(2 * c)])),
   ([(c) the survey: the 0.62 m is one field reading (row 25 of SITE_SETOUT.md, a 2 cm cushion); if the wall as built stands 0.50 m inside the deed line instead, B = #f2(I.lane-b.at(0) + 0.12) m], [#f2(I.lane-b.at(0) + 0.12)], [#f2(I.lane.at(0))], [0.00], [0.00]),
 ), size: size)
 #let env-table(size: 6.5pt) = tbl((1.5fr, auto, auto, auto, auto, 1.5fr), ([Maximum envelope without projection (each side alone)], [A deed], [B as built], [Inside], [Gain m² / floor · both], [What it needs confirming]), (
   ..north-max.map(((dn, d, b, ins, g)) => ([North (OP-03): the north wall x 0–10.775 moved a further #f2(dn) m north (N-1 applied the first 1.0 m)], [#f2(d)], [#f2(b)], [#if ins [yes] else [no]], [#f2(g) · #f2(2 * g)], [the car test's clearance #f2(car-clear) − #f2(dn) = #f2(car-clear - dn) m (≥ 0.5: #if car-clear - dn >= 0.5 [OK] else [FAIL]); the parking bay 1.98 − #f2(dn) m off the wall (≥ 0.4); the north street wall as built (no field reading yet)])),
-  ..notch.map(((ys, d, b, ins, g)) => ([North-east notch (OP-01 / OP-07): the step wall y 3.975 → #f2(ys)#if ys == 0 [ (the full rectangle)]], [#if d < deed-rule { text(fill: red)[#f2(d)] } else [#f2(d)]], [#if b < built-rule { text(fill: red)[#f2(b)] } else [#f2(b)]], [#if ins [yes] else [no]], [#f2(g) · #f2(2 * g)], [#if b >= built-rule - 1e-9 [passes both] else if d >= deed-rule - 1e-9 [passes the deed reading only: the municipality's line (deed vs the wall as built) decides] else if ins [inside the envelope but below the 0.50 m spare] else [OUTSIDE the deed setback line]])),
+  ..notch.map(((ys, d, b, ins, g)) => ([North-east notch (OP-01 / OP-07): the step wall y 4.3 → #f2(ys)#if ys == 0 [ (the full rectangle)]#if ys == 4.3 [ (as built now, N-2)]], [#if d < deed-rule { text(fill: red)[#f2(d)] } else [#f2(d)]], [#if b < built-rule { text(fill: red)[#f2(b)] } else [#f2(b)]], [#if ins [yes] else [no]], [#f2(g) · #f2(2 * g)], [#if b >= built-rule - 1e-9 [passes both] else if d >= deed-rule - 1e-9 [passes the deed reading only: the municipality's line (deed vs the wall as built) decides] else if ins [inside the envelope but below the 0.50 m spare] else [OUTSIDE the deed setback line]])),
   ..south-max.map(((ds, d, ins, p, g, gb)) => ([South (OP-04): the south wall y 24 → #f2(24 + ds) (the full width; the two side bands only: #f2(gb) · #f2(2 * gb) m²)], [#f2(d)], [—], [#if ins [yes] else [no]], [#f2(g) · #f2(2 * g)], [the south soakaway #f2(soak-s-gap) − #f2(ds) = #f2(soak-s-gap - ds) m from the wall (≥ 3.5: #if soak-s-gap - ds >= 3.5 [OK] else [move the soakaway]); the garden 7.09 − #f2(ds) m deep at the south-west; the palms #f2(p.at(0)) / #f2(p.at(1)) m (east of the house, unaffected)])),
   ([West: the M line (the gate's line, the driveway beyond)], [—], [—], [—], [0], [none: the west face is 0.785 m from the M line by design]),
 ), size: size)
@@ -109,7 +109,7 @@
   line(q((0, 0)), q((0, 38.86)), stroke: 1pt + rgb("#2f5f8a")); content(q((-0.6, 19)), angle: 90deg, text(5.5pt, fill: rgb("#2f5f8a"))[M line (the gate's line) · no setback])
   poly(V.faces, stroke: (paint: luma(90), thickness: 0.9pt, dash: "dashed"))
   poly(I.faces, fill: rgb("#f6e3c0").transparentize(40%), stroke: 1.4pt + rgb("#3d4a45"))
-  content(q((7.5, 19.0)), text(6.5pt, weight: "bold")[IDEA 14.3 × 25 (solid; N-1: the north wall at y −1.0)\ V11.0 13.311 × 24 (dashed)])
+  content(q((7.5, 19.0)), text(6.5pt, weight: "bold")[IDEA 14.3 × 25 (solid; N-1 / N-2)\ V11.0 13.311 × 24 (dashed)])
   let mark(r, col, dy) = {
     let (lb, lp) = r.lane-b; let (ld, ldp) = r.lane
     circle(q(lp), radius: 0.18, fill: col, stroke: none)
@@ -126,7 +126,7 @@
 // ================= PAGE (the study's own sheet) =================
 #set page(paper: "a3", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7pt)
-#text(16pt, weight: "bold", fill: accent)[Group 1 · site & setback · V11.0 against the idea (3 Dec 2026; re-run after N-1: the north wall at y −1.0)]
+#text(16pt, weight: "bold", fill: accent)[Group 1 · site & setback · V11.0 against the idea (3 Dec 2026; re-run after N-1 (the north wall y −1.0) and N-2 (the step wall y 4.30))]
 #h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · CHECK and REPORT only, no design change · the same method and thresholds as V11 (setout.typ, presentation.typ, site_plan.typ) · readings from the OUTER faces (+0.125), every face sampled at 5 cm · A = the deed setback line (≥ #f2(deed-rule) m spare), B = 2.0 m from the lane wall as built (the model's lane line − 0.62 m; ≥ #f2(built-rule) m)]
 #v(4pt)
 #grid(columns: (1.05fr, 1.5fr), column-gutter: 12pt,

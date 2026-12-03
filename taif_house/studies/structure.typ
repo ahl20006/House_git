@@ -15,7 +15,7 @@
   (name: r.name, P: P) })
 #let GF = read("../data/rooms_gf.csv")
 #let FF = read("../data/rooms_ff.csv")
-#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 3.975), (14.3, 3.975), (14.3, 24.0), (0, 24.0))   // N-1 (3 Dec 2026, idea-ne-corner): the idea's outline, the north wall at y −1.0 (was the V9 cut outline)
+#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.0), (0, 24.0))   // N-2: the step wall y 4.30   // N-1 (3 Dec 2026, idea-ne-corner): the idea's outline, the north wall at y −1.0 (was the V9 cut outline)
 #let lvl = (gf: 0.0, ff: 3.6, roof: 7.2, slab: 0.2)
 
 // ---------- the proposal: columns (all continuous footing → roof unless "to" says FF) ----------
@@ -63,7 +63,7 @@
   ("W1 lift shaft", ((0, 0), (2.25, 0), (2.25, 2.2), (0, 2.2))),
   ("W2 west shaft", ((0, 9.2), (1.5, 9.2), (1.5, 10.4), (0, 10.4))),
   ("W3 laundry / maid wall x 8.95", ((8.95, -1.0), (8.95, 6.5))),
-  ("W4 cut wall", ((10.461, 0), (13.311, 5.245))),
+  ("W4 the step wall (idea, N-2: y 4.3)", ((10.775, 4.3), (14.3, 4.3))),
 )
 
 // ---------- beams: (id, level, a, b, spans, size assumed, kind, carries / note) · kind: drop · hidden · upturned · edge · trimmer ----------
@@ -81,7 +81,7 @@
   ("B-U", (8.95, 19.25), (8.95, 24.0), "4.75", "0.25×0.50 drop (or a thickened rib 0.30 in the ribbed slab, like B19)", "drop", "idea-ne-corner (draft) FF-22 (3 Dec 2026): the FF OFFICE's west wall = the south court's east edge, over the open men's majlis; on the majlis north wall (8.95, 19.25: the x 8.95 wall's end, step 37) and the south wall y 24; the gym's east wall opposite stands on the existing B19"),
   ("B-Q", (4.25, 6.5), (8.95, 6.5), "4.70", "UPSTAND 0.25×0.50 above the slab (in the wall) · FLUSH SOFFIT: the north liwan's flush ceiling and its sky view kept (like B2′)", "upturned", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): the north gallery's north wall over the liwan (the kids' room / gallery wall, one line with the malqaf's south wall y 6.5); on the riwaq wall x 4.25 and the laundry wall x 8.95; it carries B-P. Replaces the old B2 line"),
   ("B-R", (10.775, 6.5), (14.3, 6.5), "3.525", "0.25×0.45 drop", "drop", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): bath 1's south wall (to x 12.2) and B-S, over the GF service passage; on the GF malqaf chamber's south-east corner (10.775, 6.5) and the east wall x 14.3 (x 10.35–10.775 of this line is the chamber's own south wall)"),
-  ("B-S", (12.2, 3.975), (12.2, 6.5), "2.525", "0.25×0.40 drop", "drop", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): bath 1's east wall (its door in it, from inside room 1); on the GF step wall y 3.975 and B-R"),
+  ("B-S", (12.2, 4.3), (12.2, 6.5), "2.20", "0.25×0.40 drop", "drop", "idea-ne-corner (draft) N-2 (3 Dec 2026): bath 1's east wall (its door in it, from inside room 1); on the GF step wall y 4.3 (was 3.975) and B-R"),
   ("B3′", (4.25, 16.65), (8.95, 16.65), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 37 (30 Nov 2026, draft): the SOUTH (back, indoor) liwan's slab edge at the back of the double-height living, the mirror of B2′ (the same module): spans 4.7 m riwaq wall x 4.25 → the 0.20 wall on x 8.95 (y 16.65–19.25, it carries the slab and later the FF wall above), NO middle column; the double height x 4.25–8.95 × y 13–16.65 in front of it"),
   ("B2′", (4.25, 7.9), (8.95, 7.9), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 36 (30 Nov 2026, draft): the north liwan's single-storey slab edge on the y 7.9 line with the passage's south wall and the kitchen's north wall (one straight east–west structural line from the riwaq wall x 4.25 to the kitchen); spans 4.7 m riwaq wall → service wall x 8.95, NO middle column; the flush soffit lets the seated eye on the liwan's bench see the sky over the +8.0 parapet (43.8° vs 43.0°)"),
   ("B1", (4.25, 3.0), (8.95, 3.0), "4.70", "0.25×0.40 total = 0.20 below the slab, soffit +3.20; hidden by the women's majlis gypsum ceiling (≈ +3.05, owner decision)", "drop", "FF-17 (3 Dec 2026): no first-floor wall or beam on it (room 3's south line is y 3.975, beam B-O); the women's majlis roof"),
