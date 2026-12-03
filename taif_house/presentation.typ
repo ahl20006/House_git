@@ -13,6 +13,7 @@
 #import "studies/sections.typ" as sec
 #import "studies/roof.typ" as rf
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
+#import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
 
@@ -21,7 +22,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 14   // Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 15   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -33,7 +34,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · Stage 0: study register])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · Group 1: site & setback])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -892,6 +893,36 @@
 #text(9pt, weight: "bold", fill: accent)[The full register] #text(6.3pt, fill: soft)[(compact: id · name and source · criterion → V11's result · status; what each one checks, its type and the note for the idea: studies/register.typ → output/register.pdf, data/study_register.csv)]
 #v(2pt)
 #columns(2, gutter: 8pt)[#reg.register-compact(size: 4.4pt)]   // the full columns (what it checks, type, notes): studies/register.typ → output/register.pdf
+
+// ===================================================================================== SHEET 15 · Group 1 · site & setback (3 Dec 2026)
+#pagebreak()
+#sheet-head([Group 1 · site & setback / V11.0 against the idea], [CHECK and REPORT only, no design change (studies/g1_site.typ, data/study_register.csv group 1) | the same method and thresholds as V11: the OUTER faces (+0.125) sampled at 5 cm; A = the deed setback line (setout.typ: ≥ 0.50 m spare), B = 2.0 m from the lane wall AS BUILT (the model's lane line − 0.62 m; the owner's rule ≥ 0.40 m) | V11.0: A 1.06 / B 0.44 m · the idea: A #g1.f2(g1.I.lane.at(0)) / B #g1.f2(g1.I.lane-b.at(0)) m at the step's east corner: B FAILS · the fixes and the maximum envelope without projection below, none applied])
+#grid(columns: (0.8fr, 1.9fr), column-gutter: 10pt,
+  [
+    #g1.diagram(length: 0.36cm)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[The six corners, both readings (outer faces, CSV)]
+    #v(1pt)
+    #g1.corner-table(size: 5.2pt)
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-1 rows of the register)]
+    #v(1pt)
+    #g1.study-table(size: 5.0pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[The setback on every side, both readings]
+    #v(1pt)
+    #g1.side-table(size: 5.0pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[The fixes for the lane FAIL (reported, NOT applied)]
+    #v(1pt)
+    #g1.fix-table(size: 5.0pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[The maximum envelope without projection (each side alone; both readings; the site-plan clearances to confirm)]
+    #v(1pt)
+    #g1.env-table(size: 5.0pt)
+  ],
+)
 
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
