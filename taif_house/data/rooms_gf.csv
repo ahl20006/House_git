@@ -11,13 +11,13 @@ Kitchen,11.625,11.45,5.35,7.1,0,M,service,8.95 7.9; 11.975 7.9; 11.975 9.3; 14.3
 Laundry,9.8625,2.55,1.825,5.1,0,M,service,
 Living (normal height) · dining,11.625,17.125,5.35,4.25,0,M,family,
 Lift (shaft placeholder),1.125,1.1,2.25,2.2,0,M,core,
-Family lobby + riwaq,3.25,9,2.0,18,0,M,circ,2.25 0; 4.25 0; 4.25 18; 2.75 18; 2.75 2.2; 2.25 2.2
+Family lobby + riwaq,3.25,9.625,2.0,19.25,0,M,circ,2.25 0; 4.25 0; 4.25 19.25; 2.75 19.25; 2.75 2.2; 2.25 2.2
 Stair,1.375,5.05,2.75,5.7,0,M,core,
 Utility room,1.375,9.15,2.75,2.5,0,M,core,
 Hospitality kitchen,1.375,11.65,2.75,2.5,0,M,service,
 Family powder room (WC · 2 basins),1.375,14.5,2.75,3.2,0,M,service,
 Serving passage (2 doors),1.375,16.8,2.75,1.4,0,M,service,
-Guest WC,2.75,18.45,3.0,1.9,0,M,guest,1.25 17.5; 2.75 17.5; 2.75 18; 4.25 18; 4.25 19.25; 2.75 19.25; 2.75 19.4; 1.25 19.4
+Guest WC,2,18.45,1.5,1.9,0,M,guest,
 Guest basins (trough · 3 taps),2,20.4,1.5,2.0,0,M,guest,
 Guest passage,0.625,19.45,1.25,3.9,0,M,guest,
 Foyer + entry,1.375,22.7,2.75,2.6,0,M,guest,
