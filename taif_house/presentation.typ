@@ -13,6 +13,7 @@
 #import "studies/sections.typ" as sec
 #import "studies/roof.typ" as rf
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
+#import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
 
 // ================= sheet look (A3 landscape) =================
@@ -20,7 +21,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 13   // FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 14   // Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -32,7 +33,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · FF-22: gym and office over the majlis, court open])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · Stage 0: study register])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -869,6 +870,28 @@
     ]
   ],
 )
+
+// ===================================================================================== SHEET 14 · the study register (Stage 0, 3 Dec 2026)
+#pagebreak()
+#sheet-head([Study register / what the idea design must pass], [Stage 0 (3 Dec 2026): NO design change · every study, check, verification, validation and A / B comparison of V11 (branches work and archive), with the same criteria and thresholds (data/study_register.csv, studies/register.typ: #reg.rows.len() rows) | REDO = depends on the layout, same criteria · RE-COMPARE = an A / B choice the idea changes · CARRY OVER = independent of the layout, V11's result stands · HISTORY ONLY = built into the site / the design | #reg.n-3d 3D items excluded for now | the space opportunities WITHOUT a projection ranked by gain (data/space_opportunities.csv)])
+#grid(columns: (1fr, 1.75fr), column-gutter: 10pt,
+  [
+    #text(9pt, weight: "bold", fill: accent)[Counts per group × status]
+    #v(2pt)
+    #reg.counts-table(size: 6.8pt)
+    #v(3pt)
+    #text(6.3pt)[*Groups:* 1 site & setback · 2 structure · 3 stair / lift / escape · 4 services (plumbing, malqaf, AC, water) · 5 environment (sun, sky, light, sections, climate, courtyard) · 6 rooms (bedroom test, furniture, wet rooms, doors) · 7 roof. *Types:* #reg.n-type("CHECK") checks, #reg.n-type("STUDY") studies, #reg.n-type("A-B COMPARISON") A / B comparisons. *First to redo:* S-02 (the setback: today 0.91 / 0.28 m, below the 0.40 m rule from the wall as built), L-02 (the open liwans against the closed-house principle), E-05 (the 0.70 bath doors against the ≥ 0.85 clear rule), T-01, M-01, E-03.]
+  ],
+  [
+    #text(9pt, weight: "bold", fill: accent)[Space without projection · ranked by gain (m², both floors unless stated)]
+    #v(2pt)
+    #reg.opps-table(size: 5.2pt)
+  ],
+)
+#v(4pt)
+#text(9pt, weight: "bold", fill: accent)[The full register] #text(6.3pt, fill: soft)[(compact: id · name and source · criterion → V11's result · status; what each one checks, its type and the note for the idea: studies/register.typ → output/register.pdf, data/study_register.csv)]
+#v(2pt)
+#columns(2, gutter: 8pt)[#reg.register-compact(size: 4.4pt)]   // the full columns (what it checks, type, notes): studies/register.typ → output/register.pdf
 
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
