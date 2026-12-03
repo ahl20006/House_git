@@ -1,6 +1,6 @@
 name,x,y,w,d,angle,frame,colour,pts
 Courtyard,6.6,9.05,4.7,7.9,0,M,court,
-Women's majlis,6.6,2.55,4.7,5.1,0,M,family,
+Women's majlis,6.6,2.05,4.7,6.1,0,M,family,
 Living (double height),6.6,14.825,4.7,3.65,0,M,family,
 Back liwan (indoor),6.6,17.95,4.7,2.6,0,M,family,
 Men's majlis,8.525,21.625,11.55,4.75,0,M,guest,
@@ -8,10 +8,10 @@ Service passage,10.9125,5.9375,3.925,3.925,0,M,circ,8.95 6.5; 10.775 6.5; 10.775
 Maid room,13.1375,7.65,2.325,3.3,0,M,service,
 Maid bath,13.5875,4.9875,1.425,2.025,0,M,service,
 Kitchen,11.625,11.45,5.35,7.1,0,M,service,8.95 7.9; 11.975 7.9; 11.975 9.3; 14.3 9.3; 14.3 15; 8.95 15
-Laundry,9.8625,2.55,1.825,5.1,0,M,service,
+Laundry,9.8625,2.05,1.825,6.1,0,M,service,
 Living (normal height) · dining,11.625,17.125,5.35,4.25,0,M,family,
 Lift (shaft placeholder),1.125,1.1,2.25,2.2,0,M,core,
-Family lobby + riwaq,3.25,8.9,2.0,17.8,0,M,circ,2.25 0; 4.25 0; 4.25 17.8; 2.75 17.8; 2.75 2.2; 2.25 2.2
+Family lobby + riwaq,2.125,8.4,4.25,18.8,0,M,circ,0 -1; 4.25 -1; 4.25 17.8; 2.75 17.8; 2.75 2.2; 2.25 2.2; 2.25 0; 0 0
 Stair,1.375,5.05,2.75,5.7,0,M,core,
 Utility room,1.375,9.15,2.75,2.5,0,M,core,
 Hospitality kitchen,1.375,11.65,2.75,2.5,0,M,service,

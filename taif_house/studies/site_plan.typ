@@ -77,7 +77,7 @@
   ((-car.ro, -car.W / 2), (car.wb + car.fo, -car.W / 2), (car.wb + car.fo, car.W / 2), (-car.ro, car.W / 2)).map(((t, b)) => (x + hx * t + nx * b, y + hy * t + ny * b)) }
 #let poly-d(p, P) = { let m = calc.min(..edges(P).map(e => seg-dist(p, ..e))); if ray(p, P) { -m } else { m } }
 #let faces-at(sy, b2, b3) = ((-0.125, -0.125), (b2, -0.125), (13.436, b3), (13.436, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + sy))
-#let house-face = ((-0.125, -0.125), (11.4, -0.125), (11.4, 3.075), (13.436, 3.075), (13.436, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // 17 Nov 2026: the outer faces with the step
+#let house-face = ((-0.125, -1.125), (10.9, -1.125), (10.9, 3.85), (14.425, 3.85), (14.425, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // N-1 (3 Dec 2026): the idea's outer faces (14.3 × 25 with the step x 10.775 / y 3.975, the north wall at y −1.0) · 17 Nov 2026: the outer faces with the step
 #let house-face-v90 = faces-at(5.563, 10.262, 5.716)                  // V9.0 (6 Nov 2026), for the comparison only
 #let post-e = ((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)); #let post-w = ((-4.15, 0.53), (-3.75, 0.53), (-3.75, 0.93), (-4.15, 0.93))
 #let wall-ne = ((0.0, 0.0), (8.64, -1.59), (11.96, 0.17), (15.39, 6.51))
@@ -90,7 +90,7 @@
   wall: calc.min(..car-all.filter(p => p.at(1) > -1.6).map(p => calc.min(..range(wall-ne.len() - 1).map(i => seg-dist(p, wall-ne.at(i), wall-ne.at(i + 1)))))),
 )
 #let bay-clear-of-entrance = park-opt.at(0) - d-family.at(1).at(0)
-#let north-face = shift.at(1) - 0.125                                   // the house's north outer wall face (site y)
+#let north-face = shift.at(1) - 1.0 - 0.125                             // the house's north outer wall face (site y) · N-1: the north wall at CSV y −1.0
 #let bay-gap = north-face - park-opt.at(3)                             // the bay stays where it was (in the setback strip): the gap to the house's north wall
 #let strip-depth = (dist-to-nwall: north-face - (1.2 - 2.79 * ((0.785 + 6.5) / 15.14)), to-setback: north-face - (3.05 - 1.69 * (0.785 / 9.18)))   // at the north-west corner: to the boundary wall / to the north setback line
 #let path-family = ((-1.0, 2.6), (d-family.at(0).at(0) + 0.5, 2.6), (d-family.at(0).at(0) + 0.5, north-face))

@@ -7,7 +7,7 @@
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 8pt)
 
 // ---------- Data (CSV frame, wall centre lines) ----------
-#let outline = ((0, 0), (10.775, 0), (10.775, 3.975), (14.3, 3.975), (14.3, 24.0), (0, 24.0))   // the ground floor's outline (step 35: the east wall x 14.3; step 32: the step wall y 3.975)
+#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 3.975), (14.3, 3.975), (14.3, 24.0), (0, 24.0))   // N-1 (3 Dec 2026): the north wall at y −1.0   // the ground floor's outline (step 35: the east wall x 14.3; step 32: the step wall y 3.975)
 #let x-court = 4.25     // the courtyard's / voids' west wall line (the riwaq wall)
 #let x-east = 8.95      // the courtyard's / voids' east wall line
 #let y-north = 7.9      // the north band's south edge (the north liwan's upstand edge beam B2′)
@@ -38,7 +38,7 @@
 #let box-overlap(a, b, eps: 0.001) = calc.min(a.at(2), b.at(2)) - calc.max(a.at(0), b.at(0)) > eps and calc.min(a.at(3), b.at(3)) - calc.max(a.at(1), b.at(1)) > eps
 #let issues = {
   let out = ()
-  for (k, n, r, c) in not-buildable { if r.at(0) < -1e-6 or r.at(1) < -1e-6 or r.at(2) > 14.3 + 1e-6 or r.at(3) > 24.0 + 1e-6 or (r.at(1) < 3.975 and r.at(2) > 10.775) { out.push(n + " leaves the outline") } }
+  for (k, n, r, c) in not-buildable { if r.at(0) < -1e-6 or r.at(1) < -1.0 - 1e-6 or r.at(2) > 14.3 + 1e-6 or r.at(3) > 24.0 + 1e-6 or (r.at(1) < 3.975 and r.at(2) > 10.775) { out.push(n + " leaves the outline") } }
   for i in range(not-buildable.len()) { for j in range(i + 1, not-buildable.len()) { if box-overlap(not-buildable.at(i).at(2), not-buildable.at(j).at(2)) { out.push(not-buildable.at(i).at(1) + " overlaps " + not-buildable.at(j).at(1)) } } }
   out
 }
@@ -59,7 +59,7 @@
       c += s
     }
   }
-  hatch(0, 0, 10.775, 3.975, 0.5); hatch(0, 3.975, 14.3, 24.0, 0.5)
+  hatch(0, -1.0, 10.775, 3.975, 0.5); hatch(0, 3.975, 14.3, 24.0, 0.5)   // N-1: from y −1.0
   // the not-buildable areas (opaque over the hatch), labelled with their areas
   for (k, n, r, c) in not-buildable {
     rect(q((r.at(0), r.at(1))), q((r.at(2), r.at(3))), fill: c, stroke: 0.6pt + luma(90))
@@ -95,14 +95,14 @@
     let m = ((a2.at(0) + b2.at(0)) / 2, (a2.at(1) + b2.at(1)) / 2)
     content(q(m), angle: if horiz { 0deg } else { 90deg }, box(fill: rgb("#fbfaf6"), inset: 1.2pt, text(size, fill: luma(40), label)))
   }
-  dim((0, 0), (10.775, 0), -1.1, [#r2(10.775 + 2 * wall-o) m outside (x 0 → 10.775 + the walls)])
+  dim((0, -1.0), (10.775, -1.0), -1.1, [#r2(10.775 + 2 * wall-o) m outside (x 0 → 10.775 + the walls)])
   dim((10.775, 3.975), (14.3, 3.975), -1.1, [#r2(14.3 - 10.775) m])
   dim((0, 24.0), (14.3, 24.0), 1.1, [#r2(14.3 + 2 * wall-o) m outside (x 0 → 14.3 + the walls)])
   dim((14.3, 3.975), (14.3, 24.0), 1.1, [#r2(24.0 - 3.975 + 2 * wall-o) m outside (y 3.975 → 24)])
-  dim((0, 0), (0, 24.0), -1.1, [#r2(24.0 + 2 * wall-o) m outside (y 0 → 24)])
+  dim((0, -1.0), (0, 24.0), -1.1, [#r2(25.0 + 2 * wall-o) m outside (y −1 → 24, N-1)])
   dim((0, 11.0), (x-court, 11.0), 0, [west band #r2(x-court) · #r2(x-court - wall-o - wall-i) clear], size: 5pt)
   dim((x-east, 11.0), (14.3, 11.0), 0, [east band #r2(14.3 - x-east) · #r2(14.3 - x-east - wall-o - wall-i) clear], size: 5pt)
-  dim((6.6, 0), (6.6, y-north), 0, [north band #r2(y-north) · #r2(y-north - wall-o - wall-i) clear], size: 5pt)
+  dim((6.6, -1.0), (6.6, y-north), 0, [north band #r2(y-north + 1.0) · #r2(y-north + 1.0 - wall-o - wall-i) clear], size: 5pt)
   // north arrow and scale
   line(q((15.6, 1.6)), q((15.6, 0.4)), stroke: 0.8pt + green, mark: (end: "stealth", fill: green)); content(q((15.6, 0.1)), text(6pt, fill: green)[N])
   line(q((0, 25.9)), q((5, 25.9)), stroke: 1.2pt); for k in range(6) { line(q((k, 25.75)), q((k, 26.05)), stroke: 0.6pt) }; content(q((2.5, 26.4)), text(5.5pt)[0 — 5 m])
@@ -121,10 +121,10 @@
       [*Area*], [*m²*],
       ..rows.map(((n, a)) => ([#n], [#r2(a)])).flatten())
     #v(4pt)
-    - *Buildable (hatched):* everything under the ground floor's outline (0, 0) → (10.775, 0) → (10.775, 3.975) → (14.3, 3.975) → (14.3, 24) → (0, 24) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
+    - *Buildable (hatched):* everything under the ground floor's outline (0, −1) → (10.775, −1) → (10.775, 3.975) → (14.3, 3.975) → (14.3, 24) → (0, 24) (N-1: the north wall at y −1.0) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
     - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (4.7 × 5.1); the *double-height void* (4.7 × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.25–8.95 × y 19.25–24, open to the sky (FF-22: a roof terrace between the gym and the office; the band buildable either side of it).
     - *Stair and lift:* outlines only, inside the buildable area (x 0–2.75 × y 0–7.9).
-    - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north - wall-o - wall-i) m deep (y 0 → 7.9). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
+    - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north + 1.0 - wall-o - wall-i) m deep (y −1 → 7.9, N-1). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
     #v(4pt)
     #if issues.len() == 0 { text(fill: green, weight: "bold")[✓ Every not-buildable area inside the outline, no overlaps · the areas add up to the outline] } else { text(fill: rgb("#b5452f"), weight: "bold")[WARNING: #issues.join("; ")] }
   ],
