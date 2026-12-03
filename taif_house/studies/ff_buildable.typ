@@ -1,6 +1,6 @@
 // ff_buildable.typ · Taif / Palm House · V11-idea · FF-3 (1 Dec 2026, branch idea-ne-corner): the FIRST FLOOR's BUILDABLE AREA (compile THIS file; presentation.typ imports `plan` and the areas)
 // NO rooms, NO walls: only areas. The first floor stands ONLY on the ground floor's roofed area (FF-2): everything under the ground floor's outline (wall centre lines, CSV frame:
-// x east, y south) is buildable, EXCEPT the two shafts, the courtyard open to the sky, the double-height void and, for now, the whole men's majlis band (y 19.25–24).
+// x east, y south) is buildable, EXCEPT the two shafts, the courtyard open to the sky, the double-height void and (FF-22, 3 Dec 2026) the SOUTH COURT open to the sky over the men's majlis (x 4.25–8.95 × y 19.25–24); the men's majlis band is buildable either side of it (the gym west, the office east).
 // The roofs of the north liwan (y 5.1–7.9) and the south liwan (y 16.65–19.25) ARE buildable (their slabs at +3.6 on the upstand edge beams B2′ / B3′).
 #import "@preview/cetz:0.4.2"
 #set page(paper: "a4", flipped: true, margin: 9mm, fill: rgb("#fbfaf6"))
@@ -19,7 +19,7 @@
   ("shaft-w", "West service shaft", (0, 9.2, 1.5, 10.4), rgb("#b9b4ab")),
   ("court", "Courtyard open to the sky", (x-court, y-north, x-east, 13.0), rgb("#cfe3f0")),
   ("void", "Double-height void", (x-court, 13.0, x-east, y-void), rgb("#f6e6b4")),
-  ("majlis", "Men's majlis band: not buildable, for now", (0, y-majlis, 14.3, 24.0), rgb("#f1c9c0")),
+  ("court-s", "South court over the men's majlis, open to the sky (FF-22)", (x-court, y-majlis, x-east, 24.0), rgb("#cfe3f0")),   // FF-22: the band buildable except the court
 )
 #let outlines-only = (("Stair (GF, arrives at its north end)", (0, 2.2, 2.75, 7.9)), ("Lift shaft", (0, 0, 2.25, 2.2)))   // drawn as outlines only, inside the buildable area
 #let wall-o = 0.125   // ½ outer wall
@@ -83,6 +83,8 @@
   content(q((11.6, 15.0)), box(width: 4.8 * length, align(center, text(6.5pt, fill: green)[*BUILDABLE*\ the first floor only on the ground floor's roofed area])))
   content(q((6.6, 4.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[north band · buildable\ (the north liwan's roof included, y 5.1–7.9)])))
   content(q((6.6, 18.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[the south liwan's roof · buildable\ (y 16.65–19.25)])))
+  content(q((2.1, 21.6)), box(width: 3.8 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (FF-22: the gym, x 0–4.25)])))
+  content(q((11.6, 21.6)), box(width: 4.6 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (FF-22: the office, x 8.95–14.3)])))
   // dimensions: outside dims of the outline, the bands' clear widths, the north band's depth
   let dim(a, b, off, label, size: 5.5pt) = {
     let (ax, ay) = a; let (bx, by) = b
@@ -107,7 +109,7 @@
 })
 
 // ---------- Page ----------
-#text(16pt, weight: "bold", fill: green)[First floor · buildable area · V11-idea · FF-3 (draft, 1 Dec 2026)]\
+#text(16pt, weight: "bold", fill: green)[First floor · buildable area · V11-idea · FF-3 (1 Dec 2026), FF-22 (3 Dec 2026): the men's majlis band buildable except the south court]\
 #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · NO rooms, NO walls: only areas · the first floor stands ONLY on the ground floor's roofed area (FF-2) · wall centre lines, CSV frame, north up · areas on axes]
 #v(4pt)
 #grid(columns: (auto, 1fr), column-gutter: 16pt,
@@ -120,7 +122,7 @@
       ..rows.map(((n, a)) => ([#n], [#r2(a)])).flatten())
     #v(4pt)
     - *Buildable (hatched):* everything under the ground floor's outline (0, 0) → (10.775, 0) → (10.775, 3.975) → (14.3, 3.975) → (14.3, 24) → (0, 24) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
-    - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (4.7 × 5.1); the *double-height void* (4.7 × 3.65, to the south liwan's edge beam B3′); and, *for now, the whole men's majlis band* y 19.25–24 across the full width x 0–14.3 (the gym, the suite court and the office are therefore not on this sheet).
+    - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (4.7 × 5.1); the *double-height void* (4.7 × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.25–8.95 × y 19.25–24, open to the sky (FF-22: a roof terrace between the gym and the office; the band buildable either side of it).
     - *Stair and lift:* outlines only, inside the buildable area (x 0–2.75 × y 0–7.9).
     - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north - wall-o - wall-i) m deep (y 0 → 7.9). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
     #v(4pt)
