@@ -13,6 +13,7 @@
 #import "studies/sections.typ" as sec
 #import "studies/roof.typ" as rf
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
+#import "studies/n3a_laundry_door.typ" as n3a   // N-3a (5 Dec 2026): the laundry door options, check only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
@@ -22,7 +23,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 15   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 16   // N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -34,7 +35,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · N-2: set-out fixed])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · N-3a: laundry door options])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -923,6 +924,16 @@
     #g1.env-table(size: 5.0pt)
   ],
 )
+
+
+// ===================================================================================== SHEET 16 · N-3a · the laundry door options (5 Dec 2026, check only)
+#pagebreak()
+#sheet-head([N-3a · laundry door options / check only, no design change], [After N-2 (the step wall y 4.30) the laundry's door on x 10.775 has only 0.575 m between the step wall's inner face (y 4.425) and the malqaf chamber's wall (y 5.0): the 0.80 door no longer fits. Four options against V11's rules (data/study_register.csv: E-05 doors ≥ 0.85 clear · E-06 routes ≥ 1.0 · M-03 the foot chamber ≥ 2.3 m², the outlet ≤ 2.5 m/s at ≈ 1.88 m³/s · M-02 / M-05 the breeze onto the liwan · S-02 the step wall on y 4.30 · R-03 no slivers · R-02 the first floor unchanged) | studies/n3a_laundry_door.typ · the four rows N3A-A … N3A-C5 added to the register as RE-COMPARE])
+#n3a.sketches(length: 0.98cm)
+#v(5pt)
+#n3a.option-table(size: 5.2pt)
+#v(4pt)
+#text(6.8pt)[#n3a.recommendation]
 
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
