@@ -21,7 +21,7 @@
   ("void", "Double-height void", (x-court, 13.0, x-east, y-void), rgb("#f6e6b4")),
   ("court-s", "South court over the men's majlis, open to the sky (FF-22)", (x-court, y-majlis, x-east, 24.25), rgb("#cfe3f0")),   // FF-22: the band buildable except the court
 )
-#let outlines-only = (("Stair (GF, arrives at its north end)", (0, 2.2, 2.75, 7.9)), ("Lift shaft", (0, 0, 2.25, 2.2)))   // drawn as outlines only, inside the buildable area
+#let outlines-only = (("Stair (arrives at its south end, R-2)", (0, -1.0, 2.75, 4.7)), ("Lift shaft", (0, 4.7, 2.25, 6.9)))   // drawn as outlines only, inside the buildable area
 #let wall-o = 0.125   // ½ outer wall
 #let wall-i = 0.10    // ½ inner wall
 
@@ -123,7 +123,7 @@
     #v(4pt)
     - *Buildable (hatched):* everything under the ground floor's outline (0, −1) → (10.775, −1) → (10.775, 4.3) → (14.3, 4.3) → (14.3, 24.25) → (0, 24.25) (N-1: the north wall at y −1.0; N-2: the step wall at y 4.30; R-1: the south wall at y 24.25) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
     - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (4.7 × 5.1); the *double-height void* (4.7 × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.25–8.95 × y 19.25–24, open to the sky (FF-22: a roof terrace between the gym and the office; the band buildable either side of it).
-    - *Stair and lift:* outlines only, inside the buildable area (x 0–2.75 × y 0–7.9).
+    - *Stair and lift:* outlines only, inside the buildable area (R-1 / R-2: x 0–2.75 × y −1.0–6.9: the stair north, arriving at its south end; the lift south of it).
     - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north + 1.0 - wall-o - wall-i) m deep (y −1 → 7.9, N-1). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
     #v(4pt)
     #if issues.len() == 0 { text(fill: green, weight: "bold")[✓ Every not-buildable area inside the outline, no overlaps · the areas add up to the outline] } else { text(fill: rgb("#b5452f"), weight: "bold")[WARNING: #issues.join("; ")] }

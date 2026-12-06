@@ -8,12 +8,13 @@
 // ---------- The block (local coordinates, metres: origin = NW corner, x east, y SOUTH) ----------
 #let W = 2.75            // block width  (main CSV: x 0–2.75)
 #let D = 13.85           // block depth: local y 0 = CSV y 10.4, down to the south wall CSV y 24.25 (R-1)
-#let Y0 = -1.5           // R-1 (6 Dec 2026): the block starts at CSV y 8.9 (the hospitality kitchen's new north wall) = local y −1.5; the frame not re-based
+#let Y0 = -3.5           // R-2 (6 Dec 2026): the block starts at CSV y 6.9 (the hospitality kitchen takes the old utility room; its north wall = the lift's south wall) = local y −3.5; the frame not re-based · R-1: CSV y 8.9
 #let scale = 1.35cm      // 1 m on paper
 
 // ---------- Doors and openings: ((x1, y1), (x2, y2), label) on the walls ----------
 #let doors = (
   ((2.75, 0.2), (2.75, 2.3), [open to the riwaq]),
+  ((0.0, -1.95), (0.0, -0.55), [west window 1.40 (R-2)]),   // R-2: CSV y 8.45–9.85, between the columns C3 and C4
   ((2.75, 2.65), (2.75, 4.0), [powder room: open 1.35 to the riwaq, no door]),   // 10 Nov 2026 (owner): no outer door; only the WC compartment has one
   ((2.75, 6.35), (2.75, 7.25), [door 1 · 0.90 (to the riwaq)]),
   ((0.1, 7.6), (1.15, 7.6), [door 2 · 1.05]),   // R-1: the serving / guest line local 7.4 → 7.6 (CSV y 18.0)
@@ -33,8 +34,8 @@
 
 // ---------- Fixtures (drawn thin, not counted): (x0, y0, x1, y1, label) ----------
 #let fixtures = (
-  (0.1, -1.4, 2.5, -0.8, [counter · sink · fridge · microwave]),     // hospitality kitchen: L-counter, north wall …
-  (0.1, -0.8, 0.7, 2.4, [counter · trays]),                          // … and the west wall (the wall shared with the basins stays plain)
+  (0.1, -3.4, 2.5, -2.8, [counter · sink · fridge · microwave]),     // R-2: on the new north wall (the lift's wall, CSV y 6.9) · hospitality kitchen: L-counter, north wall …
+  (0.1, -2.8, 0.7, 0.2, [counter · trays]),                          // … and the west wall under the new window (R-2: 3.0 m; the south part by the riwaq opening left free: it may become a room later)
   (0.1, 2.6, 0.65, 4.05, [vanity · 2 basins · mirror]),             // 10 Nov 2026 (owner): the two basins under a large mirror on the west wall, in the open zone in front of the entrance (the door at y 2.65–3.65)
   (1.95, 5.45, 2.5, 5.95, [wall-hung WC]),                          // in its compartment, on the south service wall (the frame and bath 3's stack inside it)
   (0.1, 4.45, 0.5, 4.95, [basin]),                              // the small basin inside the WC compartment
@@ -46,7 +47,7 @@
 
 // ---------- Neighbours (context only, drawn grey) ----------
 #let neighbours = (
-  ((0, -3.5), (2.75, -1.5), [Utility room]),
+  // R-2: the utility room (the old neighbour north of the block) is gone: the block's north wall is the lift's south wall (CSV y 6.9), the stair north of the lift
   ((2.75, -3.5), (4.25, 7.6), [Riwaq (ends at y 18.0 CSV, R-1)]),
   ((2.75, 8.85), (5.0, 13.85), [Men's majlis]),
 )
@@ -54,7 +55,7 @@
 // ---------- Rooms: (name, x, y, w, d, colour) · x, y = centre, local metres from the block's NW corner, y south ----------
 // put // in front of a line to switch a room off
 #let rooms-data = (
-  ("Hospitality kitchen",       1.375, 0.5,   2.75, 4.0,  "pantry"),   // R-1 (6 Dec 2026): bigger, y 8.9–12.9 CSV (local −1.5–2.5) · light kitchen, the serving base; open to the riwaq, no door
+  ("Hospitality kitchen",       1.375, -0.5,  2.75, 6.0,  "pantry"),   // R-2 (6 Dec 2026, owner): ALL the freed space: y 6.9–12.9 CSV (local −3.5–2.5), 16.5 m²; a west window; its opening to the riwaq kept; it may become a room later · R-1: y 8.9–12.9
   ("Family powder room (WC · 2 basins)", 1.375, 4.35, 2.75, 3.7, "basin"),   // R-1: grows to y 16.6 CSV (local 2.5–6.2) · 3 Nov 2026 (owner): the basins and the WC as one luxurious powder room; no shower on the ground floor
   ("Serving passage (2 doors)", 1.375, 6.9,   2.75, 1.4,  "pantry"),   // R-1: y 16.6–18.0 CSV (local 6.2–7.6), 1.2 m clear, no shelf, no fixed equipment
   ("Guest WC",                  2.125, 8.225, 1.25, 1.25, "wc"),   // R-1: x 1.5–4.25 × y 18.0–19.25 CSV (local 7.6–8.85), 2.55 × 1.05 clear with the annex
@@ -95,7 +96,7 @@
 
 // ---------- Page ----------
 #text(16pt, weight: "bold", fill: rgb("#2f6b4f"))[West wash block · family + guest · layout study]\
-#text(8pt, fill: gray)[Taif / Palm House · Ground floor V10.0 (the owner's review, 10 Nov 2026) · V11-idea R-1 (6 Dec 2026) · block #r2(W) × #r2(D - Y0) m = #r2(W * (D - Y0)) m² (CSV y 8.9–24.25) · scale 1 m = 1.35 cm · north up]
+#text(8pt, fill: gray)[Taif / Palm House · Ground floor V10.0 (the owner's review, 10 Nov 2026) · V11-idea R-2 (6 Dec 2026) · block #r2(W) × #r2(D - Y0) m = #r2(W * (D - Y0)) m² (CSV y 6.9–24.25) · scale 1 m = 1.35 cm · north up]
 #v(6pt)
 #grid(columns: (auto, 1fr), column-gutter: 14pt,
   cetz.canvas(length: scale, {
@@ -153,7 +154,7 @@
     *Serving:* hospitality kitchen or main kitchen → riwaq → door 1 → *serving passage* → door 2 → guest passage → foyer → majlis. The two doors are never open together: the family leaves the tray, closes door 1 and calls the host; the host opens door 2 and collects. Door 1 locks from the riwaq side, door 2 from inside the passage, so the family controls both. The guest side has no door onto the riwaq.
     #v(4pt)
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[Rules]
-    - Hospitality kitchen 2.75 × 4.0 (R-1, 6 Dec 2026: bigger, y 8.9–12.9 CSV; ≈ 2.55 × 3.8 clear): light (clean) kitchen for coffee, tea, dates, desserts and reheating; the serving base for the men's majlis. Open to the riwaq, no door, no hob. L-counter on the north and west walls with a small sink, under-counter fridge, microwave, kettle and coffee things; cups and trays above.
+    - Hospitality kitchen 2.75 × 6.0 (R-2, 6 Dec 2026: all the freed space of the old utility room, y 6.9–12.9 CSV, 16.5 m² on axes, ≈ 2.525 × 5.8 clear; a west window 1.40; it may become a room later): light (clean) kitchen for coffee, tea, dates, desserts and reheating; the serving base for the men's majlis. Open to the riwaq, no door, no hob. L-counter on the north and west walls with a small sink, under-counter fridge, microwave, kettle and coffee things; cups and trays above.
     - A full-height wall separates the hospitality kitchen from the powder room; the kitchen opens only to the riwaq, the powder room has its own door.
     - *Family powder room 2.75 × 3.7 (R-1, 6 Dec 2026: its south wall y 16.1 → 16.6 CSV; the WC compartment 0.5 deeper (y 14.55–16.6), the service wall and the WC pan moved with the wall; ≈ 8.9 m² clear; 10 Nov 2026, owner: redrawn simple and rectangular):* the *WC compartment across the full width* at the south end (y 14.55–16.1 CSV, 2.75 × 1.55 on axes, ≈ 2.55 × 1.38 clear; a 100 mm partition; its own 0.70 door at x 1.6–2.3, opening in) with *only the WC* (wall-hung, on the south 0.25 service wall at the east end: its frame and bedroom 3's stack inside the wall, an access panel from the serving passage) *and one basin* on the west wall; *outside, the open zone* (y 12.9–14.55, 2.75 × 1.65, ≈ 2.55 × 1.5 clear) with *exactly two basins under a large mirror* on the west wall (a 1.45 m vanity), cove lighting, *opens directly onto the riwaq through a 1.35 m opening (x 2.75, y 13.05–14.4), no door* (owner, 10 Nov 2026: 0.15 m jambs kept at the hospitality kitchen's wall and at the compartment's partition); *no shower*. *Sight line:* the compartment's door sits in the zone's south partition, perpendicular to the riwaq's line of sight: from the riwaq one sees the basins and the mirror straight ahead, the door only obliquely (and only its closed leaf), the WC itself never (it is at the compartment's east end, behind the partition). Swings: the compartment door sweeps x 1.6–2.3 inside the compartment, clear of the WC and the basin; a person at the two basins (x 0.65–1.2) does not stand in front of it. The drains 0.5 m into the west buried run; the hidden beam B14 (y 14.4) becomes a drop beam or the slab spans 3.2 m (the engineer).
     - Serving passage 2.75 × 1.4 on axes (R-1: its north wall y 16.1 → 16.6, its south wall y 17.8 → 18.0 CSV), *1.20 m clear*, no shelf and no fixed equipment; door 1 0.90 m to the riwaq (0.5 m south with the passage), door 2 1.05 m to the guest passage. Opposite door 1 the living's west wall is solid and full height; privacy rests on the two doors.
