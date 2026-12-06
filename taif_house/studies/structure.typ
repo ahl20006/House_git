@@ -15,32 +15,32 @@
   (name: r.name, P: P) })
 #let GF = read("../data/rooms_gf.csv")
 #let FF = read("../data/rooms_ff.csv")
-#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.0), (0, 24.0))   // N-2: the step wall y 4.30   // N-1 (3 Dec 2026, idea-ne-corner): the idea's outline, the north wall at y −1.0 (was the V9 cut outline)
+#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.25), (0, 24.25))   // R-1 (6 Dec 2026): the south wall y 24.25   // N-2: the step wall y 4.30   // N-1 (3 Dec 2026, idea-ne-corner): the idea's outline, the north wall at y −1.0 (was the V9 cut outline)
 #let lvl = (gf: 0.0, ff: 3.6, roof: 7.2, slab: 0.2)
 
 // ---------- the proposal: columns (all continuous footing → roof unless "to" says FF) ----------
 // (id, x, y, line it sits in, size assumed, to, note)
 #let columns = (
   ("C1", 0, -1.0, "west wall · north wall (N-1: y −1.0)", "0.25×0.60", "roof", "corner; lift shaft RC walls"),
-  ("C2", 0, 2.2, "west wall", "0.25×0.60", "roof", "lift / stair wall"),
+  ("C2", 0, 4.7, "west wall", "0.25×0.60", "roof", "stair / lift wall (R-1, 6 Dec 2026: y 2.2 → 4.7 with the stair)"),
   ("C3", 0, 7.9, "west wall", "0.25×0.60", "roof", "stair / utility wall"),
   ("C4", 0, 10.4, "west wall", "0.25×0.60", "roof", "utility / hospitality kitchen wall; shaft RC box"),
   ("C5", 0, 14.4, "west wall", "0.25×0.60", "roof", "basins / family WC wall · FF bedroom 2 / bath 3"),
   ("C6", 0, 19.25, "west wall", "0.25×0.60", "roof", "guest passage / WC corner · FF bedroom 3 / gym; carries B22 (v2)"),
-  ("C7", 0, 24, "west wall · south wall", "0.25×0.60", "roof", "corner"),
+  ("C7", 0, 24.25, "west wall · south wall", "0.25×0.60", "roof", "corner"),
   ("C8", 2.75, -1.0, "riwaq line · north wall (N-1: y −1.0)", "0.25×0.50", "roof", "in the north wall beside the family entry"),
-  ("C9", 2.75, 2.2, "riwaq line", "0.25×0.50", "roof", "lift / stair corner (entry cupboard)"),
+  ("C9", 2.75, 4.7, "riwaq line", "0.25×0.50", "roof", "stair / lift corner (R-1: y 2.2 → 4.7; the stair bay C8 → C9 stays 5.7 m)"),
   ("C10", 2.75, 7.9, "riwaq line", "0.25×0.50", "roof", "stair / utility corner · FF landing"),
   ("C11", 2.75, 10.4, "riwaq line", "0.25×0.50", "roof", "utility / hospitality kitchen · FF shaft corner"),
   ("C12", 2.75, 14.4, "riwaq line", "0.25×0.50", "roof", "basins / family WC · FF bedroom 2 / bath 3"),
   ("C13", 2.75, 19.25, "riwaq line · majlis north wall", "0.25×0.50", "roof", "men's majlis NW corner"),
-  ("C14", 2.75, 24, "riwaq line · south wall", "0.25×0.50", "roof", "foyer / majlis corner"),
+  ("C14", 2.75, 24.25, "riwaq line · south wall", "0.25×0.50", "roof", "foyer / majlis corner"),
   ("C15", 4.25, -1.0, "courtyard line · north wall (N-1: y −1.0)", "0.25×0.50", "roof", "women's majlis NW corner"),
   ("C16", 4.25, 3.0, "courtyard line", "0.25×0.50", "roof", "in the women's majlis west wall; carries beam B1 (FF y 3.0 wall)"),
   ("C17", 4.25, 6.5, "courtyard line", "0.25×0.50", "roof", "women's majlis / courtyard corner · V10.0: absorbed in the malqaf core's north-west corner (L5)"),
   ("C18", 4.25, 13.0, "courtyard line", "0.25×0.50", "roof", "courtyard / living corner (riwaq side)"),
   ("C19", 4.25, 19.25, "courtyard line · majlis north wall", "0.25×0.50", "roof", "living SW corner · FF gym / bedroom 3 / suite court corner; carries B19 (v2)"),
-  ("C20", 4.25, 24, "courtyard line · south wall", "0.25×0.50", "roof", "in the south wall; FF gym / court corner; carries B19 and the court's south frame R8 (v2)"),
+  ("C20", 4.25, 24.25, "courtyard line · south wall", "0.25×0.50", "roof", "in the south wall; FF gym / court corner; carries B19 and the court's south frame R8 (v2)"),
   ("C21", 5.8, 6.5, "colonnade", "Ø0.30", "roof (X8, owner)", "in the women's majlis south wall; carries B3 and R11 · V10.0: absorbed in the malqaf core's north-east corner (L5)"),
   ("C22", 5.8, 13.0, "colonnade", "Ø0.30", "roof (X8, owner)", "a pier in the courtyard / living glass (accepted); carries B3, R11 and R2's west end"),
   ("C23", 5.8, 19.25, "colonnade", "Ø0.30", "roof (X8, owner)", "in the living's south wall; carries B3 and R5"),
@@ -49,18 +49,19 @@
   ("C26", 8.95, 6.5, "east line", "0.25×0.50", "roof", "courtyard / laundry corner (V6.4: the kitchen's north wall is a partition at y 7.0; B6 on the y 6.5 line)"),
   ("C27", 8.95, 13.0, "east line", "0.25×0.50", "roof", "courtyard / kitchen / living / dining corner"),
   ("C28", 8.95, 19.25, "east line · majlis north wall", "0.25×0.50", "roof", "living / dining / majlis corner"),
-  ("C29", 8.95, 24, "east line · south wall", "0.25×0.50", "roof", "in the south wall"),
+  ("C29", 8.95, 24.25, "east line · south wall", "0.25×0.50", "roof", "in the south wall"),
   ("C30", 10.775, -1.0, "north wall · the step's wall x 10.775 (N-1: y −1.0)", "0.25×0.60", "roof", "the north-east corner of the north wall (idea: the step; was the cut corner pier)"),
   ("C31", 11.982, 2.8, "cut wall", "0.25×0.60", "roof", "maid bath / maid room wall meets the cut"),
   ("C32", 13.311, 5.245, "cut wall · east wall", "0.25×0.60", "roof", "end of the cut"),
   ("C33", 13.311, 10.45, "east wall", "0.25×0.60", "roof", "FF suite bath / dressing wall; conflicts with the FF bath window, see X3"),
   ("C34", 13.311, 13.0, "east wall", "0.25×0.60", "roof", "kitchen / dining wall"),
   ("C35", 13.311, 19.25, "east wall · majlis north wall", "0.25×0.60", "roof", "dining / majlis corner · FF suite bedroom / arm"),
-  ("C36", 13.311, 24, "east wall · south wall", "0.25×0.60", "roof", "corner"),
+  ("C36", 13.311, 24.25, "east wall · south wall", "0.25×0.60", "roof", "corner"),
+  ("C37", 8.95, 16.65, "east line · the back liwan's corner (R-1)", "0.25×0.25 (in the FF wall above: 0.25×0.50)", "roof", "R-1 (6 Dec 2026, owner): NEW, where B3′ meets x 8.95 (the 0.20 wall between the back liwan and the dining removed): carries B3′, the lintel B-M and the upstand beam B-V; continues in the FF loggia / family living wall to R4"),
 )
 // RC walls (stiff boxes): (name, polygon)
 #let rc-walls = (
-  ("W1 lift shaft", ((0, 0), (2.25, 0), (2.25, 2.2), (0, 2.2))),
+  ("W1 lift shaft (R-1: beside the stair, y 4.7–6.9)", ((0, 4.7), (2.25, 4.7), (2.25, 6.9), (0, 6.9))),
   ("W2 west shaft", ((0, 9.2), (1.5, 9.2), (1.5, 10.4), (0, 10.4))),
   ("W3 laundry / maid wall x 8.95", ((8.95, -1.0), (8.95, 6.5))),
   ("W4 the step wall (idea, N-2: y 4.3)", ((10.775, 4.3), (14.3, 4.3))),
@@ -74,15 +75,16 @@
   ("B-E", (10.35, 3.975), (10.35, 6.5), "1.525 + 1.00 (2.525, propped by B-C at y 5.5)", "0.25×0.45 drop", "drop", "idea-ne-corner (draft) FF-21 (3 Dec 2026): the x 10.35 line: the family WC / bath 1 wall and the malqaf shaft's east wall; on the GF step wall y 3.975 and the malqaf chamber's south wall y 6.5 (bedroom 1's door wall moved to x 10.15: B-G)"),
   ("B-F", (8.95, 10.2), (14.3, 10.2), "1.20 + 4.15 (5.35, over B-G)", "0.30×0.60 drop", "drop", "idea-ne-corner (draft) FF-19 (3 Dec 2026): the bedroom 1 / bedroom 2 wall (y 10.2, the balance line) across the GF kitchen ceiling; on the GF courtyard wall x 8.95 and the east wall x 14.3; it props B-G at y 10.2 (B-H and B-K removed with bath 2)"),
   ("B-G", (10.15, 6.5), (10.15, 15.0), "1.40 + 2.30 + 4.80 (8.50, on the kitchen's north wall y 7.9 and propped by B-F at y 10.2)", "0.30×0.60 drop", "drop", "idea-ne-corner (draft) FF-12 … FF-21: the x 10.15 line: bedroom 1's straight west wall (its door wall, FF-21) and the east gallery's wet wall across the GF kitchen ceiling; on the GF malqaf chamber's south wall (10.15, 6.5), the kitchen's north wall y 7.9 and the kitchen / dining wall y 15.0, and on B-F"),
-  ("B-M", (8.95, 15.0), (8.95, 16.65), "1.65", "0.25×0.40 lintel", "drop", "idea-ne-corner (draft): carries the FF wall: FF-12: the family living's west wall over the GF dining ↔ double-height opening (y 15–16.65); on the GF walls at both ends"),
+  ("B-M", (8.95, 15.0), (8.95, 16.65), "1.65", "0.25×0.40 lintel", "drop", "idea-ne-corner (draft): carries the FF wall: FF-12: the family living's west wall over the GF dining ↔ double-height opening (y 15–16.65); on the GF wall at its north end and (R-1) on the new column C37 at its south end"),
+  ("B-V", (8.95, 16.65), (8.95, 19.25), "2.60", "UPSTAND 0.25×0.50 above the slab (inside the FF wall) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner (draft) R-1 (6 Dec 2026, owner): the back liwan OPEN to the dining: the 0.20 GF wall on x 8.95 (y 16.65–19.25) removed; an upstand beam from the new column C37 (8.95, 16.65) to the men's majlis wall (C28, y 19.25) carries the back liwan's slab edge and the FF wall between the loggia and the family living; the soffit flush at +3.40 from the liwan through to the dining"),
   ("B-O", (4.25, 3.975), (8.95, 3.975), "4.70", "0.25×0.40 drop (0.20 below the slab, soffit +3.20, hidden by the women's majlis gypsum ceiling like B1)", "drop", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): room 3's and bath 3's south line = the kids' room's and the leg's north wall (y 3.975); on the riwaq wall x 4.25 and the laundry wall x 8.95 (the women's majlis end walls, the C16 / C25 line); it carries B-P"),
   ("B-P", (7.75, 3.975), (7.75, 6.5), "1.125 + 1.40", "0.25×0.40 drop", "drop", "idea-ne-corner (draft) FF-17 (3 Dec 2026): the kids' room / gallery-leg wall (x 7.75); on B-O (y 3.975), the GF women's majlis / north liwan wall y 5.1 and B-Q (y 6.5); no cantilever (FF-16's extension to y 2.3 withdrawn)"),
   ("B-T", (8.95, 2.3), (10.775, 2.3), "1.83", "0.25×0.40 drop", "drop", "idea-ne-corner (draft) FF-17 (3 Dec 2026): the bath 3 / family WC split wall in the column over the GF laundry; on the laundry wall x 8.95 and its east wall x 10.775"),
-  ("B-U", (8.95, 19.25), (8.95, 24.0), "4.75", "0.25×0.50 drop (or a thickened rib 0.30 in the ribbed slab, like B19)", "drop", "idea-ne-corner (draft) FF-22 (3 Dec 2026): the FF OFFICE's west wall = the south court's east edge, over the open men's majlis; on the majlis north wall (8.95, 19.25: the x 8.95 wall's end, step 37) and the south wall y 24; the gym's east wall opposite stands on the existing B19"),
+  ("B-U", (8.95, 19.25), (8.95, 24.25), "5.00 (R-1: was 4.75)", "0.25×0.50 drop (or a thickened rib 0.30 in the ribbed slab, like B19)", "drop", "idea-ne-corner (draft) FF-22 (3 Dec 2026): the FF OFFICE's west wall = the south court's east edge, over the open men's majlis; on the majlis north wall (8.95, 19.25: the x 8.95 wall's end, step 37) and the south wall y 24; the gym's east wall opposite stands on the existing B19"),
   ("B-Q", (4.25, 6.5), (8.95, 6.5), "4.70", "UPSTAND 0.25×0.50 above the slab (in the wall) · FLUSH SOFFIT: the north liwan's flush ceiling and its sky view kept (like B2′)", "upturned", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): the north gallery's north wall over the liwan (the kids' room / gallery wall, one line with the malqaf's south wall y 6.5); on the riwaq wall x 4.25 and the laundry wall x 8.95; it carries B-P. Replaces the old B2 line"),
   ("B-R", (10.775, 6.5), (14.3, 6.5), "3.525", "0.25×0.45 drop", "drop", "idea-ne-corner (draft): carries the FF wall: FF-15 (3 Dec 2026): bath 1's south wall (to x 12.2) and B-S, over the GF service passage; on the GF malqaf chamber's south-east corner (10.775, 6.5) and the east wall x 14.3 (x 10.35–10.775 of this line is the chamber's own south wall)"),
   ("B-S", (12.2, 4.3), (12.2, 6.5), "2.20", "0.25×0.40 drop", "drop", "idea-ne-corner (draft) N-2 (3 Dec 2026): bath 1's east wall (its door in it, from inside room 1); on the GF step wall y 4.3 (was 3.975) and B-R"),
-  ("B3′", (4.25, 16.65), (8.95, 16.65), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 37 (30 Nov 2026, draft): the SOUTH (back, indoor) liwan's slab edge at the back of the double-height living, the mirror of B2′ (the same module): spans 4.7 m riwaq wall x 4.25 → the 0.20 wall on x 8.95 (y 16.65–19.25, it carries the slab and later the FF wall above), NO middle column; the double height x 4.25–8.95 × y 13–16.65 in front of it"),
+  ("B3′", (4.25, 16.65), (8.95, 16.65), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 37 (30 Nov 2026, draft): the SOUTH (back, indoor) liwan's slab edge at the back of the double-height living, the mirror of B2′ (the same module): spans 4.7 m riwaq wall x 4.25 → (R-1) the new column C37 at (8.95, 16.65) (the 0.20 wall on x 8.95 removed: the liwan open to the dining; B-V carries the slab edge and the FF wall above), NO middle column; the double height x 4.25–8.95 × y 13–16.65 in front of it"),
   ("B2′", (4.25, 7.9), (8.95, 7.9), "4.70", "UPSTAND 0.25×0.50 above the slab (or a thickened slab edge) · FLUSH SOFFIT +3.40, no downstand", "edge", "idea-ne-corner step 36 (30 Nov 2026, draft): the north liwan's single-storey slab edge on the y 7.9 line with the passage's south wall and the kitchen's north wall (one straight east–west structural line from the riwaq wall x 4.25 to the kitchen); spans 4.7 m riwaq wall → service wall x 8.95, NO middle column; the flush soffit lets the seated eye on the liwan's bench see the sky over the +8.0 parapet (43.8° vs 43.0°)"),
   ("B1", (4.25, 3.0), (8.95, 3.0), "4.70", "0.25×0.40 total = 0.20 below the slab, soffit +3.20; hidden by the women's majlis gypsum ceiling (≈ +3.05, owner decision)", "drop", "FF-17 (3 Dec 2026): no first-floor wall or beam on it (room 3's south line is y 3.975, beam B-O); the women's majlis roof"),
   ("B2", (4.25, 6.5), (8.95, 6.5), "1.55 + 3.15", "0.25×0.40 hidden / drop", "edge", "FF slab edge on the courtyard (the family living's steel window W2 stands on it, V6.4); over the women's majlis south glazing"),
@@ -92,65 +94,65 @@
   ("B6", (8.95, 6.5), (13.311, 6.5), "4.36", "0.25×0.45 total = 0.25 below the slab, soffit +3.15 (V6.4; was hidden 0.30 in the wall)", "drop", "V6.4: no wall below any more (the kitchen's north wall moved to y 7.0 as a non-load-bearing partition): a drop beam from C26 to the east wall inside the laundry / maid room ceiling, hidden by the gypsum ceiling (≈ +3.0); carries the FF bedroom 1 / suite wall above"),
   ("B7", (8.95, 13.0), (13.311, 13.0), "4.36", "hidden 0.30", "hidden", "on the kitchen / dining wall; the suite dressing floor spans over it"),
   ("B8", (2.75, 19.25), (13.311, 19.25), "1.5 + 1.55 + 3.15 + 4.36", "0.25×0.45 total, 0.25 above the wall", "drop", "on the men's majlis north wall; carries the FF double wall bedroom 3 / gym (x 2.75–4.25), the court's north edge (the living's south wall) and the suite bedroom / office wall (v2)"),
-  ("B9", (0, 24), (13.311, 24), "2.75 + 1.5 + 4.7 + 4.36", "hidden in the 0.25 wall / 0.25×0.45", "hidden", "south wall; men's majlis roof support"),
-  ("B10", (2.75, -1.0), (2.75, 24), "1.0 + 2.2 + 5.7 + 2.5 + 4.0 + 4.85 + 4.75 (N-1: from y −1.0)", "hidden 0.20–0.30; 0.25×0.40 at the 5.7 m stair bay", "hidden", "riwaq line: west band slabs and the riwaq slab · FF-21 (3 Dec 2026): the riwaq / guest WC wall piece x 2.75, y 17.5–19.25 removed (the WC one rectangle to x 4.25): B10 spans C12 → C13 (4.85 m) as a hidden beam regardless; the FF suite bedroom above has no wall on x 2.75 there; C13 stays in the WC's south wall y 19.25"),
-  ("B11", (0, 2.2), (2.75, 2.2), "2.75", "hidden 0.20", "hidden", "lift / stair wall"),
-  ("B12", (0, 7.9), (2.75, 7.9), "2.75", "hidden 0.20", "hidden", "stair / utility wall · FF landing"),
-  ("B13", (0, 10.4), (2.75, 10.4), "2.75", "hidden 0.20", "hidden", "utility / hospitality kitchen wall"),
+  ("B9", (0, 24.25), (13.311, 24.25), "2.75 + 1.5 + 4.7 + 4.36", "hidden in the 0.25 wall / 0.25×0.45", "hidden", "south wall; men's majlis roof support"),
+  ("B10", (2.75, -1.0), (2.75, 24.25), "5.7 + 3.2 + 2.5 + 4.0 + 4.85 + 5.0 (R-1: the stair bay y −1.0–4.7, C9 at y 4.7, the south wall y 24.25)", "hidden 0.20–0.30; 0.25×0.40 at the 5.7 m stair bay", "hidden", "riwaq line: west band slabs and the riwaq slab · FF-21 (3 Dec 2026): the riwaq / guest WC wall piece x 2.75, y 17.5–19.25 removed (the WC one rectangle to x 4.25): B10 spans C12 → C13 (4.85 m) as a hidden beam regardless; the FF suite bedroom above has no wall on x 2.75 there; C13 stays in the WC's south wall y 19.25"),
+  ("B11", (0, 4.7), (2.75, 4.7), "2.75", "hidden 0.20", "hidden", "stair / lift wall (R-1: y 4.7)"),
+  ("B12", (0, 7.9), (2.75, 7.9), "2.75", "0.25×0.40 drop (0.20 below the slab)", "drop", "R-1 (6 Dec 2026): NO GF wall under it now (the utility room y 6.9–8.9): a drop beam C3 → C10 in the utility room's ceiling carrying the FF suite's north wall (the suite bath / the hall's alcove)"),
+  ("B13", (0, 10.4), (2.75, 10.4), "2.75", "0.25×0.40 drop (0.20 below the slab)", "drop", "R-1 (6 Dec 2026): NO GF wall under it now (the hospitality kitchen y 8.9–12.9): a drop beam between the two columns on y 10.4 in the hospitality kitchen's ceiling carrying the FF suite bath / dressing wall"),
   ("B14", (0, 14.4), (2.75, 14.4), "2.75", "hidden 0.20", "hidden", "basins / family WC wall · FF bedroom 2 / bath 3 wall"),
-  ("B16", (1.4875, 5.25), (2.75, 5.25), "1.36", "0.20×0.40 total, soffit +3.20", "trimmer", "stair flip (2 Nov 2026, B16′): the opening edge over the lower (east) flight beside tread 6 (headroom 2.22 m to the beam soffit); from the riwaq line beam B10 to B17′ (beam on beam: normal at a stair well)"),
-  ("B17", (1.4875, 3.65), (1.4875, 5.25), "1.60", "0.20×0.40 total, soffit +3.20", "trimmer", "B17′: on the lower flight's side of the split (x 1.39–1.59), never over the upper (west) flight; ends on B16′ and B18′"),
-  ("B18", (0, 3.65), (1.4875, 3.65), "1.49", "0.20×0.40 total, soffit +3.20", "trimmer", "B18′: the arrival edge (top riser line y 3.75) under the arrival strip, from the west wall to B17′"),
-  ("B19", (4.25, 19.25), (4.25, 24), "4.75", "0.60×0.30 hidden (in the ribbed slab depth) or 0.25×0.50 drop, between C19 and C20", "hidden", "FF-22 (3 Dec 2026): the FF GYM's east wall = the south court's west edge, between C19 and C20; the gym slab x 0–4.25 designed for ≈ 5 kN/m² live load · v2: the gym's east wall = the court's west wall, on a beam between two existing columns (a frame line, no transfer); its roof edge R3 above"),
+  ("B16", (1.4875, 2.05), (2.75, 2.05), "1.36", "0.20×0.40 total, soffit +3.20", "trimmer", "R-1 (6 Dec 2026): the same stair 3.2 m north (y 5.25 → 2.05) · stair flip (2 Nov 2026, B16′): the opening edge over the lower (east) flight beside tread 6 (headroom 2.22 m to the beam soffit); from the riwaq line beam B10 to B17′ (beam on beam: normal at a stair well)"),
+  ("B17", (1.4875, 0.45), (1.4875, 2.05), "1.60", "0.20×0.40 total, soffit +3.20", "trimmer", "R-1: 3.2 m north · B17′: on the lower flight's side of the split (x 1.39–1.59), never over the upper (west) flight; ends on B16′ and B18′"),
+  ("B18", (0, 0.45), (1.4875, 0.45), "1.49", "0.20×0.40 total, soffit +3.20", "trimmer", "R-1: 3.2 m north (the top riser line y 0.55) · B18′: the arrival edge (top riser line y 3.75) under the arrival strip, from the west wall to B17′"),
+  ("B19", (4.25, 19.25), (4.25, 24.25), "5.00 (R-1: was 4.75)", "0.60×0.30 hidden (in the ribbed slab depth) or 0.25×0.50 drop, between C19 and C20", "hidden", "FF-22 (3 Dec 2026): the FF GYM's east wall = the south court's west edge, between C19 and C20; the gym slab x 0–4.25 designed for ≈ 5 kN/m² live load · v2: the gym's east wall = the court's west wall, on a beam between two existing columns (a frame line, no transfer); its roof edge R3 above"),
   ("B20", (5.8, 19.25), (5.8, 20.55), "1.3 (+ rib to y 24)", "hidden rib 0.30", "hidden", "v2: the gym nib's east wall from C23, a light partition with the court door; nothing below"),
-  ("B21", (10.0, 19.25), (10.0, 24), "4.75", "hidden rib 0.30", "hidden", "SUPERSEDED by B-U (FF-22: the office's west wall is on x 8.95) · v2: the court / office wall x 10.0, NON-load-bearing (the office roof spans N–S onto R5 / R8): its own weight only on a thickened rib"),
+  ("B21", (10.0, 19.25), (10.0, 24.25), "4.75", "hidden rib 0.30", "hidden", "SUPERSEDED by B-U (FF-22: the office's west wall is on x 8.95) · v2: the court / office wall x 10.0, NON-load-bearing (the office roof spans N–S onto R5 / R8): its own weight only on a thickened rib"),
   ("B22", (0, 19.25), (2.75, 19.25), "2.75", "0.25×0.45 total, drop 0.25 below the 0.20 slab (soffit +3.12)", "drop", "v2: the double wall bedroom 3 / gym over the guest passage and the guest WC door (no GF wall below on x 0–1.25), between C6 and C13"),
 )
 #let beams-roof = (
   ("R1", (4.25, 6.5), (8.95, 6.5), "4.70", "0.25×0.45 drop", "edge", "courtyard sky hole, north edge (over the FF family living balustrade line)"),
   ("R2", (4.25, 13.0), (8.95, 13.0), "4.70", "0.25×0.45 drop", "edge", "courtyard sky hole, south edge = the clean double-height roof's north edge"),
-  ("R3", (4.25, -1.0), (4.25, 24), "4.0 + 3.5 + 6.5 + 6.25 + 4.75 (N-1: from y −1.0)", "0.25×0.50 total, 0.30 above the FF wall", "drop", "on the FF west rooms' east wall · V10.0: widened to 0.40 over y 6.5–8.8 under the malqaf head's west wall (L5); the gallery strip roof spans 1.35 m from it to R11 (X8); v2: on to y 24 over the gym's east wall = the court hole's west edge"),
+  ("R3", (4.25, -1.0), (4.25, 24.25), "4.0 + 3.5 + 6.5 + 6.25 + 5.0 (N-1: from y −1.0; R-1: to y 24.25)", "0.25×0.50 total, 0.30 above the FF wall", "drop", "on the FF west rooms' east wall · V10.0: widened to 0.40 over y 6.5–8.8 under the malqaf head's west wall (L5); the gallery strip roof spans 1.35 m from it to R11 (X8); v2: on to y 24 over the gym's east wall = the court hole's west edge"),
   ("R11", (5.8, 6.5), (5.8, 13.0), "6.50 (V10.0: the malqaf head's east wall stands on it, y 6.5–8.8)", "0.25×0.45 total, soffit +6.75", "edge", "roof edge of the courtyard sky over the gallery strip, on C21–C22 (X8, owner: the colonnade continues to the roof, no cantilever)"),
-  ("R4", (8.95, -1.0), (8.95, 24), "4.0 + 3.5 + 6.5 + 6.25 + 4.75 (N-1: from y −1.0)", "0.25×0.50 total, 0.30 above the FF wall", "drop", "on the FF suite west wall; the double-height roof spans to it"),
+  ("R4", (8.95, -1.0), (8.95, 24.25), "4.0 + 3.5 + 6.5 + 6.25 + 5.0 (N-1: from y −1.0; R-1: to y 24.25)", "0.25×0.50 total, 0.30 above the FF wall", "drop", "on the FF suite west wall; the double-height roof spans to it"),
   ("R5", (4.25, 19.25), (13.311, 19.25), "1.55 + 3.15 + 4.36", "0.25×0.50 total, soffit +6.70", "drop", "over the living's south wall (clerestory head +6.00, 0.70 m below the soffit) and the suite court north wall"),
-  ("R19", (10.0, 19.25), (10.0, 24), "4.75", "edge rib 0.30 (thickened), on R5 and R8", "edge", "v2: the office roof's west edge = the court hole's east edge; the office roof spans N–S, so the x 10.0 wall below carries nothing (R6 of V7.1 / v1 removed)"),
+  ("R19", (10.0, 19.25), (10.0, 24.25), "4.75", "edge rib 0.30 (thickened), on R5 and R8", "edge", "v2: the office roof's west edge = the court hole's east edge; the office roof spans N–S, so the x 10.0 wall below carries nothing (R6 of V7.1 / v1 removed)"),
   ("R20", (0, 19.25), (4.25, 19.25), "2.75 + 1.5", "0.25×0.45 drop", "drop", "v2: over the double wall bedroom 3 / gym: the gym roof's north support (C6 – C13 – C19)"),
   ("R21", (5.8, 19.25), (5.8, 20.55), "1.3 cantilever", "0.20×0.40", "edge", "v2: the gym nib's roof edge, a cantilever from C23 / R5 (or a light steel post at the corner): engineer"),
   ("R7", (0, -1.0), (10.775, -1.0), "2.75 + 1.5 + 4.7 + 1.825", "hidden in the 0.25 wall", "hidden", "north wall (N-1: on y −1.0, to the step's wall x 10.775)"),
-  ("R8", (0, 24), (13.311, 24), "2.75 + 1.5 + 4.7 + 4.36", "hidden in the 0.25 wall; 0.25×0.60 over the court (C20 – C29 – C36)", "hidden", "south wall; v2: across the court's south side it is the facade frame carrying the cornice and the parapet over the open court (the infill below is the owner's choice)"),
+  ("R8", (0, 24.25), (13.311, 24.25), "2.75 + 1.5 + 4.7 + 4.36", "hidden in the 0.25 wall; 0.25×0.60 over the court (C20 – C29 – C36)", "hidden", "south wall; v2: across the court's south side it is the facade frame carrying the cornice and the parapet over the open court (the infill below is the owner's choice)"),
   ("R-L5", (4.25, 8.7), (5.8, 8.7), "1.55", "0.25×0.45", "drop", "V10.0 (L5): under the malqaf head's south wall, between R3 and R11"),
-  ("R10", (2.75, -1.0), (2.75, 24), "as B10", "hidden 0.20–0.30", "hidden", "riwaq line"),
+  ("R10", (2.75, -1.0), (2.75, 24.25), "as B10", "hidden 0.20–0.30", "hidden", "riwaq line"),
 )
 // slab bays: (level, rect x0 y0 x1 y1, type, thickness, direction "EW" | "NS" | "cant W", note)
 #let slabs-ff = (
-  ((4.25, 16.65, 8.95, 19.25), "the back liwan's slab at +3.6 (idea step 37)", "0.20 solid, soffit +3.40 flush to the edge", "NS", "idea-ne-corner (draft): over the south liwan, between the upstand edge beam B3′ on y 16.65 and the living / men's majlis wall y 19.25; 4.7 m riwaq wall → the x 8.95 wall, no middle column; first floor over it: the gallery to the owner's suite (FF redesign to follow); the double-height void of V11 (y 13–19.25) becomes y 13–16.65"),
+  ((4.25, 16.65, 8.95, 19.25), "the back liwan's slab at +3.6 (idea step 37)", "0.20 solid, soffit +3.40 flush to the edge", "NS", "idea-ne-corner (draft): over the south liwan, between the upstand edge beam B3′ on y 16.65 and the living / men's majlis wall y 19.25; 4.7 m riwaq wall → (R-1) the upstand beam B-V on x 8.95 (the wall removed, the liwan open to the dining), no middle column; first floor over it: the gallery to the owner's suite (FF redesign to follow); the double-height void of V11 (y 13–19.25) becomes y 13–16.65"),
   ((4.25, 5.1, 8.95, 7.9), "the north liwan's single-storey slab (idea step 36)", "0.20 solid, soffit +3.40 flush to the edge", "NS", "idea-ne-corner (draft): y 5.1–7.9 between the women's majlis wall and the upstand edge beam B2′ on y 7.9; 4.7 m riwaq wall → service wall, no middle column; the courtyard sky from y 7.9 (the branch's GF; the beams B2 / B3 / B6 of V11 below are not yet redrawn for the idea)"),
-  ((0, 0, 2.75, 2.2), "lift: FF slab opening (the lift is installed at construction, V6.3)", "0.20 solid", "NS", "lift"),
-  ((0, 2.2, 2.75, 7.9), "stair: L-shaped opening + flight slabs", "0.15 flights", "NS", "flipped (2 Nov 2026): opening x 0.125–1.39 y 3.75–7.80 + x 1.39–2.65 y 5.35–7.80 (about 8.2 m2), the arrival strip y 2.30–3.75 and the slab over the lower flight's treads 1–6 at the north end, see the stair page"),
-  ((0, 7.9, 2.75, 10.4), "solid", "0.20", "EW", "utility; shaft opening 1.5×1.2 framed"),
-  ((0, 10.4, 2.75, 24), "solid", "0.20", "EW", "west wash block, 2.75 m bays"),
+  ((0, 4.7, 2.25, 6.9), "lift: FF slab opening (R-1: beside the stair, y 4.7–6.9; installed at construction, V6.3)", "0.20 solid", "NS", "lift"),
+  ((0, -1.0, 2.75, 4.7), "stair: L-shaped opening + flight slabs", "0.15 flights", "NS", "R-1 (6 Dec 2026): the same stair 3.2 m NORTH (the well y −1.0–4.7): every y in this note and on the stair page less 3.2 · flipped (2 Nov 2026): opening x 0.125–1.39 y 3.75–7.80 + x 1.39–2.65 y 5.35–7.80 (about 8.2 m2), the arrival strip y 2.30–3.75 and the slab over the lower flight's treads 1–6 at the north end, see the stair page"),
+  ((0, 6.9, 2.75, 10.4), "solid", "0.20", "EW", "R-1: the utility room (y 6.9–8.9) and the hospitality kitchen's north part; the FF suite walls y 7.9 and y 10.4 on the drop beams B12 / B13"),
+  ((0, 10.4, 2.75, 24.25), "solid", "0.20", "EW", "west wash block, 2.75 m bays"),
   ((2.75, -1.0, 4.25, 19.25), "solid", "0.20", "EW", "riwaq, 1.5 m (N-1: from y −1.0; the lobby strip x 0–2.25 × y −1–0 north of the lift spans 2.25 m)"),
   ((4.25, -1.0, 8.95, 6.5), "solid", "0.20", "NS", "women's majlis roof: 4.0 + 3.5 m to beam B1 (N-1: the north span 3.0 → 4.0 m; B1 on y 3.0 unchanged; a 0.20 solid slab still spans 4.0 m, or B1 moves to y 2.5 for equal spans: the engineer)"),
   ((4.25, 6.5, 5.8, 19.25), "solid, the projection", "0.20 (0.35 if option c)", "EW", "1.55 m between B4 and the edge beam B3 (V6.4)"),
   ((8.95, -1.0, 10.775, 6.5), "solid", "0.20", "EW", "laundry / malqaf chamber, 1.825 m (N-1: from y −1.0; the idea's step: x 10.775)"),
   ((8.95, 6.5, 13.311, 13.0), "ribbed (hollow block)", "0.30 (25+5)", "EW", "kitchen roof; suite bath sunken 0.15 (depressed zone x 10.3–13.311 y 6.5–10.45)"),
   ((8.95, 13.0, 13.311, 19.25), "ribbed", "0.30", "EW", "dining roof; half on beam B5"),
-  ((2.75, 19.25, 13.311, 24), "ribbed", "0.30", "NS", "men's majlis roof, 4.75 m · FF-22 (3 Dec 2026): the FF GYM over x 0–4.25 (its slab designed for ≈ 5 kN/m² live load; its east wall on B19), the OFFICE over x 8.95–14.3 (its west wall on B-U), the SOUTH COURT x 4.25–8.95 a roof terrace open to the sky: waterproofed, falls to drains, a parapet / railing on y 24"),
+  ((2.75, 19.25, 13.311, 24.25), "ribbed", "0.30", "NS", "men's majlis roof · R-1 (6 Dec 2026): the span 4.75 → 5.0 m N–S (the south wall y 24.25): ribbed 0.30 = span / 16.7; under the GYM (≈ 5 kN/m² live load) the engineer checks the rib spacing or a 0.35 depth and the deflection; no column inside the majlis · FF-22 (3 Dec 2026): the FF GYM over x 0–4.25 (its slab designed for ≈ 5 kN/m² live load; its east wall on B19), the OFFICE over x 8.95–14.3 (its west wall on B-U), the SOUTH COURT x 4.25–8.95 a roof terrace open to the sky: waterproofed, falls to drains, a parapet / railing on y 24"),
 )
 #let slabs-roof = (
-  ((0, -1.0, 2.75, 24), "solid", "0.20", "EW", "west band and lift / shaft heads (N-1: from y −1.0)"),
-  ((2.75, -1.0, 4.25, 24), "solid", "0.20", "EW", "riwaq / gallery line (N-1: from y −1.0)"),
+  ((0, -1.0, 2.75, 24.25), "solid", "0.20", "EW", "west band and lift / shaft heads (N-1: from y −1.0)"),
+  ((2.75, -1.0, 4.25, 24.25), "solid", "0.20", "EW", "riwaq / gallery line (N-1: from y −1.0)"),
   ((4.25, -1.0, 8.95, 6.5), "solid", "0.20", "EW", "bedroom 3 / the kids' room: 4.7 m (N-1: from y −1.0)"),
   ((4.25, 6.5, 5.8, 13.0), "solid", "0.20", "EW", "over the gallery strip: 1.55 m from R3 to the roof edge beam R11 on C21–C22 (X8; V6.4)"),
   ((4.25, 13.0, 8.95, 19.25), "solid, flat, no beams in the void", "0.22", "EW", "the double-height living roof: 4.7 m R3 → R4, clean soffit"),
   ((8.95, 0, 13.311, 19.25), "ribbed", "0.30", "EW", "bedroom 1 / suite: 4.36 m"),
-  ((0, 19.25, 4.25, 24), "ribbed", "0.30", "NS", "v2: the gym roof, 4.75 m from R20 to R8 (light-roof option: an insulated steel deck, to decide)"),
+  ((0, 19.25, 4.25, 24.25), "ribbed", "0.30", "NS", "v2: the gym roof, 5.0 m (R-1) from R20 to R8 (light-roof option: an insulated steel deck, to decide)"),
   ((4.25, 19.25, 5.8, 20.55), "solid", "0.20", "EW", "v2: the gym nib's roof, 1.55 m from R3 to R21"),
-  ((10.0, 19.25, 13.311, 24), "ribbed", "0.30", "NS", "v2: the office roof, 4.75 m from R5 to R8, its west edge rib R19 on the court (light-roof option)"),
+  ((10.0, 19.25, 13.311, 24.25), "ribbed", "0.30", "NS", "v2: the office roof, 5.0 m (R-1) from R5 to R8, its west edge rib R19 on the court (light-roof option)"),
 )
 // the voids (no slab): FF courtyard sky + double-height; roof courtyard sky + suite court
 #let voids-ff = (((5.8, 6.5, 8.95, 13.0), "courtyard sky"), ((5.8, 13.0, 8.95, 19.25), "double-height void"))
-#let voids-roof = (((5.8, 6.5, 8.95, 13.0), "courtyard sky"), ((5.8, 19.25, 10.0, 24.0), "suite court"), ((4.25, 20.55, 5.8, 24.0), "suite court"))   // v2: the court from the gym to the office, open to the sky; the roof slab over the stair well closed (1 Nov 2026)
+#let voids-roof = (((5.8, 6.5, 8.95, 13.0), "courtyard sky"), ((5.8, 19.25, 10.0, 24.25), "suite court"), ((4.25, 20.55, 5.8, 24.25), "suite court"))   // v2: the court from the gym to the office, open to the sky; the roof slab over the stair well closed (1 Nov 2026)
 
 // ---------- helpers ----------
 #let q(p) = (p.at(0), -p.at(1))
@@ -207,6 +209,7 @@
   [
     #H[The idea: a simple RC skeleton, walls on walls]
     - A *reinforced-concrete frame* (columns, beams, slabs) with *block infill*, as Saudi contractors build every villa. Columns stand on the existing wall lines, hidden in the walls; *every column runs from its footing to the roof* (the three colonnade columns too, since X8: they carry the edge beam B3 and the roof edge beam R11). No transfer beam carries a column.
+    - *V11-idea · R-1 (6 Dec 2026, the owner's review, part 1):* (a) the *stair* 3.2 m north (the well y −1.0–4.7, the same stair and trimmers) and the *lift* beside it (W1, y 4.7–6.9): C2 / C9 to y 4.7; the FF suite walls y 7.9 and y 10.4 now on *drop beams B12 / B13* (2.75 m). (b) the *south wall y 24.25*: the men's majlis roof spans *5.0 m* (ribbed 0.30 = span / 16.7; the gym on it at ≈ 5 kN/m²: the engineer checks the ribs or 0.35), B-U and B19 5.0 m. (c) the *back liwan open to the dining*: a *new column C37* at (8.95, 16.65) and an *upstand beam B-V* on x 8.95 to y 19.25 (2.6 m, flush soffit +3.40) under the FF loggia / family living wall. Every FF wall stands on a GF wall or on a beam.
     - *Spans 2.2–6.5 m.* The only spans above 6 m are on the courtyard lines (x 4.25, 5.8, 8.95: 6.5 and 6.25 m), because the courtyard and the double-height living must stay free of columns; they get drop beams ≈ 0.50–0.55 total depth (0.30–0.35 below the slab).
     - *Slabs:* solid 0.20 m where spans are small (west band, riwaq, projection, roofs of 4.7 m), hollow-block *ribbed 0.30 m* (25+5) for the 4.36–4.75 m bays of the east band and the men's majlis roof. The double-height living's roof is a *flat solid slab 0.22 m spanning 4.7 m east–west* between the two long walls: *no beam crosses the void* (§ options; a common span for a 0.22 solid slab, not calculated).
     - *Foundations (assumed):* isolated pad footings ≈ 1.5 × 1.5 m under the columns, strip footings under the RC boxes, RC tie beams on the column lines at ground level; the lift pit 1.2 m deep; the air duct (studies/air_system.typ v2, route A): a small dry sealed box 0.9 × 0.9 (0.6 × 0.6 clear, assumed) leaving the tower base pit westward and running under the women's majlis to a chamber under the courtyard floor: top −1.00, just under the tie beams, clear of the pads except at its two ends. *No soil report yet* (X9).
@@ -219,7 +222,7 @@
     #H[Column lines and spans]
     #table(columns: (auto, 1fr, auto), stroke: none, inset: 2pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
       [*Line*], [*Columns at y (or x)*], [*Spans (m)*],
-      [x 0 and x 2.75], [y 0 · 2.2 · 7.9 · 10.4 · 14.4 · 19.25 · 24], [2.2 · 5.7 · 2.5 · 4.0 · 4.85 · 4.75],
+      [x 0 and x 2.75 (R-1)], [y −1 · 4.7 · 7.9 · 10.4 · 14.4 · 19.25 · 24.25], [5.7 · 3.2 · 2.5 · 4.0 · 4.85 · 5.0],
       [x 4.25 and x 8.95], [y 0 · 3.0 · 6.5 · 13.0 · 19.25 · 24], [3.0 · 3.5 · 6.5 · 6.25 · 4.75],
       [x 5.8 (colonnade, to the FF)], [y 6.5 · 13.0 · 19.25], [6.5 · 6.25],
       [cut wall], [(10.461, 0) · (11.982, 2.8) · (13.311, 5.245)], [3.2 · 3.6],
@@ -337,19 +340,19 @@
   let wall(y, z0, z1, t: 0.2) = rect((y - t / 2, z0), (y + t / 2, z1), fill: luma(200), stroke: 0.3pt + luma(120))
   line((-1, 0), (25, 0), stroke: 0.8pt + ink)
   for (z, l) in ((0, [±0.00]), (3.6, [+3.60]), (7.2, [+7.20])) { T((-1.0, z), l, size: 4.2pt, fill: gray, anchor: "east") }
-  slab(-0.125, 24.125, 0)
-  for y in (0, 6.5, 13.0, 19.25, 24) { wall(y, 0, 3.4, t: if y == 0 or y == 24 { 0.25 } else { 0.2 }) }
+  slab(-0.125, 24.375, 0)
+  for y in (0, 6.5, 13.0, 19.25, 24.25) { wall(y, 0, 3.4, t: if y == 0 or y == 24.25 { 0.25 } else { 0.2 }) }   // R-1: the south wall y 24.25
   T((3.25, 1.7), [women's majlis]); T((9.75, 1.0), [courtyard · open], fill: blue); T((16.1, 2.4), [living · double height]); T((21.6, 1.7), [men's majlis])
-  slab(-0.125, 6.5, 3.6); slab(19.25, 24.125, 3.6)
+  slab(-0.125, 6.5, 3.6); slab(19.25, 24.375, 3.6)
   beam(3.0, 3.6, 0.25, 0.4); T((3.0, 2.95), [B1 0.40 total · soffit +3.20 (or hidden in 0.30 rib)], size: 3.8pt, fill: blue)
   beam(6.5, 3.6, 0.25, 0.4); T((6.75, 2.95), [B2], size: 3.8pt, fill: orange, anchor: "west")
   beam(19.25, 3.6, 0.25, 0.45); T((19.0, 2.95), [B8], size: 3.8pt, fill: blue, anchor: "east")
-  T((21.6, 3.95), [majlis roof: ribbed 0.30, ribs N–S 4.75], size: 3.8pt, fill: green)
+  T((21.6, 3.95), [majlis roof: ribbed 0.30, ribs N–S 5.0 (R-1) · gym ≈ 5 kN/m²], size: 3.8pt, fill: green)
   wall(3.0, 3.6, 7.0, t: 0.1); T((3.0, 5.3), [kids' · living · y 3.0 light], size: 3.8pt)
   wall(19.25, 3.6, 7.0); line((19.25, 5.0), (19.25, 6.0), stroke: 2.5pt + rgb("#1f7a99")); T((19.0, 5.5), [clerestory +5.00–6.00], size: 3.6pt, fill: rgb("#1f7a99"), anchor: "east")
-  wall(21.25, 3.6, 7.0, t: 0.1); T((21.25, 5.3), [gym N wall · light], size: 3.6pt); wall(24, 3.6, 7.0, t: 0.25)
+  wall(21.25, 3.6, 7.0, t: 0.1); T((21.25, 5.3), [gym N wall · light], size: 3.6pt); wall(24.25, 3.6, 7.0, t: 0.25)
   T((20.25, 4.6), [suite court · open], size: 3.6pt, fill: blue)
-  slab(-0.125, 6.5, 7.2); slab(13.0, 19.25, 7.2); slab(21.25, 24.125, 7.2)
+  slab(-0.125, 6.5, 7.2); slab(13.0, 19.25, 7.2); slab(21.25, 24.375, 7.2)
   beam(6.5, 7.2, 0.25, 0.45); T((6.5, 6.55), [R1], size: 3.8pt, fill: orange); beam(13.0, 7.2, 0.25, 0.45); T((13.0, 6.55), [R2], size: 3.8pt, fill: orange)
   beam(19.25, 7.2, 0.25, 0.5); T((19.0, 6.35), [R5 soffit +6.70 ≥ head +6.00], size: 3.6pt, fill: blue, anchor: "east")
   beam(21.25, 7.2, 0.25, 0.5); T((21.5, 6.85), [R6 drop, not upturned · path not verified], size: 3.6pt, fill: blue, anchor: "west")
@@ -361,7 +364,7 @@
 // ================= PAGE 5 · the stair =================
 #pagebreak()
 #text(12pt, weight: "bold", fill: green)[The stair (flipped, option B · owner 2 Nov 2026) · plan at the first-floor opening and section · all sizes assumed]
-#h(6pt) #text(7pt, fill: gray)[well x 0–2.75 · y 2.2–7.9 (wall centre lines) · 22 risers × 0.164 = 3.60 m · goings 0.28 · two flights side by side · the lower flight on the EAST half starts at the NORTH end off the family lobby, the half landing at the SOUTH end, the upper flight on the west half arrives at the NORTH end beside the lift door · headroom measured to the beam soffits]
+#h(6pt) #text(7pt, fill: gray)[*R-1 (6 Dec 2026): the same stair moved 3.2 m NORTH: the well is now CSV y −1.0–4.7; this page keeps the stair's own co-ordinates (every y here less 3.2 = CSV y). Its north wall is the outer wall (0.25), so the clear length is 5.475 m and the arrival / start strip 1.425 m (was 5.50 / 1.45); north windows on the north wall; the cupboard under the half landing holds the batteries + inverter, its door from the riwaq.* well x 0–2.75 · y 2.2–7.9 (wall centre lines) · 22 risers × 0.164 = 3.60 m · goings 0.28 · two flights side by side · the lower flight on the EAST half starts at the NORTH end off the family lobby, the half landing at the SOUTH end, the upper flight on the west half arrives at the NORTH end beside the lift door · headroom measured to the beam soffits]
 #v(2pt)
 #let st = (x0: 0.125, x1: 2.65, y0: 2.30, y1: 7.80, land: 6.55, top: 3.75, split: 1.3875, gap: 0.10, r: 3.6 / 22, g: 0.28, b16: 5.25, b17: 1.4875, b18: 3.65, dir: 1, lower_e: 1)   // FLIPPED, option B (owner, 2 Nov 2026; studies/stair_flip.typ): the lower flight on the EAST half rises SOUTH (dir +1) from the first riser y 3.75 to the half landing y 6.55–7.80; the upper flight on the west half returns north to the top riser y 3.75; the arrival / start strip y 2.30–3.75
 #let st-lo = (st.split + st.gap / 2, st.x1)      // the lower flight (east)
@@ -494,13 +497,13 @@
     - *Removed:* the gym's south arm, its north partition (y 21.9), R6 and its two bearings; the treadmill arm. Across the court's south side *R8* (C20 – C29 – C36) carries the cornice and the parapet as a facade frame (the infill below is the owner's choice).
     - *Loads:* it is a *home gym* (light equipment, no dropped heavy weights, one treadmill): the engineer chooses a normal residential-gym live load as they judge (SBC 301 gives 5 kN/m² for gymnasia; what applies to a home gym is the engineer's call); the treadmill ≈ 1.5–2 kN dynamic (manufacturer's data); office 2.5–3 kN/m². *Vibration: not calculated here.* The natural frequency of the 4.75 m ribbed slab and its response under the treadmill (now beside the stiff west edge, on B19) must be checked by the engineer; the treadmill gets a floating floor and pads (DETAILS.md) in any case (X6).
     #v(3pt)
-    #H[5 · The stair (x 0–2.75, y 2.2–7.9)]
+    #H[5 · The stair (x 0–2.75; R-1: CSV y −1.0–4.7, drawn in its own co-ordinates y 2.2–7.9)]
     - Drawn on the stair page: two flights of 1.21 m clear, 22 risers of 0.164 m, goings 0.28; *flipped (option B, 2 Nov 2026)*: the half landing 1.25 m deep at the south end, the start and the arrival at the north end beside the lift; the L-shaped opening of about 8.2 m² and the trimmers B16′–B18′ (0.40 total, soffit +3.20); headroom 2.22 m at the opening edge, measured to the trimmer soffit (0.30 trimmers would give 2.32 m: the engineer). *It fits the reservation.*
     #H[6 · Glazing and the grid]
     - *Courtyard glazing* (x 4.25 y 6.8–8.9 and 10.7–12.7; x 8.95 y 9.1–11.1): no column in the openings (C17, C18, C26, C27 at the corners); beams B4 / B6 above the heads. *Women's majlis south glazing* (y 6.5, x 5.1–8.1): C21 at x 5.8 sits in it → the glazing is 5.1–5.6 + 6.0–8.1 (accepted with the colonnade; V6.4). *Living glazing* (y 13.0, x 4.45–8.75): C22 at x 5.8 is the pier (the columns solution, tag v5.0). *Clerestory* (y 19.25, x 6.0–7.0 and 7.6–8.6, +5.00–6.00): C23 at x 5.6 and C28 at x 8.95 are clear of it; the roof beam R5 soffit +6.70 is 0.70 above the head. *Suite bath east window*, shortened by the owner to y 9.6–10.2: the clearance to C33 depends on the column's length along the wall, see X3.
     #v(3pt)
     #H[7 · Lift shaft, air tower, roof openings]
-    - *Lift (future, two stops):* RC walls W1 on x 0, y 0 (outer) and y 2.2, 0.20 m; the east wall x 2.25 blockwork with the future door reveal. The FF slab and the roof over the shaft (2.25 × 2.2) are *framed as openings now and closed with removable precast / lightweight panels* on hidden beams (B11 and the x 2.25 line), so the shaft opens later without cutting. Pit 1.2 m, isolated from the air tunnel.
+    - *Lift (R-1, 6 Dec 2026: beside the stair, x 0–2.25 × y 4.7–6.9; its RC walls W1 on x 0 (outer), y 4.7 and y 6.9, the door wall x 2.25; the text below is V11's position).* *Lift (future, two stops):* RC walls W1 on x 0, y 0 (outer) and y 2.2, 0.20 m; the east wall x 2.25 blockwork with the future door reveal. The FF slab and the roof over the shaft (2.25 × 2.2) are *framed as openings now and closed with removable precast / lightweight panels* on hidden beams (B11 and the x 2.25 line), so the shaft opens later without cutting. Pit 1.2 m, isolated from the air tunnel.
     - *The malqaf (V10.0, owner; `studies/malqaf_L5.typ`, adopted):* *an independent RC core* (walls 0.20) at the courtyard's north-west corner, from its own pad (≈ 2.4 × 3.0 × 0.6, bearing ≈ 100 kPa on an assumed 150) to the head: the foot chamber x 4.40–5.80 × y 6.5–8.667 at the ground floor (its north wall the majlis's wall rebuilt in RC), the shaft y 6.5–7.5 above; it *absorbs C17, C21 and the first arcade column* (now structural) and becomes *the fourth support of the west projection*: B3 / B4 first spans 6.50 → 4.33 m (≈ 55 % less moment, ≈ 80 % less deflection: both may drop to ≈ 0.25 × 0.40; B3's upturn stays as W1's sill). The slabs' openings framed by the core's own walls; the FF and roof slabs tied into it (starter bars). *The head* 1.6 × 2.4 (crown +13.20, 5.9 m above the roof finish): an RC frame (0.30 corner piers, ring beams at +10.6 and +12.9), the ribs rendered block; self-weight ≈ 160 kN; wind ≈ 14 kN / ≈ 40 kN·m (q 1.1 kPa, Cf 1.3) and *earthquake as a rooftop appendage (ASCE 7 § 13.3, Sds 0.15–0.35 assumed: 29–68 kN, 86–201 kN·m) governs*; its west wall on R3 widened to 0.40, its east wall on R11, its south wall on the new beam R-L5. Loads ≈ 595 kN service on the pad (all assumed). *Removed:* the north-east shaft and its openings (B15 / R9), the HRV plant room, the breeze channel in the slab.
     - *Roof openings:* courtyard sky framed by R1, R2, R11 (west, on the colonnade, X8) and R4, the gallery strip roof between R3 and R11; suite court by R5, R6 and the FF walls x 5.6 / x 11.586 below the roof. West shaft (1.5 × 1.2) framed in B13 / R10.
   ],

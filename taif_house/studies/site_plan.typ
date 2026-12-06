@@ -77,7 +77,7 @@
   ((-car.ro, -car.W / 2), (car.wb + car.fo, -car.W / 2), (car.wb + car.fo, car.W / 2), (-car.ro, car.W / 2)).map(((t, b)) => (x + hx * t + nx * b, y + hy * t + ny * b)) }
 #let poly-d(p, P) = { let m = calc.min(..edges(P).map(e => seg-dist(p, ..e))); if ray(p, P) { -m } else { m } }
 #let faces-at(sy, b2, b3) = ((-0.125, -0.125), (b2, -0.125), (13.436, b3), (13.436, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + sy))
-#let house-face = ((-0.125, -1.125), (10.9, -1.125), (10.9, 4.175), (14.425, 4.175), (14.425, 24.125), (-0.125, 24.125)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // N-1 (3 Dec 2026): the idea's outer faces (14.3 × 25 with the step x 10.775 / y 3.975, the north wall at y −1.0) · 17 Nov 2026: the outer faces with the step
+#let house-face = ((-0.125, -1.125), (10.9, -1.125), (10.9, 4.175), (14.425, 4.175), (14.425, 24.375), (-0.125, 24.375)).map(p => (p.at(0) + 0.91, p.at(1) + shift.at(1)))   // R-1 (6 Dec 2026): the south face 0.25 m south (CSV y 24.25) · N-1 (3 Dec 2026): the idea's outer faces (14.3 × 25 with the step x 10.775 / y 3.975, the north wall at y −1.0) · 17 Nov 2026: the outer faces with the step
 #let house-face-v90 = faces-at(5.563, 10.262, 5.716)                  // V9.0 (6 Nov 2026), for the comparison only
 #let post-e = ((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)); #let post-w = ((-4.15, 0.53), (-3.75, 0.53), (-3.75, 0.93), (-4.15, 0.93))
 #let wall-ne = ((0.0, 0.0), (8.64, -1.59), (11.96, 0.17), (15.39, 6.51))
@@ -98,8 +98,8 @@
 #let path-workers = ((-1.0, 0.7), (8.3, -1.0), (11.8, 0.8), (14.6, 7.3), (16.9, 10.6), (16.9, 12.31))   // 3 Nov 2026 (proposal): from the gate along the FARM'S NORTH BOUNDARY WALL (not the house's north facade), then the lane-side strip to the yard east of the screen: the north strip stays a calm family space
 #let lamps = range(6).map(i => (-0.4, 28.7 + i * 2.0))               // bollard lights on the guest path
 // ---------- 2 · The family garden (south) and its separation ----------
-#let garden = ((0.9, (24.125 + shift.at(1))), (14.35, (24.125 + shift.at(1))), (14.35, (15.775 + shift.at(1))), (22.5, (15.775 + shift.at(1))), (26.74, 33.94), (0.9, 38.7))
-#let lowwall = ((0.6, (24.125 + shift.at(1))), (0.6, 38.7))                          // a 1.2 m honey-stone wall with planting between the garden and the guest path / driveway
+#let garden = ((0.9, (24.375 + shift.at(1))), (14.35, (24.375 + shift.at(1))), (14.35, (15.775 + shift.at(1))), (22.5, (15.775 + shift.at(1))), (26.74, 33.94), (0.9, 38.7))
+#let lowwall = ((0.6, (24.375 + shift.at(1))), (0.6, 38.7))                          // a 1.2 m honey-stone wall with planting between the garden and the guest path / driveway
 #let hedge = ((14.35, (14.675 + shift.at(1))), (22.2, (14.675 + shift.at(1))))                           // a 1.8 m hedge between the service yard / workers' path and the garden
 // ---------- 3 · The service yard (east) ----------
 #let screen = (S((15.2, 7.6)), S((15.3, 13.0)))                      // 3 Nov 2026: the 1.8 m yard screen moved east (design_gf.typ) so the outdoor counter keeps a 1.0 m working strip; its north end at the envelope line
@@ -163,7 +163,7 @@
 #let inverter = S((2.0, 8.3))                                        // the inverter + battery cabinet on the utility room's north wall (beside the main panel)
 #let rain-pts = ((S((5.0, -0.25)), [N]), ((-0.3, S((0, 12.0)).at(1)), [W]), ((-0.3, S((0, 17.5)).at(1)), [W]), (S((13.6, 12.5)), [E]), (S((12.3, 3.2)), [step]), (S((2.0, 24.3)), [S]), (S((11.5, 24.3)), [S]))
 #let court-out = S((13.311, 12.1))                                    // the courtyard's drain + overflow branch leaves the east wall here → the rain chamber (never the foul chamber)
-#let soak-e = (21.5, 24.2); #let soak-s = (2.8, 36.05)   // 8 Nov 2026: moved (≥ 5 m from the house's walls, edge to face, assumed rule; ≥ 1 m from the deed line; ≥ 10 m from the well): the east one out of the narrow east strip into the garden's east corner, the south one into the garden's deep west part
+#let soak-e = (21.5, 24.2); #let soak-s = (2.8, 36.5)   // R-1 (6 Dec 2026, owner): the south soakaway 0.45 m further south (the south facade +0.25 m): 3.95 m from the south wall (rule ≥ 3.5); NOT the full 0.50 m asked: at (2.8, 36.55) it is 0.96 m inside the deed line (rule ≥ 1.0), at 36.5 it is 1.01 m · 8 Nov 2026: moved (≥ 5 m from the house's walls, edge to face, assumed rule; ≥ 1 m from the deed line; ≥ 10 m from the well): the east one out of the narrow east strip into the garden's east corner, the south one into the garden's deep west part
 #let soak-r = 0.8
 #let soak-rule-s = 3.5   // 17 Nov 2026: the house 1.3 m further south; the south soakaway keeps its place 3.75 m from the south wall (moving it 1.3 m south would break the 1 m deed margin: the garden is 7.09 m deep at the south-west corner); the assumed 5 m rule relaxed to 3.5 m for it until the soil report sets the real distance; the east one keeps 5 m
 // ---------- 5 · Security ----------
@@ -173,8 +173,8 @@
   ("C3", (4.4, (-0.075 + shift.at(1))), [the family entrance], 0),
   ("C4", (0.85, (21.175 + shift.at(1))), [the guest entrance and the path], 225),
   ("C5", (14.3, (6.075 + shift.at(1))), [the service yard, looking south], 180),
-  ("C6", (8.0, (24.075 + shift.at(1))), [the garden and the south facade], 180),
-  ("C7", (14.3, (24.075 + shift.at(1))), [the suite court's outside (the screen) and the east garden], 240),
+  ("C6", (8.0, (24.325 + shift.at(1))), [the garden and the south facade], 180),
+  ("C7", (14.3, (24.325 + shift.at(1))), [the suite court's outside (the screen) and the east garden], 240),
 )
 #let intercom = (-0.3, 0.9)
 #let panel = S((1.4, 9.0))                                           // the alarm panel in the utility room
@@ -219,7 +219,7 @@
 #let env-c = ((0, 31.5), (0, 3.05), (9.18, 1.36), (9.67, 1.22), (10.48, 1.65), (13.55, 7.3), (14.06, 8.86), (15.35, 9.4), (18.4, 14.8), (21.13, 21.04), (24.413, 33.0))
 #let drv-c = ((-3.95, 0.73), (0, 0), (0, 33.0), (-3.95, 33.0))
 #let lane-c = ((8.64, -1.59), (11.96, 0.17), (15.39, 6.51), (15.68, 7.37), (16.75, 7.83), (20.19, 13.91), (23.02, 20.37), (26.48, 33.0))
-#let garden-c = ((0.9, (24.125 + shift.at(1))), (14.35, (24.125 + shift.at(1))), (14.35, (15.775 + shift.at(1))), (22.5, (15.775 + shift.at(1))), (26.37, 33.0), (0.9, 33.0))
+#let garden-c = ((0.9, (24.375 + shift.at(1))), (14.35, (24.375 + shift.at(1))), (14.35, (15.775 + shift.at(1))), (22.5, (15.775 + shift.at(1))), (26.37, 33.0), (0.9, 33.0))
 #let site(layer, length: 0.29cm, full: true) = cetz.canvas(length: length, {
   import cetz.draw: *
   let T(p, body, size: 3.6pt, fill: ink, anchor: "center", angle: 0deg) = content(q(p), anchor: anchor, angle: angle, text(size, fill: fill, body))
@@ -286,7 +286,7 @@
     for (p, l) in rain-pts { circle(q(p), radius: 0.22, fill: rgb("#1f7a99"), stroke: none) }
     T((-0.9, 16.3), [rain ↓], size: 2.6pt, fill: rgb("#1f7a99"), anchor: "east")
     circle(q(soak-e), radius: 0.8, stroke: (paint: rgb("#1f7a99"), dash: "dashed", thickness: 0.6pt)); T((22.5, 24.2), [soakaway E], size: 2.6pt, fill: rgb("#1f7a99"), anchor: "west")
-    circle(q(soak-s), radius: 0.8, stroke: (paint: rgb("#1f7a99"), dash: "dashed", thickness: 0.6pt)); T((3.8, 36.05), [soakaway S], size: 2.6pt, fill: rgb("#1f7a99"), anchor: "west")
+    circle(q(soak-s), radius: 0.8, stroke: (paint: rgb("#1f7a99"), dash: "dashed", thickness: 0.6pt)); T((3.8, 36.5), [soakaway S], size: 2.6pt, fill: rgb("#1f7a99"), anchor: "west")
     line(q(S((13.6, 12.5))), q(soak-e), stroke: (paint: rgb("#1f7a99"), thickness: 0.6pt, dash: "dotted")); line(q(S((4.25, 23.6))), q(soak-s), stroke: (paint: rgb("#1f7a99"), thickness: 0.6pt, dash: "dotted")); line(q(S((10.0, 23.6))), q(soak-s), stroke: (paint: rgb("#1f7a99"), thickness: 0.6pt, dash: "dotted")); T((9.3, 30.1), [suite court ↓], size: 2.4pt, fill: rgb("#1f7a99"))
   }
   if layer == "security" {

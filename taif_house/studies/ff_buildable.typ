@@ -7,7 +7,7 @@
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 8pt)
 
 // ---------- Data (CSV frame, wall centre lines) ----------
-#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.0), (0, 24.0))   // N-2 (3 Dec 2026): the step wall y 4.30   // N-1 (3 Dec 2026): the north wall at y −1.0   // the ground floor's outline (step 35: the east wall x 14.3; step 32: the step wall y 3.975)
+#let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.25), (0, 24.25))   // N-2 (3 Dec 2026): the step wall y 4.30   // N-1 (3 Dec 2026): the north wall at y −1.0   // the ground floor's outline (step 35: the east wall x 14.3; step 32: the step wall y 3.975)
 #let x-court = 4.25     // the courtyard's / voids' west wall line (the riwaq wall)
 #let x-east = 8.95      // the courtyard's / voids' east wall line
 #let y-north = 7.9      // the north band's south edge (the north liwan's upstand edge beam B2′)
@@ -19,7 +19,7 @@
   ("shaft-w", "West service shaft", (0, 9.2, 1.5, 10.4), rgb("#b9b4ab")),
   ("court", "Courtyard open to the sky", (x-court, y-north, x-east, 13.0), rgb("#cfe3f0")),
   ("void", "Double-height void", (x-court, 13.0, x-east, y-void), rgb("#f6e6b4")),
-  ("court-s", "South court over the men's majlis, open to the sky (FF-22)", (x-court, y-majlis, x-east, 24.0), rgb("#cfe3f0")),   // FF-22: the band buildable except the court
+  ("court-s", "South court over the men's majlis, open to the sky (FF-22)", (x-court, y-majlis, x-east, 24.25), rgb("#cfe3f0")),   // FF-22: the band buildable except the court
 )
 #let outlines-only = (("Stair (GF, arrives at its north end)", (0, 2.2, 2.75, 7.9)), ("Lift shaft", (0, 0, 2.25, 2.2)))   // drawn as outlines only, inside the buildable area
 #let wall-o = 0.125   // ½ outer wall
@@ -38,7 +38,7 @@
 #let box-overlap(a, b, eps: 0.001) = calc.min(a.at(2), b.at(2)) - calc.max(a.at(0), b.at(0)) > eps and calc.min(a.at(3), b.at(3)) - calc.max(a.at(1), b.at(1)) > eps
 #let issues = {
   let out = ()
-  for (k, n, r, c) in not-buildable { if r.at(0) < -1e-6 or r.at(1) < -1.0 - 1e-6 or r.at(2) > 14.3 + 1e-6 or r.at(3) > 24.0 + 1e-6 or (r.at(1) < 4.3 and r.at(2) > 10.775) { out.push(n + " leaves the outline") } }
+  for (k, n, r, c) in not-buildable { if r.at(0) < -1e-6 or r.at(1) < -1.0 - 1e-6 or r.at(2) > 14.3 + 1e-6 or r.at(3) > 24.25 + 1e-6 or (r.at(1) < 4.3 and r.at(2) > 10.775) { out.push(n + " leaves the outline") } }
   for i in range(not-buildable.len()) { for j in range(i + 1, not-buildable.len()) { if box-overlap(not-buildable.at(i).at(2), not-buildable.at(j).at(2)) { out.push(not-buildable.at(i).at(1) + " overlaps " + not-buildable.at(j).at(1)) } } }
   out
 }
@@ -59,7 +59,7 @@
       c += s
     }
   }
-  hatch(0, -1.0, 10.775, 4.3, 0.5); hatch(0, 4.3, 14.3, 24.0, 0.5)   // N-1: from y −1.0
+  hatch(0, -1.0, 10.775, 4.3, 0.5); hatch(0, 4.3, 14.3, 24.25, 0.5)   // N-1: from y −1.0
   // the not-buildable areas (opaque over the hatch), labelled with their areas
   for (k, n, r, c) in not-buildable {
     rect(q((r.at(0), r.at(1))), q((r.at(2), r.at(3))), fill: c, stroke: 0.6pt + luma(90))
@@ -97,9 +97,9 @@
   }
   dim((0, -1.0), (10.775, -1.0), -1.1, [#r2(10.775 + 2 * wall-o) m outside (x 0 → 10.775 + the walls)])
   dim((10.775, 4.3), (14.3, 4.3), -1.1, [#r2(14.3 - 10.775) m])
-  dim((0, 24.0), (14.3, 24.0), 1.1, [#r2(14.3 + 2 * wall-o) m outside (x 0 → 14.3 + the walls)])
-  dim((14.3, 4.3), (14.3, 24.0), 1.1, [#r2(24.0 - 4.3 + 2 * wall-o) m outside (y 4.3 → 24, N-2)])
-  dim((0, -1.0), (0, 24.0), -1.1, [#r2(25.0 + 2 * wall-o) m outside (y −1 → 24, N-1)])
+  dim((0, 24.25), (14.3, 24.25), 1.1, [#r2(14.3 + 2 * wall-o) m outside (x 0 → 14.3 + the walls)])
+  dim((14.3, 4.3), (14.3, 24.25), 1.1, [#r2(24.25 - 4.3 + 2 * wall-o) m outside (y 4.3 → 24.25, R-1)])
+  dim((0, -1.0), (0, 24.25), -1.1, [#r2(25.25 + 2 * wall-o) m outside (y −1 → 24.25, R-1)])
   dim((0, 11.0), (x-court, 11.0), 0, [west band #r2(x-court) · #r2(x-court - wall-o - wall-i) clear], size: 5pt)
   dim((x-east, 11.0), (14.3, 11.0), 0, [east band #r2(14.3 - x-east) · #r2(14.3 - x-east - wall-o - wall-i) clear], size: 5pt)
   dim((6.6, -1.0), (6.6, y-north), 0, [north band #r2(y-north + 1.0) · #r2(y-north + 1.0 - wall-o - wall-i) clear], size: 5pt)
@@ -109,7 +109,7 @@
 })
 
 // ---------- Page ----------
-#text(16pt, weight: "bold", fill: green)[First floor · buildable area · V11-idea · FF-3 (1 Dec 2026), FF-22 (3 Dec 2026): the men's majlis band buildable except the south court]\
+#text(16pt, weight: "bold", fill: green)[First floor · buildable area · V11-idea · FF-3 (1 Dec 2026), FF-22 (3 Dec 2026): the men's majlis band buildable except the south court · R-1 (6 Dec 2026): the south wall y 24.25]\
 #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · NO rooms, NO walls: only areas · the first floor stands ONLY on the ground floor's roofed area (FF-2) · wall centre lines, CSV frame, north up · areas on axes]
 #v(4pt)
 #grid(columns: (auto, 1fr), column-gutter: 16pt,
@@ -121,7 +121,7 @@
       [*Area*], [*m²*],
       ..rows.map(((n, a)) => ([#n], [#r2(a)])).flatten())
     #v(4pt)
-    - *Buildable (hatched):* everything under the ground floor's outline (0, −1) → (10.775, −1) → (10.775, 4.3) → (14.3, 4.3) → (14.3, 24) → (0, 24) (N-1: the north wall at y −1.0; N-2: the step wall at y 4.30) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
+    - *Buildable (hatched):* everything under the ground floor's outline (0, −1) → (10.775, −1) → (10.775, 4.3) → (14.3, 4.3) → (14.3, 24.25) → (0, 24.25) (N-1: the north wall at y −1.0; N-2: the step wall at y 4.30; R-1: the south wall at y 24.25) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25), the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3), and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia and the gallery's end).
     - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (4.7 × 5.1); the *double-height void* (4.7 × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.25–8.95 × y 19.25–24, open to the sky (FF-22: a roof terrace between the gym and the office; the band buildable either side of it).
     - *Stair and lift:* outlines only, inside the buildable area (x 0–2.75 × y 0–7.9).
     - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north + 1.0 - wall-o - wall-i) m deep (y −1 → 7.9, N-1). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
