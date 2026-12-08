@@ -1,4 +1,4 @@
-// guest_wing.typ · Taif / Palm House · layout study of the WEST WASH BLOCK: hospitality kitchen + family basins + family WC + guest wing as one design (compile THIS file)
+// guest_wing.typ · Taif / Palm House · layout study of the WEST WASH BLOCK: the family powder room + the office + the guest wing as one design (compile THIS file) · R-3 (8 Dec 2026): the hospitality kitchen removed
 // Ground floor V10.0 (the owner's review of 10 Nov 2026, redrawn: the powder room's WC compartment across the full width; the guest WC and the three basins two rectangles side by side onto the guest passage; 11 Nov 2026: the WC's door back on its south wall from the basins room, the shower a mixer on the wall only). Stand-alone: all data is in this file. Source of truth for the block;
 // ../design_gf.typ + ../data/rooms_gf.csv carry the same rooms and doors (main CSV y = local y + 10.4). Keep both in step.
 #import "@preview/cetz:0.4.2"
@@ -8,18 +8,21 @@
 // ---------- The block (local coordinates, metres: origin = NW corner, x east, y SOUTH) ----------
 #let W = 2.75            // block width  (main CSV: x 0–2.75)
 #let D = 13.85           // block depth: local y 0 = CSV y 10.4, down to the south wall CSV y 24.25 (R-1)
-#let Y0 = -3.5           // R-2 (6 Dec 2026): the block starts at CSV y 6.9 (the hospitality kitchen takes the old utility room; its north wall = the lift's south wall) = local y −3.5; the frame not re-based · R-1: CSV y 8.9
+#let Y0 = -3.5           // R-3 (8 Dec 2026): the block still starts at CSV y 6.9 (the family powder room is right south of the lift now) · R-2 (6 Dec 2026): the block starts at CSV y 6.9 (the hospitality kitchen takes the old utility room; its north wall = the lift's south wall) = local y −3.5; the frame not re-based · R-1: CSV y 8.9
 #let scale = 1.35cm      // 1 m on paper
 
 // ---------- Doors and openings: ((x1, y1), (x2, y2), label) on the walls ----------
 #let doors = (
-  ((2.75, 0.2), (2.75, 2.3), [open to the riwaq]),
-  ((0.0, -1.95), (0.0, -0.55), [west window 1.40 (R-2)]),   // R-2: CSV y 8.45–9.85, between the columns C3 and C4
-  ((2.75, 2.65), (2.75, 4.0), [powder room: open 1.35 to the riwaq, no door]),   // 10 Nov 2026 (owner): no outer door; only the WC compartment has one
+  // R-3 (8 Dec 2026, owner): the hospitality kitchen and the old powder room (CSV y 12.9–16.6) removed with their openings; the powder room right south of the lift, the office south of it
+  ((2.75, -2.1), (2.75, -0.75), [powder room: open 1.35 to the riwaq, no door]),   // R-3: CSV y 8.3–9.65, between the columns C10 (y 7.9) and C11 (y 10.4); no door, as before
+  ((0.55, -1.75), (1.25, -1.75), [WC door 0.70 (opens in)]),   // R-3: in the compartment's NORTH partition, from the basins area; it faces north, so the riwaq sees only its edge
+  ((2.75, 0.4), (2.75, 1.3), [office · family door 0.90 (from the riwaq)]),   // R-3: CSV y 10.8–11.7, clear of the column C11; it opens in
+  ((0.2, 6.2), (1.1, 6.2), [office · guest door 0.90]),   // R-3: on the office's south wall (CSV y 16.6) from the serving passage, straight opposite door 2: visitors come from the guest side
+  ((0.0, 0.8), (0.0, 2.0), [west window 1.20]),   // R-3: the office, CSV y 11.2–12.4
+  ((0.0, 4.6), (0.0, 5.8), [west window 1.20]),   // R-3: the office, CSV y 15.0–16.2 (clear of the column at y 14.4)
   ((2.75, 6.35), (2.75, 7.25), [door 1 · 0.90 (to the riwaq)]),
   ((0.1, 7.6), (1.15, 7.6), [door 2 · 1.05]),   // R-1: the serving / guest line local 7.4 → 7.6 (CSV y 18.0)
   ((1.65, 8.85), (2.55, 8.85), [WC door 0.90 (south, from the basins room; hinged west, opens in)]),   // FF-21: on the y 19.25 CSV line (local 8.85)   // 11 Nov 2026 (owner): back where it was before the redraw; its swing (x 1.35–2.25, y 8.1–9.0) clears the WC (x 2.2–2.65)
-  ((1.6, 4.15), (2.3, 4.15), [WC compartment door 0.70 (opens in)]),   // 10 Nov 2026 (owner): the powder room's WC compartment across the full width
   ((1.5, 9.1), (1.5, 10.9), [wide opening 1.8 to the basins]),   // R-1: the guest passage's east wall x 1.25 → 1.5
   ((0.0, 11.1), (0.0, 12.5), [guest door 1.40 (2 leaves)]),
   ((2.75, 11.75), (2.75, 13.55), [open 1.80 to majlis]),
@@ -27,18 +30,21 @@
 
 // ---------- Extra walls and screens: ((x1, y1), (x2, y2), label) ----------
 #let walls = (
-  ((0.0, 2.5), (2.75, 2.5), [hospitality kitchen / powder room wall (full height)]),   // the hospitality kitchen opens only to the riwaq; the powder room has its door
-  ((0.0, 5.95), (2.75, 5.95), [service wall 0.25 (the WC's frame, bath 3's stack)]),   // 3 Nov 2026: a service wall on the powder room's south side, accessible from the serving passage
-  ((0.0, 4.15), (2.75, 4.15), [WC compartment · 100 mm, the full width]),   // 10 Nov 2026 (redrawn): the powder room's WC compartment y 4.15–5.7, the full 2.75 m
+  // R-3: the kitchen / powder room wall (local 2.5), the old compartment's partition (local 4.15) and the 0.25 service wall with the old stack (local 5.95) removed: the office is ONE room, its south wall (local 6.2) a plain 0.20 wall
+  ((0.0, 0.0), (2.75, 0.0), []),   // R-3: the powder room / office wall on CSV y 10.4, full height, 0.20: under the first-floor suite bath / dressing wall (wall on wall)
+  ((0.0, -1.75), (1.4, -1.75), [100 mm]),   // R-3: the WC compartment's partitions: x 0–1.4 × CSV y 8.65–10.4 (≈ 1.22 × 1.6 clear), in the south-west corner against the y 10.4 wall
+  ((1.4, -1.75), (1.4, 0.0), []),
 )
 
 // ---------- Fixtures (drawn thin, not counted): (x0, y0, x1, y1, label) ----------
 #let fixtures = (
-  (0.1, -3.4, 2.5, -2.8, [counter · sink · fridge · microwave]),     // R-2: on the new north wall (the lift's wall, CSV y 6.9) · hospitality kitchen: L-counter, north wall …
-  (0.1, -2.8, 0.7, 0.2, [counter · trays]),                          // … and the west wall under the new window (R-2: 3.0 m; the south part by the riwaq opening left free: it may become a room later)
-  (0.1, 2.6, 0.65, 4.05, [vanity · 2 basins · mirror]),             // 10 Nov 2026 (owner): the two basins under a large mirror on the west wall, in the open zone in front of the entrance (the door at y 2.65–3.65)
-  (1.95, 5.45, 2.5, 5.95, [wall-hung WC]),                          // in its compartment, on the south service wall (the frame and bath 3's stack inside it)
-  (0.1, 4.45, 0.5, 4.95, [basin]),                              // the small basin inside the WC compartment
+  // R-3 (8 Dec 2026): the hospitality kitchen's counters and the old powder room's fixtures removed
+  (0.15, -3.4, 0.7, -1.95, [vanity · 2 basins · mirror]),   // R-3: the powder room's two basins under a large mirror on the west wall, in the north part (CSV y 7.0–8.45)
+  (0.5, -0.65, 1.05, -0.1, [WC]),   // R-3: wall-hung, on the y 10.4 wall inside the compartment; the stack in the compartment's south-west corner, shared with the suite bath above (wet over wet)
+  (0.15, -1.5, 0.45, -1.1, [basin]),   // R-3: the small hand basin inside the compartment, on the west wall, clear of the door's swing
+  (0.2, 0.15, 1.7, 0.5, [bookcase]),   // R-3: the office (indicative): a bookcase on its north wall …
+  (0.2, 2.2, 0.95, 3.8, [desk]),   // … the desk on the west wall beside the north window …
+  (1.9, 3.9, 2.6, 5.8, [sofa · visitors]),   // … the visitors' sofa on the east wall at the guest end
   (1.95, 7.6, 2.05, 7.7, [shower mixer (on the wall)]),   // 11 Nov 2026 (owner): only a shower mixer on the north wall: no shower zone, no floor marking; a floor drain
   (3.5, 8.0, 4.15, 8.45, [WC · hand spray]),                       // FF-21: the guest WC pan in the room's east part (the riwaq's old dead end), on its east wall, clear of the door's swing
   (1.6, 10.45, 2.65, 10.9, [trough · 3 taps · mirror]),   // R-1 (6 Dec 2026, owner): the 3-tap trough on the room's SOUTH wall (1.05 m long: 3 taps at 0.35 m centres), so the WC's door (local y 8.85) has a clear landing 1.5 m deep in front of it (≥ 0.9)
@@ -55,8 +61,8 @@
 // ---------- Rooms: (name, x, y, w, d, colour) · x, y = centre, local metres from the block's NW corner, y south ----------
 // put // in front of a line to switch a room off
 #let rooms-data = (
-  ("Hospitality kitchen",       1.375, -0.5,  2.75, 6.0,  "pantry"),   // R-2 (6 Dec 2026, owner): ALL the freed space: y 6.9–12.9 CSV (local −3.5–2.5), 16.5 m²; a west window; its opening to the riwaq kept; it may become a room later · R-1: y 8.9–12.9
-  ("Family powder room (WC · 2 basins)", 1.375, 4.35, 2.75, 3.7, "basin"),   // R-1: grows to y 16.6 CSV (local 2.5–6.2) · 3 Nov 2026 (owner): the basins and the WC as one luxurious powder room; no shower on the ground floor
+  ("Family powder room (WC · 2 basins)", 1.375, -1.75, 2.75, 3.5, "basin"),   // R-3 (8 Dec 2026, owner): RIGHT SOUTH OF THE LIFT, CSV y 6.9–10.4 (local −3.5–0): the basins north, the small WC compartment south against the y 10.4 wall, under the first-floor suite bath · R-2: the hospitality kitchen was here (removed)
+  ("Office", 1.375, 3.1, 2.75, 6.2, "office"),   // R-3: ONE long room, CSV y 10.4–16.6 (local 0–6.2), ≈ 2.53 × 6.0 clear; a door from the riwaq and a door from the serving passage; west windows
   ("Serving passage (2 doors)", 1.375, 6.9,   2.75, 1.4,  "pantry"),   // R-1: y 16.6–18.0 CSV (local 6.2–7.6), 1.2 m clear, no shelf, no fixed equipment
   ("Guest WC",                  2.125, 8.225, 1.25, 1.25, "wc"),   // R-1: x 1.5–4.25 × y 18.0–19.25 CSV (local 7.6–8.85), 2.55 × 1.05 clear with the annex
   ("Guest basins (trough · 3 taps)", 2.125, 9.925, 1.25, 2.15, "basin"),   // R-1: x 1.5–2.75; the trough on its south wall
@@ -65,7 +71,7 @@
 )
 // FF-21 (3 Dec 2026): a room part OUTSIDE the block (drawn, not counted in the block's checks): the guest WC's east part in the riwaq's old dead end (x 2.75–4.25 × y 17.5–19.25 CSV); with the west part ONE rectangle x 1.25–4.25
 #let annexes = (("Guest WC · east part (R-1)", 3.5, 8.225, 1.5, 1.25, "wc"),)
-#let colours = (pantry: rgb("#efe3c8"), wc: rgb("#d9e6ec"), basin: rgb("#cfe6ef"), circ: rgb("#f2efe8"), foyer: rgb("#e9d9c4"))
+#let colours = (pantry: rgb("#efe3c8"), wc: rgb("#d9e6ec"), basin: rgb("#cfe6ef"), circ: rgb("#f2efe8"), foyer: rgb("#e9d9c4"), office: rgb("#e3e8d4"))
 #let rows = rooms-data.map(((n, x, y, w, d, c)) => (name: n, x: str(x), y: str(y), w: str(w), d: str(d), colour: c))
 #let box(r) = {
   let x = float(r.x); let y = float(r.y); let w = float(r.w); let d = float(r.d)
@@ -96,7 +102,7 @@
 
 // ---------- Page ----------
 #text(16pt, weight: "bold", fill: rgb("#2f6b4f"))[West wash block · family + guest · layout study]\
-#text(8pt, fill: gray)[Taif / Palm House · Ground floor V10.0 (the owner's review, 10 Nov 2026) · V11-idea R-2 (6 Dec 2026) · block #r2(W) × #r2(D - Y0) m = #r2(W * (D - Y0)) m² (CSV y 6.9–24.25) · scale 1 m = 1.35 cm · north up]
+#text(8pt, fill: gray)[Taif / Palm House · Ground floor V10.0 (the owner's review, 10 Nov 2026) · V11-idea R-3 (8 Dec 2026) · block #r2(W) × #r2(D - Y0) m = #r2(W * (D - Y0)) m² (CSV y 6.9–24.25) · scale 1 m = 1.35 cm · north up]
 #v(6pt)
 #grid(columns: (auto, 1fr), column-gutter: 14pt,
   cetz.canvas(length: scale, {
@@ -108,7 +114,8 @@
     for r in rows {
       let (x0, y0, x1, y1) = box(r)
       rect(q(x0, y0), q(x1, y1), fill: colours.at(r.colour, default: luma(230)), stroke: 0.6pt + rgb("#3d4a45"))
-      content(q((x0 + x1) / 2, (y0 + y1) / 2), align(center, text(6pt)[*#r.name*\ #r2(float(r.w)) × #r2(float(r.d))\ #r2(float(r.w) * float(r.d)) m²]))
+      let lc = if r.name.starts-with("Family powder") { (1.7, y0 + 0.75) } else { ((x0 + x1) / 2, (y0 + y1) / 2) }   // R-3: the powder room's label in its basins part, off the compartment
+      content(q(..lc), align(center, text(6pt)[*#r.name*\ #r2(float(r.w)) × #r2(float(r.d))\ #r2(float(r.w) * float(r.d)) m²]))
     }
     for (n, x, y, w, d, col) in annexes {   // FF-21
       rect(q(x - w / 2, y - d / 2), q(x + w / 2, y + d / 2), fill: colours.at(col, default: luma(230)), stroke: 0.6pt + rgb("#3d4a45"))
@@ -150,17 +157,18 @@
     #v(6pt)
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[Route]
     *Guests:* double door (north end of the foyer's west wall) → foyer: shoes and bisht on the wall opposite → turn south → 1.80 m opening into the men's majlis (south end of the east wall). For washing: foyer → guest passage → the three basins (a wide opening) and the WC (its door from the basins room).\
-    *Family:* riwaq → hospitality kitchen (open, no door) · the family *powder room* (open to the riwaq through a 1.35 m opening, no door; the two basins under the mirror straight ahead, the WC compartment across the far end with its own door, a WC and one basin).\
-    *Serving:* hospitality kitchen or main kitchen → riwaq → door 1 → *serving passage* → door 2 → guest passage → foyer → majlis. The two doors are never open together: the family leaves the tray, closes door 1 and calls the host; the host opens door 2 and collects. Door 1 locks from the riwaq side, door 2 from inside the passage, so the family controls both. The guest side has no door onto the riwaq.
+    *Family:* riwaq → the family *powder room* right south of the lift (open to the riwaq through a 1.35 m opening, no door; the two basins under the mirror in its north part, the small WC compartment in its south-west corner with its own door, a WC and a hand basin) · the *office* by its riwaq door.\
+    *Office visitors:* foyer → guest passage → door 2 → serving passage → the office's guest door straight ahead; they never enter the family side.\
+    *Serving:* main kitchen → riwaq → door 1 → *serving passage* → door 2 → guest passage → foyer → majlis. The two doors are never open together: the family leaves the tray, closes door 1 and calls the host; the host opens door 2 and collects. Door 1 locks from the riwaq side, door 2 from inside the passage, so the family controls both. The guest side has no door onto the riwaq.
     #v(4pt)
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[Rules]
-    - Hospitality kitchen 2.75 × 6.0 (R-2, 6 Dec 2026: all the freed space of the old utility room, y 6.9–12.9 CSV, 16.5 m² on axes, ≈ 2.525 × 5.8 clear; a west window 1.40; it may become a room later): light (clean) kitchen for coffee, tea, dates, desserts and reheating; the serving base for the men's majlis. Open to the riwaq, no door, no hob. L-counter on the north and west walls with a small sink, under-counter fridge, microwave, kettle and coffee things; cups and trays above.
-    - A full-height wall separates the hospitality kitchen from the powder room; the kitchen opens only to the riwaq, the powder room has its own door.
-    - *Family powder room 2.75 × 3.7 (R-1, 6 Dec 2026: its south wall y 16.1 → 16.6 CSV; the WC compartment 0.5 deeper (y 14.55–16.6), the service wall and the WC pan moved with the wall; ≈ 8.9 m² clear; 10 Nov 2026, owner: redrawn simple and rectangular):* the *WC compartment across the full width* at the south end (y 14.55–16.1 CSV, 2.75 × 1.55 on axes, ≈ 2.55 × 1.38 clear; a 100 mm partition; its own 0.70 door at x 1.6–2.3, opening in) with *only the WC* (wall-hung, on the south 0.25 service wall at the east end: its frame and bedroom 3's stack inside the wall, an access panel from the serving passage) *and one basin* on the west wall; *outside, the open zone* (y 12.9–14.55, 2.75 × 1.65, ≈ 2.55 × 1.5 clear) with *exactly two basins under a large mirror* on the west wall (a 1.45 m vanity), cove lighting, *opens directly onto the riwaq through a 1.35 m opening (x 2.75, y 13.05–14.4), no door* (owner, 10 Nov 2026: 0.15 m jambs kept at the hospitality kitchen's wall and at the compartment's partition); *no shower*. *Sight line:* the compartment's door sits in the zone's south partition, perpendicular to the riwaq's line of sight: from the riwaq one sees the basins and the mirror straight ahead, the door only obliquely (and only its closed leaf), the WC itself never (it is at the compartment's east end, behind the partition). Swings: the compartment door sweeps x 1.6–2.3 inside the compartment, clear of the WC and the basin; a person at the two basins (x 0.65–1.2) does not stand in front of it. The drains 0.5 m into the west buried run; the hidden beam B14 (y 14.4) becomes a drop beam or the slab spans 3.2 m (the engineer).
-    - Serving passage 2.75 × 1.4 on axes (R-1: its north wall y 16.1 → 16.6, its south wall y 17.8 → 18.0 CSV), *1.20 m clear*, no shelf and no fixed equipment; door 1 0.90 m to the riwaq (0.5 m south with the passage), door 2 1.05 m to the guest passage. Opposite door 1 the living's west wall is solid and full height; privacy rests on the two doors.
+    - *Family powder room 2.75 × 3.5 (R-3, 8 Dec 2026, owner): right south of the lift,* x 0–2.75 × y 6.9–10.4 CSV (≈ 2.53 × 3.3 clear), under the first-floor suite bath (wet over wet). *The basins in the north part* (y 6.9–8.6): exactly two basins under a large mirror on the west wall (a 1.45 m vanity). *The WC compartment SMALL, in the south-west corner against the y 10.4 wall:* x 0–1.4 × y 8.65–10.4 (≈ 1.22 × 1.6 clear, 100 mm partitions) with only the wall-hung WC on the y 10.4 wall and a small hand basin; its 0.70 door in its north partition (x 0.55–1.25), from the basins area, opening in. *Open to the riwaq, no door:* the 1.35 m opening at y 8.3–9.65, between the columns C10 and C11 (it cannot sit further north: the column C10 is at y 7.9). *Sight line:* from the riwaq one sees the compartment's blank east partition; the basins are to the right, the WC door faces north (only its edge is seen), the WC never. *No shower*; no window (an extract fan to the west wall). The stack in the compartment's south-west corner, shared with the suite bath above.
+    - *Office 2.75 × 6.2 (R-3, 8 Dec 2026, owner): ONE long room* x 0–2.75 × y 10.4–16.6 CSV (≈ 2.53 × 6.0 clear, #r2(2.75 * 6.2) m² on axes), in place of the hospitality kitchen's south part and the old powder room. *Two doors:* 0.90 from the *riwaq* (x 2.75, y 10.8–11.7, the family side) and 0.90 from the *serving passage* (its south wall y 16.6, x 0.2–1.1, straight opposite door 2: the guest side), so visitors reach it through the guest door, the guest passage and door 2 without entering the family side. *The office now links the two sides:* its riwaq door locks from the riwaq side. Two west windows 1.20 (y 11.2–12.4 and y 15.0–16.2). Dry: no pipes; nothing wet above it (the suite dressing and the bedroom). Its north wall y 10.4 is a full 0.20 wall under the first-floor bath / dressing wall (wall on wall); the first-floor dressing / bedroom wall y 12.9 crosses it on a new beam (B-X, structure).
+    - *The hospitality kitchen is removed (R-3):* coffee, tea and trays for the men's majlis come from the main kitchen through the riwaq and door 1. The old 0.25 service wall and its stack on y 16.6 are removed with the old WC.
+    - Serving passage 2.75 × 1.4 on axes (R-1: its north wall y 16.1 → 16.6, its south wall y 17.8 → 18.0 CSV), *1.20 m clear*, no shelf and no fixed equipment; door 1 0.90 m to the riwaq (0.5 m south with the passage), door 2 1.05 m to the guest passage; R-3: a third door, the office's guest door 0.90 on its north wall, opposite door 2. Opposite door 1 the living's west wall is solid and full height; privacy rests on the two doors.
     - *Guest WC (R-1, 6 Dec 2026): ONE RECTANGLE 2.75 × 1.25 on axes (≈ 2.55 × 1.05 clear), x 1.5–4.25 × y 18.0–19.25 CSV:* its north wall on the y 18.0 serving / guest line (the whole line moved from y 17.8: one straight wall from x 0 to x 4.25, no jog), its south wall on the y 19.25 men's majlis line, its west wall on the guest passage's new east wall x 1.5; its *0.90 door* on its south wall from the basins room (x 1.65–2.55), with a clear landing in front of it; inside only the WC (on the east wall) and a shower mixer on the north wall.
     - *Guest basins 1.25 × 2.15 (R-1: x 1.5–2.75, ≈ 1.05 × 1.95 clear):* the rectangle right next to the WC (y 19.25–21.4 CSV), open to the guest passage through a *1.8 m wide opening* (y 19.5–21.3); the *3-tap trough on the SOUTH wall* under a mirror (1.05 m long, the taps at 0.35 m centres: tight for three, comfortable for two), so the WC's door has a clear landing 1.5 m deep (≥ 0.9). *Guest passage 1.5 wide (R-1: its east wall x 1.25 → 1.5), 1.28 clear.*
     - Foyer 2.75 × 2.85 (R-1: the south facade y 24 → 24.25): double door 1.40 m (two leaves, opening in) at the north end of the west wall; 1.80 m opening, no door, in the east wall into the men's majlis (5.0 m deep now). The two openings overlap by ≈ 0.75 m along the foyer, so the bent entry is only partial.
-    - One strip of wet rooms on one drain run, the west buried run (hospitality kitchen sink, the powder room's three basins and WC, the guest WC's floor drain and WC, the three guest basins), cleanout under the serving passage. First-floor bathrooms stack over the north part of the block, near the shaft.
+    - One strip of wet rooms on one drain run, the west buried run (R-3: the powder room's three basins and WC at the north end, then the guest WC's floor drain and WC and the three guest basins; the office between them is dry), cleanout under the serving passage. The first-floor suite bath stacks over the powder room.
   ],
 )

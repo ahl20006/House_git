@@ -83,8 +83,8 @@
   content(q((11.6, 15.0)), box(width: 4.8 * length, align(center, text(6.5pt, fill: green)[*BUILDABLE*\ the first floor only on the ground floor's roofed area])))
   content(q((6.6, 4.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[north band · buildable\ (the north liwan's roof included, y 5.1–7.9)])))
   content(q((6.6, 18.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[the south liwan's roof · buildable\ (y 16.65–19.25)])))
-  content(q((2.1, 21.6)), box(width: 3.8 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (FF-22: the gym, x 0–4.25)])))
-  content(q((11.6, 21.6)), box(width: 4.6 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (FF-22: the office, x 8.95–14.3)])))
+  content(q((2.1, 21.6)), box(width: 3.8 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-3: the free room, x 0–4.25)])))
+  content(q((11.6, 21.6)), box(width: 4.6 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-3: the gym, x 8.95–14.3)])))
   // dimensions: outside dims of the outline, the bands' clear widths, the north band's depth
   let dim(a, b, off, label, size: 5.5pt) = {
     let (ax, ay) = a; let (bx, by) = b
