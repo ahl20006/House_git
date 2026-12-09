@@ -14,6 +14,7 @@
 #import "studies/roof.typ" as rf
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
 #import "studies/n3a_laundry_door.typ" as n3a   // N-3a (5 Dec 2026): the laundry door options, check only
+#import "studies/r4a_review.typ" as r4a   // R-4a (9 Dec 2026): the owner's review part 4, study only (nothing applied)
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
@@ -23,7 +24,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 16   // N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 17   // R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -35,7 +36,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-3: office, powder room south of the lift, suite bath north, gym east])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-4a: review study (not applied)])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -935,6 +936,15 @@
 #n3a.option-table(size: 5.2pt)
 #v(4pt)
 #text(6.8pt)[#n3a.recommendation]
+
+// ===================================================================================== SHEET 17 · R-4a · the owner's review, part 4 (9 Dec 2026, STUDY ONLY: nothing applied)
+#pagebreak()
+#sheet-head([R-4a · the owner's review, part 4 / study only, NOTHING applied], [Ten proposals studied before applying: ground floor 1–6 and 8, first floor 7 and 9, the stair 10. The design files (data/rooms\_\*.csv, design\_gf.typ, design\_ff.typ, the floor studies) are as R-3 left them; the plans in this set still show R-3. Each proposal is drawn before / after (amber = what changes) and checked: walls on walls or beams, doors and swings, fixtures, dead corners, routes ≥ 1.0 m | studies/r4a\_review.typ · the full blocks (sketch, checks, side effects, variants) in output/r4a\_review.pdf · register E-02])
+#r4a.summary-table(size: 5.3pt)
+#v(3pt)
+#r4a.stair-table(size: 5.3pt)
+#v(4pt)
+#r4a.thumbs(w: 7.5cm, h: 5.6cm)
 
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
