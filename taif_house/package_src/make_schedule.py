@@ -26,6 +26,6 @@ with open(OUT, "w", encoding="utf-8", newline="") as f:
     w.writeheader()
     w.writerows(rows)
     w.writerow({"floor": "GF", "id": "total", "name": "Ground-floor rooms (axes, the courtyard excluded)", "axis_size_m": "", "axes_m2": data["gf-area"], "clear_m2": ""})
-    w.writerow({"floor": "FF", "id": "total", "name": "First-floor rooms (axes, the suite court excluded)", "axis_size_m": "", "axes_m2": data["ff-area"], "clear_m2": ""})
+    w.writerow({"floor": "FF", "id": "total", "name": "First-floor rooms (axes, the loggia excluded)", "axis_size_m": "", "axes_m2": data["ff-area"], "clear_m2": ""})
     w.writerow({"floor": "", "id": "footprint", "name": "Outside footprint incl. the courtyard", "axis_size_m": "", "axes_m2": data["footprint"], "clear_m2": ""})
 print(f"{OUT}: {len(rows)} rooms (GF {sum(1 for r in rows if r['floor'] == 'GF')}, FF {sum(1 for r in rows if r['floor'] == 'FF')})")

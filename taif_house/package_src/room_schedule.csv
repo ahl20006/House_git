@@ -1,44 +1,45 @@
 floor,id,name,axis_size_m,axes_m2,clear_m2
-GF,G01,Courtyard,polygon,27.19,–
-GF,G02,Women's majlis,4.7 × 6.5,30.55,28.24
-GF,G03,Living (double height),4.7 × 6.25,29.38,27.83
-GF,G04,Men's majlis,10.56 × 4.75,50.16,46.77
-GF,G05,Maid bath,2.04 × 1.5,3.05,2.37
-GF,G06,Maid room,2.33 × 4.7,10.93,9.62
-GF,G07,Laundry,4.36 × 1.8,7.85,6.62
-GF,G08,Kitchen,4.36 × 6.5,28.35,26.06
-GF,G09,Living (normal height) · dining,4.36 × 6.25,27.26,25.63
-GF,G10,Lift (shaft placeholder),2.25 × 2.2,4.95,4
-GF,G11,Family lobby + riwaq,polygon,29.97,25.72
-GF,G12,Stair,2.75 × 5.7,15.68,13.89
-GF,G13,Utility room (shaft inside),polygon,5.07,4.17
-GF,G14,Hospitality kitchen,2.75 × 2.5,6.88,5.81
-GF,G15,Family powder room (WC · 2 basins),2.75 × 3.2,8.8,7.58
-GF,G16,Serving passage (2 doors),2.75 × 1.4,3.85,3.03
-GF,G17,Guest WC,1.5 × 1.9,2.85,2.27
-GF,G18,Guest basins (trough · 3 taps),1.5 × 2,3,2.4
-GF,G19,Guest passage,1.25 × 3.9,4.88,3.79
-GF,G20,Foyer + entry,2.75 × 2.6,7.15,6
-FF,F01,Upper gallery (on the west projection),polygon,33.73,29.3
-FF,F02,Linen cupboard,2 × 0.7,1.4,0.95
-FF,F03,Family WC (gallery),2.75 × 1.3,3.57,3.15
-FF,F04,Bedroom 2 bath (en-suite),2.1 × 1.4,2.94,2.25
-FF,F05,Bedroom 2,polygon,19.13,17.25
-FF,F06,Bedroom 3 bath,2.15 × 1.4,3.01,2.34
-FF,F07,Bedroom 3,polygon,19.41,17.5
-FF,F08,Kids' room (study + gaming),4.7 × 3,14.1,12.49
-FF,F09,Family living,4.7 × 3.5,16.45,14.85
-FF,F10,Family link,1.2 × 1.2,1.44,1.1
-FF,F11,Bedroom 1,polygon,18.76,16.39
-FF,F12,Owner's office,3.31 × 4.75,15.73,13.96
-FF,F13,Gym,polygon,16.61,14.64
-FF,F14,Suite court (open to the sky),polygon,25.3,–
-FF,F15,Suite lobby,1.35 × 5.4,7.29,5.98
-FF,F16,Suite bath,3.01 × 2.45,7.38,6.27
-FF,F17,Suite WC (closet),1.2 × 1.5,1.8,1.3
-FF,F18,Suite dressing,3.01 × 3.45,10.39,9.05
-FF,F19,Suite bedroom,polygon,26.03,23.6
-FF,F20,Bedroom 1 bath,1.81 × 2.4,4.35,3.49
-GF,total,"Ground-floor rooms (axes, the courtyard excluded)",,280.6,
-FF,total,"First-floor rooms (axes, the suite court excluded)",,223.51,
-,footprint,Outside footprint incl. the courtyard,,322.34,
+GF,G01,Courtyard,4.7 × 7.9,37.13,–
+GF,G02,Women's majlis,4.7 × 6.1,28.67,26.44
+GF,G03,Living (double height),4.7 × 3.65,17.16,15.52
+GF,G04,Back liwan (indoor),4.7 × 2.6,12.22,10.8
+GF,G05,Men's majlis,11.55 × 5,57.75,54.08
+GF,G06,Service passage,polygon,8.41,6.89
+GF,G07,Maid room,2.32 × 3.3,7.67,6.51
+GF,G08,Maid bath,1.43 × 1.7,2.42,1.77
+GF,G09,Kitchen,polygon,34.73,32.14
+GF,G10,Laundry,1.82 × 6.1,11.13,9.55
+GF,G11,Living (normal height) · dining,5.35 × 4.25,22.74,20.76
+GF,G12,Lift (shaft placeholder),2.25 × 2.2,4.95,4.05
+GF,G13,Family lobby + riwaq,polygon,29.6,25.41
+GF,G14,Stair,2.75 × 5.7,15.68,13.82
+GF,G15,Family powder room (WC · 2 basins),2.75 × 3,8.25,7.07
+GF,G16,Office,2.75 × 6.7,18.43,16.41
+GF,G17,Serving passage (2 doors),2.75 × 1.4,3.85,3.03
+GF,G18,Guest WC,2.75 × 1.25,3.44,2.81
+GF,G19,Guest basins (trough · 3 taps),1.25 × 2.15,2.69,2.1
+GF,G20,Guest passage,1.5 × 3.4,5.1,4.08
+GF,G21,Foyer + entry,2.75 × 2.85,7.84,6.63
+FF,F01,Hall (top of the stair),polygon,9.5,8.02
+FF,F02,North gallery,polygon,10.9,9.04
+FF,F03,Bedroom 3,polygon,22.86,20.45
+FF,F04,Bedroom 3 bath,1.83 × 3.3,6.02,4.92
+FF,F05,Bedroom 1 bath,1.85 × 2.2,4.07,3.3
+FF,F06,Kids' room,3.5 × 4.2,14.7,13.2
+FF,F07,Bedroom 1,polygon,19.97,17.82
+FF,F08,Suite passage,1.5 × 5,7.5,6.12
+FF,F09,Suite bath,2.75 × 3,8.25,7.07
+FF,F10,Suite dressing,2.75 × 3,8.25,7.07
+FF,F11,Suite bedroom,4.25 × 6.35,26.99,24.75
+FF,F12,East gallery,1.2 × 7.1,8.52,6.73
+FF,F13,Bedroom 2,4.15 × 4.8,19.92,18.06
+FF,F14,Family WC,1.83 × 2,3.65,2.88
+FF,F15,Family WC basin,1.4 × 1.2,1.68,1.2
+FF,F16,Family living,5.35 × 4.25,22.74,20.76
+FF,F17,Loggia (covered terrace),4.7 × 2.6,12.22,–
+FF,F18,Free room,4.25 × 5,21.25,19.1
+FF,F19,Gym,5.35 × 5,26.75,24.35
+FF,F20,South court (open to the sky),4.7 × 5,23.5,21.69
+GF,total,"Ground-floor rooms (axes, the courtyard excluded)",,302.71,
+FF,total,"First-floor rooms (axes, the loggia excluded)",,267.02,
+,footprint,Outside footprint incl. the courtyard,,352.34,
