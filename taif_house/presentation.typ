@@ -15,6 +15,8 @@
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
 #import "studies/n3a_laundry_door.typ" as n3a   // N-3a (5 Dec 2026): the laundry door options, check only
 #import "studies/r4a_review.typ" as r4a   // R-4a (9 Dec 2026): the owner's review part 4, study only (nothing applied)
+#import "studies/g2_structure.typ" as g2   // S-1 (10 Dec 2026): group 2 (structure) redone on the frozen idea, check and report only
+#import "studies/g3_escape.typ" as g3   // S-1 (10 Dec 2026): group 3 (stair / lift / escape) redone on the frozen idea, check and report only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
 #import "studies/site_plan.typ" as sp   // V8.2: the site and services plan (study: every position proposed, to confirm with the survey and the engineers)
@@ -24,7 +26,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 17   // R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 19   // S-1 (10 Dec 2026): + group 2 (structure) and group 3 (stair / lift / escape) · R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -36,7 +38,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-4b: owner's review part 4 applied])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · S-1: frozen, groups 2 and 3])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -959,6 +961,62 @@
 #r4a.stair-table(size: 5.3pt)
 #v(4pt)
 #r4a.thumbs(w: 7.5cm, h: 5.6cm)
+
+// ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026): check and report only
+#pagebreak()
+#sheet-head([Group 2 · structure / V11.0 against the idea (frozen at R-4b)], [S-1 (10 Dec 2026): the design is FROZEN (tag idea-frozen-1); CHECK and REPORT only, no design change; a FAIL is reported, not fixed | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
+#grid(columns: (0.62fr, 1.5fr), column-gutter: 10pt,
+  [
+    #g2.diagram(length: 0.46cm)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[V11's elements still drawn in the study]
+    #v(1pt)
+    #g2.stale-table(size: 5.0pt)
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-2 rows of the register)]
+    #v(1pt)
+    #g2.study-table(size: 5.4pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[The FAILs and the smallest fix (reported, NOT applied)]
+    #v(1pt)
+    #g2.fail-table(size: 5.4pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
+    #v(1pt)
+    #g2.flag-table(size: 5.4pt)
+  ],
+)
+
+// ===================================================================================== SHEET 19 · Group 3 · stair / lift / escape (S-1, 10 Dec 2026): check and report only
+#pagebreak()
+#sheet-head([Group 3 · stair / lift / escape / V11.0 against the idea (frozen at R-4b)], [S-1 (10 Dec 2026): the design is FROZEN (tag idea-frozen-1); CHECK and REPORT only, no design change; a FAIL is reported, not fixed | the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3: a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear; R-07) | the door rule here: the drawn length is the wall opening (hinged: − 0.15; sliding: − 0.10; no leaf: as drawn) | \* = the window's height is not listed for the idea (3d/params.yaml): the default sill 0.90 / head 2.10 | studies/g3_escape.typ → output/g3_escape.pdf (page 2: every door and every room's way out, the lift and the stair)])
+#grid(columns: (172mm, 1fr), column-gutter: 8pt,
+  [
+    #g3.diagram(length: 0.46cm)
+    #v(1pt)
+    #text(8pt, weight: "bold", fill: accent)[The routes' clear widths (E-06)]
+    #v(1pt)
+    #g3.route-table(size: 5.2pt)
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-3 rows of the register + the guards)]
+    #v(1pt)
+    #g3.study-table(size: 5.5pt)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[The FAILs and the smallest fix (reported, NOT applied)]
+    #v(1pt)
+    #g3.fail-table(size: 5.5pt)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Escape casements (E-03 · R310, V11's method: one side-hung sash ≤ 1.2 m, a 50 mm frame all round)]
+    #v(1pt)
+    #g3.casement-table(size: 5.2pt)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Guards at the voids (first floor)]
+    #v(1pt)
+    #g3.guard-table(size: 5.2pt)
+  ],
+)
 
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
