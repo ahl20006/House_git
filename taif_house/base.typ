@@ -242,7 +242,7 @@
     }
     for ((a, b), l) in marks {
       line(q(..a), q(..b), stroke: 2.4pt + rgb("#1f7a99"))
-      lab((b.at(0) + 0.5, b.at(1) + 0.6), l, size: 5.2pt, fill: rgb("#1f7a99"), anchor: "west")
+      lab((b.at(0) + 0.5, b.at(1) + 0.6), box(width: 4.6cm, l), size: 5.2pt, fill: rgb("#1f7a99"), anchor: "west")   // S-1 (10 Dec 2026, clean-up): a long label WRAPS in 4.6 cm (it used to run on one line, widen the plan and squeeze the text column to a few millimetres)
     }
     for (a, b, l) in arrows {
       line(q(..a), q(..b), stroke: 0.9pt + brown, mark: (end: "stealth", fill: brown, scale: 0.5))

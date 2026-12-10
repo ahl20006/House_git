@@ -5,7 +5,8 @@
 // Field instructions: docs/SITE_SETOUT.md. Concept only – not for permit.
 #import "@preview/cetz:0.4.2"
 #import "../base.typ": land, env, drv, lane, nwall, T1, T2, north, D, R, S as peg-S
-#import "../design_gf.typ": shift, outline-csv-gf
+// S-1 (10 Dec 2026, clean-up): the sheet reads the IDEA's ground-floor outline (design_gf.typ outline-csv-gf-floor, frozen at R-4b: 14.3 × 25.25 on axes, the north wall y −1.0, the step wall y 4.30, the south wall y 24.25); it had stopped compiling on the idea branch (its assert still expected V11's 13.311 × 24 outline). The readings are the same method as studies/g1_site.typ (Group 1).
+#import "../design_gf.typ": shift, outline-csv-gf-floor as outline-csv-gf
 
 #set page(paper: "a4", flipped: true, margin: 8mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 8pt)
@@ -15,12 +16,12 @@
 // INPUT – the building from the design files (nothing to edit here: move the house in design_gf.typ)
 // =====================================================================
 #let S(p) = (p.at(0) + shift.at(0), p.at(1) + shift.at(1))
-#let expected = ((0, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 24.0), (0, 24.0))   // 17 Nov 2026: the NE corner as one step (studies/step_corner.typ option 6)
+#let expected = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.25), (0, 24.25))   // S-1: the idea's outline (N-1, N-2, R-1) · was V11's: ((0, 0), (11.275, 0), (11.275, 3.2), (13.311, 3.2), (13.311, 24.0), (0, 24.0))   // 17 Nov 2026: the NE corner as one step (studies/step_corner.typ option 6)
 #assert(outline-csv-gf.len() == expected.len() and outline-csv-gf.zip(expected).all(((a, b)) => calc.abs(a.at(0) - b.at(0)) + calc.abs(a.at(1) - b.at(1)) < 1e-6),
   message: "the ground-floor outline changed: update the outer-face corners in setout.typ")
 // the OUTER wall faces of the 13.311 × 24.0 m centre-line outline with the stepped NE corner (250 mm outer walls): B1 NW, B2 the north wall's end, B3 the step's inner corner, B4 the step's east corner, B5 SE, B6 SW (17 Nov 2026)
-#let building = ((-0.125, -0.125), (11.4, -0.125), (11.4, 3.075), (13.436, 3.075), (13.436, 24.125), (-0.125, 24.125)).map(S)
-#let courtyards = (((4.35, 6.6), (8.85, 6.6), (8.85, 12.9), (4.35, 12.9)).map(S),)   // the open courtyard, clear opening (4.50 × 6.30)
+#let building = ((-0.125, -1.125), (10.9, -1.125), (10.9, 4.175), (14.425, 4.175), (14.425, 24.375), (-0.125, 24.375)).map(S)   // S-1: the idea's outer faces (was V11's: (-0.125, -0.125), (11.4, -0.125), (11.4, 3.075), (13.436, 3.075), (13.436, 24.125), (-0.125, 24.125))
+#let courtyards = (((4.35, 8.025), (8.85, 8.025), (8.85, 12.9), (4.35, 12.9)).map(S),)   // S-1: the idea's open sky (y 7.9–13.0 on axes, south of the north liwan) · was (4.35, 6.6)–(8.85, 12.9)   // the open courtyard, clear opening (4.50 × 6.30)
 #let spare = 0.5                 // the spare you want to keep from the setback lines until the official survey
 #let lane-stop = 2.0             // field rule: less than this from the tightest point to the lane wall = stop and report
 
@@ -182,7 +183,7 @@
   plan,
   [
     #text(14pt, weight: "bold", fill: accent)[Taif / Palm House] \
-    #text(10pt, weight: "bold")[Building test on the land · 17 Nov 2026 · the house 1.3 m further south (B1 #f2(b1-m1) m from M1) and the north-east corner as ONE orthogonal step (x 11.275 / y 3.2) instead of the slanted cut wall · V9.1 (8 Nov 2026): B1 6.00 m, the owner's car test] \
+    #text(10pt, weight: "bold")[Building test on the land · 17 Nov 2026 · the house 1.3 m further south (B1 #f2(b1-m1) m from M1) and the north-east corner as ONE orthogonal step instead of the slanted cut wall · S-1 (10 Dec 2026): the IDEA's outline, frozen at R-4b (the north wall 1.0 m north, the step x 10.775 / y 4.30, the east wall x 14.3, the south wall y 24.25; V11's step was x 11.275 / y 3.2) · V9.1 (8 Nov 2026): B1 6.00 m, the owner's car test] \
     #text(7pt, fill: gray)[Frame: origin M1 (the gate's east post) · y along the M line southwards · x east, square to it · the house = the room CSVs + (#f2(shift.at(0)), #f2(shift.at(1))) · B1 #f2(b1-m1) m from M1]
     #v(2pt) #line(length: 100%, stroke: 0.6pt + accent)
 

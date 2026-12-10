@@ -13,7 +13,10 @@
 #import "/studies/structure.typ": st
 #let P = yaml("/3d/params.yaml")
 #let CH = yaml("/3d/character.yaml")
-#let pit-box = CH.sunken.box
+// S-1 (10 Dec 2026, clean-up): this review is a RECORD of V6.2 that reads the CURRENT files. Where an element it names no longer exists (a room, a door, the sunken seating), the lookup gives NaN and the figure prints as "—": the file compiles on every later design without its text being rewritten.
+#let gone = float.nan
+#let max-span = if sec.spans.len() == 0 { gone } else { calc.max(..sec.spans) }   // the idea has no column line in the section (no projection)
+#let pit-box = CH.at("sunken", default: (box: (gone, gone, gone, gone))).box
 #let pit-area = (pit-box.at(2) - pit-box.at(0)) * (pit-box.at(3) - pit-box.at(1))
 
 // ================= look =================
@@ -33,24 +36,24 @@
 #let ar(body) = block(width: 100%, fill: rgb("#f3efe6"), inset: 7pt, radius: 2pt, text(9.5pt, lang: "ar", dir: rtl, body))
 #let note(body) = block(width: 100%, fill: rgb("#eef2ea"), inset: 7pt, radius: 2pt, body)
 #let warnbox(body) = block(width: 100%, fill: rgb("#fbe3dd"), inset: 7pt, radius: 2pt, body)
-#let r2(v) = str(calc.round(v, digits: 2))
-#let r1(v) = str(calc.round(v, digits: 1))
-#let pc(v) = str(calc.round(v * 100)) + " %"
+#let r2(v) = if float.is-nan(float(v)) { "—" } else { str(calc.round(v, digits: 2)) }
+#let r1(v) = if float.is-nan(float(v)) { "—" } else { str(calc.round(v, digits: 1)) }
+#let pc(v) = if float.is-nan(float(v)) { "—" } else { str(calc.round(v * 100)) + " %" }
 
 // ================= the house as data (from the project files) =================
 #let G(n) = gf-rooms.find(r => r.name == n)
 #let F(n) = ff-rooms.find(r => r.name == n)
 #let Gs(prefix) = gf-rooms.find(r => r.name.starts-with(prefix))
 #let Fs(prefix) = ff-rooms.find(r => r.name.starts-with(prefix))
-#let gax(n) = area(G(n).P)
-#let fax(n) = area(F(n).P)
-#let gcl(n) = area(clear-poly(G(n), gf-walls))
-#let fcl(n) = area(clear-poly(F(n), ff-walls))
-#let gclp(r) = area(clear-poly(r, gf-walls))
-#let fclp(r) = area(clear-poly(r, ff-walls))
-#let cdims(r, spec) = { let (x0, y0, x1, y1) = bbox(clear-poly(r, spec)); (x1 - x0, y1 - y0) }
-#let dw(p) = { let d = gf-doors.find(d => dist(d.a, p) < 1e-6); dist(d.a, d.b) }          // GF door width by its first point
-#let fdw(p) = { let d = ff-doors.find(d => dist(d.a, p) < 1e-6); dist(d.a, d.b) }         // FF door width by its first point
+#let gclp(r) = if r == none { gone } else { area(clear-poly(r, gf-walls)) }
+#let fclp(r) = if r == none { gone } else { area(clear-poly(r, ff-walls)) }
+#let gax(n) = if G(n) == none { gone } else { area(G(n).P) }
+#let fax(n) = if F(n) == none { gone } else { area(F(n).P) }
+#let gcl(n) = gclp(G(n))
+#let fcl(n) = fclp(F(n))
+#let cdims(r, spec) = if r == none { (gone, gone) } else { let (x0, y0, x1, y1) = bbox(clear-poly(r, spec)); (x1 - x0, y1 - y0) }
+#let dw(p) = { let d = gf-doors.find(d => dist(d.a, p) < 1e-6); if d == none { gone } else { dist(d.a, d.b) } }          // GF door width by its first point
+#let fdw(p) = { let d = ff-doors.find(d => dist(d.a, p) < 1e-6); if d == none { gone } else { dist(d.a, d.b) } }         // FF door width by its first point
 #let living = Gs("Living (double")
 #let dining = Gs("Living (normal")
 #let majlis = G("Men's majlis")
@@ -101,7 +104,7 @@
   ..gf-rooms.filter(r => r.id != "" and r.kind != "court" and r.kind != "tower").map(r => (fl: "GF", r: r, g: room-glass(r, "GF", gf-windows + (gf-sky,)), a: gclp(r))),
   ..ff-rooms.filter(r => r.id != "" and r.kind != "open").map(r => (fl: "FF", r: r, g: room-glass(r, "FF", ff-windows), a: fclp(r))),
 )
-#let glass-of(n) = glass-rows.find(x => x.r.name == n)
+#let glass-of(n) = { let x = glass-rows.find(x => x.r.name == n); if x == none { (g: gone, a: gone) } else { x } }
 
 // ================= findings =================
 // sev: critical | major | minor | suggestion · pri: the order in the top-10 list (0 = not listed)
@@ -142,7 +145,7 @@
   (id: "X-03", sev: "minor", pri: 0, where: [Circulation · women guests], req: "R-16", what: [Women guests enter by the family door, pass the entry cupboard and the lift door and reach the women's majlis after #r1(dist((3.5, 0), (4.25, 1.1))) m; their WC is the family basins / WC #r1(dist((4.25, 1.1), (2.75, 13.6))) m down the riwaq, past the courtyard glass (the family's daily space).], evidence: [`presentation.typ` gf-doors (women's majlis door (4.25, 0.6–1.6); family WC (1.6–2.4, 14.4)).], rule: [Owner R-16 (rare guests; acceptable), Saudi practice.], fix: [Accept, with curtains on the courtyard glass for guest days; or a small WC off the lobby in the entry cupboard's place when the lift is fitted. Effect: none.]),
   // 5 · courtyard
   (id: "Y-01", sev: "critical", pri: 1, where: [Courtyard · the envelope], req: "R-25 R-23 R-34", what: [The conditioned house is not closed around the courtyard. On the first floor the gallery's edge (#r2(sec.y-living - sec.y-court) m long) and the family living's edge are railings on the open sky; and the double-height living has nothing above its ground-floor glass: the line y 13.0 between the courtyard sky and the living void is open from +2.90 to the roof over #r2(sky-w) m. So the living room, the gallery and the family living are open-air spaces: dust, rain, heat and noise enter; the ERV and the AC work against the sky; the "closed house" cannot be closed.], evidence: [`presentation.typ` ff-walls: rail on (pj-edge, y-court)–(pj-edge, y-living) and on the family living's edge; open on ((pj-edge, 13.0), (x-east, 13.0)); `open_edges.csv` FF rows 18–19; `3d/output/char_eye1.png` (sky seen above the living's glass); no element in `sections.typ` or `design_ff.typ` closes it.], rule: [Owner R-25 (closed, filtered, positive pressure), R-23, R-34; SBC 602 envelope (an unconditioned opening is not a building envelope); ASHRAE 62.2 (filtration is meaningless with an open envelope).], fix: [Decide now between two coherent houses. *A · open courtyard, closed rooms:* glaze the first-floor edges (fixed glass on the gallery's parapet with one door, the family living's edge, and a #r2(sky-w) × 4.1 m glazed wall above the living's glass between C22 and the roof), the courtyard stays outdoors; the malqaf cools only the courtyard. *B · atrium:* an operable glass roof over the courtyard sky (#r2(sky-w) × #r2(13.0 - sec.y-court) m on R1 / R2 / R11 / R4) with large vents; everything inside is one dust-free conditioned volume, the sunken seating works in a storm, the malqaf feeds an interior space, the pergola is replaced by the roof's shading. In Taif's mild climate B is the stronger answer to the dust brief; A keeps the open sky the owner asked for. Effect: structure (R1 / R2 / R11 / R4, C21–C23), the AC load, the character study, the pergola, the malqaf (E-01), the first-floor plan.]),
-  (id: "Y-02", sev: "major", pri: 0, where: [Courtyard · size for daily use], req: "R-23", what: [The courtyard is #r2(court-clear.at(0)) × #r2(court-clear.at(1)) m clear, of which #r2(sky-w - 0.125 - 0.1) m is under the open sky; the sunken seating takes #r2(pit-area) m² of the #r2((sky-w - 0.225) * (court-clear.at(1))) m² sky-lit floor and leaves 1.0 m strips at the north and south and the colonnade strip on the west: there is no level play area of 3 × 3 m, and a dining table for the family does not fit beside the pit.], evidence: [`rooms_gf.csv` Courtyard 4.7 × 6.5 on axes; `3d/character.yaml` sunken box (#pit-box.at(0), #pit-box.at(1))–(#pit-box.at(2), #pit-box.at(3)); `sections.typ` pj-edge #r2(sec.pj-edge).], rule: [Owner R-23 (sitting, coffee, meals, play).], fix: [Accept the courtyard as a sitting and coffee court (majlis-style meals in the pit) and put children's play and family meals on the garden terrace (S-04); or shorten the pit to 3.0 m to free a 2.2 × 3.0 m level area at its south end. Effect: the sunken seating variant.]),
+  (id: "Y-02", sev: "major", pri: 0, where: [Courtyard · size for daily use], req: "R-23", what: [The courtyard is #r2(court-clear.at(0)) × #r2(court-clear.at(1)) m clear, of which #r2(sky-w - 0.125 - 0.1) m is under the open sky; the sunken seating takes #r2(pit-area) m² of the #r2((sky-w - 0.225) * (court-clear.at(1))) m² sky-lit floor and leaves 1.0 m strips at the north and south and the colonnade strip on the west: there is no level play area of 3 × 3 m, and a dining table for the family does not fit beside the pit.], evidence: [`rooms_gf.csv` Courtyard 4.7 × 6.5 on axes; `3d/character.yaml` sunken box (#r2(pit-box.at(0)), #r2(pit-box.at(1)))–(#r2(pit-box.at(2)), #r2(pit-box.at(3))); `sections.typ` pj-edge #r2(sec.pj-edge).], rule: [Owner R-23 (sitting, coffee, meals, play).], fix: [Accept the courtyard as a sitting and coffee court (majlis-style meals in the pit) and put children's play and family meals on the garden terrace (S-04); or shorten the pit to 3.0 m to free a 2.2 × 3.0 m level area at its south end. Effect: the sunken seating variant.]),
   (id: "Y-03", sev: "major", pri: 0, where: [Courtyard · sunken seating safety], req: "R-24 R-08", what: [A 0.45 m drop with three 0.15 m steps on the open west side and no guard on the north, south and east edges, in the room where children play and the elderly sit; the bench is reached only by the steps.], evidence: [`3d/character.yaml` sunken (floor −0.45, 3 risers); `check_3d.py` section 10 (level edges 1.0 m at the doors).], rule: [IRC R312 asks guards only above 0.76 m (not verified in SBC 1101); practice for children and ageing: visible edges, lighting, a kerb.], fix: [A 0.10 m stone kerb or a planter on the north and south edges, contrasting step nosings, low edge lighting, the steps 0.30 m going kept; a seat at courtyard level for those who do not use the steps (a bench against the women's majlis glass pier). Effect: the 1.0 m north strip becomes 0.9 m beside the kerb.]),
   (id: "Y-04", sev: "minor", pri: 0, where: [Courtyard · dust, cleaning, water], req: "R-23 R-25", what: [The pit collects dust, leaves and rain; the fountain adds water and algae; cleaning needs a hose point and a floor fall.], evidence: [`AIR_SYSTEM.md` A6 (drain and overflow for the MEP engineer); `3d/character.yaml` fountain.], rule: [Practice; SBC 701 for the floor drain and the overflow (not verified).], fix: [Floor falls of 1.5 % to the drain, a hose bib, an overflow sized for Taif's storms, the fountain on a timer with a self-cleaning basin; under option B (Y-01) most of this disappears. Effect: none.]),
   (id: "Y-05", sev: "minor", pri: 0, where: [Courtyard · sun and shade], req: "R-23", what: [With walls #r2(sec.roof-level + 1.0) m high round a #r2(sky-w) m wide well, direct sun reaches the courtyard floor only near noon in summer; in winter the floor never sees the sun (noon altitude #r1(sec.w-alt)°, the south wall's shadow #r1((sec.roof-level + 1.0) / calc.tan(sec.w-alt * 1deg)) m long). Pleasant in summer, cold and dim in winter.], evidence: [`sections.typ` w-alt; `3d/character.yaml` parapet 1.0; the 3D renders with the sun (`char_eye2_arches.png`).], rule: [Owner R-23; daylight practice (BS EN 17037 sunlight exposure).], fix: [Part of the daylight simulation (G-02); option B (Y-01) with a clear roof keeps the light and removes the dust; a lower parapet on the courtyard's roof edges helps the winter sun. Effect: Y-01.]),
@@ -252,6 +255,7 @@
 #block(text(22pt, weight: "bold", fill: green)[Taif / Palm House · design review V6])
 #text(10.5pt, fill: luma(90))[Full review of the current design (git `main`, V6.2 with the 3D character study r2 and the air study v2.1) against the owner's requirements (`docs/REQUIREMENTS.md`), Saudi regulations and practice, and global best practice · 30 October 2026]
 #v(2pt)
+#warnbox[*A record (S-1 clean-up, 10 Dec 2026).* This is the review of V6.2 (30 Oct 2026, tag `review-1`). Its text is not rewritten, but its figures are read from the files as they are TODAY (the idea branch, frozen at R-4b): many of them no longer describe the element the finding was written for, and *"—" marks a room, a door or a feature that no longer exists*. The live status of every critical and major finding is `docs/review/review_status.typ`.]
 #warnbox[*Review only.* No design file, CSV, `base.typ` or 3D file was changed. Every figure below is computed from the project files at compile time (areas and clear areas through the presentation's helpers, widths from the studies, window heights from `3d/params.yaml`). Where a code rule could not be read from the code's own text it is marked *not verified*; the review then relies on the published summaries cited in §0.3 and on international references. This is a design review, not an engineering check: nothing here was calculated for strength, airflow or acoustics.]
 
 #heading(level: 2, numbering: none)[Overall verdict]
@@ -450,12 +454,12 @@ Findings in all: #count("critical") critical · #count("major") major · #count(
 
 // ================= 7 · STRUCTURE =================
 = Structure and buildability
-The preliminary structural study (`studies/structure.typ`, `docs/STRUCTURE_STUDY.md`) proposes a concrete skeleton with block infill, 36 columns in the wall lines (`STRUCTURE_STUDY.md` §2), spans up to #r2(calc.max(..sec.spans)) m on the courtyard lines, ribbed slabs for the 4.4–4.8 m bays, a flat 0.22 roof over the void and an upturned edge beam on the two-storey colonnade. It is honest about what it is not: nothing is calculated, and fifteen items X1–X15 wait for the engineer. The review adds nothing to the engineering; it ranks the items by their effect on the plan.
+The preliminary structural study (`studies/structure.typ`, `docs/STRUCTURE_STUDY.md`) proposes a concrete skeleton with block infill, 36 columns in the wall lines (`STRUCTURE_STUDY.md` §2), spans up to #r2(max-span) m on the courtyard lines, ribbed slabs for the 4.4–4.8 m bays, a flat 0.22 roof over the void and an upturned edge beam on the two-storey colonnade. It is honest about what it is not: nothing is calculated, and fifteen items X1–X15 wait for the engineer. The review adds nothing to the engineering; it ranks the items by their effect on the plan.
 - *Decide first (they change the plan):* X5 (T-01), the soil (T-03), and the consequences of Y-01 (the roof beams R1 / R2 / R11 / R4 become a skylight frame under option B).
 - *Fix on the plan side now (cheap):* X3 by moving the window (T-02); the clerestory stiffeners and the glazing heads (T-05).
 - *Keep:* the scheme (T-04), the colonnade to the roof, the upturned beam (its cost is the gallery width, F-01: if the gallery is widened, B3's width is part of the answer).
 #ftable(by-prefix("T-"))
-#ar[*الإنشاء:* هيكل بسيط قابل للتنفيذ (أعمدة في الجدران، بحور حتى #r2(calc.max(..sec.spans)) م). البند X5 (حمل جسر سقف النادي على جدارين فوق أعصاب سقف المجلس) غير متحقق ويجب حسمه أولا؛ ولا يوجد تقرير تربة (X9). تعارض النافذة والعمود X3 يُحل بتحريك النافذة 10 سم.]
+#ar[*الإنشاء:* هيكل بسيط قابل للتنفيذ (أعمدة في الجدران، بحور حتى #r2(max-span) م). البند X5 (حمل جسر سقف النادي على جدارين فوق أعصاب سقف المجلس) غير متحقق ويجب حسمه أولا؛ ولا يوجد تقرير تربة (X9). تعارض النافذة والعمود X3 يُحل بتحريك النافذة 10 سم.]
 
 // ================= 8 · SERVICES =================
 = Services and environment

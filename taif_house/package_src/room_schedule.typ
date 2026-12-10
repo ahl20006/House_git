@@ -12,7 +12,7 @@
 #show: setup.with([Room schedule · ground floor and first floor], [From `data/rooms_gf.csv` and `data/rooms_ff.csv` as drawn on #DATE (the presentation's sheet 08). Axes = wall centre lines; clear = inside the walls as drawn (250 mm outer walls, 200 mm inner walls, 100 mm partitions, the steel windows on the courtyard edges), furniture and thresholds not deducted. The same table as `05_room_schedule.csv`.], [design reviewer · engineering office])
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
   [#H[Ground floor] #sched("GF") #v(3pt) #text(8.5pt)[*Ground-floor rooms:* #total("GF") m² on axes (the courtyard excluded). *Outside footprint:* #footprint m² including the courtyard.]],
-  [#H[First floor] #sched("FF") #v(3pt) #text(8.5pt)[*First-floor rooms:* #total("FF") m² on axes (the suite court F14 excluded). Fixed cores not listed: the stair, the lift shaft (2.25 × 2.2, a placeholder until the supplier's drawing), the west shaft, the malqaf shaft.]],
+  [#H[First floor] #sched("FF") #v(3pt) #text(8.5pt)[*First-floor rooms:* #total("FF") m² on axes (the loggia F17 excluded). Fixed cores not listed: the stair, the lift shaft (2.25 × 2.2, a placeholder until the supplier's drawing), the west shaft, the malqaf shaft.]],
 )
 #v(6pt)
 #note[*Reading the numbers.* Every room is a polygon in the room CSVs; the plans, the DXFs, the schedule and the 3D are generated from the same files. The clear areas are concept values from the drawn wall thicknesses, not survey values. *15 Nov 2026 (the last change):* bedrooms 2 and 3 are twins, each with an entry strip and a main room of 4.03 × 3.5 m clear; their baths F04 / F06 back to back on one stack; the gym F13 without the entry strip; the gallery F01 to y 20.55.]

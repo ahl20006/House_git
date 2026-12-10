@@ -141,7 +141,7 @@
     import cetz.draw: *
     for ((a, b), (c, d), l) in neighbours {
       rect(q(a, b), q(c, d), fill: luma(240), stroke: (paint: luma(190), dash: "dashed"))
-      content(q((a + c) / 2, (b + d) / 2), text(6.5pt, fill: gray, l))
+      content(q((a + c) / 2, (b + d) / 2), std.box(width: calc.max(calc.abs(c - a) * 1.05cm - 4pt, 1.5cm), align(center, text(6.5pt, fill: gray, l))))   // S-1 (clean-up): the neighbour labels wrap inside their rectangle
     }
     line(..block.map(p => q(..p)), close: true, fill: rgb("#f3efe6"), stroke: none)   // leftover slivers would show in this tone
     // GF step 16: the malqaf CHAMBER inside the block (a poly-room in colours.tower): its size note under the centroid label
@@ -174,7 +174,7 @@
     }
     for ((a, b), (c, d), l) in doors {
       line(q(a, b), q(c, d), stroke: 4pt + rgb("#b5452f"))
-      content(q(c + 0.1, b), anchor: "west", text(6pt, fill: rgb("#b5452f"), l))
+      content(q(c + 0.1, b), anchor: "west", std.box(width: 3.6cm, text(6pt, fill: rgb("#b5452f"), l)))   // S-1 (10 Dec 2026, clean-up): the door labels WRAP in 3.6 cm (one long line widened the drawing and squeezed the text column)
     }
     line(q(0, 17.8), q(1, 17.8), stroke: 1.2pt)
     content(q(0.5, 18.05), text(6pt)[1 m])
@@ -195,7 +195,12 @@
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[R-4b (9 Dec 2026, the owner's review part 4, as studied in r4a\_review.typ items 2 and 3)]
     - *Maid room (item 2):* the room unchanged, *2.10 × 3.10 clear = 6.51 m²*. *Her door* 0.80 on her west wall x 11.975 moved north to *y 6.2–7.0* (was y 7.0–7.8): it opens in, flat against her north wall, and only half of it is in the view from the liwan's opening. *Her wardrobe* 1.0 × 0.6 on the same west wall right south of the door (y 7.05–8.05), 0.90 clear in front. *A single bed 1.0 × 2.0* across the south end (y 8.2–9.2; 0.10 spare in the 2.10 width), under the escape casement's end. The desk on the east wall under the north window. The bath's door and her door 0.33 apart.
     - *Kitchen (item 3):* its 1.10 door to the dining on y 15 moved east to *x 12.95–14.05* (was x 11.45–12.55): a 0.125 nib to the east wall's face, the leaf opening into the kitchen flat on the east wall. *The south wall continuous for counters:* a new south run 3.20 m (x 9.65–12.85) meeting the west run; the east run ends at y 13.8 (1.10 shorter: a 1.1 × 1.1 landing at the door): about +2.1 m of counter net. The dining's north wall is free over 3.80 m (a sideboard). The opening moves away from beam B-G's bearing. *A main valve set* under the sink, and one inside the east wall for the outdoor counter and the garden taps (item 6).
-    #v(6pt)
+  ],
+)
+// S-1 (10 Dec 2026, clean-up): the block's history (GF steps 35 → 3) runs BELOW the drawing in two full-width columns; it used to run in the narrow column beside the drawing (17 pages, their left half empty)
+#v(8pt)
+#columns(2, gutter: 14pt)[
+    #set text(6.4pt)
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[GF step 35 (30 Nov 2026, branch idea-ne-corner, DRAFT): the service passage 1.0, the east wall straightened along the whole ground floor]
     - *N-2 (3 Dec 2026): the step wall y 3.975 → 4.30* (Group 1 fix (b): the lane corner 0.44 m from the wall as built, PASS): the passage's north part y 4.3–6.0 (2.1 × 1.475 clear), the outside door on it, the maid bath 1.2 × 1.475 clear (WC, basin, mixer); *the laundry's door no longer fits* on x 10.775 (0.575 m between the step wall's face and the chamber's wall): drawn 0.55, flagged: the chamber's wall y 5.1 → 5.45 or the laundry entered through the chamber: to decide.
     - *Passage* beside the suite *1.00 clear* (was 1.20): x 10.775–11.975 × y 6.0–7.9; the north part x 10.775–12.875 × y 3.975–6.0 (*1.9 × 1.8 clear*) west of the bath; the east–west leg y 6.5–7.9 to the liwan opening 1.2 clear: #r2(area(poly-rooms.at(0).at(1))) m² on axes (≈ 7.5 clear; step 34: 9.87 / 8.3). Its doors unchanged: the laundry's (x 10.775, y 4.2–5.0), the malqaf's via the laundry, the kitchen's (y 7.9), the maid room's (x 11.975, y 7.0–7.8) and the *one outside door on the step wall* (y 3.975, x 11.0–11.9): the passage touches no east wall (the bath and the room are on it), so an east-wall door is not possible from it.
@@ -334,5 +339,4 @@
     - *Women's majlis a clean rectangle* x 4.25–7.25 × y 0–6.5 (3.0 × 6.5 = 19.5 m² on axes, 2.8 × 6.275 = 17.6 m² clear): its riwaq door and its north window (x 4.4–6.5) unchanged; of its courtyard window x 6.0–7.15 fits (1.15 m; the rest is behind the laundry).
     - *Kitchen:* its north-east part back (x 11.275–13.311 × y 6.5–8.3): 24.16 m² on axes (≈ 21.9 clear; V11.0 28.35 / 26.06); the lobby keeps x 8.95–11.275 × y 6.5–8.3 of it.
     - *Outside wall:* ONE re-entrant step, at (11.275, 6.5) → (13.311, 6.5): the outline (0, 0) → (11.275, 0) → (11.275, 6.5) → (13.311, 6.5) → (13.311, 24) → (0, 24). The back garden under the first floor is x 11.275–13.311 × y 3.2–6.5 = 6.72 m² on axes (the notch north of it, x 11.275–13.311 × y 0–3.2, is outside both floors, as in V11.0).
-  ],
-)
+]
