@@ -1,3 +1,4 @@
+// R-5 (20 Dec 2026): RE-CHECKED after the S-1 fixes (the owner's door sizes, the alarm and extinguisher marks, the loggia's fixed guard), with the Saudi Building Code section beside each criterion, the winner per row and the group 2–3 score. The S-1 text below is kept as the method.
 // g3_escape.typ · Taif / Palm House · V11-idea · GROUP 3 · STAIR / LIFT / ESCAPE (S-1, 10 Dec 2026, branch idea-ne-corner, the design FROZEN at R-4b, tag idea-frozen-1) · CHECK and REPORT only, NO design change
 // (compile THIS file; presentation.typ imports the tables and the diagram). The group-3 rows of data/study_register.csv (E-01 … E-07) redone on the idea with V11's criteria and thresholds:
 // E-02 the stair (structure.typ `st`), E-04 the lift (a supplier's civil drawing: open), E-03 fire safety at home level with the method of V11's study (archive branch: studies/fire_escape.typ:
@@ -11,6 +12,7 @@
 #import "structure.typ": st, GF as gf-rooms
 #import "sections.typ" as sec
 #import "g1_site.typ" as g1
+#import "g2_structure.typ" as g2   // R-5: the group-2 winners (for the group 2–3 score) and the note on the SBC references
 #import "../design_gf.typ": place, safety as gf-safety
 #import "../design_ff.typ": safety as ff-safety
 #let params = yaml("../3d/params.yaml")
@@ -33,8 +35,11 @@
 #let stair = (risers: calc.round(sec.ff-level / st.r), r: st.r, g: st.g, width: (st.x1 - st.x0 - st.gap) / 2, flight: 10 * st.g, strip: 4.6 - 3.375 + 1e-9, landing: st.y1 - st.land,
   headroom: 2.22, headroom-fin: 2.14)   // the headroom figures: studies/structure.typ's stair page and the register row E-02 (tread 6 under B16′; 2.22 structural, 2.14 with the finish)
 #let stair-targets = (rise-code: 0.196, going-code: 0.254, width-code: 0.9, head-code: 2.03, head-owner: 2.10, rise-comfort: 0.165, going-comfort: 0.30, width-comfort: 1.10)
+// R-5: the Saudi figures, read in the inspectors' guide to SBC 1101 (§311.7.5.1 riser ≤ 0.18, §311.7.5.2 tread ≥ 0.25, §311.7.1 width ≥ 0.90, §311.7.2 headroom ≥ 2.00, §311.7.6 landing ≥ 0.90, §311.7.3 a flight's rise ≤ 3.70)
+#let stair-sbc = (rise: 0.18, going: 0.25, width: 0.90, head: 2.00, landing: 0.90, flight-rise: 3.70)
 #let stair-ok = stair.r <= stair-targets.rise-comfort + 1e-9 and stair.g >= stair-targets.going-comfort - 1e-9 and stair.width >= stair-targets.width-comfort and stair.headroom-fin >= stair-targets.head-owner and 2 * stair.r + stair.g >= 0.60 and 2 * stair.r + stair.g <= 0.65
 #let b16-y = 6.925 - st.b16   // B16′ in the CSV frame (structure.typ's `st` keeps the stair's own y: CSV y = 6.925 − own y since the R-2 mirror) = 1.675
+#let stair-sbc-ok = stair.r <= stair-sbc.rise + 1e-9 and stair.g >= stair-sbc.going - 1e-9 and stair.width >= stair-sbc.width and stair.headroom-fin >= stair-sbc.head and calc.min(stair.strip, stair.landing) >= stair-sbc.landing and sec.ff-level / 2 <= stair-sbc.flight-rise
 #let stair-walk = 2 * calc.sqrt(calc.pow(stair.flight, 2) + calc.pow(sec.ff-level / 2, 2)) + stair.landing   // V11's way: the two flights on the slope + the landing
 
 // ================= E-05 · the doors =================
@@ -42,20 +47,20 @@
 // a 1.00 opening = a 0.90 leaf = 0.85 clear; a 0.90 opening = 0.80 leaf = 0.75 clear (V-11); 0.70 = 0.55. A sliding leaf: the opening less the two frames. An opening with no leaf: its drawn width.
 #let door-rule = 0.85; #let frame = 0.05; #let leaf-loss = 0.05
 #let clear-of(w, kind) = if kind == "open" { w } else if kind == "sliding" { w - 2 * frame } else { w - 2 * frame - leaf-loss }
-// the GROUND-FLOOR doors: a literal copy of presentation.typ `gf-doors` as frozen at R-4b (9 Dec 2026, commit 2cefccd / tag idea-frozen-1); role: exit · room · bath · route · opening · lift · service (maintenance / furniture: not under the rule)
-#let Dg(name, a, b, kind, role, v11x: false, clear: none, note: "") = (fl: "GF", name: name, a: a, b: b, kind: kind, role: role, v11x: v11x, clear: clear, note: note)
+// the GROUND-FLOOR doors: a literal copy of presentation.typ `gf-doors` as of R-5 (20 Dec 2026: the owner's door sizes, E-05; presentation.typ asserts that every door of this list is in its own, end for end); role: exit · room · bath · route · opening · lift · service (maintenance / furniture: not under the rule) · v11x = V11's recorded exception (decisions V6.3) · ox = the OWNER's recorded exception of R-5
+#let Dg(name, a, b, kind, role, v11x: false, ox: false, clear: none, note: "") = (fl: "GF", name: name, a: a, b: b, kind: kind, role: role, v11x: v11x, ox: ox, clear: clear, note: note)
 #let gf-doors = (
   Dg("Family entry (north wall) · EXIT", (3.0, -1.0), (4.0, -1.0), "hinged", "exit"),
   Dg("Lift landing door", (2.25, 5.3), (2.25, 6.3), "sliding", "lift"),
   Dg("Women's majlis ← riwaq", (4.25, 0.6), (4.25, 1.6), "hinged", "room"),
   Dg("Coat cupboard under the half landing (furniture doors)", (2.75, -0.775), (2.75, 0.275), "sliding", "service"),
   Dg("Utility + storage under the stair ← the start strip", (1.3875, 3.45), (1.3875, 4.35), "hinged", "service"),
-  Dg("Powder room · WC compartment (sliding leaf)", (0.85, 8.5), (1.55, 8.5), "sliding", "bath"),
+  Dg("Powder room · WC compartment (sliding leaf 0.80, a MAIN bath: R-5)", (0.95, 8.5), (1.75, 8.5), "sliding", "bath", ox: true),
   Dg("Powder room ← riwaq (opening, no door)", (2.75, 8.3), (2.75, 9.65), "open", "opening"),
   Dg("Courtyard glass door ← riwaq (sliding, indicative)", (4.25, 9.1), (4.25, 10.5), "glass", "route", note: "panels not in the files"),
-  Dg("Office ← riwaq (family door)", (2.75, 10.8), (2.75, 11.7), "hinged", "room"),
-  Dg("Office ← serving passage (guest door)", (0.2, 16.6), (1.1, 16.6), "hinged", "room"),
-  Dg("Serving door 1 ← riwaq", (2.75, 16.75), (2.75, 17.65), "hinged", "route"),
+  Dg("Office ← riwaq (family door)", (2.75, 10.8), (2.75, 11.8), "hinged", "room"),
+  Dg("Office ← serving passage (guest door)", (0.2, 16.6), (1.2, 16.6), "hinged", "room"),
+  Dg("Serving door 1 ← riwaq", (2.75, 16.75), (2.75, 17.75), "hinged", "route"),
   Dg("Serving door 2 ← guest passage", (0.1, 18.0), (1.15, 18.0), "hinged", "route"),
   Dg("Guest WC ← basins room", (1.65, 19.25), (2.55, 19.25), "hinged", "bath", v11x: true),
   Dg("Guest basins ← guest passage (opening)", (1.5, 19.5), (1.5, 21.3), "open", "opening"),
@@ -65,12 +70,12 @@
   Dg("Living ← riwaq (arched opening)", (4.25, 13.1), (4.25, 14.5), "open", "opening"),
   Dg("Dining ← double height (opening, 1.65 on axes)", (8.95, 15.0), (8.95, 16.65), "open", "opening", clear: 1.40, note: "≈ 1.40 clear (R-4b)"),
   Dg("Kitchen ↔ dining", (12.95, 15.0), (14.05, 15.0), "hinged", "route"),
-  Dg("Kitchen ← service passage", (9.1, 7.9), (10.0, 7.9), "hinged", "route"),
-  Dg("Maid room ← service passage", (11.975, 6.2), (11.975, 7.0), "hinged", "room"),
-  Dg("Outside (service) door on the step wall · EXIT", (11.0, 4.3), (11.9, 4.3), "hinged", "exit"),
+  Dg("Kitchen ← service passage", (9.05, 7.9), (10.05, 7.9), "hinged", "route"),
+  Dg("Maid room ← service passage (0.90, owner: R-5)", (11.975, 6.2), (11.975, 7.1), "hinged", "room", ox: true),
+  Dg("Outside (service) door on the step wall · EXIT", (10.95, 4.3), (11.95, 4.3), "hinged", "exit"),
   Dg("Malqaf chamber maintenance door ← laundry", (9.75, 5.1), (10.55, 5.1), "hinged", "service"),
   Dg("North liwan ↔ service passage (opening)", (8.95, 6.6), (8.95, 7.8), "open", "opening"),
-  Dg("Laundry ← service passage (drawn 0.55: does not fit, N-3a)", (10.775, 4.45), (10.775, 5.0), "hinged", "room", note: "N-3a: option open"),
+  Dg("Laundry ← service passage (drawn 0.55: does not fit, N-3a; NOT changed in R-5: decided in S-2)", (10.775, 4.45), (10.775, 5.0), "hinged", "room", note: "N-3a: option open; S-2"),
   Dg("Maid bath ← maid room", (13.2, 6.0), (13.9, 6.0), "hinged", "bath", v11x: true),
 )
 // the FIRST-FLOOR doors: studies/ff_family.typ `doors` (the stair's arrival strip and the loggia's folding doors onto the void are not doors on a route: see the stair and the guards)
@@ -79,14 +84,17 @@
   let role = if d.room == "Lift shaft" { "lift" } else if kind == "open" { "opening" } else if d.room.contains("bath") or d.room == "Family WC" { "bath" } else { "room" }
   let short = d.room.replace(" (covered terrace)", "").replace(" (open to the sky)", "")
   let src = if d.from == "circ" { if d.room == "Lift shaft" { "hall" } else { "circulation" } } else { d.from.replace(" (covered terrace)", "").replace(" (open to the sky)", "") }
-  (fl: "FF", name: short + " ← " + src + (if kind == "open" and d.room != "Lift shaft" { " (opening)" } else { "" }), a: d.a, b: d.b, kind: kind, role: role, v11x: false, clear: none, note: "")
+  (fl: "FF", name: short + " ← " + src + (if kind == "open" and d.room != "Lift shaft" { " (opening)" } else { "" }), a: d.a, b: d.b, kind: kind, role: role, v11x: false, ox: role == "bath", clear: none, note: "")   // R-5 (owner): the suite bath 0.80 (a MAIN bath) and the other baths / WCs 0.70 are recorded owner exceptions
 })
 #let doors = gf-doors + ff-doors
 #let d-w(d) = dist(d.a, d.b)
 #let d-clear(d) = if d.clear != none { d.clear } else { clear-of(d-w(d), d.kind) }
-#let d-status(d) = if d.role == "service" { "na" } else if d.kind == "glass" { "tbd" } else if d-clear(d) >= door-rule - 1e-9 { "pass" } else if d.v11x { "v11x" } else { "fail" }
-#let d-col(d) = { let s = d-status(d); if s == "pass" { accent } else if s == "fail" { red } else if s == "v11x" { amber } else { luma(120) } }
+#let d-status(d) = if d.role == "service" { "na" } else if d.kind == "glass" { "tbd" } else if d-clear(d) >= door-rule - 1e-9 { "pass" } else if d.v11x { "v11x" } else if d.ox { "ox" } else { "fail" }
+#let d-col(d) = { let s = d-status(d); if s == "pass" { accent } else if s == "fail" { red } else if s == "v11x" or s == "ox" { amber } else { luma(120) } }
 #let n-doors(fl, s) = doors.filter(d => d.fl == fl and d-status(d) == s).len()
+#let n-exc(fl) = n-doors(fl, "v11x") + n-doors(fl, "ox")
+#let exceptions = doors.filter(d => d-status(d) == "v11x" or d-status(d) == "ox")
+#let egress-clear = 0.80   // SBC 1101 §311.2 (read in the inspectors' guide): ONE side-hinged egress door per dwelling, clear ≥ 0.80 × 1.95 m; the other doors of a dwelling are not regulated
 #let door-fails = doors.filter(d => d-status(d) == "fail")
 #let leaf-fails = door-fails.filter(d => d.kind != "open")
 #let fails-if-leaf = door-fails.filter(d => not (d.kind == "hinged" and calc.abs(d-w(d) - 0.9) < 1e-6))   // the other reading: the drawn 0.90 is the LEAF (a 1.00 opening): those room doors pass
@@ -95,6 +103,7 @@
 
 // ================= E-03 · escape: casements, alarms, routes =================
 #let R = (esc-area: 0.53, esc-area-grade: 0.465, esc-h: 0.61, esc-w: 0.508, sill-max: 1.118, sash-max: 1.2, frame: 0.05, door-w: 0.813)   // V11's figures (fire_escape.typ, read in the IRC text; the SBC wording not verified)
+#let R-sbc = (area: 0.53, h: 0.60, w: 0.50, sill: 1.10)   // R-5: SBC 1101 §310 as read in the inspectors' guide (no smaller area at grade is shown there)
 #let def = params.openings.window
 #let WIN = params.openings.windows.map(w => { let v = w.at.split(" ").map(float); (floor: w.floor, a: (v.at(0), v.at(1)), b: (v.at(2), v.at(3)), sill: w.sill, head: w.head) })
 #let same(p, q) = calc.abs(p.at(0) - q.at(0)) < 1e-6 and calc.abs(p.at(1) - q.at(1)) < 1e-6
@@ -107,8 +116,9 @@
   let ok = e.area >= need and e.clear-w >= R.esc-w and e.clear-h >= R.esc-h and r.w.sill <= R.sill-max
   let h-need = need / e.clear-w + 2 * R.frame   // the casement height that gives the net area at the drawn width
   let side = if calc.abs(r.w.a.at(0) - 14.3) < 1e-6 { [east: #f2(strip-lane((r.w.a.at(1) + r.w.b.at(1)) / 2)) m to the lane wall as built] } else if calc.abs(r.w.a.at(0)) < 1e-6 { [west: #f2(g1.I.west) m to the M line, the driveway beyond (V11: the same strip)] } else { [north: #f2(g1.deed(place(((r.w.a.at(0) + r.w.b.at(0)) / 2, -1.0 - 0.125)), g1.north-i)) m to the north deed line (the setback)] }
-  (..r, e: e, ok: ok, h-need: calc.max(h-need, R.esc-h + 2 * R.frame), out: side) })
+  (..r, e: e, ok: ok, ok-sbc: e.area >= R-sbc.area and e.clear-w >= R-sbc.w and e.clear-h >= R-sbc.h and r.w.sill <= R-sbc.sill + 1e-9, h-need: calc.max(h-need, R.esc-h + 2 * R.frame), out: side) })
 #let esc-pass = esc-rows.filter(r => r.ok).len()
+#let esc-pass-sbc = esc-rows.filter(r => r.ok-sbc).len()
 // alarms: the S marks of design_ff.typ / design_gf.typ against the rooms as they are now
 #let txt(c) = if type(c) == str { c } else if c.has("text") { c.text } else if c.has("children") { c.children.map(txt).join() } else if c.has("body") { txt(c.body) } else { " " }
 #let is-S(l) = txt(l).trim().starts-with("S ")
@@ -122,6 +132,7 @@
 #let circ-ff = ("Hall (top of the stair)", "North gallery", "East gallery", "Suite passage")
 #let circ-no-S = circ-ff.filter(n => not ff-has-S(n))
 #let ff-has-E = ff-safety.any(((p, l)) => txt(l).trim().starts-with("E "))
+#let alarms-ok = alarm-missing.len() == 0 and circ-no-S.len() == 0 and ff-has-E
 // routes: polylines through the door centres (V11's method: from the room's DOOR; lengths for information, no limit applies inside a dwelling). "far" = + the straight line from the room's farthest corner to that door.
 #let top = (0.76, 3.375)                                  // the upper (west) flight's top riser, CSV y 3.375
 #let hall(y) = ((3.5, y), (3.5, 3.9875), (0.76, 3.9875), top)   // along the hall, onto the arrival strip (y 3.375–4.6), to the top riser
@@ -214,46 +225,62 @@
   ("East gallery · west wall over the courtyard and the void (x 8.95, y 7.9–15.0)", (8.95, 7.9), (8.95, 15.0), [an outside wall with three windows (1.50 + 2.00 + 1.50)], [sills not in the files (default 0.90)], "state"),
   ("Suite passage and suite bedroom · east wall over the courtyard and the void (x 4.25, y 7.9–16.65)", (4.25, 7.9), (4.25, 16.65), [an outside wall; the bedroom's window onto the void 2.70], [sill not in the files (default 0.90)], "state"),
   ("Family living · west wall over the void (x 8.95, y 15.0–16.65)", (8.95, 15.0), (8.95, 16.65), [an outside wall on B-M with one window 0.80], [sill not in the files (default 0.90)], "state"),
-  ("Loggia · north edge onto the double-height void (y 16.65)", (4.5, 16.65), (8.7, 16.65), [glazed FOLDING DOORS 4.20 on the edge beam B3′ (upstand 0.50 or a thickened slab edge); a 3.60 m drop when they are open], [NO guard drawn or stated], "fail"),
+  ("Loggia · north edge onto the double-height void (y 16.65)", (4.5, 16.65), (8.7, 16.65), [glazed FOLDING DOORS 4.20 on the edge beam B3′; a 3.60 m drop behind them. *R-5 (the S-1 fix E-08): a FIXED GUARD to +1.10 inside the opening* (ff\_family.typ: the door's label and the violet line)], [1.10 (stated, R-5); its build (glass balustrade or a guarding transom): a specification], "ok"),
   ("Loggia · south side onto the south court (y 19.25)", (4.5, 19.25), (8.7, 19.25), [open; the court is a roof terrace at the same level], [no drop], "level"),
   ("South court · south edge (y 24.25)", (4.25, 24.25), (8.95, 24.25), ["a parapet / railing" (presentation.typ ff-walls rail; ff_family.typ)], [not stated for the idea (sections.typ still draws V11's 1.10 m base)], "state"),
   ("Stair well at the first floor · the floor's edges on B16′ (y 1.675) and B17′ (x 1.49) onto the flights", (st.b17, b16-y), (2.75, b16-y), [walls round the well; inside it the slab over the lower flight's treads 1–6 ends on B16′ (a drop onto the lower flight) and on B17′ beside the upper flight; handrails both sides (structure.typ)], [the balustrade's height not stated (V11: 0.90 along the flight, decisions V8.2)], "state"),
 )
 #let guard-fails = guards.filter(g => g.at(5) == "fail")
 #let guard-state = guards.filter(g => g.at(5) == "state")
+#let guard-sbc = (drop: 0.75, height: 0.90)   // SBC 1101 §312.1 as read in the inspectors' guide: a guard where the drop exceeds 0.75 m, ≥ 0.90 m high (0.85 on a stair where it is also the handrail); the owner's 1.10 is above it
 
 // ================= the FAILs (reported, not fixed) and the register rows =================
 #let fails = (
-  ("E-05", "Door widths: by V11's rule (a 1.00 opening / 0.90 leaf = 0.85 clear) " + str(leaf-fails.len()) + " leafed doors are below 0.85 clear: every room door drawn 0.90 (0.80 leaf, 0.75 clear), the bath / WC doors drawn 0.70 (0.55 clear), the maid room's 0.80, the powder room's sliding 0.70 (0.60), the laundry's 0.55; plus two 0.80 openings without a leaf (0.80)",
-   "re-draw the room doors as 1.00 openings (0.90 leaves): each has the wall length for it, no wall moves (room 3's fills its 1.00 entry passage; the suite bedroom's and serving door 1 sit flush to one jamb; the maid room's needs her wardrobe 0.05–0.10 south); the owner re-decides the 0.70 bath / WC doors: recorded exceptions as in V11 (it had two) or 0.80–0.90 leaves where the wall allows; the two 0.80 openings to 0.85–0.90"),
-  ("E-03", "Smoke alarms: the maid room (a sleeping room) has no S mark on the ground floor (V11's design_gf.typ had 'S · maid room'); no S in the north gallery and the suite passage (V11: 'gallery N', 'suite lobby'); no extinguisher mark at the stair top on the first floor",
-   "add the marks in design_gf.typ / design_ff.typ: S in the maid room, S in the north gallery (outside bedrooms 1 and 3), S in the suite passage, E at the stair top (marks only, no plan change)"),
-  ("Guards", "The loggia's glazed folding doors (4.20 m) open onto the double-height void (a 3.60 m drop): no guard is drawn or stated",
-   "state a fixed guard to +1.10 inside the opening (a glass balustrade or a guarding transom with laminated glass below, as V11's W1), or fixed lower panes to 1.10: a specification, no plan change"),
+  if door-fails.len() > 0 { ("E-05", "Door widths: " + str(door-fails.len()) + " door below 0.85 m clear and not a recorded exception: " + door-fails.map(d => d.name.split(" (").first() + " (" + f2(d-w(d)) + " drawn, " + f2(d-clear(d)) + " clear)").join("; "),
+   "the laundry door was NOT changed in R-5 (owner): it is decided in S-2 with the laundry's layout (studies/n3a_laundry_door.typ lists the options)") },
+  if not alarms-ok { ("E-03", "Alarm / extinguisher marks missing: " + (alarm-missing + circ-no-S).join(", ") + (if ff-has-E { "" } else { "; no E at the stair top" }), "add the marks in design_gf.typ / design_ff.typ") },
+  if guard-fails.len() > 0 { ("E-08", "No guard drawn or stated at: " + guard-fails.map(g => g.at(0)).join("; "), "state a fixed guard to +1.10") },
+).filter(f => f != none)
+// the three S-1 FAILs of this group and what R-5 did (what it was, now, closed?)
+#let fixed = (
+  ("E-05 · doors", [24 doors / openings below 0.85 m clear: every room door drawn 0.90, the baths / WCs 0.70, the maid room 0.80, two 0.80 openings, the laundry 0.55], [The owner's sizes: room and route doors 1.00 openings / 0.90 leaves (0.85 clear); the MAIN baths 0.80 (the suite bath; the powder room's WC, sliding); the two openings 0.90; the maid room 0.90; the other baths / WCs stay 0.70. Now #(n-doors("GF", "pass") + n-doors("FF", "pass")) pass, #exceptions.len() recorded exceptions, #door-fails.len() below (the laundry door: S-2)], door-fails.len() == 0),
+  ("E-03 · alarm marks", [No S in the maid room, the north gallery and the suite passage; no extinguisher mark at the stair top], [Marks added: S · maid room (design\_gf.typ), S · gallery N, S · suite passage, E · stair top (design\_ff.typ)], alarms-ok),
+  ("E-08 · the loggia's guard", [The loggia's 4.20 m folding doors onto the double-height void: no guard drawn or stated (a 3.60 m drop)], [A fixed guard to +1.10 inside the opening, drawn and labelled in ff\_family.typ; #guard-state.len() other heights still to state in the window schedule], guard-fails.len() == 0),
 )
+#let winners = ("E-02": "idea", "E-03": "V11", "E-04": "tie", "E-05": "V11", "E-06": "V11", "E-07": "tie", "E-08": "V11")
+#let all-winners = g2.winners + winners
+#let score = (idea: all-winners.values().filter(w => w == "idea").len(), v11: all-winners.values().filter(w => w == "V11").len(), tie: all-winners.values().filter(w => w == "tie").len())
+#let open-fails = g2.fails.len() + fails.len()
+#let score-line = "Groups 2–3 after R-5 (20 Dec 2026), " + str(all-winners.len()) + " scored rows: idea " + str(score.idea) + " · V11 " + str(score.v11) + " · tie " + str(score.tie) + " (S-1, 10 Dec 2026: idea 2 · V11 6 · tie 3); open FAILs " + str(open-fails) + " (S-1: 6)"
 #let register-rows = (
-  "E-01": (idea_result: "not redone (history): the same stair in the same kind of well; R-1 moved it north, R-2 mirrored it north–south, R-4b took the going to 0.30", verdict: "— (history only)"),
-  "E-02": (idea_result: "S-1 (10 Dec 2026, frozen at R-4b): " + str(stair.risers) + " risers × " + f2(stair.r * 100) + " cm, going " + f2(stair.g) + ", 2R + G " + f2(2 * stair.r + stair.g) + ", flights " + f2(stair.width) + " clear, headroom 2.22 structural / 2.14 with the finish, the strip " + f2(stair.strip) + " and the landing " + f2(stair.landing) + "; code and every comfort target PASS", verdict: "PASS (code and every comfort target); winner: the idea (going 0.30 against 0.28)"),
-  "E-03": (idea_result: "S-1: escape casements " + str(esc-pass) + " / " + str(esc-rows.len()) + " pass R310 by V11's method (bedrooms 1, 2, 3, the suite bedroom, the maid room; the heights are the params.yaml default 0.90 / 2.10: the idea's windows are not listed, to fix in the window schedule); the kids' room has no outside wall (a playroom, not a sleeping room); alarms: every first-floor bedroom has its S, the MAID ROOM has none, none in the north gallery and the suite passage, no E at the stair top; routes (door → the stair's top riser): the longest " + f1(ff-longest.len) + " m (" + ff-longest.name + "; " + f1(free-via-suite) + " through the suite bedroom), + " + f1(to-family-door) + " m down the stair to the family door; no limit applies inside a dwelling", verdict: "casements PASS (5 / 5 sleeping rooms) on the CONDITION that the kids' room is never a bedroom (no outside wall, no casement; V11's had one and V5.0 kept it as a fourth bedroom) · alarm marks FAIL (the maid room's S; marks to add); winner: V11 (its marks complete, its kids' room could sleep)"),
-  "E-04": (idea_result: "S-1: the shaft unchanged, " + f2(lift-box.at(2) - lift-box.at(0)) + " × " + f2(lift-box.at(3) - lift-box.at(1)) + " on axes (a placeholder), beside the stair (y 4.7–6.9); one sliding door 1.00 on its east side on both floors (0.90 clear), a " + f2(lift-landing) + " m landing in front of it (the riwaq / the hall); to confirm with the supplier's civil drawing: the shaft's inner size, the pit, the headroom ≤ 3.40 / 3.70, the door's clear width", verdict: "CARRY OVER (open: the supplier's drawing); tie"),
-  "E-05": (idea_result: "S-1: by V11's rule (1.00 opening / 0.90 leaf = 0.85 clear): GF " + str(n-doors("GF", "pass")) + " pass, " + str(n-doors("GF", "fail")) + " below, " + str(n-doors("GF", "v11x")) + " V11 exceptions (the guest WC, the maid bath); FF " + str(n-doors("FF", "pass")) + " pass, " + str(n-doors("FF", "fail")) + " below: the idea draws rooms 0.90 (0.75 clear) and baths / WCs 0.70 (0.55 clear); if the drawn 0.90 is read as the LEAF (a 1.00 opening) the room doors pass and " + str(fails-if-leaf.len()) + " stay below (the 0.70 baths / WCs, the maid room 0.80, the laundry, two 0.80 openings)", verdict: "FAIL (" + str(door-fails.len()) + " doors / openings below 0.85 clear; V11: 2 recorded exceptions, " + str(v11-drawn-below) + " below + the 2 when its final drawings are measured the same way); winner: V11"),
-  "E-06": (idea_result: "S-1: every route ≥ 1.0 clear by the study's check (the narrowest " + f2(width-min) + ": the gallery's leg, the east gallery, room 3's entry passage, the service passage beside the maid suite; no spare); by the wall faces of the schedule the east gallery is " + f2(width-min-faces) + " (the 0.25 courtyard wall); " + str(widths-below-target) + " of " + str(widths.len()) + " routes are below R-07's 1.2 target", verdict: "PASS (≥ 1.0, no spare; below R-07's 1.2 as V11's family link); winner: V11 (its gallery 1.405)"),
-  "E-07": (idea_result: "S-1: unchanged: the ground floor at ±0.00, the first floor +" + f2(sec.ff-level) + " by the lift (installed at construction), the south court a roof terrace at the loggia's level; thresholds ≤ 15 mm a specification; the family entrance's ramp to confirm with the survey", verdict: "CARRY OVER (met as V11); tie"),
+  "E-01": (idea_result: "not redone (history): the same stair in the same kind of well; R-1 moved it north, R-2 mirrored it north–south, R-4b took the going to 0.30", verdict: "— (history only; not scored)"),
+  "E-02": (idea_result: "R-5 re-check (20 Dec 2026, unchanged since R-4b): " + str(stair.risers) + " risers × " + f2(stair.r * 100) + " cm, going " + f2(stair.g) + ", 2R + G " + f2(2 * stair.r + stair.g) + ", flights " + f2(stair.width) + " clear, headroom 2.22 structural / 2.14 with the finish, the strip " + f2(stair.strip) + " and the landing " + f2(stair.landing) + "; V11's code figures and every comfort target PASS. SBC 1101 §311.7 (read in the inspectors' guide: riser ≤ 0.18, tread ≥ 0.25, width ≥ 0.90, headroom ≥ 2.00, landing ≥ 0.90, a flight's rise ≤ 3.70): " + (if stair-sbc-ok { "met" } else { "NOT met" }), verdict: "PASS (SBC 1101 §311.7, V11's criterion and every comfort target); WINNER: idea (going 0.30 against 0.28)"),
+  "E-03": (idea_result: "R-5 (20 Dec 2026): escape casements " + str(esc-pass) + " / " + str(esc-rows.len()) + " pass by V11's method and " + str(esc-pass-sbc) + " / " + str(esc-rows.len()) + " by SBC 1101 §310 (≥ 0.53 m², ≥ 0.60 high, ≥ 0.50 wide, sill ≤ 1.10; read in the inspectors' guide): bedrooms 1, 2, 3, the suite bedroom, the maid room (her sill +1.10: at the limit); the heights are the params.yaml default 0.90 / 2.10 (the idea's windows are not listed: the window schedule); the kids' room has no outside wall (a playroom, not a sleeping room). ALARM MARKS ADDED (SBC 1101 §314: every sleeping room, outside the sleeping areas, every storey): S in the maid room, the north gallery and the suite passage; E at the stair top (SBC 1101 §317 → SBC 801 §906: number and place not confirmed). Routes (door → the stair's top riser): the longest " + f1(ff-longest.len) + " m (" + ff-longest.name + "; " + f1(free-via-suite) + " through the suite bedroom), + " + f1(to-family-door) + " m down the stair to the family door; no limit applies inside a dwelling", verdict: "PASS (casements 5 / 5 sleeping rooms; alarm marks complete) on the CONDITION that the kids' room is never a bedroom (no outside wall, no casement); WINNER: V11 (its kids' room could sleep)"),
+  "E-04": (idea_result: "R-5 re-check (unchanged): the shaft " + f2(lift-box.at(2) - lift-box.at(0)) + " × " + f2(lift-box.at(3) - lift-box.at(1)) + " on axes (a placeholder), beside the stair (y 4.7–6.9); one sliding door 1.00 on its east side on both floors (0.90 clear), a " + f2(lift-landing) + " m landing in front of it (the riwaq / the hall); to confirm with the supplier's civil drawing: the shaft's inner size, the pit, the headroom ≤ 3.40 / 3.70, the door's clear width. SBC 1101 §321 (the section exists in the contents; its text not read)", verdict: "CARRY OVER (open: the supplier's drawing); WINNER: tie"),
+  "E-05": (idea_result: "R-5 (20 Dec 2026, the owner's sizes): room and route doors 1.00 openings / 0.90 leaves (0.85 clear); the MAIN baths 0.80 (the suite bath; the powder room's WC, a sliding leaf, its compartment 0.20 wider); the two 0.80 openings 0.90; the maid room 0.90. GF " + str(n-doors("GF", "pass")) + " pass, " + str(n-exc("GF")) + " recorded exceptions (the powder room's WC 0.80, the guest WC 0.90, the maid bath 0.70, the maid room 0.90), " + str(n-doors("GF", "fail")) + " below (the LAUNDRY door 0.55: not changed, decided in S-2); FF " + str(n-doors("FF", "pass")) + " pass, " + str(n-exc("FF")) + " recorded exceptions (the suite bath 0.80; bath 1, bath 3 and the family WC 0.70), " + str(n-doors("FF", "fail")) + " below. SBC 1101 §311.2 (read in the inspectors' guide) regulates only the dwelling's egress door (clear ≥ 0.80 × 1.95): the family entry 0.85 clear: met; the 0.85 rule is the project's (R-07, ISO 21542)", verdict: "FAIL (1 door: the laundry 0.55, deferred to S-2) · the rest PASS with " + str(exceptions.len()) + " recorded owner exceptions (S-1: 24 below; V11: 2 recorded exceptions, " + str(v11-drawn-below) + " below + the 2 when its final drawings are measured the same way); WINNER: V11 (on the record: 2 exceptions against " + str(exceptions.len()) + " and one open door)"),
+  "E-06": (idea_result: "R-5 re-check (no wall moved): every route ≥ 1.0 clear by the study's check (the narrowest " + f2(width-min) + ": the gallery's leg, the east gallery, room 3's entry passage, the service passage beside the maid suite; no spare); by the wall faces of the schedule the east gallery is " + f2(width-min-faces) + " (the 0.25 courtyard wall); " + str(widths-below-target) + " of " + str(widths.len()) + " routes are below R-07's 1.2 target. SBC 1101 §311.6 (hallways): the base model code's 0.914 m is met; the SBC figure not confirmed", verdict: "PASS (≥ 1.0, no spare; below R-07's 1.2 as V11's family link); WINNER: V11 (its gallery 1.405)"),
+  "E-07": (idea_result: "R-5 re-check (unchanged): the ground floor at ±0.00, the first floor +" + f2(sec.ff-level) + " by the lift (installed at construction), the south court a roof terrace at the loggia's level; thresholds ≤ 15 mm a specification; the family entrance's ramp to confirm with the survey. The owner's requirement (R-08): no SBC rule found for a private house", verdict: "CARRY OVER (met as V11); WINNER: tie"),
+  "E-08": (idea_result: "R-5 (20 Dec 2026): " + str(guards.len()) + " first-floor edges: the loggia's folding doors onto the double-height void now have a FIXED GUARD to +1.10 (drawn and labelled in ff_family.typ); " + str(guard-state.len()) + " heights still to state (the window sills over the courtyard and the void on 4 edges, the south court's parapet / railing, the stair balustrade at the floor's edges on B16′ / B17′), 1 level (the loggia onto the south court). SBC 1101 §312.1 (read in the inspectors' guide): a guard ≥ 0.90 m where the drop exceeds 0.75 m: the 1.10 is above it; the load on a guard: SBC 301 §4.5 (to verify)", verdict: "PASS (was FAIL in S-1) · " + str(guard-state.len()) + " heights to state; WINNER: V11 (every height in its files)"),
 )
 
 // ================= tables (the presentation passes its own size) =================
-#let study-table(size: 6pt) = tbl((auto, 1.25fr, 1fr, 1.55fr, auto, auto), ([Id], [Study / check · V11's criterion], [V11.0], [Idea (frozen at R-4b)], [PASS / FAIL], [Winner]), (
-  ([E-01], [HISTORY ONLY · the stair flip (option B, V8.2)], [adopted], [the same stair: moved north (R-1), mirrored north–south (R-2), the going 0.30 (R-4b)], [—], [—]),
-  ([E-02], [Stair geometry and headroom · SBC / IRC: width ≥ 0.9, rise ≤ 0.196, going ≥ 0.254, headroom ≥ 2.03; owner ≥ 2.10; R-4a's comfort targets], [22 × 0.164, going 0.28, 1.21 clear, headroom 2.14 with the finish (by 4 cm)], [#stair.risers × #f2(stair.r * 100) cm, going #f2(stair.g), 2R + G #f2(2 * stair.r + stair.g), flights #f2(stair.width) clear, headroom 2.22 / 2.14 with the finish, the strip #f2(stair.strip), the landing #f2(stair.landing)], [#verdict(stair-ok)], [idea (the going)]),
-  ([E-03], [Fire safety at home level · R310: one escape casement per sleeping room ≥ 0.53 m² net (0.465 at grade), sill ≤ 1.12; R314: an alarm in every sleeping room, outside the sleeping areas, every storey; route lengths for information], [6 sleeping rooms, 6 pass; alarms complete; door → stair 4.2–17.6 m, → the family door 16.7–30.1 m], [casements #esc-pass / #esc-rows.len() pass (V11's method; the heights are the default 0.90 / 2.10, not listed for the idea's windows); the kids' room has no outside wall: a playroom only; alarms: every first-floor bedroom has its S, #(if alarm-missing.len() == 0 [the maid room too] else [*no S in: #alarm-missing.join(", ")*]), none in: #circ-no-S.map(n => n.split(" (").first()).join(", "), no E at the stair top (FF) · door → stair #f1(calc.min(..ff-route-rows.slice(2).map(r => r.len)))–#f1(ff-longest.len) m, + #f1(to-family-door) m to the family door], [casements #verdict(esc-pass == esc-rows.len()) (the kids' room never a bedroom) · alarms #verdict(alarm-missing.len() == 0)], [V11 (the marks; its kids' room had a casement)]),
-  ([E-04], [CARRY OVER · the lift at construction, two stops · a supplier's civil drawing], [decided; the shaft 2.25 × 2.2 a placeholder: open], [the same shaft #f2(lift-box.at(2) - lift-box.at(0)) × #f2(lift-box.at(3) - lift-box.at(1)), beside the stair; a sliding door #f2(d-w(lift-door)) east on both floors (#f2(d-clear(lift-door)) clear), a #f2(lift-landing) m landing in front of it; the pit, the headroom ≤ 3.40 / 3.70 and the inner size: the supplier], [open (as V11)], [tie]),
-  ([E-05], [Door widths · every bedroom and bathroom door a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear (V6.3, R-07, ISO 21542)], [PASS with 2 recorded exceptions (the guest WC 0.90, the maid bath 0.70): the V6.3 record; V11's final drawings measured the same way: #v11-drawn-below below + the 2], [GF #n-doors("GF", "pass") pass · #n-doors("GF", "fail") below · #n-doors("GF", "v11x") V11 exceptions; FF #n-doors("FF", "pass") pass · #n-doors("FF", "fail") below: rooms drawn 0.90 (0.75 clear), baths / WCs 0.70 (0.55 clear); if the drawn 0.90 is the LEAF (a 1.00 opening) the room doors pass and #fails-if-leaf.len() stay below], [#verdict(door-fails.len() == 0) (#door-fails.len() below)], [V11]),
-  ([E-06], [Corridors and routes · ≥ 1.0 m clear in the study; R-07 asks 1.2], [gallery 1.405 (1.235 at the columns), family link 1.0, riwaq ≈ 1.3, serving passage 1.2], [hall 1.30, north gallery 1.20, the leg 1.00, east gallery 1.00 (#f2(width-min-faces) by the schedule's wall faces), suite passage 1.30; riwaq 1.30, serving 1.20, guest 1.28, service 1.20 / 1.00], [#verdict(width-min >= route-rule - 1e-9) (≥ 1.0, no spare) · 1.2: #widths-below-target of #widths.len() below], [V11]),
-  ([E-07], [CARRY OVER · step-free routes, thresholds ≤ 15 mm (R-08)], [met (the family entrance's ramp to confirm)], [unchanged: GF ±0.00, FF +#f2(sec.ff-level) by the lift, the court at the loggia's level; thresholds a specification], [#verdict(true) (as V11)], [tie]),
-  ([Guards], [Guards at the voids and the gallery · V11: 1.10 m (W1's guarding transom +4.70, the court's 1.10 base); the stair balustrade 0.90], [every edge a wall, a guarded steel window or a 1.10 guard], [#guards.len() edges: walls with windows on 4, the court's "parapet / railing", the stair's walls and handrails: #guard-state.len() heights to state; *the loggia's folding doors onto the void: no guard*], [#verdict(guard-fails.len() == 0) (#guard-fails.len() edge) · #guard-state.len() to state], [V11]),
+#let study-table(size: 6pt) = tbl((auto, 1.15fr, 1fr, 0.9fr, 1.6fr, auto, auto), ([Id], [Study / check · V11's criterion], [SBC reference (see the note)], [V11.0], [Idea (R-5: the S-1 fixes applied)], [PASS / FAIL], [Winner]), (
+  ([E-01], [HISTORY ONLY · the stair flip (option B, V8.2)], [—], [adopted], [the same stair: moved north (R-1), mirrored north–south (R-2), the going 0.30 (R-4b)], [—], [—]),
+  ([E-02], [Stair geometry and headroom · V11: width ≥ 0.9, rise ≤ 0.196, going ≥ 0.254, headroom ≥ 2.03; owner ≥ 2.10; R-4a's comfort targets], [SBC 1101 §311.7 ✓: riser ≤ 0.18 (.5.1), tread ≥ 0.25 (.5.2), width ≥ 0.90 (.1), headroom ≥ 2.00 (.2), landing ≥ 0.90 (.6), handrail 0.85–0.95 (.8) · SBC 201 §1011 (n)], [22 × 0.164, going 0.28, 1.21 clear, headroom 2.14 with the finish (by 4 cm)], [#stair.risers × #f2(stair.r * 100) cm, going #f2(stair.g), 2R + G #f2(2 * stair.r + stair.g), flights #f2(stair.width) clear, headroom 2.22 / 2.14 with the finish, the strip #f2(stair.strip), the landing #f2(stair.landing); each flight rises #f2(sec.ff-level / 2) m; the balustrade 0.90 along the flight. SBC 1101: #if stair-sbc-ok [every figure met] else [*NOT met*]], [#verdict(stair-ok and stair-sbc-ok)], [idea (the going)]),
+  ([E-03], [Fire safety at home level · V11's method (IRC R310 / R314): one escape casement per sleeping room ≥ 0.53 m² net (0.465 at grade), sill ≤ 1.12; an alarm in every sleeping room, outside the sleeping areas, every storey], [SBC 1101 §310 ✓: ≥ 0.53 m², ≥ 0.60 high, ≥ 0.50 wide, sill ≤ 1.10 · §314 ✓ smoke alarms (as V11's rule; mains + battery, interconnected) · §317 ✓ extinguishers → SBC 801 §906 (number and place not confirmed) · SBC 201 §1030, §907.2.11 (n)], [6 sleeping rooms, 6 pass; alarms complete; door → stair 4.2–17.6 m, → the family door 16.7–30.1 m], [casements #esc-pass / #esc-rows.len() pass by V11's method, #esc-pass-sbc / #esc-rows.len() by SBC 1101 §310 (the heights are the default 0.90 / 2.10, not listed for the idea's windows; the maid room's sill +1.10 is at the limit); the kids' room has no outside wall: a playroom only. *R-5: marks added*: S · maid room, S · gallery N, S · suite passage, E · stair top: #if alarms-ok [complete] else [*missing: #(alarm-missing + circ-no-S).join(", ")*] · door → stair #f1(calc.min(..ff-route-rows.slice(2).map(r => r.len)))–#f1(ff-longest.len) m, + #f1(to-family-door) m to the family door (information: no limit inside a dwelling)], [#verdict(esc-pass == esc-rows.len() and esc-pass-sbc == esc-rows.len() and alarms-ok) · on the condition: the kids' room never a bedroom], [V11 (its kids' room could sleep)]),
+  ([E-04], [CARRY OVER · the lift at construction, two stops · a supplier's civil drawing], [SBC 1101 §321 (in the contents ✓; its text not read) · SBC 201 ch. 30 (n)], [decided; the shaft 2.25 × 2.2 a placeholder: open], [the same shaft #f2(lift-box.at(2) - lift-box.at(0)) × #f2(lift-box.at(3) - lift-box.at(1)), beside the stair; a sliding door #f2(d-w(lift-door)) east on both floors (#f2(d-clear(lift-door)) clear), a #f2(lift-landing) m landing in front of it; the pit, the headroom ≤ 3.40 / 3.70 and the inner size: the supplier], [open (as V11)], [tie]),
+  ([E-05], [Door widths · every bedroom and bathroom door a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear (V6.3, R-07, ISO 21542)], [SBC 1101 §311.2 ✓: only the dwelling's egress door is regulated (side-hinged, clear ≥ 0.80 × 1.95) · SBC 201 §1010.1.1: clear ≥ 0.80 (n). The 0.85 rule is the project's], [PASS with 2 recorded exceptions (the guest WC 0.90, the maid bath 0.70): the V6.3 record; V11's final drawings measured the same way: #v11-drawn-below below + the 2], [*R-5, the owner's sizes:* rooms and routes 1.00 / 0.90 leaf; the MAIN baths 0.80 (the suite bath; the powder room's WC, sliding); the two openings 0.90; the maid room 0.90. GF #n-doors("GF", "pass") pass · #n-exc("GF") recorded exceptions · #n-doors("GF", "fail") below (*the laundry door 0.55: S-2*); FF #n-doors("FF", "pass") pass · #n-exc("FF") recorded exceptions · #n-doors("FF", "fail") below. The egress door (the family entry) #f2(d-clear(gf-doors.at(0))) clear ≥ #f2(egress-clear)], [#verdict(door-fails.len() == 0) (#door-fails.len() below: the laundry) · #exceptions.len() recorded exceptions], [V11 (2 exceptions against #exceptions.len() + one open door)]),
+  ([E-06], [Corridors and routes · ≥ 1.0 m clear in the study; R-07 asks 1.2], [SBC 1101 §311.6 (hallways): the base model code's 0.914 m; the SBC figure not confirmed (n)], [gallery 1.405 (1.235 at the columns), family link 1.0, riwaq ≈ 1.3, serving passage 1.2], [unchanged (no wall moved): hall 1.30, north gallery 1.20, the leg 1.00, east gallery 1.00 (#f2(width-min-faces) by the schedule's wall faces), suite passage 1.30; riwaq 1.30, serving 1.20, guest 1.28, service 1.20 / 1.00], [#verdict(width-min >= route-rule - 1e-9) (≥ 1.0, no spare) · 1.2: #widths-below-target of #widths.len() below], [V11]),
+  ([E-07], [CARRY OVER · step-free routes, thresholds ≤ 15 mm (R-08)], [The owner's requirement; no SBC rule found for a private house], [met (the family entrance's ramp to confirm)], [unchanged: GF ±0.00, FF +#f2(sec.ff-level) by the lift, the court at the loggia's level; thresholds a specification], [#verdict(true) (as V11)], [tie]),
+  ([E-08], [Guards at the voids and the gallery · V11: 1.10 m (W1's guarding transom +4.70, the court's 1.10 base); the stair balustrade 0.90], [SBC 1101 §312.1 ✓: a guard ≥ 0.90 where the drop exceeds 0.75 m (0.85 on a stair as the handrail) · SBC 201 §1015 (n) · the load: SBC 301 §4.5 (n)], [every edge a wall, a guarded steel window or a 1.10 guard], [#guards.len() edges: *the loggia's folding doors onto the void: a FIXED GUARD to +1.10 (R-5)*; walls with windows on 4, the court's "parapet / railing", the stair's walls and handrails: #guard-state.len() heights still to state (the window schedule)], [#verdict(guard-fails.len() == 0) · #guard-state.len() to state], [V11 (every height in its files)]),
+), size: size)
+#let fixed-table(size: 6pt) = tbl((auto, 1fr, 1.3fr, auto), ([S-1 FAIL], [What it was (10 Dec 2026)], [R-5 (20 Dec 2026)], [Now]), fixed.map(((a, b, c, ok)) => ([*#a*], [#b], [#c], [#verdict(ok)])), size: size)
+#let score-table(size: 6pt) = tbl((auto, auto, auto, auto, 1fr), ([Groups 2–3 · scored rows], [Idea], [V11], [Tie], [Open FAILs]), (
+  ([R-5 (20 Dec 2026): #all-winners.len() rows (#all-winners.pairs().map(((k, w)) => k + " " + w).join(" · "))], [*#score.idea*], [*#score.v11*], [*#score.tie*], [*#open-fails* (#(g2.fails.map(f => f.at(0)) + fails.map(f => f.at(0))).join(", "): the laundry door, decided in S-2)]),
+  ([S-1 (10 Dec 2026, frozen at R-4b)], [2], [6], [3], [6 (T-01 drawings, T-01 walls on walls, T-04, E-05, E-03, E-08)]),
 ), size: size)
 
-#let st-word(d) = { let s = d-status(d); if s == "pass" { text(fill: accent, weight: "bold")[PASS] } else if s == "fail" { text(fill: red, weight: "bold")[below] } else if s == "v11x" { text(fill: amber, weight: "bold")[V11 exc.] } else if s == "tbd" { text(fill: luma(110))[to fix] } else { text(fill: luma(110))[n/a] } }
+#let st-word(d) = { let s = d-status(d); if s == "pass" { text(fill: accent, weight: "bold")[PASS] } else if s == "fail" { text(fill: red, weight: "bold")[below] } else if s == "v11x" { text(fill: amber, weight: "bold")[V11 exc.] } else if s == "ox" { text(fill: amber, weight: "bold")[owner exc.] } else if s == "tbd" { text(fill: luma(110))[to fix] } else { text(fill: luma(110))[n/a] } }
 #let door-rows(fl) = doors.filter(d => d.fl == fl).map(d => ([#d.name], [#f2(d-w(d))], [#if d.kind == "open" [none] else if d.kind == "glass" [glass] else [#d.kind]], [#if d.kind == "glass" [—] else [#f2(d-clear(d))]], [#st-word(d)]))
 #let door-table(size: 5.6pt, floor: none) = {
   let head = ([Door / opening], [Drawn], [Leaf], [Clear], [≥ 0.85])
@@ -273,9 +300,9 @@
 #let route-table(size: 5.8pt) = tbl((1fr, auto, auto, auto, auto, auto), ([Route], [Floor], [On axes], [Clear (the study's check)], [≥ 1.0], [≥ 1.2 (R-07)]), widths.map(r => {
   let c = r.at(2) - r.at(3); let cf = r.at(2) - r.at(4)
   ([#r.at(0)], [#r.at(1)], [#f2(r.at(2))], [#f2(c)#if calc.abs(cf - c) > 1e-6 [ (#f2(cf) by the wall faces)]], [#verdict(c >= route-rule - 1e-9)], [#if c >= route-target - 1e-9 [yes] else [#flag[no]]]) }), size: size)
-#let guard-table(size: 5.8pt) = tbl((1.2fr, 1.5fr, 1fr, auto), ([First-floor edge onto a void], [What the files say is there], [Height in the files], [V11's 1.10]), guards.map(g => (
-  [#g.at(0)], [#g.at(3)], [#g.at(4)], [#if g.at(5) == "fail" { verdict(false) } else if g.at(5) == "level" [—] else { flag[to state] }])), size: size)
-#let fail-table(size: 6pt) = tbl((auto, 1.2fr, 1.4fr), ([Row], [FAIL (reported, not fixed)], [The smallest fix (not applied)]), fails.map(((id, what, fix)) => ([*#id*], [#what], [#fix])), size: size)
+#let guard-table(size: 5.8pt) = tbl((1.2fr, 1.5fr, 1fr, auto), ([First-floor edge onto a void], [What the files say is there], [Height in the files], [1.10 (V11's; SBC ≥ 0.90)]), guards.map(g => (
+  [#g.at(0)], [#g.at(3)], [#g.at(4)], [#if g.at(5) == "fail" { verdict(false) } else if g.at(5) == "ok" { verdict(true) } else if g.at(5) == "level" [—] else { flag[to state] }])), size: size)
+#let fail-table(size: 6pt) = tbl((auto, 1.2fr, 1.4fr), ([Row], [Open FAIL], [What happens with it]), if fails.len() == 0 { (([*none*], [No open FAIL in group 3], [—]),) } else { fails.map(((id, what, fix)) => ([*#id*], [#what], [#fix])) }, size: size)
 
 // ================= the diagram: the two plans side by side (CSV frame, north up) =================
 #let diagram(length: 0.5cm) = cetz.canvas(length: length, {
@@ -295,9 +322,9 @@
   for r in fam.rooms { poly(r.pts, dx, fill: if r.col == "open" { rgb("#e4eedb") } else { rgb("#f6f3ec") }, stroke: 0.3pt + luma(150)) }
   for o in (0, dx) { poly(fam.zone, o, stroke: 1.1pt + ink) }
   // guards (first floor)
-  for g in guards { seg(g.at(1), g.at(2), dx, stroke: (paint: if g.at(5) == "fail" { red } else if g.at(5) == "level" { luma(160) } else { blue }, thickness: if g.at(5) == "fail" { 2.6pt } else { 1.6pt }, dash: if g.at(5) == "level" { "dotted" } else { none })) }
+  for g in guards { seg(g.at(1), g.at(2), dx, stroke: (paint: if g.at(5) == "fail" { red } else if g.at(5) == "ok" { rgb("#7a3fa0") } else if g.at(5) == "level" { luma(160) } else { blue }, thickness: if g.at(5) == "fail" { 2.6pt } else { 1.6pt }, dash: if g.at(5) == "level" { "dotted" } else { none })) }
   seg((st.b17, b16-y), (st.b17, 3.375), dx, stroke: 1.6pt + blue)
-  lab((6.6, 16.2), dx, [NO GUARD at the folding doors], size: 4pt, fill: red)
+  if guard-fails.len() > 0 { lab((6.6, 16.2), dx, [NO GUARD at the folding doors], size: 4pt, fill: red) } else { lab((6.6, 16.2), dx, [fixed guard +1.10 (R-5)], size: 4pt, fill: rgb("#7a3fa0")) }
   // routes (dashed red, an arrow at the exit / the stair)
   for r in gf-route-rows { line(..r.P.map(p => q(p, 0)), stroke: (paint: red, thickness: 0.5pt, dash: "dashed"), mark: (end: "stealth", fill: red, scale: 0.35)) }
   for r in ff-route-rows { line(..r.P.map(p => q(p, dx)), stroke: (paint: red, thickness: 0.5pt, dash: "dashed"), mark: (end: "stealth", fill: red, scale: 0.35)) }
@@ -315,13 +342,13 @@
   circle(q(top, dx), radius: 0.25, fill: accent, stroke: none); lab((-0.25, top.at(1)), dx, [top riser], size: 3.9pt, fill: accent, anchor: "east")
   // alarms and the other safety marks (design_gf.typ / design_ff.typ)
   for (list, o) in ((gf-safety, 0), (ff-safety, dx)) { for (p, l) in list { let s = is-S(l); circle(q(p, o), radius: 0.2, fill: if s { blue } else { white }, stroke: 0.4pt + blue); lab((p.at(0), p.at(1) + 0.42), o, l, size: 3pt, fill: blue) } }
-  let (mx0, my0, mx1, my1) = bb(G("Maid room").P); circle(q(((mx0 + mx1) / 2, (my0 + my1) / 2 + 0.6), 0), radius: 0.24, stroke: (paint: red, thickness: 0.8pt, dash: "dashed")); lab(((mx0 + mx1) / 2, (my0 + my1) / 2 + 1.1), 0, [no S], size: 4pt, fill: red)
+  let (mx0, my0, mx1, my1) = bb(G("Maid room").P); if not gf-has-S("Maid room") { circle(q(((mx0 + mx1) / 2, (my0 + my1) / 2 + 0.6), 0), radius: 0.24, stroke: (paint: red, thickness: 0.8pt, dash: "dashed")); lab(((mx0 + mx1) / 2, (my0 + my1) / 2 + 1.1), 0, [no S], size: 4pt, fill: red) }
   for r in gf-rooms { room-lab(r.name, r.P, 0) }
   for r in fam.rooms { room-lab(r.name, r.pts, dx) }
   // titles, scale
   lab((7.15, -2.1), 0, [*GROUND FLOOR* · exits, routes, doors], size: 5.5pt); lab((7.15, -2.1), dx, [*FIRST FLOOR* · routes to the stair, casements, guards], size: 5.5pt)
   line(q((0, 25.2), 0), q((5, 25.2), 0), stroke: 1pt + ink); lab((5.3, 25.2), 0, [5 m], size: 4.5pt, anchor: "west")
-  lab((-1.0, 26.6), 0, [doors: #text(fill: accent)[■ ≥ 0.85 clear] · #text(fill: red)[■ below] · #text(fill: amber)[■ V11's exception] · #text(fill: luma(120))[■ maintenance / to fix] · thin = an opening without a leaf], size: 4.4pt, anchor: "west")
+  lab((-1.0, 26.6), 0, [doors: #text(fill: accent)[■ ≥ 0.85 clear] · #text(fill: red)[■ below] · #text(fill: amber)[■ a recorded exception (V11's or the owner's, R-5)] · #text(fill: luma(120))[■ maintenance / to fix] · thin = an opening without a leaf], size: 4.4pt, anchor: "west")
   lab((-1.0, 27.3), 0, [#text(fill: red)[– – → escape route through the door centres] · #text(fill: rgb("#2f7a3f"))[▬ escape casement with its net clear area] · #text(fill: accent)[● exit / the stair's top riser]], size: 4.4pt, anchor: "west")
   lab((-1.0, 28.0), 0, [#text(fill: blue)[● S smoke alarm · ○ the other safety marks · ▬ an edge onto a void: the guard's height to state] · #text(fill: red)[▬ no guard · ◌ no alarm mark]], size: 4.4pt, anchor: "west")
 })
@@ -330,8 +357,8 @@
 #set page(paper: "a3", flipped: true, margin: 9mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7pt)
 #let H(t) = text(8.5pt, weight: "bold", fill: accent, t)
-#text(15pt, weight: "bold", fill: accent)[Group 3 · stair / lift / escape · V11.0 against the idea (S-1, 10 Dec 2026, frozen at R-4b)]
-#h(8pt) #text(7.5pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · CHECK and REPORT only, no design change · the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3; R-07) · CSV frame, wall centre lines · \* = the window is not listed in 3d/params.yaml: the default sill 0.90 / head 2.10 (V11's method), to fix in the window schedule]
+#text(15pt, weight: "bold", fill: accent)[Group 3 · stair / lift / escape · V11.0 against the idea (R-5, 20 Dec 2026: re-checked after the S-1 fixes)]
+#h(8pt) #text(7.5pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · the three S-1 FAILs of this group fixed (the laundry door left for S-2) and every check run again · the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3; R-07) · CSV frame, wall centre lines · \* = the window is not listed in 3d/params.yaml: the default sill 0.90 / head 2.10 (V11's method), to fix in the window schedule]
 #v(2pt)
 #grid(columns: (190mm, 1fr), column-gutter: 8pt,
   [
@@ -344,11 +371,17 @@
     #guard-table(size: 5.5pt)
   ],
   [
-    #H[Study by study (the group-3 rows of the register + the guards)] #v(-2pt)
-    #study-table(size: 5.8pt)
+    #H[Study by study (the group-3 rows of the register)] #v(-2pt)
+    #study-table(size: 5.5pt)
     #v(1pt)
-    #H[The FAILs and the smallest fix (not applied)] #v(-2pt)
-    #fail-table(size: 5.8pt)
+    #H[The three S-1 FAILs of this group and what R-5 did · the open FAIL · the group 2–3 score] #v(-2pt)
+    #fixed-table(size: 5.4pt)
+    #v(-3pt)
+    #fail-table(size: 5.4pt)
+    #v(-3pt)
+    #score-table(size: 5.4pt)
+    #v(1pt)
+    #text(5.3pt)[#g2.sbc-note]
     #v(1pt)
     #H[Escape casements (E-03 · R310, V11's method: one side-hung sash ≤ 1.2 m, a 50 mm frame all round)] #v(-2pt)
     #casement-table(size: 5.6pt)
@@ -360,7 +393,7 @@
 #v(3pt)
 #grid(columns: (1.15fr, 1fr), column-gutter: 10pt,
   [
-    #H[Every door and opening against ≥ 0.85 m clear · GF #n-doors("GF", "pass") pass / #n-doors("GF", "fail") below / #n-doors("GF", "v11x") V11 exceptions · FF #n-doors("FF", "pass") pass / #n-doors("FF", "fail") below] #v(-2pt)
+    #H[Every door and opening against ≥ 0.85 m clear · GF #n-doors("GF", "pass") pass / #n-doors("GF", "fail") below / #n-exc("GF") recorded exceptions · FF #n-doors("FF", "pass") pass / #n-doors("FF", "fail") below / #n-exc("FF") recorded exceptions (R-5: the owner's sizes)] #v(-2pt)
     #door-table(size: 5.7pt)
     #v(3pt)
     #H[The lift (E-04) and the stair (E-02)]
@@ -376,6 +409,8 @@
     #H[Ground floor: to the nearest exit] #v(-2pt)
     #escape-table(size: 5.6pt, floor: "GF")
     #v(2pt)
-    #text(6.2pt)[*Exits:* the family entry 1.00 (0.85 clear ≥ 0.813, the dwelling's egress door), the guest entrance 1.40 in two leaves, the outside door on the step wall 0.90 (0.75 clear: a second way out, below the egress figure, which the code asks of one door only). Thumb-turns on all three: a hardware specification (as V11). *Alarms (the marks of design\_gf.typ / design\_ff.typ):* first-floor bedrooms with their S: #alarm-rows.filter(r => r.at(1) == "FF" and r.at(2)).len() of #sleeping-ff.len() · the maid room: #(if gf-has-S("Maid room") [S] else [#text(fill: red, weight: "bold")[no S]]) · first-floor circulation without an S: #(if circ-no-S.len() == 0 [none] else [#text(fill: red)[#circ-no-S.map(n => n.split(" (").first()).join(", ")]]) · an extinguisher mark at the stair top (FF): #(if ff-has-E [yes] else [#text(fill: red)[none]]).]
+    #text(6.2pt)[*Exits:* the family entry 1.00 (0.85 clear ≥ 0.80: the dwelling's egress door, SBC 1101 §311.2), the guest entrance 1.40 in two leaves, the outside door on the step wall 1.00 (0.85 clear since R-5: a second way out). Thumb-turns on all three: a hardware specification (as V11). *Alarms (the marks of design\_gf.typ / design\_ff.typ):* first-floor bedrooms with their S: #alarm-rows.filter(r => r.at(1) == "FF" and r.at(2)).len() of #sleeping-ff.len() · the maid room: #(if gf-has-S("Maid room") [S] else [#text(fill: red, weight: "bold")[no S]]) · first-floor circulation without an S: #(if circ-no-S.len() == 0 [none] else [#text(fill: red)[#circ-no-S.map(n => n.split(" (").first()).join(", ")]]) · an extinguisher mark at the stair top (FF): #(if ff-has-E [yes] else [#text(fill: red)[none]]).]
   ],
 )
+#metadata(register-rows) <register-rows>   // R-5: read by `typst query` to fill data/study_register.csv (idea_result, verdict): nothing retyped by hand
+#metadata(score-line) <score-line>

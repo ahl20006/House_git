@@ -38,7 +38,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · S-1: frozen, groups 2 and 3])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-5: the S-1 fixes, groups 2 and 3 re-checked])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -183,12 +183,12 @@
   G((2.75, -0.775), (2.75, 0.275), (1, 0), "sliding"),         // R-2: the coat / shoe cupboard under the half landing (1.65 m high), its doors on the riwaq beside the family entry
   G((1.3875, 3.45), (1.3875, 4.35), (-1, 0), "hinged"),        // R-4b: 0.15 south with the first riser (y 3.45–4.35) · R-2: the ONE door of the utility + storage room under the stair, in the start strip, from the riwaq
   // FF-5: the west shaft's maintenance door removed with the shaft
-  G((0.85, 8.5), (1.55, 8.5), (0, -1), "sliding"),       // R-4b (9 Dec 2026, owner): the WC compartment (x 0–1.6 × y 8.5–9.9): its 0.70 door kept in its NORTH partition as a SLIDING leaf (it parks west on the north face) · R-3 (8 Dec 2026): the powder room's small WC compartment (x 0–1.4 × y 8.65–10.4): its door 0.70 in its north partition, opening in
+  G((0.95, 8.5), (1.75, 8.5), (0, -1), "sliding"),       // R-5 (20 Dec 2026, E-05, owner): a MAIN bath: the WC compartment's sliding door 0.70 → 0.80 (x 0.95–1.75); the compartment 0.20 wider (x 0–1.8) so that the leaf parks west · R-4b (9 Dec 2026, owner): the WC compartment (x 0–1.6 × y 8.5–9.9): its 0.70 door kept in its NORTH partition as a SLIDING leaf (it parks west on the north face) · R-3 (8 Dec 2026): the powder room's small WC compartment (x 0–1.4 × y 8.65–10.4): its door 0.70 in its north partition, opening in
   G((4.25, 9.1), (4.25, 10.5), (1, 0), "sliding"),       // courtyard glass door (indicative)
   G((2.75, 8.3), (2.75, 9.65), (-1, 0), "open"),         // R-4b: kept, no screen · R-3: the family powder room right south of the lift: its 1.35 m opening onto the riwaq (no door), between the columns at y 7.9 and y 10.4 · the hospitality kitchen removed
-  G((2.75, 10.8), (2.75, 11.7), (-1, 0), "hinged"),      // R-3: the office's family door 0.90 from the riwaq
-  G((0.2, 16.6), (1.1, 16.6), (0, -1), "hinged"),        // R-3: the office's guest door 0.90 from the serving passage, opposite serving door 2
-  G((2.75, 16.75), (2.75, 17.65), (-1, 0), "hinged"),    // serving door 1
+  G((2.75, 10.8), (2.75, 11.8), (-1, 0), "hinged"),      // R-5 (E-05): a 1.00 opening / 0.90 leaf · R-3: the office's family door 0.90 from the riwaq
+  G((0.2, 16.6), (1.2, 16.6), (0, -1), "hinged"),        // R-5 (E-05): a 1.00 opening / 0.90 leaf · R-3: the office's guest door 0.90 from the serving passage, opposite serving door 2
+  G((2.75, 16.75), (2.75, 17.75), (-1, 0), "hinged"),    // R-5 (E-05): a 1.00 opening / 0.90 leaf · serving door 1
   G((0.1, 18.0), (1.15, 18.0), (0, -1), "hinged"),   // FF-22: the serving / guest line y 17.8       // serving door 2
   G((1.65, 19.25), (2.55, 19.25), (0, -1), "hinged"),   // FF-21: on y 19.25      // guest WC, 0.90 door from the basins room (11 Nov 2026, owner: back on the south wall; hinged west, opens in; only the WC and a shower mixer inside)
   G((1.5, 19.5), (1.5, 21.3), (1, 0), "open"),         // guest passage ↔ the three basins, a 1.8 m opening
@@ -201,9 +201,9 @@
   // GF step 1 (idea-ne-corner): the kitchen's east service door and the y 6.5 door removed; the distribution lobby's four doors:
   // GF step 12: the courtyard door (x 8.95, y 6.8–7.7) REMOVED: the malqaf tower stands in front of it (options listed in studies/east_wing.typ)
   // GF step 5: the inner doors of the service area (the maid room's, the laundry's, the bath's) removed: one open space
-  G((9.1, 7.9), (10.0, 7.9), (0, 1), "hinged"),          // GF step 28: passage → kitchen on y 7.9 · GF step 26: on y 6.5
-  G((11.975, 6.2), (11.975, 7.0), (1, 0), "hinged"),     // R-4b (9 Dec 2026, owner): the maid room's door moved NORTH (y 6.2–7.0; was y 7.0–7.8), opening in flat against her north wall · GF step 35: the suite 0.20 west (the passage 1.00 clear) · GF step 34: maid room ← the passage, on her west wall x 12.175
-  G((11.0, 4.3), (11.9, 4.3), (0, -1), "hinged"),        // N-2: on the step wall y 4.30 · GF step 34: the one outside door back on the step wall (the east wall there is the bath's) · GF step 33: ((13.961, 4.4), (13.961, 5.3)) on the east wall
+  G((9.05, 7.9), (10.05, 7.9), (0, 1), "hinged"),          // R-5 (E-05): a 1.00 opening / 0.90 leaf (x 9.05–10.05) · GF step 28: passage → kitchen on y 7.9 · GF step 26: on y 6.5
+  G((11.975, 6.2), (11.975, 7.1), (1, 0), "hinged"),     // R-5 (E-05, owner): the maid room 0.80 → 0.90 (y 6.2–7.1) · R-4b (9 Dec 2026, owner): the maid room's door moved NORTH (y 6.2–7.0; was y 7.0–7.8), opening in flat against her north wall · GF step 35: the suite 0.20 west (the passage 1.00 clear) · GF step 34: maid room ← the passage, on her west wall x 12.175
+  G((10.95, 4.3), (11.95, 4.3), (0, -1), "hinged"),        // R-5 (E-05): a 1.00 opening / 0.90 leaf (x 10.95–11.95) · N-2: on the step wall y 4.30 · GF step 34: the one outside door back on the step wall (the east wall there is the bath's) · GF step 33: ((13.961, 4.4), (13.961, 5.3)) on the east wall
   // (idea-ne-corner) G((9.7, 4.7), (10.55, 4.7), (0, -1), "hinged"),       // laundry ↔ maid room 0.90 (layout D; 11 Nov 2026: 0.35 m east; her only door, from the laundry)  → removed with the rooms
   // (idea-ne-corner) G((11.275, 3.7), (11.275, 4.4), (1, 0), "hinged"),   // maid room ↔ maid bath 0.70 on the bath's west wall (17 Nov 2026, the step; from her room only)  → removed with the rooms
   G((9.75, 5.1), (10.55, 5.1), (0, 1), "hinged"),       // GF step 30: the malqaf CHAMBER's maintenance door in its north wall from the LAUNDRY · GF step 29: in its east wall from the passage's leg · GF step 28: in its south wall
@@ -212,6 +212,7 @@
   G((13.2, 6.0), (13.9, 6.0), (0, 1), "hinged"),         // GF step 35: 0.20 west with the suite · GF step 34: the bath north of her room: its door on y 6.0, opening into the room
   // GF step 6 (superseded): the malqaf chamber's maintenance door from the open space (the L5 door at y 8.667 removed with the chamber)
 )
+#assert(g3.gf-doors.all(d => gf-doors.any(p => (dist(p.a, d.a) < 1e-6 and dist(p.b, d.b) < 1e-6) or (dist(p.a, d.b) < 1e-6 and dist(p.b, d.a) < 1e-6))), message: "ERROR: a ground-floor door of studies/g3_escape.typ (its literal copy, gf-doors) is not in the list here: " + g3.gf-doors.filter(d => not gf-doors.any(p => (dist(p.a, d.a) < 1e-6 and dist(p.b, d.b) < 1e-6) or (dist(p.a, d.b) < 1e-6 and dist(p.b, d.a) < 1e-6))).map(d => d.name).join("; "))   // R-5: every door the group-3 check measures is a door drawn here, end for end
 #let dw(p) = { let d = gf-doors.find(d => dist(d.a, p) < 1e-6); n2(dist(d.a, d.b)) }   // door width, by its first point
 #let gf-windows = (
   // GF step 23 (clean-up): the list rewritten one window per line; four windows that had slipped behind a // comment in earlier steps are drawn again
@@ -514,7 +515,7 @@
     content(q((12.5, 20.5)), align(center, text(3.6pt, fill: rgb("#b5452f"))[FF east wall above (x 13.311):\ GF 0.99 m wider (step 35), first floor to follow]))   // GF step 21: the maid room's only window
     content(q((16.4, 4.9)), align(center, text(3.3pt, fill: rgb("#b5452f"))[malqaf chamber to its roof head:\ FF and roof to follow]))   // GF step 29: the note in the east yard (the garden is a room now)
     content(q((2.1, 18.3)), text(3.4pt, fill: soft)[mixer])
-    for (a, b) in (((0.0, 8.5), (0.85, 8.5)), ((1.55, 8.5), (1.65, 8.5)), ((1.6, 8.5), (1.6, 9.9))) {   // R-4b: x 0–1.6 × y 8.5–9.9, the sliding door at x 0.85–1.55 · R-3: the small WC compartment in the powder room's south-west corner
+    for (a, b) in (((0.0, 8.5), (0.95, 8.5)), ((1.75, 8.5), (1.85, 8.5)), ((1.8, 8.5), (1.8, 9.9))) {   // R-5: x 0–1.8 × y 8.5–9.9, the sliding door 0.80 at x 0.95–1.75 · R-4b: x 0–1.6 × y 8.5–9.9, the sliding door at x 0.85–1.55 · R-3: the small WC compartment in the powder room's south-west corner
     line(..cut(a, b, half: 0.05).map(q), close: true, fill: dark, stroke: none) }   // the WC compartment's partitions, the shower wall, the WC screen wall (100 mm)
     dim((gx0 - sec.outer-half, 0), (gx1 + sec.outer-half, 0), (0, -1.0), [#n3(gx1 - gx0 + 2 * sec.outer-half) m outside])
     dim((0, gy0 - sec.outer-half), (0, gy1 + sec.outer-half), (-1.6, 0), [#n2(gy1 - gy0 + 2 * sec.outer-half) m outside])
@@ -631,9 +632,9 @@
     #en[
       *The hall* #ffa("Hall (top of the stair)") m² over the riwaq (R-2): x 2.75–4.25 × y 2.3–7.9 plus the strip beside the lift (x 2.25–2.75 × y 4.7–6.9): the stair (x 0–2.75 × y −1.0–4.7) arrives on it at its SOUTH end (the arrival strip y 3.375–4.6, R-4b: the going 0.30), right beside the lift door (x 2.25, y 5.3–6.3); the *owner's suite* door at its south end (y 7.9); its old north part went to room 3; and it opens (x 4.25, y 6.6–7.8, no leaf) into the *north gallery* #ffa("North gallery") m² (FF-15): x 4.25–10.35 × y 6.5–7.9, 1.2 clear, its south edge on the liwan's edge beam y 7.9 and glazed to the courtyard, its north wall on the malqaf's south line y 6.5; it runs on into the east gallery (an opening at y 7.9) and ends at room 1's door (x 10.15; FF-21: its east end x 8.95–10.15, 1.0 clear like the gallery); its *leg* turns north on the malqaf's west side, x 7.75–8.95 × y 4.3–6.5 (1.0 clear), and stops on the step line y 4.30 at *room 3's door*; the *kids' room's door* (x 7.75) faces the *basin area* #wd(ff-rooms, "Family WC basin") m on the malqaf's north face (x 8.95–10.35 × y 4.3–5.5), which opens off the leg with no door (x 8.95, y 4.4–5.4): the family WC's basin counter with its mirror on the area's *east* wall (x 10.35, back to back with bath 1; R-4b: the malqaf shaft's wall left bare), clear of the WC door's swing and of the route up the leg.
 
-      *Room 3* (R-2) #ffa("Bedroom 3") m² over the women's majlis and the riwaq: WIDER, x 2.75–8.95 × y −1.0–2.3 (6.0 × 3.075 clear) plus its *entry passage* x 7.75–8.95 × y 2.3–4.3 (1.0 clear) from its door 0.90 at the head of the leg (on the step line y 4.30): the bed on the west wall is out of the door's view; its two windows and the escape casement on the north wall only, NO window toward the courtyard; its *bath* #wd(ff-rooms, "Bedroom 3 bath") m the north part of the column north of the malqaf (FF-16), x 8.95–10.775 × y −1.0–2.3 over the GF laundry (wet over wet; N-1: 1.625 × 3.075 clear, the shower on the new north wall and a linen cupboard): WC, basin, shower; its door from inside the room on x 8.95 (y 1.2–1.9), its north window kept as a high one. *The family WC* #wd(ff-rooms, "Family WC") m is the south part of that column (y 2.3–4.3, R-2: 1.625 × 1.8 clear): the toilet only, its door on its south wall y 4.30 (x 9.1–9.8) from the basin area below it; its *basin* outside in that area; the wet group's *pipe chase* 0.3 × 0.4 in the compartment's south-east corner against the laundry wall, GF → roof, outside the malqaf shaft; no window: a mechanical extract ducted up beside the malqaf. *The kids' room* (playroom, no bath; R-2) #ffa("Kids' room") m², x 4.25–7.75 × y 2.3–6.5 (3.3 × 4.0 clear) west of the leg: its door 0.90 on its east wall (x 7.75, y 4.45–5.35) facing the basins across the leg; the PC desk on its west wall, the TV + PlayStation on its north wall; its old opening on y 6.5 a fixed glazed panel (borrowed light from the courtyard glazing). The office and the gym are over the men's majlis (FF-22, sheet 05).
+      *Room 3* (R-2) #ffa("Bedroom 3") m² over the women's majlis and the riwaq: WIDER, x 2.75–8.95 × y −1.0–2.3 (6.0 × 3.075 clear) plus its *entry passage* x 7.75–8.95 × y 2.3–4.3 (1.0 clear) from its door 1.00 at the head of the leg (on the step line y 4.30): the bed on the west wall is out of the door's view; its two windows and the escape casement on the north wall only, NO window toward the courtyard; its *bath* #wd(ff-rooms, "Bedroom 3 bath") m the north part of the column north of the malqaf (FF-16), x 8.95–10.775 × y −1.0–2.3 over the GF laundry (wet over wet; N-1: 1.625 × 3.075 clear, the shower on the new north wall and a linen cupboard): WC, basin, shower; its door from inside the room on x 8.95 (y 1.2–1.9), its north window kept as a high one. *The family WC* #wd(ff-rooms, "Family WC") m is the south part of that column (y 2.3–4.3, R-2: 1.625 × 1.8 clear): the toilet only, its door on its south wall y 4.30 (x 9.1–9.8) from the basin area below it; its *basin* outside in that area; the wet group's *pipe chase* 0.3 × 0.4 in the compartment's south-east corner against the laundry wall, GF → roof, outside the malqaf shaft; no window: a mechanical extract ducted up beside the malqaf. *The kids' room* (playroom, no bath; R-2) #ffa("Kids' room") m², x 4.25–7.75 × y 2.3–6.5 (3.3 × 4.0 clear) west of the leg: its door 1.00 on its east wall (x 7.75, y 4.45–5.45) facing the basins across the leg; the PC desk on its west wall, the TV + PlayStation on its north wall; its old opening on y 6.5 a fixed glazed panel (borrowed light from the courtyard glazing). The office and the gym are over the men's majlis (FF-22, sheet 05).
 
-      *Room 1* (FF-10 … FF-19; N-2: its north arm from the step wall y 4.3) #ffa("Bedroom 1") m², x 10.35–14.3 × y 4.3–10.2 less its bath (FF-19: its south wall on y 10.2, the balance line with bedroom 2, ≈ 19.2 m² clear): east windows with the escape casement, a bed and a desk; its door 0.90 on x 10.15 (y 6.7–7.6) from the north gallery's east end; FF-21: its west wall one straight line on x 10.15 from y 6.5 to 10.2 (the 0.2 jog gone). Its *bath* #wd(ff-rooms, "Bedroom 1 bath") m on the malqaf's EAST face, x 10.35–12.2 × y 4.3–6.5 (R-2: a clean rectangle, its north wall all on the step line y 4.30), inside (no window: mechanical extract), its door from inside room 1 on x 12.2 (y 5.2–5.9); its old place by the laundry went to the family WC and this bath. *Doors* (FF-15): rooms 0.90, baths and the WC 0.70 (room 1 1.20 → 0.90, the suite bedroom 0.80 → 0.90, the suite bath 0.80 → 0.70).
+      *Room 1* (FF-10 … FF-19; N-2: its north arm from the step wall y 4.3) #ffa("Bedroom 1") m², x 10.35–14.3 × y 4.3–10.2 less its bath (FF-19: its south wall on y 10.2, the balance line with bedroom 2, ≈ 19.2 m² clear): east windows with the escape casement, a bed and a desk; its door 1.00 on x 10.15 (y 6.7–7.7) from the north gallery's east end; FF-21: its west wall one straight line on x 10.15 from y 6.5 to 10.2 (the 0.2 jog gone). Its *bath* #wd(ff-rooms, "Bedroom 1 bath") m on the malqaf's EAST face, x 10.35–12.2 × y 4.3–6.5 (R-2: a clean rectangle, its north wall all on the step line y 4.30), inside (no window: mechanical extract), its door from inside room 1 on x 12.2 (y 5.2–5.9); its old place by the laundry went to the family WC and this bath. *Doors* (FF-15): rooms 0.90, baths and the WC 0.70 (room 1 1.20 → 0.90, the suite bedroom 0.80 → 0.90, the suite bath 0.80 → 0.70).
 
       *East gallery* 1.2 on axes (1.0 clear) along the courtyard wall x 8.95, y 7.9–15.0, from the north gallery (an opening at y 7.9) straight into the family living (an opening at y 15.0), windows over the courtyard and the void. *Bedroom 2* (FF-19) south of bedroom 1, ONE CLEAN RECTANGLE x 10.15–14.3 × y 10.2–15.0 (#ffa("Bedroom 2") m², 3.93 × 4.6 ≈ 19.0 m² clear; its north wall y 10.2 = bedroom 1's south wall, the balance line, its south wall on the GF kitchen / dining wall y 15.0): NO bath (removed, FF-19); its door from the gallery (x 10.15, y 12.0–12.9); a bed, a desk, a wardrobe and two east windows (the north one the escape casement).
 
@@ -668,11 +669,11 @@
     #en[
       *The owner's suite* #n2(suite-area) m² on the west band x 0–4.25, the private end of the floor, entered only from the *hall's south end* (the door on y 7.9, x 3.0–3.9); its three parts in a row, their dividing walls on the ground floor's wall y 9.9 (R-4b: wall on wall) and on the beam B-X (y 12.9, R-3):
 
-      *Passage* (FF-8) x 2.75–4.25 × y 7.9–12.9 on the x 2.75 line, over the ground floor's riwaq wall and continuing the hall's line, from the hall's south end (the suite door, y 7.9) to the bedroom. *Bath* #wd(ff-rooms, "Suite bath") m at the north end (*R-4b:* x 0–2.75 × y 6.9–9.9, ≈ 2.53 × 2.80 clear, *the same size as the dressing*), its door 0.70 from the passage; the shower and the basin at its north end, the WC, a tub 1.70 on its south wall; exactly over the GF family powder room (wet over wet); a small west window. *Dressing* #ffa("Suite dressing") m² south of it, next to the bedroom (y 9.9–12.9, ≈ 2.53 × 2.80 clear), open to the passage; wardrobes on its north and south walls with a 1.60 aisle, the make-up table under the west window; nothing wet over the GF office. *Bedroom* #wd(ff-rooms, "Suite bedroom") m (#ffa("Suite bedroom") m², y 12.9–19.25): its east wall on x 4.25 with a window onto the double-height void (y 13.5–16.2), its *door into the loggia* (FF-5, y 17.4–18.3) and a small window beside it; small west windows (the afternoon sun); the king bed on the north wall, a sitting corner south-west.
+      *Passage* (FF-8) x 2.75–4.25 × y 7.9–12.9 on the x 2.75 line, over the ground floor's riwaq wall and continuing the hall's line, from the hall's south end (the suite door, y 7.9) to the bedroom. *Bath* #wd(ff-rooms, "Suite bath") m at the north end (*R-4b:* x 0–2.75 × y 6.9–9.9, ≈ 2.53 × 2.80 clear, *the same size as the dressing*), its door 0.80 from the passage; the shower and the basin at its north end, the WC, a tub 1.70 on its south wall; exactly over the GF family powder room (wet over wet); a small west window. *Dressing* #ffa("Suite dressing") m² south of it, next to the bedroom (y 9.9–12.9, ≈ 2.53 × 2.80 clear), open to the passage; wardrobes on its north and south walls with a 1.60 aisle, the make-up table under the west window; nothing wet over the GF office. *Bedroom* #wd(ff-rooms, "Suite bedroom") m (#ffa("Suite bedroom") m², y 12.9–19.25): its east wall on x 4.25 with a window onto the double-height void (y 13.5–16.2), its *door into the loggia* (FF-5, y 17.4–18.3) and a small window beside it; small west windows (the afternoon sun); the king bed on the north wall, a sitting corner south-west.
 
       *The loggia* #wd(ff-rooms, "Loggia (covered terrace)") m (#ffa("Loggia (covered terrace)") m²) over the back liwan (its slab +3.6 on the upstand edge beam B3′): a covered terrace between the owner's bedroom (its west door, x 4.25) and the family living (its east door, x 8.95); glazed folding doors to the double-height void on its north side; its south side open onto the *south court* (FF-22).
 
-      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.25 × y 19.25–24) south of the owner's bedroom, its door 0.90 on its east wall (x 4.25, y 19.5–20.4) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.95–14.3) south of the family living, its door 0.90 on its west wall (x 8.95) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym; the *south court* #ffa("South court (open to the sky)") m² (x 4.25–8.95) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
+      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.25 × y 19.25–24) south of the owner's bedroom, its door 1.00 on its east wall (x 4.25, y 19.5–20.5) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.95–14.3) south of the family living, its door 1.00 on its west wall (x 8.95) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym; the *south court* #ffa("South court (open to the sky)") m² (x 4.25–8.95) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
 
     ]
     #ar[
@@ -701,7 +702,7 @@
   cetz.canvas(length: 1.19cm, {   // R-2: the west block is 2 m longer (from y 6.9): drawn a little smaller so the sheet keeps its page
     import cetz.draw: *
     draw-floor(wb.rooms, gf-walls, wb.doors, wb.windows, wb.furniture, lsize: 7.5pt, label-at: gf-label-at)
-    for (a, b) in (((0.0, 8.5), (0.85, 8.5)), ((1.55, 8.5), (1.65, 8.5)), ((1.6, 8.5), (1.6, 9.9))) { line(..cut(a, b, half: 0.05).map(q), close: true, fill: dark, stroke: none) }   // R-4b · R-3: the powder room's small WC compartment (100 mm partitions)
+    for (a, b) in (((0.0, 8.5), (0.95, 8.5)), ((1.75, 8.5), (1.85, 8.5)), ((1.8, 8.5), (1.8, 9.9))) { line(..cut(a, b, half: 0.05).map(q), close: true, fill: dark, stroke: none) }   // R-4b · R-3: the powder room's small WC compartment (100 mm partitions)
     let (x0, y0, x1, y1) = bbox(wb.rooms.map(r => r.P).join())
     dim((x0, y0), (x0, y1), (-0.6, 0), [#n2(y1 - y0) m])
     dim((x0, y0), (x1, y0), (0, -0.5), [#n2(x1 - x0) m])
@@ -717,7 +718,7 @@
   [
     #let (wx0, wy0, wx1, wy1) = bbox(wb.rooms.map(r => r.P).join())
     #en[
-      *West wash block* (#n2(wx1 - wx0) × #n2(wy1 - wy0) m): one strip of wet rooms on one drain run. Family side (R-4b, 9 Dec 2026): the family powder room #wd(gf-rooms, "Family powder room (WC · 2 basins)") m (≈ 2.53 × 2.80 clear) right south of the lift, open to the riwaq (a 1.35 m opening, no door, no screen): two basins in one counter on the north (lift) wall, the WC compartment in the south-west corner (≈ 1.43 × 1.25 clear; a *sliding* door #dw((0.85, 8.5)) m in its north partition, so the pan is never seen from the riwaq) on the y 9.9 wall under the suite bath; the *office* #wd(gf-rooms, "Office") m (#clear-wd(gf-rooms, gf-walls, "Office") m clear), one room with two doors: #dw((2.75, 10.8)) m from the riwaq and #dw((0.2, 16.6)) m from the serving passage (visitors come from the guest side); the hospitality kitchen is removed.
+      *West wash block* (#n2(wx1 - wx0) × #n2(wy1 - wy0) m): one strip of wet rooms on one drain run. Family side (R-4b, 9 Dec 2026): the family powder room #wd(gf-rooms, "Family powder room (WC · 2 basins)") m (≈ 2.53 × 2.80 clear) right south of the lift, open to the riwaq (a 1.35 m opening, no door, no screen): two basins in one counter on the north (lift) wall, the WC compartment in the south-west corner (≈ 1.63 × 1.25 clear since R-5, 0.20 wider; a *sliding* door #dw((0.95, 8.5)) m in its north partition, so the pan is never seen from the riwaq) on the y 9.9 wall under the suite bath; the *office* #wd(gf-rooms, "Office") m (#clear-wd(gf-rooms, gf-walls, "Office") m clear), one room with two doors: #dw((2.75, 10.8)) m from the riwaq and #dw((0.2, 16.6)) m from the serving passage (visitors come from the guest side); the hospitality kitchen is removed.
 
       The *serving passage* #wd(gf-rooms, "Serving passage (2 doors)") m (#clear-wd(gf-rooms, gf-walls, "Serving passage (2 doors)") m clear) is the family / guest link for serving: door 1 (#dw((2.75, 16.75)) m) from the riwaq and door 2 (#dw((0.1, 18.0)) m) from the guest side are never open together and both lock from the family side; R-3: the office's guest door opens off it (the office's riwaq door locks from the family side).
 
@@ -780,7 +781,7 @@
 #grid(columns: (1fr, 1fr), column-gutter: 18pt,
   [#text(12pt, weight: "bold")[Ground floor] #sched(gf-rooms.filter(r => r.id != ""), gf-walls)
     #v(3pt)
-    #text(6.8pt, fill: soft)[The owner's review, 10 Nov 2026: R-4b (9 Dec 2026): under the stair ONE utility + storage room (in the stair's footprint, not a schedule row): the electrical panel on its west wall, one empty conduit from the roof and a reserved wall space beside it; the rest storage; no batteries, inverter, manifold or heater; one door from the riwaq side. The family powder room right south of the lift (≈ 2.53 × 2.80 clear): two basins in one counter on the lift wall, a WC compartment (≈ 1.43 × 1.25 clear, a sliding door) with only the WC and a hand basin; the office one room with two doors (≈ 2.53 × 6.50 clear); the hospitality kitchen removed (R-3). A main valve set in each wet room; the house's main valve on the west wall. G17 1.5 × 1.9 with only the WC and a shower mixer on the wall, its door from the basins room (11 Nov 2026); G18 1.5 × 2.0 next to it, the three basins in one straight row behind a 1.8 m opening. *The maid's wing, layout D (`studies/maid_wing.typ`, adopted):* G07 the laundry across the whole width (y 4.7–6.5, 1.8 m deep since 11 Nov 2026: its kitchen wall on the structural line y 6.5, no jog with the majlis wall; the machines on the kitchen wall, the table on the majlis wall), G05 the maid bath east of the maid room under the step's wall (2.036 × 1.5 on axes, 1.86 × 1.28 clear), G06 the maid room a clean rectangle 2.325 × 4.7 (2.13 × 4.48 clear, ≥ 2.10 wide, V6.4); G21 the store removed. *17 Nov 2026:* the slanted cut wall replaced by one orthogonal step at x 11.275 / y 3.2 and the house 1.3 m further south (`studies/step_corner.typ` option 6): F11 bedroom 1 16.39 m² clear with its bath F20 and the suite's closet untouched. The malqaf chamber (#n2(area(tower-csv)) m² on axes) is not a room.]],
+    #text(6.8pt, fill: soft)[The owner's review, 10 Nov 2026: R-4b (9 Dec 2026): under the stair ONE utility + storage room (in the stair's footprint, not a schedule row): the electrical panel on its west wall, one empty conduit from the roof and a reserved wall space beside it; the rest storage; no batteries, inverter, manifold or heater; one door from the riwaq side. The family powder room right south of the lift (≈ 2.53 × 2.80 clear): two basins in one counter on the lift wall, a WC compartment (≈ 1.63 × 1.25 clear since R-5, a sliding door 0.80) with only the WC and a hand basin; the office one room with two doors (≈ 2.53 × 6.50 clear); the hospitality kitchen removed (R-3). A main valve set in each wet room; the house's main valve on the west wall. G17 1.5 × 1.9 with only the WC and a shower mixer on the wall, its door from the basins room (11 Nov 2026); G18 1.5 × 2.0 next to it, the three basins in one straight row behind a 1.8 m opening. *The maid's wing, layout D (`studies/maid_wing.typ`, adopted):* G07 the laundry across the whole width (y 4.7–6.5, 1.8 m deep since 11 Nov 2026: its kitchen wall on the structural line y 6.5, no jog with the majlis wall; the machines on the kitchen wall, the table on the majlis wall), G05 the maid bath east of the maid room under the step's wall (2.036 × 1.5 on axes, 1.86 × 1.28 clear), G06 the maid room a clean rectangle 2.325 × 4.7 (2.13 × 4.48 clear, ≥ 2.10 wide, V6.4); G21 the store removed. *17 Nov 2026:* the slanted cut wall replaced by one orthogonal step at x 11.275 / y 3.2 and the house 1.3 m further south (`studies/step_corner.typ` option 6): F11 bedroom 1 16.39 m² clear with its bath F20 and the suite's closet untouched. The malqaf chamber (#n2(area(tower-csv)) m² on axes) is not a room.]],
   [#text(12pt, weight: "bold")[First floor] #sched(ff-rooms.filter(r => r.id != ""), ff-walls)
     #v(3pt)
     #text(6.8pt, fill: soft)[*The east wing, 14 Nov 2026 (M3 adopted with the owner's adjustments, `studies/east_wing_ff.typ` page 7):* F20 bedroom 1's own compact bath (1.811 × 2.40 on axes, ≈ 1.6 × 2.2 clear) in the corner x 11.5–13.311 × y 5.6–8.0, half from F11's entry strip and half from the suite's old WC closet; F11 keeps its shape otherwise, its door on the link's east wall, two built-in wardrobes (1.15 × 0.60 and 2.40 × 0.60 clear). F17 the suite's WC closet re-made 1.2 × 1.5 on axes (1.0 × 1.3 clear) on the shared wall; F16 the suite bath 3.011 × 2.45 (shower north, basins east, tub south). F15, F18, F20 unchanged. *The west band, 15 Nov 2026 (twins, `studies/west_wing_ff.typ` adopted as drawn):* F05 bedroom 2 and F07 bedroom 3 each with an entry strip (2.55 clear wide; F05's beside the shaft, F07's taken from the gym) and an equal main room (4.03 × 3.5 clear, 14.44 m²); F04 / F06 the bath pair back to back at y 14.13–15.53 on one stack into the GF powder room's WC compartment; F13 the gym without the strip and the nib (a pocket for the dumbbell rack), its door from the court; F01 the gallery to y 20.55 with a glass door onto the court.]
@@ -962,14 +963,14 @@
 #v(4pt)
 #r4a.thumbs(w: 7.5cm, h: 5.6cm)
 
-// ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026): check and report only
+// ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 2 · structure / V11.0 against the idea (frozen at R-4b)], [S-1 (10 Dec 2026): the design is FROZEN (tag idea-frozen-1); CHECK and REPORT only, no design change; a FAIL is reported, not fixed | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
+#sheet-head([Group 2 · structure / V11.0 against the idea (R-5)], [R-5 (20 Dec 2026): the three S-1 FAILs of this group FIXED (the structure study redrawn for the idea; B12 and B-X run on to x 4.25; the kitchen's gypsum ceiling +3.00) and every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
 #grid(columns: (0.62fr, 1.5fr), column-gutter: 10pt,
   [
     #g2.diagram(length: 0.46cm)
     #v(2pt)
-    #text(8pt, weight: "bold", fill: accent)[V11's elements still drawn in the study]
+    #text(8pt, weight: "bold", fill: accent)[The three S-1 FAILs of this group and what R-5 did]
     #v(1pt)
     #g2.stale-table(size: 5.0pt)
   ],
@@ -978,19 +979,21 @@
     #v(1pt)
     #g2.study-table(size: 5.4pt)
     #v(3pt)
-    #text(8pt, weight: "bold", fill: accent)[The FAILs and the smallest fix (reported, NOT applied)]
+    #text(8pt, weight: "bold", fill: accent)[Open FAILs]
     #v(1pt)
     #g2.fail-table(size: 5.4pt)
     #v(3pt)
     #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
     #v(1pt)
     #g2.flag-table(size: 5.4pt)
+    #v(2pt)
+    #text(5.4pt)[#g2.sbc-note]
   ],
 )
 
-// ===================================================================================== SHEET 19 · Group 3 · stair / lift / escape (S-1, 10 Dec 2026): check and report only
+// ===================================================================================== SHEET 19 · Group 3 · stair / lift / escape (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 3 · stair / lift / escape / V11.0 against the idea (frozen at R-4b)], [S-1 (10 Dec 2026): the design is FROZEN (tag idea-frozen-1); CHECK and REPORT only, no design change; a FAIL is reported, not fixed | the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3: a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear; R-07) | the door rule here: the drawn length is the wall opening (hinged: − 0.15; sliding: − 0.10; no leaf: as drawn) | \* = the window's height is not listed for the idea (3d/params.yaml): the default sill 0.90 / head 2.10 | studies/g3_escape.typ → output/g3_escape.pdf (page 2: every door and every room's way out, the lift and the stair)])
+#sheet-head([Group 3 · stair / lift / escape / V11.0 against the idea (R-5)], [R-5 (20 Dec 2026): the three S-1 FAILs of this group FIXED (the owner's door sizes; the alarm and extinguisher marks; the loggia's fixed guard +1.10), the laundry door left for S-2, and every check run again, with the Saudi Building Code reference and the winner per row · #g3.score-line | the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3: a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear; R-07) | the door rule here: the drawn length is the wall opening (hinged: − 0.15; sliding: − 0.10; no leaf: as drawn) | \* = the window's height is not listed for the idea (3d/params.yaml): the default sill 0.90 / head 2.10 | studies/g3_escape.typ → output/g3_escape.pdf (page 2: every door and every room's way out, the lift and the stair)])
 #grid(columns: (172mm, 1fr), column-gutter: 8pt,
   [
     #g3.diagram(length: 0.46cm)
@@ -1000,21 +1003,25 @@
     #g3.route-table(size: 5.2pt)
   ],
   [
-    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-3 rows of the register + the guards)]
+    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-3 rows of the register)]
     #v(1pt)
-    #g3.study-table(size: 5.5pt)
+    #g3.study-table(size: 4.8pt)
     #v(2pt)
-    #text(8pt, weight: "bold", fill: accent)[The FAILs and the smallest fix (reported, NOT applied)]
+    #text(8pt, weight: "bold", fill: accent)[The three S-1 FAILs of this group and what R-5 did · the open FAIL · the group 2–3 score]
     #v(1pt)
-    #g3.fail-table(size: 5.5pt)
+    #g3.fixed-table(size: 4.7pt)
+    #v(-4pt)
+    #g3.fail-table(size: 4.7pt)
+    #v(-4pt)
+    #g3.score-table(size: 4.7pt)
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[Escape casements (E-03 · R310, V11's method: one side-hung sash ≤ 1.2 m, a 50 mm frame all round)]
     #v(1pt)
-    #g3.casement-table(size: 5.2pt)
+    #g3.casement-table(size: 4.7pt)
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[Guards at the voids (first floor)]
     #v(1pt)
-    #g3.guard-table(size: 5.2pt)
+    #g3.guard-table(size: 4.6pt)
   ],
 )
 

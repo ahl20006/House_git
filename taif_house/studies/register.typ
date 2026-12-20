@@ -4,7 +4,9 @@
 // whose conditions the idea changes: run the comparison again) · CARRY OVER (independent of the layout: V11's result stands) · HISTORY ONLY (its decision is built into the site
 // or the design). Groups: 1 site & setback · 2 structure · 3 stair / lift / escape · 4 services · 5 environment · 6 rooms · 7 roof. 3D items are marked "excluded for now".
 // Data: data/study_register.csv (one row per study) and data/space_opportunities.csv (every way the record shows to gain area WITHOUT a projection).
-#let rows = csv("/data/study_register.csv", row-type: dictionary)
+#let all-rows = csv("/data/study_register.csv", row-type: dictionary)
+#let scores = all-rows.filter(r => r.type == "SCORE")   // R-5 (20 Dec 2026): the score rows (groups 2–3 against V11) are records, not studies: left out of every count
+#let rows = all-rows.filter(r => r.type != "SCORE")
 #let opps = csv("/data/space_opportunities.csv", row-type: dictionary).sorted(key: r => -float(r.gain_m2))
 #let groups = ("1": "Site & setback", "2": "Structure", "3": "Stair / lift / escape", "4": "Services", "5": "Environment", "6": "Rooms", "7": "Roof")
 #let statuses = ("REDO", "RE-COMPARE", "CARRY OVER", "HISTORY ONLY")
@@ -51,6 +53,7 @@
     #text(10pt, weight: "bold", fill: accent)[Counts per group and status]
     #v(2pt)
     #counts-table(size: 7.5pt)
+    #for s in scores [#v(3pt) #text(7pt)[*#s.id · #s.name:* #s.idea_result. #s.verdict.]]
     #v(4pt)
     #text(7pt)[*REDO* depends on the layout: redo with the same criteria · *RE-COMPARE* an A / B choice whose conditions the idea changes · *CARRY OVER* independent of the layout (a material, a principle, a rule): V11's result stands · *HISTORY ONLY* its decision is already built into the site or the design (the site option, the shift south, the step).]
   ],
