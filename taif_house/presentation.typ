@@ -18,6 +18,7 @@
 #import "studies/g2_structure.typ" as g2   // S-1 (10 Dec 2026): group 2 (structure) redone on the frozen idea, check and report only
 #import "studies/g4_services.typ" as g4   // S-2 (21 Dec 2026): group 4 (services) on idea-frozen-3 and N-3a options K / L / A, study only
 #import "studies/g5_environment.typ" as g5   // S-2 (21 Dec 2026): group 5 (environment) on idea-frozen-3 and the running score of groups 2–5, study only
+#import "studies/r7_projection.typ" as r7   // R-7 (22 Dec 2026): the 50 cm inward first-floor projection, rooms before / after, the suite bath options
 #import "studies/g3_escape.typ" as g3   // S-1 (10 Dec 2026): group 3 (stair / lift / escape) redone on the frozen idea, check and report only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
@@ -28,7 +29,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 23   // S-2 (21 Dec 2026): + group 4 (services), N-3a K / L / A, group 5 (environment), the open liwan and the courtyard · S-1 (10 Dec 2026): + group 2 (structure) and group 3 (stair / lift / escape) · R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 24   // S-2 (21 Dec 2026): + group 4 (services), N-3a K / L / A, group 5 (environment), the open liwan and the courtyard · S-1 (10 Dec 2026): + group 2 (structure) and group 3 (stair / lift / escape) · R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -40,7 +41,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-6 (21 Dec 2026): the powder room's WC door, the kitchen ceiling +2.95, the majlis roof 0.35 · S-2: groups 4–5 studied, no design change])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-7 (22 Dec 2026): the 50 cm inward first-floor projection east + west, the opening 3.70 · R-6: the kitchen ceiling +2.95, the majlis roof 0.35])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -147,8 +148,8 @@
 // step 7: no FF air tower (the malqaf moved east in GF step 6; its shaft to follow)
 #let gf-rooms = mk("G", gf-csv, ((id: "", name: "Malqaf tower", kind: "tower", P: tower-csv),))   // GF step 12: the tower in the courtyard from design_gf.typ (the FF shaft is `tower`)
 #let ff-rooms = mk("F", ff-csv, fam.fixed.map(f => (id: "", name: f.name, kind: if f.name == "Air tower" { "tower" } else { "core" }, P: f.pts)) + (
-  (id: "", name: "Courtyard (open to the sky)", kind: "void", P: rect-pts(sec.x-sky, 7.9, sec.x-east, 13.0)),   // FF-1: from y 7.9 (the family living over the north liwan) · step 7: from the riwaq line
-  (id: "", name: "Double-height living (void)", kind: "void", P: rect-pts(sec.pj-edge, 13.0, sec.x-east, 16.65)),   // FF-1: the void ends at B3′ (the owner's loggia over the back liwan)
+  (id: "", name: "Courtyard (open to the sky)", kind: "void", P: rect-pts(sec.x-sky, 7.9, sec.x-east-ff, 13.0)),   // FF-1: from y 7.9 (the family living over the north liwan) · step 7: from the riwaq line
+  (id: "", name: "Double-height living (void)", kind: "void", P: rect-pts(sec.pj-edge, 13.0, sec.x-east-ff, 16.65)),   // FF-1: the void ends at B3′ (the owner's loggia over the back liwan)
 ))
 #let room-of(rooms, n) = rooms.find(r => r.name == n)
 // wall types along the room outlines: open (no wall), balustrade, light partition; everything else 200 mm, outline 250 mm
@@ -159,9 +160,9 @@
   light: (((1.5, 19.25), (4.25, 19.25)),),   // FF-21: the WC / basins partition on the y 19.25 line   // FF-5: the west shaft's partitions gone   // 100 mm partitions: the maid's wing (layout D, 10 Nov 2026; 17 Nov 2026: the bath's west wall x 11.275 at the step); the shaft's own walls
 )
 #let ff-walls = (
-  open: (((2.75, 3.375), (2.75, 4.6)), ((3.05, 10.4), (4.25, 10.4)), ((4.25, 19.25), (8.95, 19.25)), ((4.25, 13.0), (sec.x-east, 13.0))),   // R-4b: the arrival strip y 3.375–4.6 (the going 0.30) · FF-4: the stair's arrival strip onto the hall, the dressing → the suite passage, the loggia's south side open to the men's majlis roof, the courtyard / void line
-  rail: (((4.25, 24.25), (8.95, 24.25)),),   // FF-22: the south court's parapet / railing on y 24 · V7.0: the gallery edge and the family living edge are walls with the steel windows W1 / W2 (enclosure A)ard edge
-  outer: outer-segs + (((4.25, 7.9), (4.25, 16.65)), ((8.95, 7.9), (8.95, 16.65)), ((4.25, 7.9), (8.95, 7.9)), ((4.25, 16.65), (8.95, 16.65)), ((4.25, 19.25), (4.25, 24.25)), ((8.95, 19.25), (8.95, 24.25))),   // FF-22: the walls onto the south court are outside walls · FF-4: the walls onto the courtyard and the void are outside walls
+  open: (((2.75, 3.375), (2.75, 4.6)), ((3.05, 10.4), (4.25, 10.4)), ((sec.pj-edge, 19.25), (sec.x-east-ff, 19.25)), ((sec.pj-edge, 13.0), (sec.x-east-ff, 13.0))),   // R-4b: the arrival strip y 3.375–4.6 (the going 0.30) · FF-4: the stair's arrival strip onto the hall, the dressing → the suite passage, the loggia's south side open to the men's majlis roof, the courtyard / void line
+  rail: (((sec.pj-edge, 24.25), (sec.x-east-ff, 24.25)),),   // FF-22: the south court's parapet / railing on y 24 · V7.0: the gallery edge and the family living edge are walls with the steel windows W1 / W2 (enclosure A)ard edge
+  outer: outer-segs + (((4.75, 7.9), (4.75, 16.65)), ((8.45, 7.9), (8.45, 16.65)), ((4.75, 7.9), (8.45, 7.9)), ((4.75, 16.65), (8.45, 16.65)), ((4.75, 19.25), (4.75, 24.25)), ((8.45, 19.25), (8.45, 24.25))),   // FF-22: the walls onto the south court are outside walls · FF-4: the walls onto the courtyard and the void are outside walls
   light: (),
 )
 #let wall-t(a, b, spec) = {
@@ -569,7 +570,7 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*V11-idea · FF-4 (1 Dec 2026): the first version of the new first floor: shared north, the owner's suite west, the children east, the loggia south.* Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
+#sheet-head([First floor], [*R-7 (22 Dec 2026, owner): the first floor 0.50 m IN on both sides of the central bay (x 4.75 and x 8.45, y 7.9–24.25): 3.70 between them (sheet 24).* *V11-idea · FF-4 (1 Dec 2026): the first version of the new first floor: shared north, the owner's suite west, the children east, the loggia south.* Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
@@ -577,8 +578,8 @@
     draw-valves(ff-valves)   // R-4b: a valve set in each wet room
     dim((fx0 - sec.outer-half, 0), (fx1 + sec.outer-half, 0), (0, -1.0), [#n3(fx1 - fx0 + 2 * sec.outer-half) m outside])
     dim((0, gy0 - sec.outer-half), (0, gy1 + sec.outer-half), (-1.6, 0), [#n2(gy1 - gy0 + 2 * sec.outer-half) m outside])
-    dim((sec.x-sky, 11.6), (sec.x-east, 11.6), (0, 0), [#n3(sec.pj.sky-court) m sky])
-    dim((0, 20.0), (4.25, 20.0), (0, 0), [the suite's band #n2(4.25) m]); dim((8.95, 20.0), (10.15, 20.0), (0, 0), [#n2(1.2)]); dim((10.15, 20.0), (14.3, 20.0), (0, 0), [#n2(14.3 - 10.15) m · the children])
+    dim((sec.x-sky, 11.6), (sec.x-east-ff, 11.6), (0, 0), [#n3(sec.pj.sky-court) m sky (R-7)])
+    dim((0, 20.0), (4.75, 20.0), (0, 0), [the suite's band #n2(4.75) m]); dim((8.45, 20.0), (9.65, 20.0), (0, 0), [#n2(1.2)]); dim((9.65, 20.0), (14.3, 20.0), (0, 0), [#n2(14.3 - 9.65) m · the children])
 
     north-arrow((17.4, 1.0))
     scale-bar((0, 25.6))
@@ -597,7 +598,7 @@
 
       *West = the owner's suite* (#n2(suite-area) m²), entered only from the hall's south end: the *passage* on the x 2.75 line (FF-8), the *bath* #wd(ff-rooms, "Suite bath") m at the north end (over the GF powder room: wet over wet), the *dressing* #wd(ff-rooms, "Suite dressing") m south of it next to the bedroom (R-4b: both ≈ 2.53 × 2.80 clear), the *bedroom* #wd(ff-rooms, "Suite bedroom") m (a window onto the void, a door onto the loggia, small west windows).
 
-      *East = the children:* the *east gallery* 1.0 clear along the courtyard wall from the north gallery to the family living, *bedroom 2* south of bedroom 1 (x 10.15–14.3 × y 10.2–15.0, #ffa("Bedroom 2") m², one clean rectangle, no bath, FF-19), its door from the gallery, two east windows.
+      *East = the children:* the *east gallery* 1.0 clear along the courtyard wall from the north gallery to the family living, *bedroom 2* south of bedroom 1 (x 9.65–14.3 × y 10.2–15.0, #ffa("Bedroom 2") m², one clean rectangle, no bath, FF-19), its door from the gallery, two east windows.
 
       *South = shared:* the *loggia* #wd(ff-rooms, "Loggia (covered terrace)") m over the back liwan between the owner's bedroom and the family living, glazed folding doors to the double-height void on its north side, open on its south side onto the *south court* (FF-22: a roof terrace over the men's majlis, open to the sky), with the *free room* west of the court and the *gym* east of it (R-3); the *family living* beside the loggia.
 
@@ -612,7 +613,7 @@
       #ah[FF-5 … FF-14 (1–2 ديسمبر 2026)]
       أُزيل الشفت الغربي؛ الجناح أُعيد ترتيبه؛ كل جدار في الدور الأول على جدار في الأرضي أو على جسر (المتقطعة البرتقالية).
       #ah[الشمال والغرب والشرق والجنوب]
-      الصالة فوق الرواق (#ffa("Hall (top of the stair)") م²) والممر الشمالي على الفناء (#ffa("North gallery") م²) وذراعه غرب الملقف، والغرفة 3 (#ffa("Bedroom 3") م²) وحمامها شمال الملقف، ودورة مياه العائلة (مرحاضها في العمود ومغسلتها خارجه)، وغرفة الأطفال (#ffa("Kids' room") م²)، والغرفة 1 (#ffa("Bedroom 1") م²، نوافذها شرقًا) وحمامها على وجه الملقف الشرقي؛ جناح المالك #n2(suite-area) م² (الممر x 2.75، الحمام شمالًا، الملابس جنوبه بجوار غرفة النوم، غرفة النوم بباب على اللوجيا)؛ الممر الشرقي 1.0 م صافية إلى جلسة العائلة، وغرفة النوم 2 جنوب غرفة النوم 1 (x 10.15–14.3 × y 10.2–15.0، #ffa("Bedroom 2") م²، مستطيل واحد بلا حمام، FF-19) بباب من الممر ونافذتين شرقًا؛ واللوجيا #wd(ff-rooms, "Loggia (covered terrace)") م فوق الليوان الخلفي بين غرفة نوم المالك وجلسة العائلة، مفتوحة جنوبًا على الفناء الجنوبي (FF-22: سطح فوق مجلس الرجال مفتوح للسماء) والغرفة الحرة غربه والنادي شرقه.
+      الصالة فوق الرواق (#ffa("Hall (top of the stair)") م²) والممر الشمالي على الفناء (#ffa("North gallery") م²) وذراعه غرب الملقف، والغرفة 3 (#ffa("Bedroom 3") م²) وحمامها شمال الملقف، ودورة مياه العائلة (مرحاضها في العمود ومغسلتها خارجه)، وغرفة الأطفال (#ffa("Kids' room") م²)، والغرفة 1 (#ffa("Bedroom 1") م²، نوافذها شرقًا) وحمامها على وجه الملقف الشرقي؛ جناح المالك #n2(suite-area) م² (الممر x 2.75، الحمام شمالًا، الملابس جنوبه بجوار غرفة النوم، غرفة النوم بباب على اللوجيا)؛ الممر الشرقي 1.0 م صافية إلى جلسة العائلة، وغرفة النوم 2 جنوب غرفة النوم 1 (x 9.65–14.3 × y 10.2–15.0، #ffa("Bedroom 2") م²، مستطيل واحد بلا حمام، FF-19) بباب من الممر ونافذتين شرقًا؛ واللوجيا #wd(ff-rooms, "Loggia (covered terrace)") م فوق الليوان الخلفي بين غرفة نوم المالك وجلسة العائلة، مفتوحة جنوبًا على الفناء الجنوبي (FF-22: سطح فوق مجلس الرجال مفتوح للسماء) والغرفة الحرة غربه والنادي شرقه.
 
     ]
   ],
@@ -620,36 +621,36 @@
 
 // ===================================================================================== SHEET 04 · the shared north and the children's east (FF-4)
 #pagebreak()
-#sheet-head([First floor / the shared north, the children's east and the family living], [V11-idea · FF-15 (3 Dec 2026): the north zone round the malqaf: the north gallery along the courtyard with its leg west of the malqaf, room 3 full width with its bath north of the malqaf, the family WC's toilet in the south of the bath column with its door from the basin area on the malqaf's north face, open to the leg (FF-17), the kids' room, room 1 with its bath on the malqaf's east face; bedroom 2's bath removed and bedrooms 1 and 2 balanced on y 10.2, bedroom 2 one clean rectangle (FF-19); the east gallery and the family living unchanged | furnished test from studies/ff_family.typ, sizes later])
+#sheet-head([First floor / the shared north, the children's east and the family living], [V11-idea · R-7: the east lines x 8.45 / x 9.65 · FF-15 (3 Dec 2026): the north zone round the malqaf: the north gallery along the courtyard with its leg west of the malqaf, room 3 full width with its bath north of the malqaf, the family WC's toilet in the south of the bath column with its door from the basin area on the malqaf's north face, open to the leg (FF-17), the kids' room, room 1 with its bath on the malqaf's east face; bedroom 2's bath removed and bedrooms 1 and 2 balanced on y 10.2, bedroom 2 one clean rectangle (FF-19); the east gallery and the family living unchanged | furnished test from studies/ff_family.typ, sizes later])
 #let fam-focus = ("Hall (top of the stair)", "North gallery", "Kids' room", "Bedroom 3", "Bedroom 3 bath", "Family WC", "Family WC basin", "East gallery", "Bedroom 1 bath", "Bedroom 1", "Bedroom 2", "Family living")
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
     draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, focus: fam-focus, label-at: ff-label-at)
-    dim((4.25, 7.4), (10.15, 7.4), (0, -0.45), [#n2(5.9) m · 1.2 clear]); dim((10.15, 7.4), (14.3, 7.4), (0, -0.45), [#n2(14.3 - 10.15) m · room 1])   // FF-21
+    dim((4.25, 7.4), (9.65, 7.4), (0, -0.45), [#n2(5.4) m · 1.2 clear]); dim((9.65, 7.4), (14.3, 7.4), (0, -0.45), [#n2(14.3 - 9.65) m · room 1])   // FF-21
     dim((14.3, 4.3), (14.3, 10.2), (1.0, 0), [#n2(5.9) · bedroom 1]); dim((14.3, 10.2), (14.3, 15.0), (1.0, 0), [#n2(4.8) · bedroom 2 · 4.6 clear]); dim((14.3, 15.0), (14.3, 19.25), (1.0, 0), [#n2(4.25) · living])   // FF-18
     scale-bar((5.6, 23.3), m: 2)   // R-3: in the open south court (it lay across the south-west room)
   }),
   [
     #en[
-      *The hall* #ffa("Hall (top of the stair)") m² over the riwaq (R-2): x 2.75–4.25 × y 2.3–7.9 plus the strip beside the lift (x 2.25–2.75 × y 4.7–6.9): the stair (x 0–2.75 × y −1.0–4.7) arrives on it at its SOUTH end (the arrival strip y 3.375–4.6, R-4b: the going 0.30), right beside the lift door (x 2.25, y 5.3–6.3); the *owner's suite* door at its south end (y 7.9); its old north part went to room 3; and it opens (x 4.25, y 6.6–7.8, no leaf) into the *north gallery* #ffa("North gallery") m² (FF-15): x 4.25–10.35 × y 6.5–7.9, 1.2 clear, its south edge on the liwan's edge beam y 7.9 and glazed to the courtyard, its north wall on the malqaf's south line y 6.5; it runs on into the east gallery (an opening at y 7.9) and ends at room 1's door (x 10.15; FF-21: its east end x 8.95–10.15, 1.0 clear like the gallery); its *leg* turns north on the malqaf's west side, x 7.75–8.95 × y 4.3–6.5 (1.0 clear), and stops on the step line y 4.30 at *room 3's door*; the *kids' room's door* (x 7.75) faces the *basin area* #wd(ff-rooms, "Family WC basin") m on the malqaf's north face (x 8.95–10.35 × y 4.3–5.5), which opens off the leg with no door (x 8.95, y 4.4–5.4): the family WC's basin counter with its mirror on the area's *east* wall (x 10.35, back to back with bath 1; R-4b: the malqaf shaft's wall left bare), clear of the WC door's swing and of the route up the leg.
+      *The hall* #ffa("Hall (top of the stair)") m² over the riwaq (R-2): x 2.75–4.25 × y 2.3–7.9 plus the strip beside the lift (x 2.25–2.75 × y 4.7–6.9): the stair (x 0–2.75 × y −1.0–4.7) arrives on it at its SOUTH end (the arrival strip y 3.375–4.6, R-4b: the going 0.30), right beside the lift door (x 2.25, y 5.3–6.3); the *owner's suite* door at its south end (y 7.9); its old north part went to room 3; and it opens (x 4.25, y 6.6–7.8, no leaf) into the *north gallery* #ffa("North gallery") m² (FF-15): x 4.25–10.35 × y 6.5–7.9, 1.2 clear, its south edge on the liwan's edge beam y 7.9 and glazed to the courtyard, its north wall on the malqaf's south line y 6.5; it runs on into the east gallery (an opening at y 7.9) and ends at room 1's door (x 9.65; FF-21: its east end x 8.95–9.65, 1.0 clear like the gallery); its *leg* turns north on the malqaf's west side, x 7.75–8.95 × y 4.3–6.5 (1.0 clear), and stops on the step line y 4.30 at *room 3's door*; the *kids' room's door* (x 7.75) faces the *basin area* #wd(ff-rooms, "Family WC basin") m on the malqaf's north face (x 8.95–10.35 × y 4.3–5.5), which opens off the leg with no door (x 8.95, y 4.4–5.4): the family WC's basin counter with its mirror on the area's *east* wall (x 10.35, back to back with bath 1; R-4b: the malqaf shaft's wall left bare), clear of the WC door's swing and of the route up the leg.
 
       *Room 3* (R-2) #ffa("Bedroom 3") m² over the women's majlis and the riwaq: WIDER, x 2.75–8.95 × y −1.0–2.3 (6.0 × 3.075 clear) plus its *entry passage* x 7.75–8.95 × y 2.3–4.3 (1.0 clear) from its door 1.00 at the head of the leg (on the step line y 4.30): the bed on the west wall is out of the door's view; its two windows and the escape casement on the north wall only, NO window toward the courtyard; its *bath* #wd(ff-rooms, "Bedroom 3 bath") m the north part of the column north of the malqaf (FF-16), x 8.95–10.775 × y −1.0–2.3 over the GF laundry (wet over wet; N-1: 1.625 × 3.075 clear, the shower on the new north wall and a linen cupboard): WC, basin, shower; its door from inside the room on x 8.95 (y 1.2–1.9), its north window kept as a high one. *The family WC* #wd(ff-rooms, "Family WC") m is the south part of that column (y 2.3–4.3, R-2: 1.625 × 1.8 clear): the toilet only, its door on its south wall y 4.30 (x 9.1–9.8) from the basin area below it; its *basin* outside in that area; the wet group's *pipe chase* 0.3 × 0.4 in the compartment's south-east corner against the laundry wall, GF → roof, outside the malqaf shaft; no window: a mechanical extract ducted up beside the malqaf. *The kids' room* (playroom, no bath; R-2) #ffa("Kids' room") m², x 4.25–7.75 × y 2.3–6.5 (3.3 × 4.0 clear) west of the leg: its door 1.00 on its east wall (x 7.75, y 4.45–5.45) facing the basins across the leg; the PC desk on its west wall, the TV + PlayStation on its north wall; its old opening on y 6.5 a fixed glazed panel (borrowed light from the courtyard glazing). The office and the gym are over the men's majlis (FF-22, sheet 05).
 
-      *Room 1* (FF-10 … FF-19; N-2: its north arm from the step wall y 4.3) #ffa("Bedroom 1") m², x 10.35–14.3 × y 4.3–10.2 less its bath (FF-19: its south wall on y 10.2, the balance line with bedroom 2, ≈ 19.2 m² clear): east windows with the escape casement, a bed and a desk; its door 1.00 on x 10.15 (y 6.7–7.7) from the north gallery's east end; FF-21: its west wall one straight line on x 10.15 from y 6.5 to 10.2 (the 0.2 jog gone). Its *bath* #wd(ff-rooms, "Bedroom 1 bath") m on the malqaf's EAST face, x 10.35–12.2 × y 4.3–6.5 (R-2: a clean rectangle, its north wall all on the step line y 4.30), inside (no window: mechanical extract), its door from inside room 1 on x 12.2 (y 5.2–5.9); its old place by the laundry went to the family WC and this bath. *Doors* (FF-15): rooms 0.90, baths and the WC 0.70 (room 1 1.20 → 0.90, the suite bedroom 0.80 → 0.90, the suite bath 0.80 → 0.70).
+      *Room 1* (FF-10 … FF-19; N-2: its north arm from the step wall y 4.3) #ffa("Bedroom 1") m², x 9.65–14.3 × y 4.3–10.2 less its bath (FF-19: its south wall on y 10.2, the balance line with bedroom 2, ≈ 21.0 m² clear): east windows with the escape casement, a bed and a desk; its door 1.00 on x 9.65 (y 6.7–7.7) from the north gallery's east end; FF-21: its west wall one straight line on x 9.65 from y 6.5 to 10.2 (the 0.2 jog gone). Its *bath* #wd(ff-rooms, "Bedroom 1 bath") m on the malqaf's EAST face, x 10.35–12.2 × y 4.3–6.5 (R-2: a clean rectangle, its north wall all on the step line y 4.30), inside (no window: mechanical extract), its door from inside room 1 on x 12.2 (y 5.2–5.9); its old place by the laundry went to the family WC and this bath. *Doors* (FF-15): rooms 0.90, baths and the WC 0.70 (room 1 1.20 → 0.90, the suite bedroom 0.80 → 0.90, the suite bath 0.80 → 0.70).
 
-      *East gallery* 1.2 on axes (1.0 clear) along the courtyard wall x 8.95, y 7.9–15.0, from the north gallery (an opening at y 7.9) straight into the family living (an opening at y 15.0), windows over the courtyard and the void. *Bedroom 2* (FF-19) south of bedroom 1, ONE CLEAN RECTANGLE x 10.15–14.3 × y 10.2–15.0 (#ffa("Bedroom 2") m², 3.93 × 4.6 ≈ 19.0 m² clear; its north wall y 10.2 = bedroom 1's south wall, the balance line, its south wall on the GF kitchen / dining wall y 15.0): NO bath (removed, FF-19); its door from the gallery (x 10.15, y 12.0–12.9); a bed, a desk, a wardrobe and two east windows (the north one the escape casement).
+      *East gallery* 1.2 on axes (1.0 clear) along the courtyard wall x 8.45, y 7.9–15.0, from the north gallery (an opening at y 7.9) straight into the family living (an opening at y 15.0), windows over the courtyard and the void. *Bedroom 2* (FF-19) south of bedroom 1, ONE CLEAN RECTANGLE x 9.65–14.3 × y 10.2–15.0 (#ffa("Bedroom 2") m², 4.43 × 4.6 = 20.4 m² clear; its north wall y 10.2 = bedroom 1's south wall, the balance line, its south wall on the GF kitchen / dining wall y 15.0): NO bath (removed, FF-19); its door from the gallery (x 9.65, y 12.0–12.9); a bed, a desk, a wardrobe and two east windows (the north one the escape casement).
 
-      *Family living* (FF-5) #ffa("Family living") m² east of the loggia, x 8.95–14.3 × y 15.0–19.25, one clean rectangle again (FF-9: the WC by the living removed): the gallery opens straight into it; its door west into the loggia (x 8.95, y 17.4–18.3); windows onto the void (x 8.95), east (x 14.3) and south over the men's majlis roof (y 19.25).
+      *Family living* (FF-5) #ffa("Family living") m² east of the loggia, x 8.45–14.3 × y 15.0–19.25, one clean rectangle again (FF-9: the WC by the living removed): the gallery opens straight into it; its door west into the loggia (x 8.45, y 17.4–18.3); windows onto the void (x 8.45), east (x 14.3) and south over the men's majlis roof (y 19.25).
 
     ]
     #ar[
       #ah[الصالة والممر الشمالي والغرفة 3 وغرفة الأطفال]
       الصالة #ffa("Hall (top of the stair)") م² فوق الرواق: يصل إليها الدرج من طرفه الجنوبي بجانب المصعد (R-2: x 2.75–4.25 × y 2.3–7.9)، ومنها باب جناح المالك وفتحة بلا ضلفة (x 4.25) إلى الممر الشمالي #ffa("North gallery") م² (FF-15) على الفناء x 4.25–10.35 × y 6.5–7.9 (1.2 م صافية، مزجّج على الفناء)، يمتد إلى الممر الشرقي وينتهي عند باب الغرفة 1؛ وذراعه يلتفّ شمالًا غرب الملقف x 7.75–8.95 × y 4.3–6.5 (1.0 م صافية) ويتوقف عند خط الدرجة y 4.30 عند باب الغرفة 3 (R-2)؛ وباب غرفة الأطفال (x 7.75) يقابل منطقة المغسلة #wd(ff-rooms, "Family WC basin") م على وجه الملقف الشمالي (x 8.95–10.35 × y 4.3–5.5) مفتوحة عليه بلا باب: كاونتر ومرآة على جدار المنور. الغرفة 3 #ffa("Bedroom 3") م² (R-2) أعرض: x 2.75–8.95 × y −1.0–2.3 (6.0 × 3.075 صافية) مع ممر دخول x 7.75–8.95 × y 2.3–4.3 من بابها عند رأس الذراع (السرير خارج مجال النظر)، نوافذها على الجدار الشمالي فقط، وحمامها #wd(ff-rooms, "Bedroom 3 bath") م شمال عمود الحمام x 8.95–10.775 × y −1.0–2.3 فوق الغسيل بباب من داخل الغرفة؛ ودورة مياه العائلة #wd(ff-rooms, "Family WC") م جنوب العمود (y 2.3–4.3، المرحاض فقط، 1.625 × 1.8 صافية) بباب على جدارها الجنوبي y 4.30 من منطقة المغسلة تحتها ومغسلتها خارجها هناك، ومجرى المواسير 0.3 × 0.4 في زاويتها الجنوبية الشرقية من الأرضي إلى السطح، وشفط ميكانيكي بلا نافذة؛ وغرفة الأطفال (لعب ودراسة، بلا حمام) #ffa("Kids' room") م² x 4.25–7.75 × y 2.3–6.5 غرب الذراع، بابها على جدارها الشرقي مقابل المغاسل، مكتب الحاسب على جدارها الغربي والتلفاز على الشمالي. المكتب والنادي فوق مجلس الرجال (FF-22، اللوحة 05).
       #ah[الغرفة 1 وحمامها على وجه الملقف الشرقي]
-      الغرفة 1 #ffa("Bedroom 1") م² في x 10.35–14.3 × y 3.975–10.2 عدا حمامها (FF-19: جدارها الجنوبي على y 10.2، خط التوازن مع غرفة النوم 2، ≈ 19.2 م² صافية): نوافذها شرقًا، وبابها 0.90 على x 10.15 من طرف الممر الشمالي الشرقي؛ FF-21: جدارها الغربي خط مستقيم واحد على x 10.15 من y 6.5 إلى 10.2. حمامها #wd(ff-rooms, "Bedroom 1 bath") م على وجه الملقف الشرقي x 10.35–12.2 × y 3.975–6.5 داخلي بلا نافذة (شفط ميكانيكي) وبابه من داخل الغرفة على x 12.2؛ مكانه القديم بجانب الغسيل ذهب إلى دورة مياه العائلة وهذا الحمام. الأبواب (FF-15): الغرف 0.90، الحمامات ودورة المياه 0.70.
+      الغرفة 1 #ffa("Bedroom 1") م² في x 9.65–14.3 × y 4.3–10.2 عدا حمامها (FF-19: جدارها الجنوبي على y 10.2، خط التوازن مع غرفة النوم 2، ≈ 21.0 م² صافية): نوافذها شرقًا، وبابها 0.90 على x 9.65 من طرف الممر الشمالي الشرقي؛ FF-21: جدارها الغربي خط مستقيم واحد على x 9.65 من y 6.5 إلى 10.2. حمامها #wd(ff-rooms, "Bedroom 1 bath") م على وجه الملقف الشرقي x 10.35–12.2 × y 3.975–6.5 داخلي بلا نافذة (شفط ميكانيكي) وبابه من داخل الغرفة على x 12.2؛ مكانه القديم بجانب الغسيل ذهب إلى دورة مياه العائلة وهذا الحمام. الأبواب (FF-15): الغرف 0.90، الحمامات ودورة المياه 0.70.
       #ah[الأبناء وجلسة العائلة]
-      الممر الشرقي 1.0 م صافية على جدار الفناء y 7.9–15.0 من الممر الشمالي مباشرة إلى جلسة العائلة، وغرفة النوم 2 (FF-19) جنوب غرفة النوم 1 مستطيل نظيف واحد x 10.15–14.3 × y 10.2–15.0 (#ffa("Bedroom 2") م²، 3.93 × 4.6 ≈ 19.0 م² صافية؛ جدارها الشمالي y 10.2 خط التوازن وجدارها الجنوبي على جدار المطبخ / الطعام y 15.0) بلا حمام (أُزيل)، وبابها من الممر (y 12.0–12.9)، ونافذتان شرقًا؛ وجلسة العائلة (FF-5) #ffa("Family living") م² شرق اللوجيا x 8.95–14.3 × y 15.0–19.25 مستطيل نظيف: يفتح الممر عليها مباشرة، وبابها غربًا إلى اللوجيا، ونوافذها على الفراغ وشرقًا وجنوبًا على سطح مجلس الرجال.
+      الممر الشرقي 1.0 م صافية على جدار الفناء y 7.9–15.0 من الممر الشمالي مباشرة إلى جلسة العائلة، وغرفة النوم 2 (FF-19) جنوب غرفة النوم 1 مستطيل نظيف واحد x 9.65–14.3 × y 10.2–15.0 (#ffa("Bedroom 2") م²، 4.43 × 4.6 = 20.4 م² صافية؛ جدارها الشمالي y 10.2 خط التوازن وجدارها الجنوبي على جدار المطبخ / الطعام y 15.0) بلا حمام (أُزيل)، وبابها من الممر (y 12.0–12.9)، ونافذتان شرقًا؛ وجلسة العائلة (FF-5) #ffa("Family living") م² شرق اللوجيا x 8.45–14.3 × y 15.0–19.25 مستطيل نظيف: يفتح الممر عليها مباشرة، وبابها غربًا إلى اللوجيا، ونوافذها على الفراغ وشرقًا وجنوبًا على سطح مجلس الرجال.
 
     ]
   ],
@@ -657,34 +658,34 @@
 
 // ===================================================================================== SHEET 05 · the owner's suite and the loggia (FF-4)
 #pagebreak()
-#sheet-head([First floor / the owner's suite and the loggia], [V11-idea · FF-5 (1 Dec 2026): the suite on the west band x 0–4.25, entered only from the hall's south end, the passage on the x 2.75 line, the bath at the north end, the dressing south of it, the bedroom (FF-8); the loggia over the back liwan with its two doors (the owner's bedroom west, the family living east) | furnished test from studies/ff_family.typ, sizes later])
+#sheet-head([First floor / the owner's suite and the loggia], [*R-7 (22 Dec 2026): the suite bedroom and the free room to x 4.75, the loggia and the south court 3.70 wide, the folding doors 3.20; the suite bath and the dressing NOT changed, the suite passage 2.00 on axes until the owner chooses (sheet 24).* V11-idea · FF-5 (1 Dec 2026): the suite on the west band x 0–4.75 (R-7), entered only from the hall's south end, the passage on the x 2.75 line, the bath at the north end, the dressing south of it, the bedroom (FF-8); the loggia over the back liwan with its two doors (the owner's bedroom west, the family living east) | furnished test from studies/ff_family.typ, sizes later])
 #let l-focus = ("Suite dressing", "Suite bath", "Suite passage", "Suite bedroom", "Loggia (covered terrace)", "Free room", "Gym", "South court (open to the sky)")   // FF-22
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
     draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, focus: l-focus, label-at: ff-label-at)
     dim((0, 6.9), (0, 9.9), (-1.0, 0), [#n2(3.0)]); dim((0, 9.9), (0, 12.9), (-1.0, 0), [#n2(3.0)]); dim((0, 12.9), (0, 19.25), (-1.0, 0), [#n2(19.25 - 12.9)])
-    dim((4.25, 19.8), (8.95, 19.8), (0, 0), [#n2(4.7) m · the loggia]); dim((4.25, 16.65), (4.25, 19.25), (-0.5, 0), [#n2(2.6)])
+    dim((4.75, 19.8), (8.45, 19.8), (0, 0), [#n2(3.7) m · the loggia (R-7)]); dim((4.75, 16.65), (4.75, 19.25), (-0.5, 0), [#n2(2.6)])
     scale-bar((5.6, 23.3), m: 2)   // R-3: in the open south court (it lay across the south-west room)
   }),
   [
     #en[
-      *The owner's suite* #n2(suite-area) m² on the west band x 0–4.25, the private end of the floor, entered only from the *hall's south end* (the door on y 7.9, x 3.0–3.9); its three parts in a row, their dividing walls on the ground floor's wall y 9.9 (R-4b: wall on wall) and on the beam B-X (y 12.9, R-3):
+      *The owner's suite* #n2(suite-area) m² on the west band x 0–4.75 (R-7), the private end of the floor, entered only from the *hall's south end* (the door on y 7.9, x 3.0–3.9); its three parts in a row, their dividing walls on the ground floor's wall y 9.9 (R-4b: wall on wall) and on the beam B-X (y 12.9, R-3):
 
-      *Passage* (FF-8) x 2.75–4.25 × y 7.9–12.9 on the x 2.75 line, over the ground floor's riwaq wall and continuing the hall's line, from the hall's south end (the suite door, y 7.9) to the bedroom. *Bath* #wd(ff-rooms, "Suite bath") m at the north end (*R-4b:* x 0–2.75 × y 6.9–9.9, ≈ 2.53 × 2.80 clear, *the same size as the dressing*), its door 0.80 from the passage; the shower and the basin at its north end, the WC, a tub 1.70 on its south wall; exactly over the GF family powder room (wet over wet); a small west window. *Dressing* #ffa("Suite dressing") m² south of it, next to the bedroom (y 9.9–12.9, ≈ 2.53 × 2.80 clear), open to the passage; wardrobes on its north and south walls with a 1.60 aisle, the make-up table under the west window; nothing wet over the GF office. *Bedroom* #wd(ff-rooms, "Suite bedroom") m (#ffa("Suite bedroom") m², y 12.9–19.25): its east wall on x 4.25 with a window onto the double-height void (y 13.5–16.2), its *door into the loggia* (FF-5, y 17.4–18.3) and a small window beside it; small west windows (the afternoon sun); the king bed on the north wall, a sitting corner south-west.
+      *Passage* (FF-8) x 2.75–4.75 × y 7.9–12.9 (R-7: 2.00 on axes until the owner chooses, sheet 24) on the x 2.75 line, over the ground floor's riwaq wall and continuing the hall's line, from the hall's south end (the suite door, y 7.9) to the bedroom. *Bath* #wd(ff-rooms, "Suite bath") m at the north end (*R-4b:* x 0–2.75 × y 6.9–9.9, ≈ 2.53 × 2.80 clear, *the same size as the dressing*), its door 0.80 from the passage; the shower and the basin at its north end, the WC, a tub 1.70 on its south wall; exactly over the GF family powder room (wet over wet); a small west window. *Dressing* #ffa("Suite dressing") m² south of it, next to the bedroom (y 9.9–12.9, ≈ 2.53 × 2.80 clear), open to the passage; wardrobes on its north and south walls with a 1.60 aisle, the make-up table under the west window; nothing wet over the GF office. *Bedroom* #wd(ff-rooms, "Suite bedroom") m (#ffa("Suite bedroom") m², y 12.9–19.25): its east wall on x 4.75 (R-7) with a window onto the double-height void (y 13.5–16.2), its *door into the loggia* (FF-5, y 17.4–18.3) and a small window beside it; small west windows (the afternoon sun); the king bed on the north wall, a sitting corner south-west.
 
-      *The loggia* #wd(ff-rooms, "Loggia (covered terrace)") m (#ffa("Loggia (covered terrace)") m²) over the back liwan (its slab +3.6 on the upstand edge beam B3′): a covered terrace between the owner's bedroom (its west door, x 4.25) and the family living (its east door, x 8.95); glazed folding doors to the double-height void on its north side; its south side open onto the *south court* (FF-22).
+      *The loggia* #wd(ff-rooms, "Loggia (covered terrace)") m (#ffa("Loggia (covered terrace)") m²) over the back liwan (its slab +3.6 on the upstand edge beam B3′): a covered terrace between the owner's bedroom (its west door, x 4.75) and the family living (its east door, x 8.45); glazed folding doors to the double-height void on its north side; its south side open onto the *south court* (FF-22).
 
-      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.25 × y 19.25–24) south of the owner's bedroom, its door 1.00 on its east wall (x 4.25, y 19.5–20.5) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.95–14.3) south of the family living, its door 1.00 on its west wall (x 8.95) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym (*R-6, owner:* the majlis roof 0.35 deep, no drop beam in the majlis; the gym: 5 kN/m² + equipment loads + impact, a 15–20 mm rubber / acoustic floating floor, heavy equipment over the wall / beam lines: the structural engineer confirms); the *south court* #ffa("South court (open to the sky)") m² (x 4.25–8.95) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
+      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.75 × y 19.25–24) south of the owner's bedroom, its door 1.00 on its east wall (x 4.75, y 19.5–20.5) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.45–14.3) south of the family living, its door 1.00 on its west wall (x 8.45) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym (*R-6, owner:* the majlis roof 0.35 deep, no drop beam in the majlis; the gym: 5 kN/m² + equipment loads + impact, a 15–20 mm rubber / acoustic floating floor, heavy equipment over the wall / beam lines: the structural engineer confirms); the *south court* #ffa("South court (open to the sky)") m² (x 4.75–8.45, R-7: 3.70 wide) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
 
     ]
     #ar[
       #ah[جناح المالك · #n2(suite-area) م²]
-      على الشريط الغربي x 0–4.25، يُدخل من طرف الصالة الجنوبي فقط؛ FF-8: الممر x 2.75–4.25 على خط x 2.75 من طرف الصالة الجنوبي إلى غرفة النوم، والحمام #wd(ff-rooms, "Suite bath") م في الطرف الشمالي (R-4b: y 6.9–9.9، ≈ 2.53 × 2.80 صافية، فوق مغاسل العائلة تمامًا) بباب من الممر، وغرفة الملابس بالمقاس نفسه جنوبه بجوار غرفة النوم مفتوحة على الممر، ثم غرفة النوم #wd(ff-rooms, "Suite bedroom") م (جدارها الشرقي x 4.25 بنافذة على الفراغ وبابها إلى اللوجيا ونافذة صغيرة بجانبه؛ نوافذ غربية صغيرة).
+      على الشريط الغربي x 0–4.75 (R-7)، يُدخل من طرف الصالة الجنوبي فقط؛ FF-8: الممر x 2.75–4.75 (R-7) على خط x 2.75 من طرف الصالة الجنوبي إلى غرفة النوم، والحمام #wd(ff-rooms, "Suite bath") م في الطرف الشمالي (R-4b: y 6.9–9.9، ≈ 2.53 × 2.80 صافية، فوق مغاسل العائلة تمامًا) بباب من الممر، وغرفة الملابس بالمقاس نفسه جنوبه بجوار غرفة النوم مفتوحة على الممر، ثم غرفة النوم #wd(ff-rooms, "Suite bedroom") م (جدارها الشرقي x 4.75 بنافذة على الفراغ وبابها إلى اللوجيا ونافذة صغيرة بجانبه؛ نوافذ غربية صغيرة).
       #ah[اللوجيا]
       #wd(ff-rooms, "Loggia (covered terrace)") م فوق الليوان الخلفي بين غرفة نوم المالك (بابها الغربي) وجلسة العائلة (بابها الشرقي)، بأبواب زجاجية قابلة للطي نحو الفراغ المزدوج شمالًا، ومفتوحة جنوبًا على الفناء الجنوبي (FF-22).
       #ah[فوق مجلس الرجال (FF-22)]
-      الغرفة الحرة #wd(ff-rooms, "Free room") م (#ffa("Free room") م²، x 0–4.25 × y 19.25–24) جنوب غرفة نوم المالك، بابها 0.90 على جدارها الشرقي من الفناء بجانب باب اللوجيا، نوافذها غربًا وجنوبًا؛ والنادي (R-3) #wd(ff-rooms, "Gym") م (#ffa("Gym") م²، x 8.95–14.3) جنوب جلسة العائلة، بابه 0.90 على جداره الغربي من الفناء بجانب باب اللوجيا، نوافذه شرقًا وجنوبًا، جداره الغربي على الجسر B-U (وجدار الغرفة الحرة الشرقي على B19)؛ البلاطة تحت الغرفتين لحمل النادي ≈ 5 كن/م²؛ والفناء الجنوبي #ffa("South court (open to the sky)") م² (x 4.25–8.95) بينهما مفتوح للسماء جنوب اللوجيا (تبقى مفتوحة من جنوبها وتصلها شمس الشتاء): سطح فوق مجلس الرجال بعزل وميول إلى المصارف وسور على حافته الجنوبية (y 24.25)، وبرجولة خفيفة اختيارية من اللوجيا إلى البابين (متقطعة في الدراسة).
+      الغرفة الحرة #wd(ff-rooms, "Free room") م (#ffa("Free room") م²، x 0–4.75 × y 19.25–24) جنوب غرفة نوم المالك، بابها 0.90 على جدارها الشرقي من الفناء بجانب باب اللوجيا، نوافذها غربًا وجنوبًا؛ والنادي (R-3) #wd(ff-rooms, "Gym") م (#ffa("Gym") م²، x 8.45–14.3) جنوب جلسة العائلة، بابه 0.90 على جداره الغربي من الفناء بجانب باب اللوجيا، نوافذه شرقًا وجنوبًا، جداره الغربي على الجسر B-U (وجدار الغرفة الحرة الشرقي على B19)؛ البلاطة تحت الغرفتين لحمل النادي ≈ 5 كن/م²؛ والفناء الجنوبي #ffa("South court (open to the sky)") م² (x 4.75–8.45) بينهما مفتوح للسماء جنوب اللوجيا (تبقى مفتوحة من جنوبها وتصلها شمس الشتاء): سطح فوق مجلس الرجال بعزل وميول إلى المصارف وسور على حافته الجنوبية (y 24.25)، وبرجولة خفيفة اختيارية من اللوجيا إلى البابين (متقطعة في الدراسة).
 
     ]
   ],
@@ -967,35 +968,35 @@
 
 // ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 2 · structure / V11.0 against the idea (R-6)], [*R-6 (21 Dec 2026, owner): the kitchen's gypsum ceiling +2.95 (0.05 below B-F / B-G); the men's majlis roof 0.35 deep, no drop beam; T-04 re-scored: a tie.* R-5 (20 Dec 2026): the three S-1 FAILs of this group FIXED (the structure study redrawn for the idea; B12 and B-X run on to x 4.25; the kitchen's gypsum ceiling +3.00) and every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
+#sheet-head([Group 2 · structure / V11.0 against the idea (R-7)], [*R-7 (22 Dec 2026): re-checked after the 0.50 m inward projection: #g2.f1(g2.sup-len("cant")) m of first-floor wall on the cantilever; OPEN FAIL T-01 (C18, C27, C37 stop under the first floor, the roof beams R3 / R4 span #g2.f2(g2.roof-max) m).* R-6: the kitchen ceiling +2.95, the majlis roof 0.35 deep. Every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
 #grid(columns: (0.62fr, 1.5fr), column-gutter: 10pt,
   [
     #g2.diagram(length: 0.46cm)
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[The three S-1 FAILs of this group and what R-5 did]
     #v(1pt)
-    #g2.stale-table(size: 5.0pt)
+    #g2.stale-table(size: 4.8pt)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Open FAILs]
+    #v(1pt)
+    #g2.fail-table(size: 4.9pt)
+    #v(2pt)
+    #text(5.0pt)[#g2.sbc-note]
   ],
   [
     #text(8pt, weight: "bold", fill: accent)[Study by study (the group-2 rows of the register)]
     #v(1pt)
-    #g2.study-table(size: 5.2pt)
-    #v(3pt)
-    #text(8pt, weight: "bold", fill: accent)[Open FAILs]
-    #v(1pt)
-    #g2.fail-table(size: 5.4pt)
-    #v(3pt)
+    #g2.study-table(size: 4.8pt)
+    #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
     #v(1pt)
-    #g2.flag-table(size: 5.2pt)
-    #v(2pt)
-    #text(5.4pt)[#g2.sbc-note]
+    #g2.flag-table(size: 4.7pt)
   ],
 )
 
 // ===================================================================================== SHEET 19 · Group 3 · stair / lift / escape (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 3 · stair / lift / escape / V11.0 against the idea (R-6)], [*R-6 (21 Dec 2026, owner): the powder room's WC door a hinged 0.80 leaf opening out; E-08 re-scored: a tie.* R-5 (20 Dec 2026): the three S-1 FAILs of this group FIXED (the owner's door sizes; the alarm and extinguisher marks; the loggia's fixed guard +1.10), the laundry door left for S-2, and every check run again, with the Saudi Building Code reference and the winner per row · #g3.score-line | the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3: a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear; R-07) | the door rule here: the drawn length is the wall opening (hinged: − 0.15; sliding: − 0.10; no leaf: as drawn) | \* = the window's height is not listed for the idea (3d/params.yaml): the default sill 0.90 / head 2.10 | studies/g3_escape.typ → output/g3_escape.pdf (page 2: every door and every room's way out, the lift and the stair)])
+#sheet-head([Group 3 · stair / lift / escape / V11.0 against the idea (R-7)], [*R-7 (22 Dec 2026): re-checked after the 0.50 m projection (east gallery 1.20 on axes, suite passage 2.00 for now, guards +1.10 on every edge).* R-6: the powder room's WC door a hinged 0.80 leaf. R-5 (20 Dec 2026): the three S-1 FAILs of this group FIXED (the owner's door sizes; the alarm and extinguisher marks; the loggia's fixed guard +1.10), the laundry door left for S-2, and every check run again, with the Saudi Building Code reference and the winner per row · #g3.score-line | the same criteria and thresholds as V11 (data/study_register.csv E-01 … E-07; the archived studies/fire_escape.typ; decisions V6.3: a 1.00 opening / 0.90 leaf = ≥ 0.85 m clear; R-07) | the door rule here: the drawn length is the wall opening (hinged: − 0.15; sliding: − 0.10; no leaf: as drawn) | \* = the window's height is not listed for the idea (3d/params.yaml): the default sill 0.90 / head 2.10 | studies/g3_escape.typ → output/g3_escape.pdf (page 2: every door and every room's way out, the lift and the stair)])
 #grid(columns: (172mm, 1fr), column-gutter: 8pt,
   [
     #g3.diagram(length: 0.46cm)
@@ -1007,11 +1008,11 @@
   [
     #text(8pt, weight: "bold", fill: accent)[Study by study (the group-3 rows of the register)]
     #v(1pt)
-    #g3.study-table(size: 4.8pt)
+    #g3.study-table(size: 4.6pt)
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[The three S-1 FAILs of this group and what R-5 did · the open FAIL · the group 2–3 score (R-6)]
     #v(1pt)
-    #g3.fixed-table(size: 4.7pt)
+    #g3.fixed-table(size: 4.5pt)
     #v(-4pt)
     #g3.fail-table(size: 4.7pt)
     #v(-4pt)
@@ -1019,11 +1020,11 @@
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[Escape casements (E-03 · R310, V11's method: one side-hung sash ≤ 1.2 m, a 50 mm frame all round)]
     #v(1pt)
-    #g3.casement-table(size: 4.7pt)
+    #g3.casement-table(size: 4.5pt)
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[Guards at the voids (first floor)]
     #v(1pt)
-    #g3.guard-table(size: 4.6pt)
+    #g3.guard-table(size: 4.3pt)
   ],
 )
 
@@ -1077,7 +1078,7 @@
 
 // ===================================================================================== SHEET 22 · Group 5 · environment (S-2, 21 Dec 2026, on idea-frozen-3: study only)
 #pagebreak()
-#sheet-head([Group 5 · environment / V11.0 against the idea (S-2)], [*S-2 (21 Dec 2026, on the tag idea-frozen-3): study only, nothing in the design changes.* #g5.score-line. *#g5.running-line.* The parapet tops are V11's roofline values: the idea's roofline is not designed (S-3); nothing is simulated. Full sheets: output/g5_environment.pdf.])
+#sheet-head([Group 5 · environment / V11.0 against the idea (S-2 · R-7)], [*R-7 (22 Dec 2026): L-01, L-03, L-04 and L-06 re-run on the 3.70 m opening.* S-2 (21 Dec 2026): a study only. #g5.score-line. *#g5.running-line.* The parapet tops are V11's roofline values: the idea's roofline is not designed (S-3); nothing is simulated. Full sheets: output/g5_environment.pdf.])
 #g5.sections(length: 0.78cm)
 #v(2pt)
 #g5.study-table(size: 5.6pt)
@@ -1104,6 +1105,29 @@
     #g5.mitigation-table(size: 5.5pt)
     #v(2pt)
     #block(width: 100%, inset: 4pt, stroke: 0.3pt + luma(180), fill: rgb("#f3f1ea"), text(7pt)[#g5.ar-summary])
+  ],
+)
+
+// ===================================================================================== SHEET 24 · R-7 · the 50 cm inward first-floor projection (the owner's decision, 22 Dec 2026)
+#pagebreak()
+#sheet-head([R-7 · the 50 cm inward projection, east + west / rooms before and after · the suite bath and dressing options], [*The owner's decision (22 Dec 2026): two straight first-floor lines y 7.9 → 24.25, the west x 4.25 → 4.75 and the east x 8.95 → 8.45; the ground floor plan unchanged.* studies/r7\_projection.typ | clear = axes less half a wall each side | the two options for the suite bath / dressing are NOT applied: the owner chooses | every structural size is assumed (the engineer)])
+#grid(columns: (1.3fr, 1fr), column-gutter: 12pt,
+  [
+    #r7.room-table(size: 6.4pt)
+    #v(2pt)
+    #text(7.4pt)[*The suite bath and the dressing are NOT changed.* As clean rectangles to x 3.55 they would cut the hall at y 6.9–7.9 to #r7.f2(r7.hall-left) m on axes (the owner asked ≥ 1.20); growing only south of y 7.9 is a jog. Until the owner chooses, the suite passage is x 2.75–4.75 (2.00 on axes), no wall on x 3.55.]
+    #v(2pt)
+    #v(4pt)
+    #r7.options(length: 0.8cm)
+  ],
+  [
+    #r7.option-table(size: 6.4pt)
+    #v(8pt)
+    #r7.structure-table(size: 6.4pt)
+    #v(8pt)
+    #r7.sky-table(size: 6.6pt)
+    #v(8pt)
+    #text(7.4pt, weight: "bold")[#g5.running-line]
   ],
 )
 
