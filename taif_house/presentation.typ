@@ -16,6 +16,8 @@
 #import "studies/n3a_laundry_door.typ" as n3a   // N-3a (5 Dec 2026): the laundry door options, check only
 #import "studies/r4a_review.typ" as r4a   // R-4a (9 Dec 2026): the owner's review part 4, study only (nothing applied)
 #import "studies/g2_structure.typ" as g2   // S-1 (10 Dec 2026): group 2 (structure) redone on the frozen idea, check and report only
+#import "studies/g4_services.typ" as g4   // S-2 (21 Dec 2026): group 4 (services) on idea-frozen-3 and N-3a options K / L / A, study only
+#import "studies/g5_environment.typ" as g5   // S-2 (21 Dec 2026): group 5 (environment) on idea-frozen-3 and the running score of groups 2–5, study only
 #import "studies/g3_escape.typ" as g3   // S-1 (10 Dec 2026): group 3 (stair / lift / escape) redone on the frozen idea, check and report only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
@@ -26,7 +28,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 19   // S-1 (10 Dec 2026): + group 2 (structure) and group 3 (stair / lift / escape) · R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
+#let sheets-total = 23   // S-2 (21 Dec 2026): + group 4 (services), N-3a K / L / A, group 5 (environment), the open liwan and the courtyard · S-1 (10 Dec 2026): + group 2 (structure) and group 3 (stair / lift / escape) · R-4a (9 Dec 2026): + the review study sheet · N-3a (5 Dec 2026): + the laundry door options sheet ·   // Group 1 (3 Dec 2026): + site & setback · Stage 0 (3 Dec 2026): + the study register · FF-3 (1 Dec 2026): + the first-floor buildable area sheet
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -38,7 +40,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-6 (21 Dec 2026): the powder room's WC door, the kitchen ceiling +2.95, the majlis roof 0.35])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-6 (21 Dec 2026): the powder room's WC door, the kitchen ceiling +2.95, the majlis roof 0.35 · S-2: groups 4–5 studied, no design change])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -1022,6 +1024,86 @@
     #text(8pt, weight: "bold", fill: accent)[Guards at the voids (first floor)]
     #v(1pt)
     #g3.guard-table(size: 4.6pt)
+  ],
+)
+
+// ===================================================================================== SHEET 20 · Group 4 · services (S-2, 21 Dec 2026, on idea-frozen-3: study only)
+#pagebreak()
+#sheet-head([Group 4 · services / V11.0 against the idea (S-2)], [*S-2 (21 Dec 2026, on the tag idea-frozen-3): study only, nothing in the design changes.* #g4.score-line. V11's own criteria and thresholds; every size and flow is assumed, for the MEP / plumbing engineer. The Saudi Building Code beside each row: how far each reference was verified is in the note on the next sheet. Full sheets: output/g4_services.pdf.])
+#grid(columns: (0.44fr, 1.5fr), column-gutter: 10pt,
+  [
+    #g4.plan(length: 0.42cm)
+    #v(3pt)
+    #g4.ar-summary(size: 6.6pt)
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Study by study (the group-4 rows of the register)]
+    #v(1pt)
+    #g4.study-table(size: 5.5pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[FAILs (#g4.open-fails rows: #g4.fail-ids.join(", "))]
+    #v(1pt)
+    #g4.fail-table(size: 5.6pt)
+  ],
+)
+
+// ===================================================================================== SHEET 21 · N-3a · the malqaf chamber and the laundry door: K / L / A (S-2: nothing applied)
+#pagebreak()
+#sheet-head([N-3a · malqaf chamber and laundry door / options K · L · A (S-2)], [*Nothing is applied: the owner decides.* Compared with the re-sized air rate (M-06: #g4.f0(g4.q-boost * 3.6) m³/h with 24 guests; the filter cabinet does not grow, so the chamber rule stays #g4.f1(g4.need-full) m² with the cooler and #g4.f2(g4.need-dry) m² without it). The door widths use the E-05 measure (the wall opening less 0.15 m); the outlet's air speed is taken at the louvres' free area with the loss chain run again for each outlet.])
+#grid(columns: (1fr, 1fr), column-gutter: 10pt,
+  [
+    #g4.panels(len: 1.12cm)
+    #v(2pt)
+    #g4.option-table(size: 5.8pt)
+    #v(3pt)
+    #block(inset: 4pt, stroke: 0.4pt + accent, radius: 2pt, text(6.8pt, g4.recommendation))
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[M-03 · the nine checks of the air system on the idea]
+    #v(1pt)
+    #g4.checks-table(size: 5.6pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[M-06 · the air rate re-sized]
+    #v(1pt)
+    #g4.rate-table(size: 5.6pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[For the MEP / plumbing engineer]
+    #v(1pt)
+    #g4.flag-table(size: 5.4pt)
+    #v(2pt)
+    #text(5.8pt)[#g4.sbc-note]
+  ],
+)
+
+// ===================================================================================== SHEET 22 · Group 5 · environment (S-2, 21 Dec 2026, on idea-frozen-3: study only)
+#pagebreak()
+#sheet-head([Group 5 · environment / V11.0 against the idea (S-2)], [*S-2 (21 Dec 2026, on the tag idea-frozen-3): study only, nothing in the design changes.* #g5.score-line. *#g5.running-line.* The parapet tops are V11's roofline values: the idea's roofline is not designed (S-3); nothing is simulated. Full sheets: output/g5_environment.pdf.])
+#g5.sections(length: 0.78cm)
+#v(2pt)
+#g5.study-table(size: 5.6pt)
+#v(3pt)
+#grid(columns: (1fr, 1fr), column-gutter: 10pt,
+  [#g5.fail-table(size: 5.6pt) #v(2pt) #text(5.8pt)[#g5.sbc-note]],
+  [#g5.running-table(size: 5.8pt)],
+)
+
+// ===================================================================================== SHEET 23 · Group 5 · L-02 the open liwan (the owner's decision) and L-03 the courtyard (S-2)
+#pagebreak()
+#sheet-head([Group 5 · the open liwan and the courtyard / L-02 · L-03 (S-2)], [*L-02: the liwan open to the courtyard permanently is the owner's deliberate decision: assessed, not scored.* The effect (dust, summer heat, winter cold, insects, rain), where the air / thermal line runs now, and the mitigations that keep the liwan open (proposals: nothing applied). L-03: V11's 22 haven checks and the layout's list run again on the idea's courtyard.])
+#grid(columns: (1fr, 1.12fr), column-gutter: 10pt,
+  [
+    #g5.haven-table(size: 5.3pt)
+    #v(2pt)
+    #g5.sun-table(size: 5.5pt)
+  ],
+  [
+    #g5.l02-table(size: 5.5pt)
+    #v(2pt)
+    #text(5.8pt)[#g5.l02-line]
+    #v(2pt)
+    #g5.mitigation-table(size: 5.5pt)
+    #v(2pt)
+    #block(width: 100%, inset: 4pt, stroke: 0.3pt + luma(180), fill: rgb("#f3f1ea"), text(7pt)[#g5.ar-summary])
   ],
 )
 
