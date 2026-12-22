@@ -46,6 +46,7 @@
 #let y-gym = 24.0                                                              // FF-4: the south facade                  // the suite court's south edge = the south facade (y 24.0, v2)
 #let arm-x = 10.0                                                              // FF-4: the old court's east edge (record)                    // the office's west wall = the court's east edge (x 10.0)
 #let columns = fam.columns
+#let fin = (t: 0.30, l: 0.55, proud: 0.125, beam: 0.50, ys: (7.9, 13.0, 16.65))   // R-8 (22 Dec 2026, owner): six ground-floor FIN columns 0.30 × 0.55 joined to the courtyard-side walls x 4.25 / x 8.95, their outer face on the first-floor wall's outer face (x 4.875 / 8.325); edge beams fin to fin on x 4.75 / 8.45 (0.50 deep in all, assumed); studies/structure.typ holds the columns (F-W1…3, F-E1…3)
 #let ff-outline = outline-csv-gf                                                // the first floor stands on the ground-floor walls
 #let pj-void = (x-east-ff - x-sky) * (13.0 - y-court) + (x-east-ff - pj-edge) * (y-living - 13.0)   // step 7
 #let spans = range(columns.len() - 1).map(i => columns.at(i + 1).at(1) - columns.at(i).at(1))
@@ -140,6 +141,7 @@
   line((y-dh, 0.9), (y-dh, 6.6), stroke: 3pt + rgb("#7fb8d0"))
   T((y-dh + 0.3, 0.6), [main light: courtyard glazing], size: 5.3pt, fill: rgb("#2f5f8a"), anchor: "west")
   T((eye.at(0), 4.4), [Living (double height)])
+  for y in fin.ys { rect((y - fin.t / 2, 0), (y + fin.t / 2, ff-level - fin.beam), fill: rgb("#c25b00").transparentize(78%), stroke: 0.6pt + rgb("#c25b00")) }; T((fin.ys.at(1) + 0.3, 2.9), [R-8: the west fins beyond (y 7.9 · 13.0 · 16.65)], size: 4.6pt, fill: rgb("#c25b00"), anchor: "west")   // R-8: the three west fin columns seen beyond the cut (this section is still V11's record otherwise)
   line((y-dh, roof-level), (y-dh, roof-level + guard), stroke: (paint: ink, thickness: 0.6pt, dash: "dotted"))
   line((y-living, cl-sill), (y-living, cl-head), stroke: 3pt + rgb("#1f7a99"))
   T((y-living - 0.15, cl-head + 0.6), [#clerestory.len() windows #r2(cl-size.at(0)) × #r2(cl-size.at(1)) · sill +#f2(cl-sill) · head +#f2(cl-head)], size: 5.3pt, fill: rgb("#1f7a99"), anchor: "east")
@@ -184,7 +186,7 @@
   if not court { rect((x-court, 0), (pj-edge, ff-level - slab), fill: rgb("#f2efe8").transparentize(30%), stroke: none) }
   T((1.375, 1.9), if court [hospitality\ kitchen (GF)] else [serving\ passage (GF)])
   T(((2.75 + x-court) / 2, 1.9), [riwaq])
-  T(((x-court + x-east) / 2, ff-level - slab - 0.3), [R-7: 0.50 m cantilever each side, no column], size: 4.2pt, fill: red)
+  T(((x-court + x-east) / 2, ff-level - slab - 0.3), [R-8: edge beams fin to fin under the 0.50 m projection · no cantilever], size: 4.2pt, fill: red)
   T(((edge + x-east) / 2, if court { 1.2 } else { 2.4 }), if court [COURTYARD (GF)] else [living · double height], fill: if court { sky } else { ink })
   T((11.1, 1.9), if court [kitchen (GF)] else [living · dining (GF)])
   // GF walls
@@ -193,11 +195,12 @@
   T((attic-in + 0.2, roof-level + 1.0), [attic\ +#f2(attic-top)], size: 4pt, anchor: "west"); T((13.311 - attic-in - 0.2, roof-level + 1.0), [attic\ +#f2(attic-top)], size: 4pt, anchor: "east")
   if court { line((x-court, 0), (x-court, ff-level - slab), stroke: 1.6pt + rgb("#7fb8d0")) } else { wall(x-court, 0, ff-level - slab, 2 * inner-half); T((x-court + 0.15, 2.0), [TV wall · solid (V6.3)], size: 4.2pt, anchor: "west") }
   // the column beyond the cut (on the beam line) and the edge beam
-  if not court {
-    ()
-    ()
-    ()
-  }
+  // R-8: the fin columns BEYOND the cut (court cut: the pair at y 7.9; living cut: the pair at y 13.0) and the two edge beams (cut)
+  let fin-ink = rgb("#c25b00"); let eb = ff-level - fin.beam
+  rect((x-court + inner-half, 0), (pj-edge + fin.proud, eb), fill: fin-ink.transparentize(78%), stroke: 0.7pt + fin-ink)
+  rect((x-east-ff - fin.proud, 0), (x-east - inner-half, eb), fill: fin-ink.transparentize(78%), stroke: 0.7pt + fin-ink)
+  rect((pj-edge - 0.125, eb), (pj-edge + 0.125, ff-level - slab), fill: ink, stroke: none); rect((x-east-ff - 0.125, eb), (x-east-ff + 0.125, ff-level - slab), fill: ink, stroke: none)
+  T(((x-court + x-east) / 2, 0.55), [fin columns #f2(fin.t) × #f2(fin.l) beyond (y #if court [7.9] else [13.0]) · #f2(x-east-ff - pj-edge - 2 * fin.proud) m between them], size: 4.2pt, fill: fin-ink)
   // FF slab: west band to the projection edge, and the east part
   rect((ff-west - outer-half, ff-level - slab), (edge, ff-level), fill: ink, stroke: none)   // step 7: the cantilever west of x 0
   rect((x-east-ff, ff-level - slab), (13.311, ff-level), fill: ink, stroke: none)
