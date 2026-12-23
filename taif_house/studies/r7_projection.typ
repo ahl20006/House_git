@@ -29,9 +29,9 @@
   ("Suite bedroom", "4.25 × 6.35", (4.00, 6.15), 26.99, ""),
   ("Free room", "4.25 × 5.00", (4.00, 4.775), 21.25, ""),
   ("East gallery", "1.20 × 7.10", (0.975, 7.00), 8.52, "the same width, moved 0.50 m west (x 8.45–9.65)"),
-  ("Suite passage", "1.50 × 5.00", (1.275, 4.80), 7.50, "SMALLER · R-8: 1.20 on axes (option 1 applied; R-7 left it 2.00 wide)"),
-  ("Suite bath", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied (x 0–3.55 × y 7.9–10.4): 0.80 wider, 0.50 shorter"),
-  ("Suite dressing", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied (x 0–3.55 × y 10.4–12.9): the same size as the bath"),
+  ("Suite passage", "1.50 × 5.00", (1.275, 4.80), 7.50, "SMALLER · R-9: 1.225 on axes, 1.00 between the wall faces (R-8: 1.20, option 1 applied; R-7 left it 2.00 wide)"),
+  ("Suite bath", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied; R-9: x 0–3.525 × y 7.9–10.4: 0.775 wider, 0.50 shorter"),
+  ("Suite dressing", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied; R-9: x 0–3.525 × y 10.4–12.9: the same size as the bath"),
   ("North gallery", "5.90 long × 1.40", (5.70, 1.175), 10.90, "SMALLER: its east end x 10.15 → 9.65"),
   ("Loggia (covered terrace)", "4.70 × 2.60", (4.45, 2.475), 12.22, "SMALLER: 3.70 wide"),
   ("South court (open to the sky)", "4.70 × 5.00", (4.45, 4.875), 23.50, "SMALLER: 3.70 wide"),
@@ -95,7 +95,7 @@
   ([*Plumbing*], [the stack stays inside the bath; the shower and the basin move south out of the y 6.9–7.9 strip; the bath is 2.0 m over the GF powder room, 0.5 m over the office and 0.8 m over the riwaq], [nothing moves: wet over wet as now]),
   ([*Structure*], [the y 9.9 wall leaves the GF wall and goes back to the beam B13 (y 10.4); a new wall y 7.9 on B12; a NEW band / beam under x 3.55 (5.0 m over the riwaq)], [no change (no wall on x 3.55, so no beam)]),
   ([*Cost / risk*], [three walls move, one new beam, the bath re-plumbed], [joinery only]),
-  ([*Decision*], [*the owner's choice (22 Dec 2026): APPLIED in R-8* (studies/r8\_fins.typ). Recorded with it: full waterproofing + a leak-safe floor under the bath; the two passage doors 0.825 m clear (E-05 FAIL by 0.025 m)], [not chosen (it was the study's recommendation: no structural or plumbing change)]),
+  ([*Decision*], [*the owner's choice (22 Dec 2026): APPLIED in R-8* (studies/r8\_fins.typ). Recorded with it: full waterproofing + a leak-safe floor under the bath; the two passage doors 0.825 m clear (E-05 FAIL by 0.025 m): *closed in R-9, the wall at x 3.525: both 0.85 clear*], [not chosen (it was the study's recommendation: no structural or plumbing change)]),
 ), size: size)
 
 // ---------- the structure, the guards, the courtyard and the score (read from the studies) ----------
@@ -133,7 +133,7 @@
     #v(4pt)
     #text(9pt, weight: "bold", fill: accent)[The suite bath and the dressing: R-7 left them · R-8: the owner chose OPTION 1, applied]
     #v(2pt)
-    #text(6.6pt)[As clean rectangles to x 3.55 the two rooms would take x 2.75–3.55 out of the hall at y 6.9–7.9: #f2(hall-left) m on axes left (the owner asked ≥ 1.20; now 1.50); growing only south of y 7.9 makes the bath an L (a jog). So R-7 left them. *R-8 (22 Dec 2026): the owner chose option 1; it is applied:* the bath x 0–3.55 × y 7.9–10.4, the dressing y 10.4–12.9, a linen store north of the bath, the passage 1.20 on axes.]
+    #text(6.6pt)[As clean rectangles to x 3.55 the two rooms would take x 2.75–3.55 out of the hall at y 6.9–7.9: #f2(hall-left) m on axes left (the owner asked ≥ 1.20; now 1.50); growing only south of y 7.9 makes the bath an L (a jog). So R-7 left them. *R-8 (22 Dec 2026): the owner chose option 1; it is applied:* the bath and the dressing to x 3.55, a linen store north of the bath, the passage 1.20 on axes. *R-9: the wall at x 3.525* (the passage 1.225 on axes, its two doors 0.85 clear).]
     #v(3pt)
     #options(length: 0.78cm)
   ],

@@ -76,7 +76,7 @@
     (((8.95, 5.2), (8.95, 6.4), [outlet 1.2 × 1.0]),), (((8.95, 6.6), (8.95, 7.8)),), note: [chamber inner 1.625 × 1.2 = 1.95 m² (rule ≥ 2.3: FAIL already)])
   panel(7.8, [A · APPLIED (R-8, 22 Dec 2026): the wall y 5.1 → 5.5, an OPEN opening], chamber-a, ((8.95, 6.5), (10.775, 6.5), (10.775, 5.5), (10.775, 4.3), (12.875, 4.3), (12.875, 6.0), (11.975, 6.0), (11.975, 7.9), (8.95, 7.9)),
     (((10.775, 4.475), (10.775, 5.375), [open 0.90, no leaf]),), (((9.75, 5.5), (10.55, 5.5), [dry equipment room: door 0.80 (from the laundry)]),),
-    (((8.95, 5.6), (8.95, 6.4), [outlet 0.8 × 1.4]),), (((8.95, 6.6), (8.95, 7.8)),),
+    (((8.95, 5.6), (8.95, 6.4), [outlet 0.8 × 1.4]),), (((8.95, 6.6), (8.95, 7.75)),),   // R-9 (22 Dec 2026, owner): the applied option's passage opening to y 7.75 (the fin F-E1) · before: (8.95, 7.8)
     extras: ((q => { import cetz.draw: *; rect(q((8.95, 5.1)), q((10.775, 5.5)), fill: rgb("#dfe3e6"), stroke: 0.4pt + dark); line(q((8.95, 5.5)), q((10.775, 5.5)), stroke: (paint: amber, thickness: 0.8pt, dash: "dashed")); content(q((9.85, 5.3)), text(3pt, fill: amber)[beam B-C y 5.5 · the laundry +0.40]) }),),
     note: [R-8: the laundry 1.625 × 6.30; a 0.15 wall: the chamber 1.625 × 0.825 = 1.34 m², DRY; the cooler at the roof head])
   panel(15.6, [B · a sliding leaf in the 0.575], chamber-today, passage-today,

@@ -1,7 +1,7 @@
 // r8_fins.typ · Taif / Palm House · V11-idea · R-8 (22 Dec 2026, the owner's three decisions): (1) six FIN COLUMNS under the 50 cm projection, (2) the suite bath and dressing enlarged (R-7's option 1), (3) the laundry on N-3a option A with an OPEN opening.
 // What this sheet holds: the six fins (READ from studies/structure.typ), the CLASH CHECK of every ground-floor door (READ from studies/g3_escape.typ), window and bench (literal copies of presentation.typ's lists: presentation.typ asserts they agree)
 // and of the first-floor doors and windows (READ from studies/ff_family.typ) against the fins and the continued columns, the suite's rooms, the laundry, and the structure's numbers (READ from studies/g2_structure.typ).
-// A clash is REPORTED with its smallest fix: no door, window or bench is moved here (the owner's rule).
+// R-8: a clash was REPORTED with its smallest fix, nothing moved (the owner's rule). R-9 (22 Dec 2026, the owner's decision): the seven smallest fixes are APPLIED exactly as proposed (the glass between the fins, the bench arms, two openings, one first-floor window); the check below is re-run on the fixed drawings and the table records what was done.
 #import "@preview/cetz:0.4.2"
 #import "structure.typ": fins, fin, columns
 #import "ff_family.typ" as fam
@@ -59,12 +59,12 @@
   ((9.4, -1.0), (10.3, -1.0)),
   ((8.95, 11.0), (8.95, 12.4)),
   ((4.6, 5.1), (6.35, 5.1)), ((6.85, 5.1), (8.6, 5.1)),
-  ((4.45, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.75, 13.0)),
+  ((4.875, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.325, 13.0)),   // R-9 (22 Dec 2026, owner): glazed between the fins only · before: ((4.45, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.75, 13.0))
   ((4.25, 10.7), (4.25, 12.7)),
   ((0, 3.5), (0, 4.4)), ((1.55, -1.0), (2.25, -1.0)), ((2.4, -1.0), (2.9, -1.0)), ((0, 11.2), (0, 12.4)), ((0, 15.0), (0, 16.2)),
   ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((3.6, 24.25), (6.2, 24.25)),
 )
-#let u-bench = ((4.35, 18.4, 8.85, 19.15, "Back liwan's U bench · south side"), (4.35, 16.75, 5.1, 18.4, "Back liwan's U bench · west arm"), (8.1, 16.75, 8.85, 18.4, "Back liwan's U bench · east arm"))
+#let u-bench = ((4.35, 18.4, 8.85, 19.15, "Back liwan's U bench · south side"), (4.35, 16.8, 5.1, 18.4, "Back liwan's U bench · west arm"), (8.1, 16.8, 8.85, 18.4, "Back liwan's U bench · east arm"))   // R-9 (22 Dec 2026, owner): the west and east arms start at y 16.80 · before: y 16.75
 #let win-name(a, b) = {
   let on-y(v) = calc.abs(a.at(1) - v) < EPS and calc.abs(b.at(1) - v) < EPS; let on-x(v) = calc.abs(a.at(0) - v) < EPS and calc.abs(b.at(0) - v) < EPS
   if on-y(13.0) { "Living's glass wall on y 13.0 · pane x " + f2(a.at(0)) + "–" + f2(b.at(0)) } else if on-x(4.25) { "Riwaq window onto the courtyard (x 4.25, y " + f2(a.at(1)) + "–" + f2(b.at(1)) + ")" } else if on-x(8.95) { "Kitchen window onto the courtyard (x 8.95, y " + f2(a.at(1)) + "–" + f2(b.at(1)) + ")" } else if on-y(5.1) { "Women's majlis pane onto the north liwan (y 5.1, x " + f2(a.at(0)) + "–" + f2(b.at(0)) + ")" } else { "Window (" + f2(a.at(0)) + ", " + f2(a.at(1)) + ")–(" + f2(b.at(0)) + ", " + f2(b.at(1)) + ")" }
@@ -79,16 +79,9 @@
   + fam.doors.map(d => item("FF", "door", "First floor · " + (if d.a.at(1) == 16.65 and d.b.at(1) == 16.65 { "the loggia's glazed FOLDING DOORS (y 16.65, x " + f2(d.a.at(0)) + "–" + f2(d.b.at(0)) + ")" } else { d.room + " door / opening (" + f2(d.a.at(0)) + ", " + f2(d.a.at(1)) + ")–(" + f2(d.b.at(0)) + ", " + f2(d.b.at(1)) + ")" }), seg-box(d.a, d.b, half: 0.125), along-of(d.a, d.b), ff-boxes, seg: (d.a, d.b)))
   + fam.windows.map(((a, b)) => item("FF", "window", "First floor · window (" + f2(a.at(0)) + ", " + f2(a.at(1)) + ")–(" + f2(b.at(0)) + ", " + f2(b.at(1)) + ")", seg-box(a, b, half: 0.125), along-of(a, b), ff-boxes, seg: (a, b)))
 )
-// the smallest fix, typed per clash (nothing is applied); "same" = the fin stands where the column C37 already stood
+// the smallest fix, typed per clash; "same" = the fin stands where the column C37 already stood. R-9: the other seven are applied (fixed-r9 below); a NEW clash without a typed fix stops the build// the smallest fix, typed per clash (nothing is applied); "same" = the fin stands where the column C37 already stood
 #let fixes = (
-  ("Living's glass wall on y 13.0 · pane x 4.45", [glaze between the fins only: the west pane starts at x 4.875 (the fin's face), not 4.45]),
-  ("Living's glass wall on y 13.0 · pane x 6.05", [glaze between the fins only: the east pane ends at x 8.325 (the fin's face), not 8.75: the glass wall is 3.45 m between the fins]),
-  ("U bench · west arm", [start the arm at y 16.80 (0.05 m shorter)]),
-  ("U bench · east arm", [start the arm at y 16.80 (0.05 m shorter)]),
-  ("North liwan ↔ service passage", [the opening's south jamb at y 7.75: 1.15 m wide (drawn 1.20)]),
-  ("Living ← riwaq (arched opening)", [the arch's north jamb at y 13.15: 1.35 m wide (drawn 1.40)]),
   ("Dining ← double height", [NONE NEEDED: the fin F-E3 stands where C37 stood (the opening is drawn to the axis y 16.65): ≈ 1.40 m clear as before]),
-  ("First floor · window (4.75, 16.75)", [the continued column F-W3 (y 16.50–16.80) is in the wall there: start the window at y 16.80 (0.45 m wide) or move it 0.05 m south]),
 )
 #let fix-of(n) = { let f = fixes.find(f => n.contains(f.at(0))); if f == none { none } else { f.at(1) } }
 #let clashes = items.filter(i => i.clash > EPS)
@@ -97,23 +90,37 @@
 #let near = items.filter(i => i.clash <= EPS and i.gap < 0.30)
 #let far = items.filter(i => i.clash <= EPS and i.gap >= 0.30)
 #let far-gf = far.filter(i => i.fl == "GF"); #let far-ff = far.filter(i => i.fl == "FF")
-#let clash-table(size: 6.3pt) = tbl((auto, 1.25fr, auto, auto, 1.5fr), ([], [Checked against the fins (ground floor) / the continued columns (first floor)], [Fin], [Result], [The smallest fix (NOT applied: for the owner)]),
-  clashes.sorted(key: i => -i.clash).map(i => ([#text(fill: red, weight: "bold")[CLASH]], [*#i.name*], [#i.id], [#text(fill: if i.name.contains("Dining ←") { amber } else { red }, weight: "bold")[#f2(i.clash) m #if i.name.contains("Dining ←") [(as C37)] else [over]]], [#fix-of(i.name)]))
-  + (([#text(fill: accent, weight: "bold")[clear]], [*Near, no clash (< 0.30 m):* #near.sorted(key: i => i.gap).map(i => i.name.replace("door / opening ", "") + ": " + (if i.gap < 0.005 { "0.00 (touches " + i.id + ")" } else { f3(i.gap) + " (" + i.id + ")" })).join("; ")], [—], [no clash], [—]),)
+// R-9 (22 Dec 2026, the owner's decision): the seven smallest fixes APPLIED. Each row: how to find the item as it is drawn now, its name, the fin, the R-8 overlap (m), what was done
+#let fixed-r9 = (
+  (i => i.name.contains("Living's glass wall") and i.box.at(0) < 5.0, "Living's glass wall on y 13.0 · west pane", "F-W2", 0.425, [glazed between the fins only: the pane starts at x 4.875, the fin's face (was 4.45)]),
+  (i => i.name.contains("Living's glass wall") and i.box.at(0) > 5.0, "Living's glass wall on y 13.0 · east pane", "F-E2", 0.425, [the pane ends at x 8.325, the fin's face (was 8.75): the glass wall is 3.45 m between the fins]),
+  (i => i.name.contains("U bench · west arm"), "Back liwan's U bench · west arm", "F-W3", 0.05, [the arm starts at y 16.80 (was 16.75): 1.60 m long]),
+  (i => i.name.contains("U bench · east arm"), "Back liwan's U bench · east arm", "F-E3", 0.05, [the arm starts at y 16.80 (was 16.75): 1.60 m long]),
+  (i => i.name.contains("North liwan ↔ service passage"), "North liwan ↔ service passage (opening)", "F-E1", 0.05, [the south jamb at y 7.75 (was 7.80): 1.15 m wide]),
+  (i => i.name.contains("Living ← riwaq (arched opening)"), "Living ← riwaq (arched opening)", "F-W2", 0.05, [the north jamb at y 13.15 (was 13.10): 1.35 m wide]),
+  (i => i.fl == "FF" and i.kind == "window" and calc.abs(i.seg.at(0).at(0) - 4.75) < EPS and calc.abs(i.seg.at(1).at(1) - 17.25) < EPS, "First floor · window on x 4.75 (y 16.80–17.25)", "F-W3", 0.05, [the window starts at y 16.80 (was 16.75): 0.45 m wide, clear of the continued column]),
+)
+#let fixed-now = fixed-r9.map(r => (name: r.at(1), fin: r.at(2), was: r.at(3), did: r.at(4), item: items.find(r.at(0))))
+#assert(fixed-now.all(r => r.item != none), message: "ERROR: an item fixed in R-9 is not found in the drawings")
+#let fixed-names = fixed-now.map(r => r.item.name)
+#let clash-table(size: 6.3pt) = tbl((auto, 1.25fr, auto, auto, 1.5fr), ([], [Checked against the fins (ground floor) / the continued columns (first floor)], [Fin], [Result], [R-9 (22 Dec 2026, owner): what was done]),
+  fixed-now.map(r => ([#text(fill: accent, weight: "bold")[FIXED]], [*#r.name*], [#r.fin], [R-8: #f3(r.was) m over → #if r.item.clash > EPS [#text(fill: red, weight: "bold")[STILL #f3(r.item.clash) m over]] else [*0.00: it touches the fin's face*]], [#r.did]))
+  + clashes.sorted(key: i => -i.clash).map(i => ([#text(fill: if i.name.contains("Dining ←") { amber } else { red }, weight: "bold")[#if i.name.contains("Dining ←") [as C37] else [CLASH]]], [*#i.name*], [#i.id], [#text(fill: if i.name.contains("Dining ←") { amber } else { red }, weight: "bold")[#f2(i.clash) m #if i.name.contains("Dining ←") [(as C37)] else [over]]], [#fix-of(i.name)]))
+  + (([#text(fill: accent, weight: "bold")[clear]], [*Near, no clash (< 0.30 m):* #near.filter(i => i.name not in fixed-names).sorted(key: i => i.gap).map(i => i.name.replace("door / opening ", "") + ": " + (if i.gap < 0.005 { "0.00 (touches " + i.id + ")" } else { f3(i.gap) + " (" + i.id + ")" })).join("; ")], [—], [no clash], [—]),)
   + (
     ([#text(fill: accent, weight: "bold")[clear]], [The north liwan's open edge (y 7.9) and the back liwan's edge (y 16.65)], [F-W1 / F-E1 · F-W3 / F-E3], [by design], [a fin at each end: #f2(g2.wall-clear) m between the walls, *#f2(g2.fin-clear) m between the fins*; the liwans' edge beams B2′ / B3′ bear on them]),
     ([#text(fill: accent, weight: "bold")[clear]], [The other #far-gf.len() ground-floor doors, windows, benches and courtyard pieces (≥ #f2(calc.min(..far-gf.map(i => i.gap))) m from a fin) and the other #far-ff.len() first-floor doors and windows (≥ #f2(calc.min(..far-ff.map(i => i.gap))) m from a column)], [—], [no clash], [—]),
   ), size: size)
-#let clash-line = [#items.len() items checked (#g3.gf-doors.len() ground-floor doors, #gf-windows.len() windows, the U bench, the olive, the trough, the outlet; #fam.doors.len() first-floor doors and #fam.windows.len() windows): *#real-clashes.len() clashes*, the largest the living's glass wall (0.425 m at each end); the three 0.05 m clashes come from a 0.30 m fin on a 0.20 m wall line. Nothing was moved.]
+#let clash-line = [#items.len() items checked (#g3.gf-doors.len() ground-floor doors, #gf-windows.len() windows, the U bench, the olive, the trough, the outlet; #fam.doors.len() first-floor doors and #fam.windows.len() windows): *#real-clashes.len() clashes after R-9* (R-8: 7, the largest the living's glass wall, 0.425 m at each end). The seven smallest fixes are applied exactly as proposed; each fixed item now touches its fin's face. The living's glass wall is #f2(g2.fin-clear) m between the fins (panes 0.675 + 2.275 m, the 0.50 m pier between them kept). The dining's opening is unchanged: the fin F-E3 stands where C37 stood.]
 
 // ---------- 3 · the suite, the linen store, the laundry ----------
 #let cw(n) = clear-wd(room(n).pts)
 #let m2(v) = f2(v.at(0) * v.at(1))
 #let suite-table(size: 6.5pt) = tbl((auto, 0.9fr, 0.75fr, 0.75fr, 2.2fr), ([Room (first floor)], [On axes], [Clear], [Was (R-7), clear], [Note]), (
-  ([*Suite bath*], [x 0–3.55 × y 7.9–10.4 · #wd(ax("Suite bath"))], [*#wd(cw("Suite bath"))* (#m2(cw("Suite bath")) m²)], [2.53 × 2.80 (7.07 m²)], [0.80 wider, 0.50 SHORTER north–south; the stack kept, the fixtures re-planned; #f1(g4.sb.powder) m² over the powder room, #f1(g4.sb.dry) m² over the office and the riwaq: full waterproofing + a leak-safe floor]),
-  ([*Suite dressing*], [x 0–3.55 × y 10.4–12.9 · #wd(ax("Suite dressing"))], [*#wd(cw("Suite dressing"))* (#m2(cw("Suite dressing")) m²)], [2.53 × 2.80 (7.07 m²)], [the same size as the bath; open to the passage (0.90, no leaf)]),
+  ([*Suite bath*], [x 0–3.525 × y 7.9–10.4 · #wd(ax("Suite bath"))], [*#wd(cw("Suite bath"))* (#m2(cw("Suite bath")) m²)], [2.53 × 2.80 (7.07 m²)], [0.775 wider, 0.50 SHORTER north–south (*R-9: 0.025 narrower than R-8's 3.33 × 2.30: smaller, left*); the stack kept, the fixtures re-planned; #f1(g4.sb.powder) m² over the powder room, #f1(g4.sb.dry) m² over the office and the riwaq: full waterproofing + a leak-safe floor]),
+  ([*Suite dressing*], [x 0–3.525 × y 10.4–12.9 · #wd(ax("Suite dressing"))], [*#wd(cw("Suite dressing"))* (#m2(cw("Suite dressing")) m²)], [2.53 × 2.80 (7.07 m²)], [the same size as the bath (R-9: 0.025 narrower with it); open to the passage (0.90, no leaf)]),
   ([*Linen store*], [x 0–2.75 × y 6.9–7.9 · #wd(ax("Linen store"))], [*#wd(cw("Linen store"))* (#m2(cw("Linen store")) m²)], [— (it was the bath's north end)], [a 0.80 door on x 2.75 off the hall]),
-  ([*Suite passage*], [x 3.55–4.75 · #wd(ax("Suite passage"))], [*#wd(cw("Suite passage"))*], [1.78 × 4.80 (interim 2.00 on axes; 1.28 before R-7)], [#text(fill: red, weight: "bold")[SMALLER.] Its two end doors (y 7.9 and y 12.9) take the whole clear width: a 0.975 opening = 0.825 m clear with a hinged leaf: *E-05 FAIL by 0.025 m* (kept as drawn; the fix: a sliding / pocket leaf 0.875 clear, or the wall on x 3.525)]),
+  ([*Suite passage*], [x 3.525–4.75 · #wd(ax("Suite passage"))], [*#wd(cw("Suite passage"))*], [1.78 × 4.80 (interim 2.00 on axes; 1.28 before R-7)], [#text(fill: red, weight: "bold")[SMALLER.] *R-9 (owner): the wall moved from x 3.55 to x 3.525:* 1.225 on axes = 1.00 m between the wall faces, so its two end doors (the suite door y 7.9, the suite bedroom door y 12.9) are normal HINGED doors, 1.00 openings / 0.90 leaves = *0.85 m clear: E-05 PASS* (R-8: 1.20 on axes, 0.825 clear, FAIL by 0.025 m); no sliding leaf]),
   ([*Hall at the top of the stair*], [x 2.75–4.25 · 1.50], [*1.30*], [1.30], [unchanged (≥ 1.20)]),
 ), size: size)
 #let laundry-table(size: 6.5pt) = tbl((auto, 1fr), ([Laundry · N-3a option A, an open opening (ground floor)], [Applied]), (
@@ -124,11 +131,14 @@
   ([*M-03*], [#g4.chk-n("PASS") PASS · #g4.chk-n("FAIL") FAIL · #g4.chk-n("CHECK") CHECK (checks 1 and 3 pass as the DRY room, not by V11's 2.3 m² chamber)]),
 ), size: size)
 
+// R-9 (22 Dec 2026, owner): the LPG cabinet moved (M-09); read from studies/g4_services.typ
+#let lpg-line = [*R-9 · the LPG cabinet (M-09):* moved 0.25 m east with its yard screen (the screen x #f2(g4.screen.at(0))–#f2(g4.screen.at(2))): the cabinet *x #f2(g4.lpg.at(0))–#f2(g4.lpg.at(2)), y #f2(g4.lpg.at(1))–#f2(g4.lpg.at(3))*, outdoors on the screen's outer face, open to the air: *#f2(g4.lpg-min.at(1)) m* from #g4.lpg-min.at(0) (≥ #f1(g4.lpg-rule) m; was 1.39 m), #f2(g4.lpg-lane) m from the lane boundary (≥ 1.5), #f1(g4.lpg-grill) m from the grill (≥ 3): #text(fill: accent, weight: "bold")[#if g4.lpg-ok [PASS] else [FAIL]].]
+
 // ---------- 4 · the structure's numbers (read from studies/g2_structure.typ; R-7 typed there) ----------
 #let on-beam-pct = g2.pct(g2.sup-len("wall") + g2.sup-len("beam"))
 #let t01 = g2.winners.at("T-01")
 #let structure-table(size: 6.5pt) = tbl((1.15fr, auto, 1fr), ([Structure (the engineer confirms)], [R-7 (cantilever)], [R-8 (fins)]), (
-  ([First-floor walls on ground-floor walls], [#f1(g2.r7.on-wall) of #f1(g2.r7.walls) m: #f1(100 * g2.r7.on-wall / g2.r7.walls) %], [*#f1(g2.sup-len("wall")) of #f1(g2.ff-total) m: #g2.pct(g2.sup-len("wall")) %* (the suite's walls y 7.9 / y 10.4 / x 3.55 are on beams now)]),
+  ([First-floor walls on ground-floor walls], [#f1(g2.r7.on-wall) of #f1(g2.r7.walls) m: #f1(100 * g2.r7.on-wall / g2.r7.walls) %], [*#f1(g2.sup-len("wall")) of #f1(g2.ff-total) m: #g2.pct(g2.sup-len("wall")) %* (the suite's walls y 7.9 / y 10.4 / x 3.525 are on beams now)]),
   ([On a wall or a beam], [#f1(100 * (g2.r7.on-wall + g2.r7.on-beam) / g2.r7.walls) % (#f1(g2.r7.on-cant) m on the cantilever)], [*#on-beam-pct %* (#f1(g2.sup-len("beam")) m on beams, #f2(g2.sup-len("cant")) on a cantilever, #f2(g2.sup-len("none")) on neither)]),
   ([T-01 · columns and roof beams], [#text(fill: red, weight: "bold")[FAIL] (C18, C27, C37 stop under the slab; a #f2(g2.r7.roof-max) m roof bay)], [#text(fill: accent, weight: "bold")[#if g2.fails.len() == 0 [PASS] else [FAIL]] · winner #t01 · #columns.len() columns, #columns.filter(c => c.at(5) == "roof").len() to the roof]),
   ([Largest roof span (limit #f1(g2.r7.max-span) m)], [#f2(g2.r7.roof-max) m], [*#f2(g2.roof-max) m*]),
@@ -171,14 +181,14 @@
   dimh(4.25, 4.75, 14.9, [0.50], amber); dimh(8.45, 8.95, 14.9, [0.50], amber)
   T((6.6, 6.3), [NORTH LIWAN]); T((6.6, 10.6), [COURTYARD\ (open to the sky)], fill: accent); T((6.6, 14.3), [LIVING\ (double height)]); T((6.6, 17.5), [BACK LIWAN])
   T((3.5, 10.2), [riwaq]); T((9.9, 10.2), [kitchen]); T((9.9, 16.0), [dining]); T((9.9, 6.9), [service\ passage], size: 4pt); T((3.5, 16.0), [riwaq])
-  T((6.6, 4.65), [*Ground floor · the central bay* · amber: the six fins and the 0.50 m strips under the first floor (dashed: its lines x 4.75 / x 8.45) · red: a clash, with its overlap in metres · blue: doors, openings, glass], size: 4.4pt)
+  T((6.6, 4.65), [*Ground floor · the central bay* · amber: the six fins and the 0.50 m strips under the first floor (dashed: its lines x 4.75 / x 8.45) · red: a clash, with its overlap in metres (none after R-9) · blue: doors, openings, glass], size: 4.4pt)
 })
 
 // ================= PAGE =================
 #set page(paper: "a3", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial"), size: 7pt)
-#text(16pt, weight: "bold", fill: accent)[R-8 · fin columns under the 50 cm projection · the suite bath / dressing enlarged · the laundry open (the owner's decisions, 22 Dec 2026)]
-#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · on idea-frozen-4 · rooms that got smaller are left and listed · a clash is reported with its smallest fix, nothing is moved]
+#text(14pt, weight: "bold", fill: accent)[R-8 · fin columns under the 50 cm projection · the suite bath / dressing enlarged · the laundry open · R-9: the fin clash fixes, the suite doors 0.85, the LPG cabinet moved (the owner's decisions, 22 Dec 2026)]
+#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · R-8 on idea-frozen-4, R-9 on idea-frozen-5 · rooms that got smaller are left and listed · R-9: the seven smallest fixes applied, nothing else moved]
 #v(3pt)
 #grid(columns: (0.82fr, 1fr), column-gutter: 12pt,
   [
@@ -191,6 +201,8 @@
     #text(9pt, weight: "bold", fill: accent)[5 · The laundry (ground floor)]
     #v(2pt)
     #laundry-table(size: 6.1pt)
+    #v(3pt)
+    #text(6.5pt)[#lpg-line]
   ],
   [
     #text(9pt, weight: "bold", fill: accent)[1 · The six fins]
@@ -212,4 +224,4 @@
     #text(6.8pt, weight: "bold")[#g5.running-line]
   ],
 )
-#metadata((clashes: clashes.map(i => (name: i.name, fin: i.id, over: calc.round(i.clash, digits: 3))), near: near.map(i => (name: i.name, fin: i.id, gap: calc.round(i.gap, digits: 3))), items: items.len(), on-beam-pct: on-beam-pct)) <r8>
+#metadata((clashes: clashes.map(i => (name: i.name, fin: i.id, over: calc.round(i.clash, digits: 3))), near: near.map(i => (name: i.name, fin: i.id, gap: calc.round(i.gap, digits: 3))), items: items.len(), on-beam-pct: on-beam-pct, real: real-clashes.len(), fixed: fixed-now.map(r => (name: r.name, fin: r.fin, was: r.was, now: calc.round(r.item.clash, digits: 3))))) <r8>

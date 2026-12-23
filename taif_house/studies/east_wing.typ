@@ -55,7 +55,7 @@
   ((0.8, 5.5), (1.6, 5.5), [dry equipment room (malqaf chamber): door 0.80 from the laundry (R-8: its 0.15 wall on y 5.5)]),
   ((2.0, 4.3), (3.0, 4.3), [→ the notch: a 1.00 opening / 0.90 leaf · the only outside door (on the step wall y 4.30)]),   // R-5 (E-05): 0.90 → a 1.00 opening (CSV x 10.95–11.95)
   ((1.825, 4.475), (1.825, 5.375), [laundry: an OPEN opening 0.90, NO door leaf (R-8, owner: N-3a option A; 1.00 between the wall faces)]),
-  ((0.0, 6.6), (0.0, 7.8), [OPEN to the liwan 1.2 · no door (step 28)]),
+  ((0.0, 6.6), (0.0, 7.75), [OPEN to the liwan 1.15 · no door (step 28; R-9)]),   // R-9 (22 Dec 2026, owner): the south jamb at y 7.75 (clear of the fin F-E1): 1.15 wide · before: ((0.0, 6.6), (0.0, 7.8), [OPEN to the liwan 1.2 · no door (step 28)])
   ((4.25, 6.0), (4.95, 6.0), [bath 0.70 from inside her room · opens into the room (step 34)]),
 )
 #let windows = (
