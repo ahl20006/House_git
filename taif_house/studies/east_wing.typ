@@ -1,14 +1,14 @@
 // east_wing.typ · Taif / Palm House · layout study of the EAST SERVICE BLOCK (compile THIS file) · 23 Nov 2026 IDEA (branch idea-ne-corner): the north-east corner (the maid room, the maid bath
 // and the laundry) taken OUT of the ground floor: open ground under the first floor on the corner columns; the block is the kitchen alone
 // Ground floor V6.3. Stand-alone: all data is in this file.
-// Main CSV coordinates (../data/rooms_gf.csv) = local + (8.95, 0); block = CSV x 8.95–13.311, y 0–13.0. Keep both in step when you change a room here.
+// Main CSV coordinates (../data/rooms_gf.csv) = local + (8.95, 0); block = CSV x 8.95–14.3, y −1.0–15.0 with the notch x 10.775–14.3 × y −1.0–4.30 outside (S-3, 23 Dec 2026: brought to the idea's current state; tools/check_idea.py compares every room here with the CSV). Keep both in step when you change a room here.   // before S-3: block = CSV x 8.95–13.311, y 0–13.0
 #import "@preview/cetz:0.4.2"
 #set page(paper: "a4", margin: 12mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 8pt)
 
 // ---------- The block (local metres: origin = NW corner, x east, y SOUTH) · NOT a rectangle: the NE corner stepped (17 Nov 2026, studies/step_corner.typ option 6: the slant replaced by ONE orthogonal step) ----------
-#let block = ((0, 0), (1.825, 0), (1.825, 4.3), (5.35, 4.3), (5.35, 15.0), (0, 15.0))   // N-2 (3 Dec 2026): the step wall y 3.975 → 4.30 (local = CSV y) · (N-1: the laundry's north wall is at CSV y −1.0, local 0 here: this study's local frame keeps y 0 at the old north wall; the laundry's extra 1.0 m is outside its block, drawn in design_gf.typ)   // GF step 35: the east wall one straight line CSV x 14.3 (local 5.35) from the step wall to the south end · GF step 34: x 14.5 from the step wall to y 9.3, then 13.961
-#let scale = 1.05cm   // GF step 18: the block 15 m deep
+#let block = ((0, -1.0), (1.825, -1.0), (1.825, 4.3), (5.35, 4.3), (5.35, 15.0), (0, 15.0))   // S-3 (23 Dec 2026): the north edge on the north wall y −1.0 (N-1), as data/rooms_gf.csv · before: ((0, 0), (1.825, 0), …)   // N-2 (3 Dec 2026): the step wall y 3.975 → 4.30 (local = CSV y) · (N-1: the laundry's north wall is at CSV y −1.0, local 0 here: this study's local frame keeps y 0 at the old north wall; the laundry's extra 1.0 m is outside its block, drawn in design_gf.typ)   // GF step 35: the east wall one straight line CSV x 14.3 (local 5.35) from the step wall to the south end · GF step 34: x 14.5 from the step wall to y 9.3, then 13.961
+#let scale = 0.95cm   // S-3 (23 Dec 2026): 0.95 (was 1.05) so that the plan, 1 m longer to the north wall y −1.0, stays on page 1   // GF step 18: the block 15 m deep
 
 // ---------- V10.0: the malqaf moved to the courtyard's north-west corner (L5): no air tower in this block; the cut tip is the maid's store ----------
 
@@ -26,7 +26,7 @@
   ("Maid bath", ((3.925, 4.3), (5.35, 4.3), (5.35, 6.0), (3.925, 6.0)), "wc"),   // N-2: y 4.3–6.0, 1.2 × 1.475 clear (the WC, the basin, the mixer still fit)   // GF step 35: 0.20 west, x 12.875–14.3 × y 3.975–6.0 (1.2 × 1.8 clear) · GF step 34: x 13.075–14.5
   ("Kitchen", ((0, 7.9), (3.025, 7.9), (3.025, 9.3), (5.35, 9.3), (5.35, 15.0), (0, 15.0)), "kitchen"),   // GF step 35: to the straight east wall x 14.3: the west part x 8.95–11.975 × y 7.9–15 + the rectangle x 11.975–14.3 × y 9.3–15 · GF step 34: x to 13.961 south of y 9.3
   ("Malqaf chamber", ((0, 5.5), (1.825, 5.5), (1.825, 6.5), (0, 6.5)), "tower"),   // GF step 33: shortened to the laundry's wall line x 10.775 (inner 1.625 × 1.2: dust trap, filters, EC fan; the cooler's space reduced, optional) · GF step 29: 0.155 wider, its east wall on the laundry's line (inner 2.125 × 1.2); its door from the passage's leg in its east wall · GF step 28: x 8.95–11.12, doors from the laundry and the passage
-  ("Laundry", ((0, 0), (1.825, 0), (1.825, 5.5), (0, 5.5)), "laundry"),   // GF step 30: x 8.95–10.775 × y 0–5.1 (1.60 × 4.875 clear), one row on its west wall, the door on its east wall onto the leg, the window on the north facade · GF step 20: the maid's old place, narrow against the east wall: x 9.65–11.275 × y 0–5.1 (1.4 × 4.875 clear), door from the passage, east window + fan · GF step 18: the strip's south end
+  ("Laundry", ((0, -1.0), (1.825, -1.0), (1.825, 5.5), (0, 5.5)), "laundry"),   // S-3 (23 Dec 2026): to the north wall y −1.0 (N-1), as the CSV (x 8.95–10.775 × y −1.0–5.5) · before: y 0–5.5   // GF step 30: x 8.95–10.775 × y 0–5.1 (1.60 × 4.875 clear), one row on its west wall, the door on its east wall onto the leg, the window on the north facade · GF step 20: the maid's old place, narrow against the east wall: x 9.65–11.275 × y 0–5.1 (1.4 × 4.875 clear), door from the passage, east window + fan · GF step 18: the strip's south end
 )
 // GF step 26: the MALQAF CHAMBER in the north liwan's south-east corner WEST of the courtyard wall (CSV x 7.55–8.95 × y 6.5–8.67; RC 0.20; inner 1.2 × 1.97 = L5 lengthwise): outside the block, drawn for reference; its door in its east wall x 8.95 (local 0) from the kitchen · GF step 25: inside the block
 // GF step 28: the chamber is inside the block again (a poly-room above) · GF step 26: #let tower = ((-1.4, 6.5), (0, 6.5), (0, 8.67), (-1.4, 8.67)) in the liwan's corner
@@ -63,7 +63,7 @@
   ((0.0, 8.9), (0.0, 10.2), [sink window]),   // GF step 25: south of the chamber
   ((5.35, 7.9), (5.35, 9.04), [escape casement 1.14 × 1.00 (east)]), ((5.35, 6.6), (5.35, 7.15), [window (east)]),   // GF step 28
   ((5.35, 4.6), (5.35, 5.1), [bath window (east) · obscured]), ((5.35, 13.2), (5.35, 14.4), [kitchen window (east)]),   // GF step 27: the bath's window in the north-east corner
-  ((0.45, 0), (1.35, 0), [laundry window (north facade)]),   // GF step 30: on the facade (the east wall is gone) · GF step 20: ((2.325, 2.0), (2.325, 3.14)) east onto the notch · the old casement opening serves the laundry
+  ((0.45, -1.0), (1.35, -1.0), [laundry window (north facade y −1.0)]),   // GF step 30: on the facade (the east wall is gone) · GF step 20: ((2.325, 2.0), (2.325, 3.14)) east onto the notch · the old casement opening serves the laundry
   ((0.0, 11.0), (0.0, 12.4), [kitchen window (courtyard)]),   // GF step 25: the old maid room's opening, clear glass now
   // GF step 21: the maid bath has no window (an exhaust fan)
   // GF step 20: the laundry's high courtyard window gone with the laundry
@@ -77,8 +77,8 @@
 
 // ---------- Neighbours (grey) ----------
 #let neighbours = (
-  ((-2.6, 0), (0, 5.1), [Women's majlis · x 4.25–8.95 (step 30)]),   // GF step 20: the band's west part is the majlis's
-  ((1.825, 0), (5.35, 4.3), [the notch (N-2: to y 4.30): under the first floor's unchanged corner up to its walls x 11.275 / y 3.2 / x 13.311, outside both floors beyond (step 32)]),   // the first floor's north wall also ends at x 11.275 and steps at y 3.2
+  ((-2.6, -1.0), (0, 5.1), [Women's majlis · x 4.25–8.95 × y −1.0–5.1 (N-1)]),   // GF step 20: the band's west part is the majlis's
+  ((1.825, -1.0), (5.35, 4.3), [the notch (N-1 / N-2: y −1.0 to 4.30): under the first floor's unchanged corner up to its walls x 11.275 / y 3.2 / x 13.311, outside both floors beyond (step 32)]),   // the first floor's north wall also ends at x 11.275 and steps at y 3.2
   // GF step 29: the back garden enclosed (part of the block)
 
   ((-2.6, 5.1), (0, 7.9), [north liwan · 2.7 deep · upstand edge beam on y 7.9 (step 36)]),   // GF step 16: plain again · GF step 14: the courtyard's full width · GF step 12: between the riwaq wall and the tower
@@ -122,7 +122,7 @@
 #let issues = ()
 #let convex-parts = ("Kitchen": (((0, 7.9), (3.025, 7.9), (3.025, 15.0), (0, 15.0)), ((3.025, 9.3), (5.35, 9.3), (5.35, 15.0), (3.025, 15.0))), "Service passage": (((0, 6.5), (1.825, 6.5), (1.825, 7.9), (0, 7.9)), ((1.825, 4.3), (3.925, 4.3), (3.925, 6.0), (1.825, 6.0)), ((1.825, 6.0), (3.025, 6.0), (3.025, 7.9), (1.825, 7.9))))   // GF step 29: the passage's east–west leg, north leg and hall
 #let shapes = rows.map(r => (r.name, corners(r))) + poly-rooms.map(((n, P, c)) => convex-parts.at(n, default: (P,)).map(Q => (n, Q))).join()
-#let block-parts = (((0, 0), (1.825, 0), (1.825, 5.5), (0, 5.5)), ((1.825, 4.3), (5.35, 4.3), (5.35, 15.0), (1.825, 15.0)), ((0, 5.5), (1.825, 5.5), (1.825, 15.0), (0, 15.0)))   // GF step 35: the laundry's strip, the east band to the straight wall x 14.3, the west band from y 5.1
+#let block-parts = (((0, -1.0), (1.825, -1.0), (1.825, 5.5), (0, 5.5)), ((1.825, 4.3), (5.35, 4.3), (5.35, 15.0), (1.825, 15.0)), ((0, 5.5), (1.825, 5.5), (1.825, 15.0), (0, 15.0)))   // GF step 35: the laundry's strip, the east band to the straight wall x 14.3, the west band from y 5.1
 #for (n, P) in shapes { if not P.all(p => block-parts.any(B => inside(p, B))) { issues.push(n + " leaves the block") } }
 #for i in range(shapes.len()) {
   for j in range(i + 1, shapes.len()) {
@@ -134,14 +134,14 @@
 
 // ---------- Page ----------
 #text(16pt, weight: "bold", fill: rgb("#2f6b4f"))[East service block · V11-idea · R-8 (22 Dec 2026): the laundry open (N-3a option A) · R-6 (21 Dec 2026): the kitchen ceiling +2.95 · R-5 (20 Dec 2026): the doors (E-05) · R-4b (9 Dec 2026): the maid room's door north with the wardrobe beside it and a single bed south; the kitchen's door to the dining by the east wall · NE corner out, GF step 35 (draft): the service passage 1.00 clear beside the maid suite (the suite 0.20 west, sizes unchanged), the east wall ONE straight line x 14.3 along the whole ground floor (0.34 beyond x 13.961): the suite, the kitchen, the dining and the men's majlis to it; the outside door on the step wall]\
-#text(8pt, fill: gray)[Taif / Palm House · Ground floor · IDEA on the branch idea-ne-corner (23 Nov 2026) · block = the laundry in the north band's east part (CSV x 8.95–10.775 × y 0–5.1; the rest of the band is the women's majlis), the malqaf chamber widthwise south of the laundry (x 8.95–10.775 × y 5.1–6.5, blue, not a room), the passage (its east–west leg, its north part to the step wall y 3.975), the maid bath and her room against the straight east wall x 14.3, the kitchen down to y 15; the notch x 10.775–13.961 × y 0–3.975 is outside the ground floor · #r2(area(block)) m² · scale 1 m = 1.05 cm · north up · GF step 25: the east wall x 13.961 (local 5.011)]
+#text(8pt, fill: gray)[Taif / Palm House · Ground floor · IDEA on the branch idea-ne-corner (23 Nov 2026) · *S-3 (23 Dec 2026): the study at the idea's current state, equal to the CSV* · R-9 (22 Dec 2026): the liwan opening 1.15 · block = the laundry in the north band's east part (CSV x 8.95–10.775 × y −1.0–5.5; the rest of the band is the women's majlis), the malqaf chamber widthwise south of the laundry (x 8.95–10.775 × y 5.5–6.5, blue, a dry equipment room, not a room of the CSV), the passage (its east–west leg y 6.5–7.9, its north part to the step wall y 4.30), the maid bath and her room against the straight east wall x 14.3, the kitchen down to y 15; the notch x 10.775–14.3 × y −1.0–4.30 is outside the ground floor · #r2(area(block)) m² · scale 1 m = 0.95 cm · north up · the east wall x 14.3 (local 5.35)]
 #v(6pt)
 #grid(columns: (auto, 1fr), column-gutter: 20pt,
   cetz.canvas(length: scale, {
     import cetz.draw: *
     for ((a, b), (c, d), l) in neighbours {
       rect(q(a, b), q(c, d), fill: luma(240), stroke: (paint: luma(190), dash: "dashed"))
-      content(q((a + c) / 2, (b + d) / 2), std.box(width: calc.max(calc.abs(c - a) * 1.05cm - 4pt, 1.5cm), align(center, text(6.5pt, fill: gray, l))))   // S-1 (clean-up): the neighbour labels wrap inside their rectangle
+      content(q((a + c) / 2, (b + d) / 2), std.box(width: calc.max(calc.abs(c - a) * 0.95cm - 4pt, 1.5cm), align(center, text(6.5pt, fill: gray, l))))   // S-1 (clean-up): the neighbour labels wrap inside their rectangle
     }
     line(..block.map(p => q(..p)), close: true, fill: rgb("#f3efe6"), stroke: none)   // leftover slivers would show in this tone
     // GF step 16: the malqaf CHAMBER inside the block (a poly-room in colours.tower): its size note under the centroid label
@@ -192,6 +192,12 @@
     #v(6pt)
     #if issues.len() == 0 { text(fill: rgb("#2f6b4f"), weight: "bold")[✓ All rooms inside the block, no overlaps] } else { std.block(fill: rgb("#fbe3dd"), inset: 5pt, radius: 2pt)[#text(fill: rgb("#b5452f"), weight: "bold")[WARNING]\ #issues.map(i => [• #i]).join(linebreak())] }
     #v(8pt)
+    #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[S-3 (23 Dec 2026): the block's CURRENT STATE (study row R-03) · no room moved]
+    - *This study now equals `data/rooms_gf.csv`* (`tools/check_idea.py` compares them): the laundry polygon and the block's north edge were still on y 0; they are on the *north wall y −1.0* (N-1) as the CSV and the plan have been since N-1. Nothing in the design changed: the study was behind.
+    - *Rooms on axes:* the laundry #r2(area(poly-rooms.at(5).at(1))) m² (x 8.95–10.775 × y −1.0–5.5, *1.625 × 6.30 clear*); the malqaf chamber #r2(area(poly-rooms.at(4).at(1))) (a dry equipment room, *1.34 m² clear*, not in the CSV); the service passage #r2(area(poly-rooms.at(0).at(1))) (1.00 clear beside the suite; its opening to the north liwan *1.15, no door*: R-9); the maid room #r2(area(poly-rooms.at(1).at(1))) (*2.10 × 3.10 clear = 6.51 m²*: the municipal 6.5 m² / 2.10 m with nothing to spare); her bath #r2(area(poly-rooms.at(2).at(1))) (*1.2 × 1.475 clear*); the kitchen #r2(area(poly-rooms.at(3).at(1))) (an L: 5.35 × 7.1 less the suite's corner).
+    - *Outline:* the step wall on *y 4.30* (N-2), the east wall one line *x 14.3*; the notch x 10.775–14.3 × y −1.0–4.30 outside. *The kitchen has no outside door:* the block's one outside door is the 1.00 opening on the step wall, reached from the kitchen through its 1.00 door and the passage.
+    - *The notes below are the dated step history* (newest first): each describes the block at its own date; the coordinates in the older steps (y 0, y 3.975, x 13.961, x 14.5) are those dates' values.
+    #v(4pt)
     #text(10pt, weight: "bold", fill: rgb("#2f6b4f"))[R-8 (22 Dec 2026, the owner): N-3a OPTION A applied, the laundry with an OPEN opening]
     - *Malqaf chamber:* its north wall moved from y 5.1 to *y 5.5* (0.15 thick, under beam B-C and the shaft's north wall): CSV x 8.95–10.775 × y 5.5–6.5, *1.625 × 0.825 clear = 1.34 m²*: a *dry equipment room* (the dust trap, the filter cabinet with the fan and the silencer, a standing place: 1.25 m² needed); *the cooler at the malqaf head on the roof* (a water point, a drain and power there: the roof group, S-3). Its door 0.80 from the laundry, on y 5.5.
     - *Outlet* onto the liwan *0.8 × 1.4 high* (y 5.6–6.4; was 1.2 × 1.0): 2.42 m/s at the louvres' free area (limit 2.5).

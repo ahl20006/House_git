@@ -1,0 +1,48 @@
+id,floor,room,faces,x0,y0,x1,y1,width,sill,head,height,type,openable,glass_m2,open_m2,escape,basis
+W-G01,GF,Maid room,east · outside,14.3,7.9,14.3,9.04,1.14,1.1,2.1,1.0,escape casement,1.0,1.14,1.14,yes,"V11's maid escape window: one casement, sill 1.10 (SBC 1101 §310 limit)"
+W-G02,GF,Maid room,east · outside,14.3,6.6,14.3,7.15,0.55,0.9,2.1,1.2,casement,1.0,0.66,0.66,,V11's default window
+W-G03,GF,Maid bath,east · outside,14.3,4.6,14.3,5.1,0.5,1.6,2.1,0.5,"vent window, obscured",1.0,0.25,0.25,,V11: the maid bath's vent window
+W-G04,GF,Kitchen,east · outside,14.3,13.2,14.3,14.4,1.2,1.1,2.1,1.0,casement over the counter,1.0,1.2,1.2,,V11: the kitchen's windows over the counters
+W-G05,GF,Kitchen,the courtyard,8.95,8.9,8.95,10.2,1.3,1.1,2.1,1.0,casement over the counter,1.0,1.3,1.3,,V11: the kitchen's windows over the counters
+W-G06,GF,Laundry,north · outside,9.4,-1.0,10.3,-1.0,0.9,1.1,2.1,1.0,casement over the counter,1.0,0.9,0.9,,V11: the kitchen's windows over the counters
+W-G07,GF,Kitchen,the courtyard,8.95,11.0,8.95,12.4,1.4,1.1,2.1,1.0,casement over the counter,1.0,1.4,1.4,,V11: the kitchen's windows over the counters
+W-G08,GF,Women's majlis,"the north liwan (covered, open to the courtyard)",4.6,5.1,6.35,5.1,1.75,0.0,2.9,2.9,"glass pane, sliding",0.5,5.08,2.54,,"V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"
+W-G09,GF,Women's majlis,"the north liwan (covered, open to the courtyard)",6.85,5.1,8.6,5.1,1.75,0.0,2.9,2.9,"glass pane, sliding",0.5,5.08,2.54,,"V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"
+W-G10,GF,Living (double height),the courtyard,4.875,13.0,5.55,13.0,0.675,0.0,3.32,3.32,fixed glass wall,0.0,2.24,0.0,,V11: the living's glass to the slab underside; R-9: between the fins only
+W-G11,GF,Living (double height),the courtyard,6.05,13.0,8.325,13.0,2.275,0.0,3.32,3.32,"glass wall, sliding door leaf",0.5,7.55,3.78,,V11: the living's glass to the slab underside; R-9: between the fins only
+W-G12,GF,Family lobby + riwaq,the courtyard,4.25,10.7,4.25,12.7,2.0,0.0,2.9,2.9,fixed glass,0.0,5.8,0.0,,V11: the riwaq's glass onto the courtyard
+W-G13,GF,Stair,west · outside,0.0,3.5,0.0,4.4,0.9,1.5,2.1,0.6,"small window, obscured",1.0,0.54,0.54,,"the stair's start strip, west wall (V11's stair window was a high one at the half landing)"
+W-G14,GF,Stair,north · outside,1.55,-1.0,2.25,-1.0,0.7,1.5,2.1,0.6,"small window, obscured",1.0,0.42,0.42,,"the stair, north wall (indicative)"
+W-G15,GF,Stair,north · outside,2.4,-1.0,2.9,-1.0,0.5,0.3,2.1,1.8,"side light, obscured",0.0,0.9,0.0,,V11: the family entrance's glazed side light; INDICATIVE: as drawn it crosses the wall line x 2.75
+W-G16,GF,Office,west · outside,0.0,11.2,0.0,12.4,1.2,0.9,2.4,1.5,casement,1.0,1.8,1.8,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-G17,GF,Office,west · outside,0.0,15.0,0.0,16.2,1.2,0.9,2.4,1.5,casement,1.0,1.8,1.8,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-G18,GF,Women's majlis,north · outside,4.6,-1.0,6.35,-1.0,1.75,0.9,2.4,1.5,casement,1.0,2.62,2.62,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-G19,GF,Women's majlis,north · outside,6.85,-1.0,8.6,-1.0,1.75,0.9,2.4,1.5,casement,1.0,2.62,2.62,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-G20,GF,Men's majlis,south · outside,3.6,24.25,6.2,24.25,2.6,1.8,2.9,1.1,high window,0.5,2.86,1.43,,V11: the men's majlis high south window (privacy from the garden)
+W-F01,FF,Bedroom 3 bath,north · outside,9.4,-1.0,10.3,-1.0,0.9,1.5,2.1,0.6,"small window, obscured",1.0,0.54,0.54,,V11: the baths' small high windows (1.50 / 2.10)
+W-F02,FF,Stair,north · outside,0.4,-1.0,1.2,-1.0,0.8,1.1,2.4,1.3,fixed glass above a guard,0.0,1.04,0.0,,"the stair well at first-floor level: fixed, sill at guard height"
+W-F03,FF,Stair,north · outside,1.6,-1.0,2.4,-1.0,0.8,1.1,2.4,1.3,fixed glass above a guard,0.0,1.04,0.0,,"the stair well at first-floor level: fixed, sill at guard height"
+W-F04,FF,North gallery,the courtyard (open to the sky),4.95,7.9,6.35,7.9,1.4,1.1,2.4,1.3,casement above a fixed guard,1.0,1.82,1.82,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F05,FF,North gallery,the courtyard (open to the sky),6.85,7.9,8.25,7.9,1.4,1.1,2.4,1.3,casement above a fixed guard,1.0,1.82,1.82,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F06,FF,Kids' room,North gallery,5.0,6.5,6.4,6.5,1.4,1.1,2.4,1.3,"internal glazed panel, fixed",0.0,1.82,0.0,,borrowed light between two rooms: no outside air
+W-F07,FF,Bedroom 3,north · outside,4.8,-1.0,6.3,-1.0,1.5,0.9,2.4,1.5,casement,1.0,2.25,2.25,yes,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F08,FF,Bedroom 3,north · outside,6.8,-1.0,8.3,-1.0,1.5,0.9,2.4,1.5,casement,1.0,2.25,2.25,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F09,FF,Suite bath,west · outside,0.0,8.2,0.0,8.8,0.6,1.5,2.1,0.6,"small window, obscured",1.0,0.36,0.36,,V11: the baths' small high windows (1.50 / 2.10)
+W-F10,FF,Suite dressing,west · outside,0.0,11.2,0.0,11.8,0.6,0.9,2.4,1.5,casement,1.0,0.9,0.9,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F11,FF,Suite bedroom,the double-height void over the living,4.75,13.5,4.75,16.2,2.7,1.1,2.4,1.3,casement above a fixed guard,1.0,3.51,3.51,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F12,FF,Suite bedroom,Loggia (covered terrace),4.75,16.8,4.75,17.25,0.45,0.9,2.4,1.5,casement,1.0,0.68,0.68,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F13,FF,Suite bedroom,west · outside,0.0,14.0,0.0,14.8,0.8,0.9,2.4,1.5,casement,1.0,1.2,1.2,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F14,FF,Suite bedroom,west · outside,0.0,17.0,0.0,17.8,0.8,0.9,2.4,1.5,casement,1.0,1.2,1.2,yes,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F15,FF,East gallery,the courtyard (open to the sky),8.45,8.5,8.45,10.0,1.5,1.1,2.4,1.3,casement above a fixed guard,1.0,1.95,1.95,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F16,FF,East gallery,the courtyard (open to the sky),8.45,10.5,8.45,12.5,2.0,1.1,2.4,1.3,casement above a fixed guard,1.0,2.6,2.6,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F17,FF,East gallery,the double-height void over the living,8.45,13.3,8.45,14.8,1.5,1.1,2.4,1.3,casement above a fixed guard,1.0,1.95,1.95,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F18,FF,Family living,the double-height void over the living,8.45,15.7,8.45,16.5,0.8,1.1,2.4,1.3,casement above a fixed guard,1.0,1.04,1.04,,R-7 (owner): a guard to +1.10 at every first-floor edge onto the courtyard / the void: the sill IS the guard
+W-F19,FF,Family living,east · outside,14.3,16.9,14.3,18.5,1.6,0.9,2.4,1.5,casement,1.0,2.4,2.4,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F20,FF,Gym,Family living,11.0,19.25,13.0,19.25,2.0,1.1,2.4,1.3,"internal glazed panel, fixed",0.0,2.6,0.0,,borrowed light between two rooms: no outside air
+W-F21,FF,Bedroom 1,east · outside,14.3,5.2,14.3,6.8,1.6,0.9,2.4,1.5,casement,1.0,2.4,2.4,yes,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F22,FF,Bedroom 2,east · outside,14.3,10.6,14.3,12.2,1.6,0.9,2.4,1.5,casement,1.0,2.4,2.4,yes,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F23,FF,Bedroom 2,east · outside,14.3,12.8,14.3,14.4,1.6,0.9,2.4,1.5,casement,1.0,2.4,2.4,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F24,FF,Free room,west · outside,0.0,20.0,0.0,21.5,1.5,0.9,2.4,1.5,casement,1.0,2.25,2.25,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F25,FF,Free room,south · outside,1.0,24.25,3.5,24.25,2.5,0.9,2.4,1.5,casement,1.0,3.75,3.75,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F26,FF,Gym,east · outside,14.3,20.5,14.3,22.5,2.0,0.9,2.4,1.5,casement,1.0,3.0,3.0,,V11: the habitable rooms' windows (0.90 / 2.40)
+W-F27,FF,Gym,south · outside,10.0,24.25,13.0,24.25,3.0,0.9,2.4,1.5,casement,1.0,4.5,4.5,,V11: the habitable rooms' windows (0.90 / 2.40)

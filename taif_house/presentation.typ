@@ -12,6 +12,10 @@
 #import "studies/guest_wing.typ" as gw
 #import "studies/sections.typ" as sec
 #import "studies/roof.typ" as rf
+#import "studies/g6_rooms.typ" as g6
+#import "studies/g7_roof.typ" as rfi   // S-3 (23 Dec 2026): the idea's roof, elevations and sections (group 7); roof.typ stays V11's record
+#import "docs/review/review_idea.typ" as rv   // S-3 (R-12): the design review re-scored on the idea
+#import "studies/final_comparison.typ" as fc   // S-3: the final comparison, groups 1–7 (read from data/study_register.csv)
 #import "studies/ff_buildable.typ" as bl   // FF-3: the first floor's buildable area (areas only)
 #import "studies/n3a_laundry_door.typ" as n3a   // N-3a (5 Dec 2026): the laundry door options, check only
 #import "studies/r4a_review.typ" as r4a   // R-4a (9 Dec 2026): the owner's review part 4, study only (nothing applied)
@@ -30,7 +34,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 25   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
+#let sheets-total = 29   // S-3 (23 Dec 2026): + sheets 26–29 (group 6, group 7, the design review re-scored, the final comparison)   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -42,7 +46,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-9 (22 Dec 2026): the fin clash fixes · the suite doors 0.85 clear · the LPG cabinet moved (on R-8: the fin columns)])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · S-3 (23 Dec 2026): studied: rooms, roof, elevations, the full review, the final comparison (the design as R-9, idea-frozen-6)])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -464,7 +468,7 @@
     content(q((3.5, -2.2)), text(8pt, weight: "bold")[NORTH STREET / GATE])
     content(q((7.6, 15.7)), text(8pt, weight: "bold", fill: white)[HOUSE])
     draw-okit(shift: shift, label: false)
-    content(q((17.6 + shift.at(0), 24.9 + shift.at(1))), anchor: "west", text(7pt, fill: dark)[outdoor kitchen])
+    content(q((17.9 + shift.at(0), 13.2 + shift.at(1))), anchor: "west", text(6pt, fill: dark)[outdoor\ kitchen])   // S-3 (23 Dec 2026): the label beside the grill (it stood on palm P2)
     north-arrow((22.0, 2.0))
     scale-bar((0, 41.0), m: 10)
   }),
@@ -476,23 +480,23 @@
     )
     #v(6pt)
     #en[
-      *The house.* A compact courtyard house on site option Z4: a #n3(gx1 - gx0) × #n2(gy1 - gy0) m outline on wall centre lines, its north-east corner stepped back once, square (17 Nov 2026: one orthogonal step at x 11.275 / y 3.2 instead of the slanted cut wall, `studies/step_corner.typ` option 6), square to the M line and as far north as the setbacks allow. The courtyard is the cool heart; the rooms look in, not out. A west service band and an east service block frame the middle band (women's majlis, courtyard, double-height living); the men's majlis takes the full width on the south.
+      *The house.* A compact courtyard house on site option Z4: a #n3(gx1 - gx0) × #n2(gy1 - gy0) m outline on wall centre lines, its north-east corner stepped back once, square (one orthogonal step instead of the slanted cut wall; the idea: the step at x 10.775 / y 4.3, the north wall at y −1.0), square to the M line and as far north as the setbacks allow. The courtyard is the cool heart; the rooms look in, not out. A west service band and an east service block frame the middle band (women's majlis, courtyard, double-height living); the men's majlis takes the full width on the south.
 
-      *First floor (V11-idea, FF-6: a first version).* Shared on the north by the stair (the hall, bedroom 3, the family WC); the owner's suite west; bedrooms 1–2 and the family living east; the loggia over the back liwan; FF-22: the gym west and the office east over the men's majlis, the south court open to the sky between them.
+      *First floor (the idea, as R-9).* Shared on the north by the stair (the hall, bedroom 3, the family WC); the owner's suite west; bedrooms 1–2 and the family living east; the loggia over the back liwan; the free room west and the gym east over the men's majlis, the open south court between them; a 0.50 m inward projection east and west on six fin columns.
 
-      *Roof access (V8.1):* a maintenance ladder in a recess of the gym's east wall in the suite court, behind a locked walnut panel; the internal stair stops at the first floor; office visitors are met in the men's majlis. One entry to the site: the farm's 4 m main gate.
+      *Roof access (S-3, the owner's decision):* a steel ladder and a roof hatch at the north end of the first-floor hall, maintenance only; no stair room; the roof for services only (sheets 11, 27). One entry to the site: the farm's 4 m main gate.   // S-3 (23 Dec 2026): the owner's ladder + hatch (before: V8.1's ladder in a recess of the gym's east wall in the suite court)
 
       *Site position (17 Nov 2026):* the house 1.3 m further south along the M line, B1 #n2(calc.sqrt(calc.pow(shift.at(0) - 0.125, 2) + calc.pow(shift.at(1) - 0.125, 2))) m from M1 (V9.1: 6.00 m after the owner's car test), and the north-east corner as one orthogonal step: #n2(deed-gap) m from the deed setback line, #n2(built-gap) m beyond the 2.0 m from the wall as built (the slant had 0.91 / 0.42; the official survey confirms); the car's north strip 1.3 m deeper. Set out again from M1 and D with the six corners of the set-out sheet. The levels (the floor, the plinth, the entrance steps or ramps, the garden, the sewer falls) are set from the survey. *The farm (owner; approximate, to be measured):* the old house with its majlis west of the driveway, its covered parking and the ground tank south of it near peg R, the septic outside the north wall near C1 serving both houses.
 
-      *Site plan (a study):* one 4 m gate; one family car in the north strip (one forward turn from the gate, drawn on the site plan); the guest path (porcelain, V10.0) along the driveway; the service yard reached along the farm's wall; the family garden on the south only; rain separate; PV without a generator.
+      *Site plan (a study):* one 4 m gate; one family car in the north strip; the guest path along the driveway; the service yard reached along the farm's wall; the family garden on the south only; rain separate. *S-3:* redrawn for the idea; its check 15 (the outdoor counter, the grill) FAILS: sheet 15.
     ]
     #ar[
       #ah[المنزل]
       منزل فناء مدمج على خيار الموقع Z4: مخمس #n3(gx1 - gx0) × #n2(gy1 - gy0) م على محاور الجدران، ركنه الشمالي الشرقي مُدرَّج بدرجة واحدة متعامدة (17 نوفمبر 2026) بدل القطع المائل، متعامد مع خط M ومدفوع شمالا قدر ما تسمح الارتدادات. الفناء هو القلب البارد، والغرف تطل إلى الداخل لا إلى الخارج.
       #ah[الدور الأول]
-      جزء العائلة شمالا وغربا حول الفناء، والجناح الجنوبي (V8.0): النادي غربا وفناء الجناح الكبير المفتوح للسماء ومكتب المالك شرقا، ثم جناح النوم الرئيسي. الممر العلوي على بروز #n2(sec.pj.depth) م فوق الفناء والصالة، على جسر حافة و#sec.pj.columns أعمدة.
-      #ah[الوصول إلى السطح (V8.1)]
-      سلم صيانة في تجويف بجدار النادي داخل فناء الجناح خلف لوح خشبي مقفل؛ الدرج الداخلي يتوقف عند الدور الأول؛ زوار المكتب يُستقبلون في مجلس الرجال. مدخل واحد للموقع: البوابة الرئيسية للمزرعة بعرض 4 م.
+      الدرج والصالة وغرفة 3 شمالًا، جناح المالك غربًا، غرفتا 1 و2 ومعيشة العائلة شرقًا، واللوجيا فوق الليوان الخلفي؛ الغرفة الحرة غربًا والنادي شرقًا فوق مجلس الرجال وبينهما الفناء الجنوبي المكشوف. بروز 0.50 م إلى الداخل شرقًا وغربًا على ستة أعمدة.
+      #ah[الوصول إلى السطح (S-3، قرار المالك)]
+      سلم حديدي وفتحة سطح في الطرف الشمالي لصالة الدور الأول، للصيانة فقط، بلا غرفة درج؛ السطح للخدمات فقط. مدخل واحد للموقع: البوابة الرئيسية للمزرعة بعرض 4 م.
       #ah[موضع البيت والمزرعة (17 نوفمبر 2026)]
       أُزيح البيت 1.3 م أخرى جنوبًا على خط M (الركن B1 على #n2(calc.sqrt(calc.pow(shift.at(0) - 0.125, 2) + calc.pow(shift.at(1) - 0.125, 2))) م من M1) وصار الركن الشمالي الشرقي درجة واحدة متعامدة بدل جدار القطع المائل: الهامش #n2(deed-gap) م من خط الصك و#n2(built-gap) م زيادة على 2.0 م من الجدار القائم (كانا 0.91 / 0.42)؛ الشريط الشمالي للسيارة أعمق بـ1.3 م. المناسيب تُحدَّد من الرفع المساحي الرسمي. البيت القديم غرب الممر، ومظلته والخزان جنوبه، وخزان الصرف قرب C1 للبيتين (تقريبي، يقاس). بوابة واحدة؛ ممر الضيوف؛ حديقة العائلة جنوبا.
     ]
@@ -747,32 +751,31 @@
   ],
 )
 
-// ===================================================================================== SHEET 07 · sections
+// ===================================================================================== SHEET 07 · sections (S-3, 23 Dec 2026: redrawn for the idea from studies/g7_roof.typ; V11's sections stay in studies/sections.typ and design_ff.typ)
 #pagebreak()
-#sheet-head([Sections / the west projection and the light], [Schematic sections, levels to confirm: GF ±0.00 · FF +#sec.f2(sec.ff-level) · roof +#sec.f2(sec.roof-level) | R-8: the fin columns 0.30 × 0.55 (amber) are beyond the cut, the edge beams on x 4.75 / x 8.45 are cut | the light figures are geometry only])
-#grid(columns: (1.35fr, 1fr), column-gutter: 18pt,
+#sheet-head([Sections / the courtyard, the projection, the roofline], [S-3 (23 Dec 2026): the two sections REDRAWN FOR THE IDEA (studies/g7\_roof.typ) | schematic, levels to confirm: GF ±0.00 · FF +#rfi.f2(rfi.ff) · roof +#rfi.f2(rfi.roof) · attic #rfi.lv(rfi.attic-top) | the fin columns 0.30 × 0.55 (amber) under the 0.50 m projection | the windows from the idea's schedule (heights assumed by type)])
+#grid(columns: (1.5fr, 1fr), column-gutter: 18pt,
   [
-    #text(10pt, weight: "bold", fill: accent)[A · east–west through the courtyard (y 12.0), looking north]
-    #sec.section("court", length: 0.82cm)
+    #text(10pt, weight: "bold", fill: accent)[A–A · north–south on the courtyard's axis (x ≈ 6.6), looking east]
+    #rfi.sec-ns(length: 0.62cm)
     #v(4pt)
-    #text(10pt, weight: "bold", fill: accent)[B · north–south through the middle band (x ≈ 7.3), looking west · the light check]
-    #sec.ns-section(length: 0.5cm)
-    #v(2pt)
-    #sec.light-table(size: 8.5pt)
+    #text(10pt, weight: "bold", fill: accent)[B–B · east–west through the courtyard (y ≈ 10.5), looking north]
+    #rfi.sec-ew(length: 0.72cm)
   ],
   [
     #en[
-      *R-8 (22 Dec 2026):* the first-floor lines stand 0.50 m in on six fin columns (amber, beyond the cut) with edge beams fin to fin: no cantilever (sheet 25). *A · step 7 (draft):* the cut at y 12 shows the courtyard open to the sky from the riwaq line (#n3(sec.pj.sky-court) m on axes, ≈ #n3(sec.pj.sky-court-clear) clear) and the first floor cantilevered 1.55 m west over the driveway (its west face #n3(shift.at(0) - sec.outer-half) m from the M line: beyond it; the ground floor's wall on x 0). The #n2(sec.pj.depth) m projection with its edge beam on x #n2(sec.pj.col-x) and #sec.pj.columns columns remains over the double-height void only (y 13–19.25; section B–B in design_ff.typ).
+      *A–A:* the women's majlis, the covered north liwan, the courtyard open to the sky (5.10 m of sky, y 7.9–13.0), the double-height living behind its glass wall (y 13.0), the back liwan under the loggia, the men's majlis under the south court (a first-floor terrace, open). Above: bedroom 3, the kids' room, the north gallery; the roof's two attic walls (#rfi.lv(rfi.attic-top)) and the south frame (#rfi.lv(rfi.south-top)). The sight line from the north boundary (#n2(rfi.D-north) m) passes #calc.round(-rfi.attic-peek * 1000) mm over the attic's coping: hidden.
 
-      *B · light:* the main light of the double-height living comes from the courtyard; its #sec.clerestory.len() clerestory windows face the suite court, which since V8.0 (south wing v2) runs #n2(sec.strip) m to the south facade. Over the facade's parapet the winter noon sun reaches #sec.pc(sec.light.winter) of the window height and the sky shows on #sec.pc(sec.light.sky) (V7.1, behind the 2.0 m court: 81 %).
+      *B–B:* the first floor stands 0.50 m inside the ground floor's courtyard walls on both sides (x 4.75 / 8.45), on edge beams between the fin columns: #n2(8.325 - 4.875) m between the fins, #n2(8.45 - 4.75) m of sky on axes; a drip groove at each soffit edge; the roof's edge with a 0.35 kerb and a rail to 1.10 m. Beyond: the north gallery's windows, the malqaf head (#rfi.lv(rfi.tower-top)), the tank.
+
+      *Open (reported, not changed):* the upper part of the living's north wall (#rfi.lv(rfi.ff) … +6.75) is not defined in the plans or the window schedule (drawn dashed red); the suite passage's wall onto the courtyard has no window. The older V11 sections and the clerestory light check stay in design\_ff.typ as history: the idea has no clerestory (group 5, L-01).
     ]
     #ar[
-      #ah[المقطع A · البروز الغربي]
-      الخطوة 7: المقطع عند y 12 يُظهر الفناء مفتوحًا للسماء من خط الرواق (#n3(sec.pj.sky-court) م على المحاور) والدور الأول بارزًا 1.55 م غربًا فوق الممر (وجهه #n3(shift.at(0) - sec.outer-half) م من خط M: يتجاوزه). يبقى البروز #n2(sec.pj.depth) م بجسره وأعمدته (#sec.pj.columns) فوق فراغ الصالة فقط.
-      #ah[المقطع B · الضوء]
-      الضوء الرئيسي للصالة من زجاج الفناء. النوافذ العلوية (#sec.clerestory.len()) تطل على فناء الجناح الممتد #n2(sec.strip) م حتى الواجهة الجنوبية (V8.0)، فتصل شمس ظهر الشتاء إلى #sec.pc(sec.light.winter) من ارتفاع النافذة.
-      #ah[الخصوصية]
-      جلسة النوافذ فوق مستوى النظر من أرضية فناء الجناح أو زجاج معتم.
+      #ah[المقطعان]
+      A–A شمال–جنوب على محور الفناء: مجلس النساء، الليوان الشمالي المسقوف، الفناء المفتوح للسماء، الصالة بارتفاعين خلف جدارها الزجاجي، الليوان الخلفي تحت اللوجيا، ومجلس الرجال تحت الفناء الجنوبي (سطح الدور الأول). خط النظر من الحد الشمالي يمر فوق حاجز السطح فلا يُرى.
+      B–B شرق–غرب عبر الفناء: الدور الأول بارز 0.50 م إلى الداخل من الجهتين على أعمدة زعنفية وجسور حافة، مع مجرى تنقيط عند حافة كل بطنية، وحاجز 1.10 م حول فتحة السطح.
+      #ah[مفتوح]
+      الجزء العلوي من جدار الصالة الشمالي غير محدد في المخططات، وجدار ممر الجناح على الفناء بلا نافذة.
     ]
   ],
 )
@@ -834,45 +837,46 @@
     ..items.enumerate().map(((i, o)) => (text(6.6pt, weight: "bold")[#(i + 1)], text(6.6pt)[#o.group], text(6.6pt)[#fill-in(o.item)], text(6.6pt)[#fill-in(o.action)], align(right, text(7.0pt, lang: "ar", dir: rtl)[#fill-in(o.ar)]))).flatten()),   // V10.0: 22 items
 )
 
-// ===================================================================================== SHEET 11 · roof plan (V7.0)
+// ===================================================================================== SHEET 11 · roof plan (S-3, 23 Dec 2026: the idea's roof from studies/g7_roof.typ; V11's roof stays in studies/roof.typ)
 #pagebreak()
-#sheet-head([Roof plan / the roof ladder, the set-back attic, the set-back guardrail and the reserved zones], [studies/roof.typ (V8.1: the roof by a maintenance ladder in the suite court; the internal stair stops at the first floor; V10.0: the malqaf head at the courtyard's north-west corner, L5; no HRV, no plant room) | flat roof, no tiles | the attic 1.38 m above the finish, set back 1.0 m | the south parapet 0.70 m with a 1.10 m guardrail set back 1.0 m | zones reserved, not designed | all sizes assumed])
+#sheet-head([Roof plan / services only, the hatch and the ladder, the attic, the zones], [S-3 (23 Dec 2026): REDRAWN FOR THE IDEA (studies/g7\_roof.typ) on the owner's decisions: a steel ladder + a roof hatch (maintenance only, no stair room), the roof for services only, the south court a first-floor terrace | every position proposed | V11's roof: studies/roof.typ])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
-  rf.plan(length: 0.86cm),
+  rfi.plan(length: 0.84cm),
   [
     #en[
-      *Access (V8.1):* by a *maintenance ladder in the suite court*: a manufactured vertical ladder in a 0.90 × 0.30 recess of a rendered pilaster on the gym's east wall, behind a locked walnut-finish panel (not climbable when closed); #n2(rf.lad-climb) m from the court floor to the gym roof, the stiles 1.10 m above the roof as the transfer handholds (+#rf.f2(rf.lad.stile-top)), a self-closing gate in the court's west guard, a landing pad inside the guarded zone; a fall-arrest rail, to be confirmed by the specialist. The internal stair stops at the first floor; the roof slab over the well is closed; no door from the roof into the house. The lift stops at the first floor: headroom to the roof slab underside #n2(rf.lift-avail) m (a lift with ≤ 3.40 m, or ≤ 3.70 m with a 0.30 m raised head hidden behind the cornice; open item 15).
+      *Access:* a fixed *steel ladder under a roof hatch* in the first-floor hall's north end, the dead-end pocket beside the stair's arrival: #n2(rfi.lad-climb) m climb, #rfi.lad.n rungs, behind a locked panel; the hatch #n2(rfi.hatch.at(2) - rfi.hatch.at(0)) × #n2(rfi.hatch.at(3) - rfi.hatch.at(1)) m clear on a #n2(rfi.kerb-h) m kerb opens INSIDE the attic, #n2(rfi.hatch-edge.north) / #n2(rfi.hatch-edge.west) m from the roof's edges. The route is the family stair only (V11: an outside ladder in the suite's court). The lift stops at the first floor (#n2(rfi.lift-avail) m headroom).
 
-      *Roofline (V8.1, lower and balanced; V10.0 render, no stone):* a rendered *main cornice* #n2(rf.cornice.h) × #n2(rf.cornice.proj) m at +#rf.f2(rf.cornice.z0) … +#rf.f2(rf.cornice.z0 + rf.cornice.h) all round; on the north block a coped upstand to +#rf.f2(rf.coping-top) and the *attic screen* #n2(rf.attic-vis) m above the roof finish (coping +#rf.f2(rf.attic-top)) set back #n2(rf.setback) m on all four sides; the *south wing* a low parapet #n2(rf.parapet-vis) m above the finish (+#rf.f2(rf.south-top)) and a *continuous 1.10 m black steel guardrail set back #n2(rf.rail-setback) m* (not seen from the street; the strip outside it a no-go zone): the roofline steps #n2(rf.step) m. Above the attic only the *malqaf head* (V10.0, L5: 1.6 × 2.4, +#rf.f2(rf.tower-top)) at the courtyard's north-west corner, on the shaft and the gallery roof; no plant room (the filtered fan is in the malqaf's foot chamber). The attic hides 1.2 m condensers on pads and the tank from every distance (§ 3 of the study). The attic never cuts the courtyard's sky or sun.
+      *Roofline (V11's, unchanged):* the main cornice #n2(rfi.cornice.h) × #n2(rfi.cornice.proj) m at #rfi.lv(rfi.cornice.z0) all round with a drip; on the north block the coping #rfi.lv(rfi.coping-top) and the *attic screen* #n2(rfi.attic-vis) m above the finish (#rfi.lv(rfi.attic-top)) set back #n2(rfi.setback) m: it is the guard of the service roof; the south wing a parapet #n2(rfi.parapet-vis) m (#rfi.lv(rfi.south-top)), its two roofs NO-GO roofs with nothing on them; a 1.10 m guard round the courtyard's hole. Above the attic only the *malqaf head* (#rfi.lv(rfi.tower-top)) with its cooler.
 
-      *Zones (reserved):* no plant room (V10.0: the filtered fan sits in the malqaf's foot chamber); the AC units behind the cut / east attic wall; water tank(s) between the roof beams R10 and R3; PV on the gym roof and the office roof inside the guardrail and, later, on the north block's east roof; the 1.0 m strip in front of the attic (a no-go zone) with its own outlets; #rf.outlets.len() roof outlets to internal downpipes, falls 1.5 %; 0.9 m walkways from the ladder's landing pad through the attic opening at x 2.1–2.9 to every zone, with a branch to the office roof; the guarding continuous from the ladder to every piece of equipment (checked).
+      *Drainage:* falls 1.5 % away from the hole and the hatch; #rfi.outlets.len() outlets (one per #rfi.r1(rfi.per-outlet) m²); the 1.0 m strip is the box gutter; drip edges at the cornice, the hole's coping and the projection's soffit. *Checks:* #rfi.n-pass of V11's #rfi.checks.len() pass, #rfi.n-fail fail, #rfi.n-na not applicable (PV); sheet 27.
     ]
-    #table(columns: (1.4fr, auto, 2.4fr), inset: 3pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
-      ..([Zone], [m²], [Note]).map(c => text(8.5pt, weight: "bold", fill: accent, c)),
-      ..rf.zones.map(((n, a, note)) => (text(8pt, n), text(8pt)[#rf.r1(a)], text(8pt, note))).flatten())
+    #rfi.zone-table(size: 7.6pt)
     #ar[
       #ah[السطح]
-      الوصول إلى السطح بسلم صيانة ثابت في فناء الجناح خلف لوح مقفل (V8.1)، والدرج الداخلي يتوقف عند الدور الأول وبلاطة السطح فوق البئر مغلقة؛ المصعد يقف في الدور الأول. كورنيش رئيسي من الحجر العسلي حول البيت، وعلى الكتلة الشمالية حاجز سطح بارتفاع #n2(rf.attic-h) م مرتدّ #n2(rf.setback) م خلف الكورنيش يخفي المعدات؛ رأس الملقف (L5) في الركن الشمالي الغربي للفناء فوق المجرى وسقف الممر، ولا غرفة معدات على السطح؛ الجناح الجنوبي بدروة منخفضة 0.70 م ودرابزين مرتد 1.10 م فيتدرّج خط السطح #n2(rf.step) م. مناطق محجوزة: وحدات التكييف خلف العلية، الخزان، الألواح الشمسية، الممرات والمصارف والحواجز.
+      السطح للخدمات فقط: وحدات التكييف فوق جلسة العائلة، الخزان والسخان فوق حمام الجناح، ورأس الملقف مع مبرّده. الصعود بسلّم حديدي ثابت تحت فتحة سطح في نهاية صالة الدور الأول الشمالية بجانب وصول الدرج، خلف لوح مقفل، وتفتح الفتحة داخل حاجز السطح. خط السطح كما في V11: كورنيش رئيسي وحاجز مرتد 1.0 م بارتفاع #n2(rfi.attic-vis) م، ودروة 0.70 م على الجناح الجنوبي بلا معدات. الميول 1.5٪ بعيدًا عن فتحة الفناء، و#rfi.outlets.len() مصرفًا.
     ]
   ],
 )
 
-// ===================================================================================== SHEET 12 · elevations and the sight lines (V7.0)
+// ===================================================================================== SHEET 12 · elevations (S-3, 23 Dec 2026: the idea's elevations from studies/g7_roof.typ)
 #pagebreak()
-#sheet-head([Elevations / the lowered roofline and the sight lines], [studies/roof.typ (V8.1; V10.0 render and paint, no stone) | light sand render; the plinth, the corners, the band between the floors and the main cornice formed in the structure, in a calm honey tone | black steel divided-lite windows | the attic set back 1.0 m | openings indicative])
-#grid(columns: (auto, auto, auto), column-gutter: 14pt, rf.north-elev(length: 0.5cm), rf.east-elev(length: 0.42cm), rf.west-elev(length: 0.42cm))
-#v(6pt)
-#grid(columns: (auto, 1fr), column-gutter: 18pt,
-  rf.sight(length: 0.5cm),
+#sheet-head([Elevations / the four fronts and the courtyard's four sides], [S-3 (23 Dec 2026): DRAWN FOR THE IDEA in V11's language (studies/g7\_roof.typ): light sand render, the plinth, the band, the main cornice, the attic set back, the low parapet on the south wing, black steel divided windows, the malqaf head | windows from data/windows\_idea.csv (heights assumed by type) | detail design later])
+#grid(columns: (auto, auto), column-gutter: 22pt, row-gutter: 8pt,
+  rfi.elev("N", length: 0.66cm), rfi.elev("S", length: 0.66cm),
+  rfi.elev("E", length: 0.56cm), rfi.elev("W", length: 0.56cm),
+)
+#v(4pt)
+#grid(columns: (auto, 1fr), column-gutter: 16pt,
+  grid(columns: (auto, auto, auto, auto), column-gutter: 12pt, align: bottom, rfi.court-elev("E", length: 0.44cm), rfi.court-elev("W", length: 0.44cm), rfi.court-elev("S", length: 0.44cm), rfi.court-elev("N", length: 0.44cm)),
   [
     #en[
-      *Sight lines* (eye 1.6 m above the ground, +#rf.f2(rf.eye) against the house): from the north boundary (D = #n2(rf.D-north) m) the cornice coping (+#rf.f2(rf.coping-top)) is seen at #rf.r1(rf.ang(rf.D-north, 0, rf.coping-top))° and the attic coping at #rf.r1(rf.ang(rf.D-north, rf.setback, rf.attic-top))°: the attic hidden behind the cornice (its coping #calc.round(-rf.attic-peek * 1000) mm below the line; V9.2: the attic 2 cm lower). Nothing stands above the attic but the malqaf head (V10.0, L5: at the courtyard's north-west corner, hidden from the gate by the north facade, seen whole from the courtyard). The attic (V9.2: #n2(rf.attic-vis) m above the finish; V8.1 1.40) hides 1.2 m condensers on 0.10 pads (+#rf.f2(rf.cond-top)) and the tank from the street and the lane at every distance: the minimum height is #n2(rf.attic-min) m; the units are specified ≤ 1.2 m high.
+      *New against V11:* the east wall is one straight plane on x 14.3 from the step southwards; the north front is 1.0 m further north with the step 5.30 m behind it; the south front has the open first-floor court between the free room and the gym. *Sight lines:* from the north boundary (#n2(rfi.D-north) m) the attic is hidden (#calc.round(-rfi.attic-peek * 1000) mm under the line); the equipment is below the attic's coping from every distance; the malqaf head is hidden over the main north front and seen above the step from the north-east.
 
-      *Elevations:* the main cornice (#n2(rf.cornice.h) m, projecting #n2(rf.cornice.proj)) at +#rf.f2(rf.cornice.z0); the thin band at +#rf.f2(rf.band.z0); the plinth to +0.60 and the quoins formed in the structure, rendered in the honey tone (V10.0: no stone anywhere); the north block's coping +#rf.f2(rf.coping-top) with the attic (+#rf.f2(rf.attic-top)) 1.0 m behind it; the south wing's low parapet +#rf.f2(rf.south-top) with the guardrail set back behind it; the malqaf head +#rf.f2(rf.tower-top) at the courtyard's north-west corner (V10.0, L5: 3 / 5 slender arched slots per face, the Hijazi cornice, render and paint); on the east the office's window and the outdoor kitchen's counter at the south end (V8.1). No element above the attic on the west.
+      *Courtyard:* the six fins and the 0.50 m projection. *Found (not changed):* the suite passage's wall is blank on the courtyard's west side; the upper part of the living's glass wall is not defined; W-G15 crosses a wall line.
     ]
     #ar[
-      #ah[الواجهات وخطوط النظر]
-      من حدّ الأرض الشمالي تختفي العِلّية خلف الكورنيش (خُفّضت 2 سم)، ولا شيء فوقها إلا رأس الملقف في ركن الفناء الشمالي الغربي؛ العلية بارتفاع 1.38 م تخفي المعدات، والدروة الجنوبية 0.70 م مع درابزين مرتد لا يُرى من الشارع. الواجهات: لياسة كريمية، حجر عسلي في القاعدة والزوايا والشريط بين الدورين والكورنيش الرئيسي، نوافذ فولاذية سوداء مقسّمة.
+      #ah[الواجهات]
+      الواجهات الأربع وواجهات الفناء الداخلية الأربع بلغة V11 نفسها: لياسة ودهان بلون رملي فاتح، كورنيش رئيسي، حاجز سطح مرتد، نوافذ حديد أسود مقسمة، ورأس الملقف. من الحد الشمالي لا يُرى حاجز السطح ولا المعدات. ملاحظات دون تغيير: جدار ممر الجناح على الفناء بلا نافذة، والجزء العلوي من زجاج الصالة غير محدد.
     ]
   ],
 )
@@ -1171,6 +1175,121 @@
     #r8.structure-table(size: 5.8pt)
     #v(2pt)
     #text(6.6pt, weight: "bold")[#g5.running-line]
+  ],
+)
+
+// ===================================================================================== SHEET 26 · Group 6 · rooms (S-3, 23 Dec 2026: study only)
+#pagebreak()
+#sheet-head([Group 6 · rooms / V11.0 against the idea (S-3)], [#g6.score-line | R-12 (the design review) is on sheet 28 | study only: every FAIL is reported with its smallest fix, nothing applied | window heights assumed by type (data/windows\_idea.csv) | full sheets: output/g6\_rooms.pdf])
+#g6.study-table(size: 5.3pt)
+#v(3pt)
+#grid(columns: (1.15fr, 1fr), column-gutter: 12pt,
+  [
+    #text(8pt, weight: "bold", fill: accent)[Open FAILs and their smallest fixes (not applied)]
+    #v(1pt)
+    #g6.fail-table(size: 5.8pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[R-01 · the bedroom test on the idea's first floor]
+    #v(1pt)
+    #g6.bt-table(size: 5.8pt)
+    #v(3pt)
+    #g6.score-table(size: 6pt)
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[R-11 · natural light and air, room by room (≥ 8 % glazing, ≥ 4 % openable)]
+    #v(1pt)
+    #g6.hab-table(size: 5.4pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[R-09 · areas on axes against V11]
+    #v(1pt)
+    #g6.sched-table(size: 5.3pt)
+  ],
+)
+
+// ===================================================================================== SHEET 27 · Group 7 · the roof (S-3, 23 Dec 2026: study only)
+#pagebreak()
+#sheet-head([Group 7 · roof / V11.0 against the idea (S-3)], [#rfi.score-line | V11's roof checks on the idea's roof, the ladder and the hatch, the findings of the new elevations | study only: every position proposed, nothing changed | studies/g7\_roof.typ])
+#grid(columns: (1.5fr, 1fr), column-gutter: 14pt,
+  [
+    #text(8pt, weight: "bold", fill: accent)[F-01 · V11's checks on the idea's roof: #rfi.n-pass PASS · #rfi.n-fail FAIL · #rfi.n-na not applicable; the idea's own five: all PASS]
+    #v(1pt)
+    #rfi.check-table(size: 6.6pt)
+  ],
+  [
+    #align(center, rfi.ladder-detail(length: 1.0cm))
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[F-02 · the ladder and the hatch: three places compared]
+    #v(1pt)
+    #text(7pt)[#for p in rfi.positions [- #p.at(0): #p.at(1); arrives #p.at(2); #p.at(3); #p.at(4).]]
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Found by the new drawings (reported, not changed)]
+    #v(1pt)
+    #rfi.finding-table(size: 6.2pt)
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Winners]
+    #text(7.4pt)[F-01 #rfi.winners.at("F-01") · F-02 #rfi.winners.at("F-02") · F-03 #rfi.winners.at("F-03") · F-04 #rfi.winners.at("F-04") · F-05 later. To verify: SBC 501 (the ladder's width and the guard near a hatch), SBC 701 (the drains' sizing, the overflows), the sight distances, the structure of everything proposed.]
+  ],
+)
+
+// ===================================================================================== SHEET 28 · R-12 · the design review re-scored on the idea (S-3, 23 Dec 2026)
+#pagebreak()
+#sheet-head([R-12 · the design review / every finding re-scored on the idea (S-3)], [All #rv.C.n findings of docs/review/design\_review.typ with the review's own criteria: V11's status (review\_status.typ, V10.0) against the idea's | one point per finding to the better status (resolved over partly over open) | idea #rv.C.winners.idea · V11 #rv.C.winners.v11 · tie #rv.C.winners.tie | the full table: docs/review/review\_idea.typ])
+#let rv-short(c) = text(7pt, c)
+#grid(columns: (1fr, 1.6fr), column-gutter: 14pt,
+  [
+    #text(8pt, weight: "bold", fill: accent)[Totals by severity]
+    #v(1pt)
+    #table(columns: (1.3fr, auto, 1fr, 1.2fr, 1fr), inset: 3pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+      ..([Severity], [n], [V11: resolved · partly · open], [Idea: resolved · partly · open · n/a], [Won by idea · V11 · tie]).map(c => text(7.4pt, weight: "bold", fill: accent, c)),
+      ..rv.sevs.map(s => { let c = rv.counts(rv.fs.filter(f => f.sev == s)); (rv-short(s), rv-short[#c.n], rv-short[#c.v11.resolved · #c.v11.partly · #c.v11.open], rv-short[#c.idea.resolved · #c.idea.partly · #c.idea.open · #c.idea.na], rv-short[#c.winners.idea · #c.winners.v11 · #c.winners.tie]) }).flatten(),
+      ..(rv-short[*All #rv.C.n*], rv-short[*#rv.C.n*], rv-short[*#rv.C.v11.resolved · #rv.C.v11.partly · #rv.C.v11.open*], rv-short[*#rv.C.idea.resolved · #rv.C.idea.partly · #rv.C.idea.open · #rv.C.idea.na*], rv-short[*#rv.C.winners.idea · #rv.C.winners.v11 · #rv.C.winners.tie*]))
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[Where the idea is better (#rv.C.winners.idea)]
+    #v(1pt)
+    #table(columns: (auto, 1fr, 2.2fr), inset: 3pt, stroke: 0.4pt + luma(170), fill: (_, y) => if calc.even(y) { rgb("#f1efe8") },
+      ..rv.fs.filter(f => rv.win(f) == "idea").map(f => (rv-short[*#f.id*], rv-short[#f.where (#f.v11 → #f.idea)], text(6.4pt, f.ev))).flatten())
+    #v(3pt)
+    #en[*R-12 verdict:* #rv.verdict]
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Where V11 is still better (#rv.C.winners.v11), with the smallest fix for the idea (not applied)]
+    #v(1pt)
+    #table(columns: (auto, 1fr, 2fr, 1.6fr), inset: 3pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+      ..([Id], [Finding (V11 → idea)], [The idea's state], [Smallest fix]).map(c => text(7.4pt, weight: "bold", fill: accent, c)),
+      ..rv.fs.filter(f => rv.win(f) == "V11").map(f => (rv-short[*#f.id*], rv-short[#f.where (#f.v11 → #f.idea)], text(6.2pt, f.ev), text(6.2pt, f.fix))).flatten())
+  ],
+)
+
+// ===================================================================================== SHEET 29 · the final comparison, groups 1–7 (S-3, 23 Dec 2026)
+#pagebreak()
+#sheet-head([Final comparison / the idea against V11, groups 1–7 (S-3)], [#fc.score-line | read from data/study\_register.csv: one point per scored row to the better design by V11's own criterion | every fix is NOT applied | output/idea\_vs\_v11\_final.pdf has every row])
+#grid(columns: (1fr, 1.7fr), column-gutter: 14pt,
+  [
+    #fc.group-table(size: 8.4pt)
+    #v(3pt)
+    #box(fill: rgb("#eef3ea"), inset: 7pt, radius: 3pt, width: 100%)[#text(14pt, weight: "bold")[Idea #text(fill: accent)[#fc.tot("idea")] · V11 #text(fill: rgb("#b5452f"))[#fc.tot("V11")] · tie #fc.tot("tie")] #h(8pt) #text(9pt)[open FAILs: *#fc.fail-rows.len()*]]
+    #v(3pt)
+    #en[#fc.verdict-en]
+    #ar[#fc.verdict-ar]
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[The five fixes that would most improve the idea's score]
+    #text(7.6pt)[#enum(..fc.top5)]
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[(a) Where V11 is still better (#fc.v11-rows.len() rows), with the smallest fix for the idea]
+    #v(1pt)
+    #fc.v11-table(size: 6.2pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[(b) Where the idea is better (#fc.idea-rows.len() rows)]
+    #v(1pt)
+    #fc.idea-table(size: 6.2pt)
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[(c) Open items]
+    #set text(6.8pt)
+    #grid(columns: (1.5fr, 1fr), column-gutter: 10pt,
+      [*For the engineers* #for x in fc.open-engineer [- #x]],
+      [*For the survey* #for x in fc.open-survey [- #x]
+       *For the owner, with the facades* #for x in fc.open-owner [- #x]])
   ],
 )
 
