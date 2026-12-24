@@ -61,7 +61,7 @@ DOCS = [
     ("presentation.typ", "presentation.pdf", []),
 ]
 PRESENTATION = "presentation.pdf"      # the PDF name of the presentation in DOCS
-PRESENTATION_SHEETS = 29               # the idea's presentation after S-3 (idea-frozen-6: 25; V11: 12)
+PRESENTATION_SHEETS = 30               # the idea's presentation after R-11 (sheet 30: the added columns; S-3: 29; idea-frozen-6: 25; V11: 12)
 GF_STUDIES = {"studies/guest_wing.typ": (0.0, 10.4), "studies/east_wing.typ": (8.95, 0.0)}   # local → CSV (dx, dy)
 NOT_ROOMS = {"Malqaf chamber"}         # drawn as a block part in east_wing.typ, not a room of data/rooms_gf.csv (a dry equipment chamber, R-8)
 FF_STUDY = "studies/ff_family.typ"

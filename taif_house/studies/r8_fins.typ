@@ -3,7 +3,7 @@
 // and of the first-floor doors and windows (READ from studies/ff_family.typ) against the fins and the continued columns, the suite's rooms, the laundry, and the structure's numbers (READ from studies/g2_structure.typ).
 // R-8: a clash was REPORTED with its smallest fix, nothing moved (the owner's rule). R-9 (22 Dec 2026, the owner's decision): the seven smallest fixes are APPLIED exactly as proposed (the glass between the fins, the bench arms, two openings, one first-floor window); the check below is re-run on the fixed drawings and the table records what was done.
 #import "@preview/cetz:0.4.2"
-#import "structure.typ": fins, fin, columns, fin-face, fin-clear
+#import "structure.typ": fins, fin, columns, fin-face, fin-clear, added, col-floors, no-column
 #import "ff_family.typ" as fam
 #import "g2_structure.typ" as g2
 #import "g3_escape.typ" as g3
@@ -63,7 +63,7 @@
   ((5.07, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.13, 13.0)),   // R-9 (22 Dec 2026, owner): glazed between the fins only · before: ((4.45, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.75, 13.0))
   ((4.25, 10.7), (4.25, 12.7)),
   ((0, 3.5), (0, 4.4)), ((1.55, -1.0), (2.25, -1.0)), ((2.4, -1.0), (2.9, -1.0)), ((0, 11.2), (0, 12.4)), ((0, 15.0), (0, 16.2)),
-  ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((3.6, 24.25), (6.2, 24.25)),
+  ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((4.6, 24.25), (8.6, 24.25)),
 )
 #let u-bench = ((4.35, 18.43, 8.85, 19.15, "Back liwan's U bench · south side"), (4.35, 16.8, 5.07, 18.43, "Back liwan's U bench · west arm"), (8.13, 16.8, 8.85, 18.43, "Back liwan's U bench · east arm"))   // R-9 (22 Dec 2026, owner): the west and east arms start at y 16.80 · before: y 16.75
 #let win-name(a, b) = {
@@ -127,6 +127,25 @@
     ([#text(fill: accent, weight: "bold")[clear]], [The other #far-gf.len() ground-floor doors, windows, benches and courtyard pieces (≥ #f2(calc.min(..far-gf.map(i => i.gap))) m from a fin) and the other #far-ff.len() first-floor doors and windows (≥ #f2(calc.min(..far-ff.map(i => i.gap))) m from a column)], [—], [no clash], [—]),
   ), size: size)
 #let clash-line = [#items.len() items checked against the #f2(fin.l) m fins and, at the first floor, the continued columns and the six pilasters (#g3.gf-doors.len() ground-floor doors, #gf-windows.len() windows, the U bench, the olive, the trough, the outlet; #fam.doors.len() first-floor doors and #fam.windows.len() windows): *#real-clashes.len() clashes after R-10.* R-10 found five items over the new faces: the living's two glass panes (0.195 m each), the north gallery's two courtyard windows (0.12 m each) and the loggia's folding doors (0.07 m at each end); each is fitted to the face it met and now touches it. *The living's glass wall is #f2(g2.fin-clear) m between the fins* (panes 0.48 + 2.08 m, the 0.50 m pier between them kept; R-9: 3.45). The seven R-9 fixes stand. The dining's opening is unchanged: the fin F-E3 stands where C37 stood (≈ 1.40 m clear).]
+
+// ---------- R-11 (24 Dec 2026, owner) · the ADDED columns (studies/structure.typ `added`) against every door, opening, window and bench of the floors they stand on ----------
+// a column that stops under the first-floor slab is tested on the ground floor only; a tie column on the first floor only; a column to the roof on both.
+// ground-floor openings that are not doors (typed from presentation.typ's plan: open sides and openings without a leaf)
+#let gf-open = (
+  ("Stair's side, open to the lobby (x 2.75, y 0.375–4.60)", (2.75, 0.375), (2.75, 4.6)), ("Laundry's opening (x 10.775, y 4.475–5.375)", (10.775, 4.475), (10.775, 5.375)),
+  ("Guest passage ↔ the foyer, open (y 21.4, x 0.10–1.40)", (0.1, 21.4), (1.4, 21.4)), ("Foyer → men's majlis opening (x 2.75, y 22.15–23.95)", (2.75, 22.15), (2.75, 23.95)),
+)
+#let add-items = items.filter(i => i.kind in ("door", "window", "bench", "outlet")) + gf-open.filter(((n, a, b)) => not items.any(i => i.fl == "GF" and i.seg != none and calc.abs(i.seg.at(0).at(0) - a.at(0)) + calc.abs(i.seg.at(0).at(1) - a.at(1)) + calc.abs(i.seg.at(1).at(0) - b.at(0)) + calc.abs(i.seg.at(1).at(1) - b.at(1)) < 0.2)).map(((n, a, b)) => (fl: "GF", kind: "opening", name: n, box: seg-box(a, b), seg: (a, b)))
+#let add-on(fl) = added.filter(a => if fl == "GF" { a.floors != col-floors.ff } else { a.floors != col-floors.gf }).map(a => (a.id, a.box))
+#let add-test = add-items.map(i => (name: i.name, fl: i.fl, ..test(i.box, if i.seg == none { "min" } else { along-of(..i.seg) }, add-on(i.fl))))
+#let add-clashes = add-test.filter(t => t.clash > EPS)
+#let add-near = add-test.filter(t => t.clash <= EPS and t.gap < 0.105).sorted(key: t => t.gap)
+#assert(add-clashes.len() == 0, message: "ERROR: R-11: an added column stands in an opening (move the column along its wall, never the opening): " + add-clashes.map(t => t.name + " × " + t.id).join("; "))
+// the men's majlis's high south window against the columns of its wall (the existing C20 / C29, 0.25 × 0.50 along the wall, and the added M-S)
+#let mw = gf-windows.find(((a, b)) => a.at(1) == 24.25 and b.at(1) == 24.25)
+#let mw-gap = (c20: mw.at(0).at(0) - (4.25 + 0.25), c29: (8.95 - 0.25) - mw.at(1).at(0), ms: added.find(a => a.id == "M-S").box.at(0) - mw.at(1).at(0))
+#assert(calc.min(mw-gap.c20, mw-gap.c29, mw-gap.ms) >= 0.10 - EPS, message: "ERROR: R-11: the men's majlis's high south window is closer than 0.10 m to a column of its wall")
+#let add-line = [*R-11 (24 Dec 2026, owner): the #added.len() ADDED columns* (every wall junction, the men's majlis's walls, the tie columns) checked against the #add-items.len() doors, openings, windows and benches of the floors each stands on: *#add-clashes.len() clashes*; no opening was moved. Two columns were moved along their walls by this check: J17 0.20 m south (serving door 2), J26 0.10 m north (the dining's opening); #add-near.len() openings have a jamb at or within 0.10 m of a column. *The men's majlis's high south window (R-11: x #f2(mw.at(0).at(0))–#f2(mw.at(1).at(0)))* is #f2(mw-gap.c20) m from C20's and C29's faces and #f2(mw-gap.ms) m from M-S. The existing columns C1–C41 were never checked against the windows (X28).]
 
 // ---------- 3 · the suite, the linen store, the laundry ----------
 #let cw(n) = clear-wd(room(n).pts)
@@ -202,7 +221,7 @@
 // ================= PAGE =================
 #set page(paper: "a3", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial"), size: 7pt)
-#text(14pt, weight: "bold", fill: accent)[R-10 (23 Dec 2026, owner): the fins 0.72 m out, proud to the roof · the bench 0.72 · the clash check re-run / R-8 · R-9]
+#text(14pt, weight: "bold", fill: accent)[R-11: the added columns checked · R-10 (23 Dec 2026, owner): the fins 0.72 m out, proud to the roof · the bench 0.72 · the clash check re-run / R-8 · R-9]
 #h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · R-8 on idea-frozen-4, R-9 on idea-frozen-5 · rooms that got smaller are left and listed · R-9: the seven smallest fixes applied · R-10 on idea-studied-1: the five items at the new faces fitted, nothing else moved]
 #v(3pt)
 #grid(columns: (0.82fr, 1fr), column-gutter: 12pt,
@@ -228,15 +247,18 @@
     #v(4pt)
     #text(9pt, weight: "bold", fill: accent)[2 · The clash check]
     #v(2pt)
-    #clash-table(size: 5.4pt)
+    #clash-table(size: 5.2pt)
     #v(2pt)
-    #text(6.1pt)[#clash-line]
+    #text(5.9pt)[#clash-line]
+    #v(2pt)
+    #text(5.8pt)[#add-line]
     #v(4pt)
     #text(9pt, weight: "bold", fill: accent)[3 · The structure]
     #v(2pt)
-    #structure-table(size: 5.8pt)
+    #structure-table(size: 5.6pt)
     #v(3pt)
     #text(6.8pt, weight: "bold")[#g5.running-line]
   ],
 )
 #metadata((clashes: clashes.map(i => (name: i.name, fin: i.id, over: calc.round(i.clash, digits: 3))), near: near.map(i => (name: i.name, fin: i.id, gap: calc.round(i.gap, digits: 3))), items: items.len(), on-beam-pct: on-beam-pct, real: real-clashes.len(), fixed: fixed-now.map(r => (name: r.name, fin: r.fin, was: r.was, now: calc.round(r.item.clash, digits: 3))), r10: fixed-r10-now.map(r => (name: r.name, fin: r.fin, over: r.was, move: r.move, now: calc.round(r.item.clash, digits: 3), seg: r.item.seg)), fin-l: fin.l, face: fin-face, clear: fin-clear, proud: fin.ff-proud)) <r8>
+#metadata((clashes: add-clashes, near: add-near.map(t => (name: t.name, col: t.id, gap: calc.round(t.gap, digits: 3))), items: add-items.len(), cols: added.len(), mw: mw-gap)) <r11-columns>

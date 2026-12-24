@@ -24,6 +24,7 @@
 #import "studies/g5_environment.typ" as g5   // S-2 (21 Dec 2026): group 5 (environment) on idea-frozen-3 and the running score of groups 2–5, study only
 #import "studies/r7_projection.typ" as r7   // R-7 (22 Dec 2026): the 50 cm inward first-floor projection, rooms before / after, the suite bath options
 #import "studies/r8_fins.typ" as r8   // R-8 (22 Dec 2026): the six fin columns, the clash check, the suite bath / dressing (option 1), the laundry open (N-3a option A)
+#import "studies/structure.typ": added as st-added, col-floors as st-floors, roof-light as st-rl, no-column as st-no-column, core as st-core   // R-11 (24 Dec 2026, owner): the added columns (every wall junction, the majlis walls, tie columns) and the kids' roof light
 #import "studies/g3_escape.typ" as g3   // S-1 (10 Dec 2026): group 3 (stair / lift / escape) redone on the frozen idea, check and report only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
@@ -34,7 +35,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 29   // S-3 (23 Dec 2026): + sheets 26–29 (group 6, group 7, the design review re-scored, the final comparison)   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
+#let sheets-total = 30   // S-3 (23 Dec 2026): + sheets 26–29 (group 6, group 7, the design review re-scored, the final comparison)   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -46,7 +47,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-10 (23 Dec 2026, owner): the fins 0.72 m out and proud to the roof, the back liwan bench 0.72 (on the S-3 study, idea-studied-1)])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-11 (24 Dec 2026, owner): south rooms on the column lines, added columns, RC lift core, majlis window, kids' roof light])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -164,10 +165,12 @@
   outer: outer-segs-gf,
   light: (((1.5, 19.25), (4.25, 19.25)),),   // FF-21: the WC / basins partition on the y 19.25 line   // FF-5: the west shaft's partitions gone   // 100 mm partitions: the maid's wing (layout D, 10 Nov 2026; 17 Nov 2026: the bath's west wall x 11.275 at the step); the shaft's own walls
 )
+#let gf-added = st-added.filter(a => a.floors != st-floors.ff).map(a => a.box)   // R-11: the added columns that stand on the ground floor (to the roof, or to the first-floor slab)
+#let ff-added = st-added.filter(a => a.floors != st-floors.gf).map(a => a.box)   // R-11: those in the first-floor walls (from the ground, or tie columns on beams)
 #let ff-walls = (
   open: (((2.75, 3.375), (2.75, 4.6)), ((3.525, 11.2), (3.525, 12.1)), ((sec.pj-edge, 19.25), (sec.x-east-ff, 19.25)), ((sec.pj-edge, 13.0), (sec.x-east-ff, 13.0))),   // R-4b: the arrival strip y 3.375–4.6 (the going 0.30) · FF-4: the stair's arrival strip onto the hall, the dressing → the suite passage, the loggia's south side open to the men's majlis roof, the courtyard / void line
-  rail: (((sec.pj-edge, 24.25), (sec.x-east-ff, 24.25)),),   // FF-22: the south court's parapet / railing on y 24 · V7.0: the gallery edge and the family living edge are walls with the steel windows W1 / W2 (enclosure A)ard edge
-  outer: outer-segs + (((4.75, 7.9), (4.75, 16.65)), ((8.45, 7.9), (8.45, 16.65)), ((4.75, 7.9), (8.45, 7.9)), ((4.75, 16.65), (8.45, 16.65)), ((4.75, 19.25), (4.75, 24.25)), ((8.45, 19.25), (8.45, 24.25))),   // FF-22: the walls onto the south court are outside walls · FF-4: the walls onto the courtyard and the void are outside walls
+  rail: (((sec.s-court-x.at(0), 24.25), (sec.s-court-x.at(1), 24.25)),),   // FF-22: the south court's parapet / railing on y 24 · V7.0: the gallery edge and the family living edge are walls with the steel windows W1 / W2 (enclosure A)ard edge
+  outer: outer-segs + (((4.75, 7.9), (4.75, 16.65)), ((8.45, 7.9), (8.45, 16.65)), ((4.75, 7.9), (8.45, 7.9)), ((4.75, 16.65), (8.45, 16.65)), ((4.25, 19.25), (4.25, 24.25)), ((8.95, 19.25), (8.95, 24.25)), ((4.25, 19.25), (4.75, 19.25)), ((8.45, 19.25), (8.95, 19.25))),   // FF-22: the walls onto the south court are outside walls · FF-4: the walls onto the courtyard and the void are outside walls
   light: (),
 )
 #let wall-t(a, b, spec) = {
@@ -234,7 +237,7 @@
   ((5.07, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.13, 13.0)),   // R-10 (23 Dec 2026, owner): the living's glass between the fins' new faces x 5.07–8.13 (3.06) · before (R-9): ((4.875, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.325, 13.0)) · R-9 (22 Dec 2026, owner): the living's glass wall glazed BETWEEN THE FINS only (x 4.875–8.325 = 3.45 m) · before: ((4.45, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.75, 13.0)) · the living's courtyard glass on y 13 (fixed), either side of column 2
   ((4.25, 10.7), (4.25, 12.7)),      // the riwaq's window onto the courtyard (south of its sliding door)
   ((0, 3.5), (0, 4.4)), ((1.55, -1.0), (2.25, -1.0)), ((2.4, -1.0), (2.9, -1.0)), ((0, 11.2), (0, 12.4)), ((0, 15.0), (0, 16.2)),   // R-3: the office's two west windows (the hospitality kitchen's window removed) · R-2: + the hospitality kitchen's west window; the stair's north window lights the half landing now, the west one is the utility room's high window ·   // N-1: the side light on the new north wall · the stair's half-landing window (west, small, obscured) and the entrance side light (obscured), flip 2 Nov 2026
-  ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((3.6, 24.25), (6.2, 24.25)),   // N-1: on the new north wall y −1.0 · GF step 30: the majlis's two north windows 1.75 on its liwan panes' axes (the room x 4.25–8.95) · GF step 20: ((4.6, 0), (6.6, 0)), ((7.3, 0), (9.3, 0)) · the majlis's two north windows (x 4.25–9.65) · GF step 2: the majlis's north window shifted 1.0 m west (the maid bath takes x 6.6–8.95) ((7.2, 24), (9.8, 24)), ((10.8, 24), (12.6, 24)), ((13.311, 16.0), (13.311, 18.5)),          // outer (indicative)
+  ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((4.6, 24.25), (8.6, 24.25)),   // N-1: on the new north wall y −1.0 · GF step 30: the majlis's two north windows 1.75 on its liwan panes' axes (the room x 4.25–8.95) · GF step 20: ((4.6, 0), (6.6, 0)), ((7.3, 0), (9.3, 0)) · the majlis's two north windows (x 4.25–9.65) · GF step 2: the majlis's north window shifted 1.0 m west (the maid bath takes x 6.6–8.95) ((7.2, 24), (9.8, 24)), ((10.8, 24), (12.6, 24)), ((13.311, 16.0), (13.311, 18.5)),          // outer (indicative)
 )
 // R-4b (9 Dec 2026, owner; studies/r4a_review.typ item 6): NO central manifold: a main valve set inside each bathroom and the kitchen (7 GF, 4 FF) and the house's main valve on the west wall where the supply enters: (x, y, label, label side)
 #let gf-valves = ((0.3, 7.27, "V1", "w"), (3.0, 18.2, "V2", "e"), (2.55, 21.15, "V3", "e"), (13.1, 5.3, "V4", "w"), (9.15, 1.85, "V5", "e"), (9.2, 9.5, "V6", "e"), (14.1, 9.7, "V7", "w"))
@@ -279,7 +282,7 @@
    (b.at(0) - n.at(0) * half, b.at(1) - n.at(1) * half), (a.at(0) - n.at(0) * half, a.at(1) - n.at(1) * half))
 }
 #let lbl-of(l) = lower(repr(l))
-#let draw-floor(rooms, spec, doors, windows, furniture, lowwalls: (), dashed: (), columns: (), fins: (), acoustic: (), focus: none, labels: true, label-at: (:), shift: (0, 0), mini: false, lsize: 6.8pt) = {
+#let draw-floor(rooms, spec, doors, windows, furniture, lowwalls: (), dashed: (), columns: (), fins: (), added: (), acoustic: (), focus: none, labels: true, label-at: (:), shift: (0, 0), mini: false, lsize: 6.8pt) = {
   import cetz.draw: *
   let S(p) = q((p.at(0) + shift.at(0), p.at(1) + shift.at(1)))
   let poly(P, ..args) = line(..P.map(S), close: true, ..args)
@@ -359,6 +362,7 @@
   for (a, b) in acoustic { line(S(a), S(b), stroke: 2.6pt + rgb("#b5452f")) }
   for c in columns { rect(S((c.at(0) - sec.col-half, c.at(1) - sec.col-half)), S((c.at(0) + sec.col-half, c.at(1) + sec.col-half)), fill: dark, stroke: none) }
   for b in fins { rect(S((b.at(0), b.at(1))), S((b.at(2), b.at(3))), fill: orange, stroke: 0.3pt + dark) }   // R-8: the six fin columns (their real boxes)
+  for b in added { rect(S((b.at(0), b.at(1))), S((b.at(2), b.at(3))), fill: rgb("#8e2f1f"), stroke: none) }   // R-11: the added columns' footprints, inside the walls
   if labels {
     for r in rooms.filter(r => infocus(r) and (r.kind != "core" or r.name.starts-with("Stair") or r.name.starts-with("Utility"))) {
       let cp = clear-poly(r, spec)
@@ -482,7 +486,7 @@
     #en[
       *The house.* A compact courtyard house on site option Z4: a #n3(gx1 - gx0) × #n2(gy1 - gy0) m outline on wall centre lines, its north-east corner stepped back once, square (one orthogonal step instead of the slanted cut wall; the idea: the step at x 10.775 / y 4.3, the north wall at y −1.0), square to the M line and as far north as the setbacks allow. The courtyard is the cool heart; the rooms look in, not out. A west service band and an east service block frame the middle band (women's majlis, courtyard, double-height living); the men's majlis takes the full width on the south.
 
-      *First floor (the idea, as R-9).* Shared on the north by the stair (the hall, bedroom 3, the family WC); the owner's suite west; bedrooms 1–2 and the family living east; the loggia over the back liwan; the free room west and the gym east over the men's majlis, the open south court between them; a 0.50 m inward projection east and west on six fin columns.
+      *First floor (the idea, as R-11).* Shared on the north by the stair (the hall, bedroom 3, the family WC); the owner's suite west; bedrooms 1–2 and the family living east; the loggia over the back liwan; the free room and the gym over the men's majlis on its column lines, the south court 4.70 m between them (R-11); a 0.50 m inward projection east and west on six fin columns.
 
       *Roof access (S-3, the owner's decision):* a steel ladder and a roof hatch at the north end of the first-floor hall, maintenance only; no stair room; the roof for services only (sheets 11, 27). One entry to the site: the farm's 4 m main gate.   // S-3 (23 Dec 2026): the owner's ladder + hatch (before: V8.1's ladder in a recess of the gym's east wall in the suite court)
 
@@ -505,11 +509,11 @@
 
 // ===================================================================================== SHEET 02 · ground floor
 #pagebreak()
-#sheet-head([Ground floor], [Room numbers G.. | orange dashed = the beams in this floor's ceiling under the first-floor walls (FF-12: B-A … B-M, studies/structure.typ) | *R-8: orange blocks = the six FIN columns (sheet 25)* | doors and windows outside the two studied blocks are indicative])
+#sheet-head([Ground floor], [Room numbers G.. | orange dashed = the ceiling's beams | *R-8: orange = the six fin columns* | *R-11: dark red = #gf-added.len() added columns (sheet 30), the lift an RC core, the majlis's high window 4.00 m* | doors / windows outside the two studied blocks: indicative])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
-    draw-floor(gf-rooms, gf-walls, gf-doors, gf-windows, gf-furniture, lowwalls: gf-lowwalls, dashed: beam, columns: sec.columns, fins: r8.fins.map(c => c.box), label-at: gf-label-at)   // R-1: the new column C37 at the back liwan's corner
+    draw-floor(gf-rooms, gf-walls, gf-doors, gf-windows, gf-furniture, lowwalls: gf-lowwalls, dashed: beam, columns: sec.columns, fins: r8.fins.map(c => c.box), added: gf-added, label-at: gf-label-at)   // R-1: the new column C37 at the back liwan's corner
     // 10 Nov 2026 (the owner's review): the utility room's low part under the half landing, the shaft drawn black, the malqaf chamber and its courtyard outlet labelled
     // R-4b (9 Dec 2026): the door at y 3.45–4.35; the electrical panel on the west wall under the arrival strip; storage in the low part (no batteries, no inverter); the valve marks
     // R-2 (6 Dec 2026): the utility + storage room UNDER the stair: its partition on the split line (the one door at y 3.3–4.2), the half landing's edge above, labels
@@ -579,16 +583,17 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*R-9 (22 Dec 2026, owner): the suite's wall at x 3.525, both suite doors hinged, 0.85 clear. R-8: the suite bath and the dressing the same size; a linen store; the fin columns inside the walls x 4.75 / x 8.45; R-10: pilasters 0.195 proud of them to the roof (orange), the folding doors 3.06 (sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). *V11-idea · FF-4 (1 Dec 2026): the first version of the new first floor: shared north, the owner's suite west, the children east, the loggia south.* Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
+#sheet-head([First floor], [*R-11 (24 Dec 2026, owner): the free room and the gym on the majlis column lines x 4.25 / 8.95, the south court 4.70; dark red = the added columns in the walls (sheet 30); a roof light over the kids' room (dashed).* *R-9 (22 Dec 2026, owner): the suite's wall at x 3.525, both suite doors hinged, 0.85 clear. R-8: the suite bath and the dressing the same size; a linen store; the fin columns inside the walls x 4.75 / x 8.45; R-10: pilasters 0.195 proud of them to the roof (orange), the folding doors 3.06 (sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, label-at: ff-label-at)
+    rect(q((st-rl.glass.at(0), st-rl.glass.at(1))), q((st-rl.glass.at(2), st-rl.glass.at(3))), stroke: (paint: rgb("#2f5f8a"), thickness: 0.7pt, dash: "dashed")); content(q((6.0, 5.25)), text(4.6pt, fill: rgb("#2f5f8a"))[R-11: roof light above])
     draw-valves(ff-valves)   // R-4b: a valve set in each wet room
     dim((fx0 - sec.outer-half, 0), (fx1 + sec.outer-half, 0), (0, -1.0), [#n3(fx1 - fx0 + 2 * sec.outer-half) m outside])
     dim((0, gy0 - sec.outer-half), (0, gy1 + sec.outer-half), (-1.6, 0), [#n2(gy1 - gy0 + 2 * sec.outer-half) m outside])
     dim((sec.x-sky, 11.6), (sec.x-east-ff, 11.6), (0, 0), [#n3(sec.pj.sky-court) m sky (R-7)])
-    dim((0, 20.0), (4.75, 20.0), (0, 0), [the suite's band #n2(4.75) m]); dim((8.45, 20.0), (9.65, 20.0), (0, 0), [#n2(1.2)]); dim((9.65, 20.0), (14.3, 20.0), (0, 0), [#n2(14.3 - 9.65) m · the children])
+    dim((0, 20.9), (4.25, 20.9), (0, 0), [#n2(4.25) m]); dim((4.25, 20.9), (8.95, 20.9), (0, 0), [the south court #n2(4.7) m (R-11)]); dim((8.95, 20.9), (14.3, 20.9), (0, 0), [#n2(14.3 - 8.95) m])
 
     north-arrow((17.4, 1.0))
     scale-bar((0, 25.6))
@@ -630,12 +635,13 @@
 
 // ===================================================================================== SHEET 04 · the shared north and the children's east (FF-4)
 #pagebreak()
-#sheet-head([First floor / the shared north, the children's east and the family living], [V11-idea · R-7: the east lines x 8.45 / x 9.65 · FF-15 (3 Dec 2026): the north zone round the malqaf: the north gallery along the courtyard with its leg west of the malqaf, room 3 full width with its bath north of the malqaf, the family WC's toilet in the south of the bath column with its door from the basin area on the malqaf's north face, open to the leg (FF-17), the kids' room, room 1 with its bath on the malqaf's east face; bedroom 2's bath removed and bedrooms 1 and 2 balanced on y 10.2, bedroom 2 one clean rectangle (FF-19); the east gallery and the family living unchanged | furnished test from studies/ff_family.typ, sizes later])
+#sheet-head([First floor / the shared north, the children's east and the family living], [*R-11: an openable roof light 1.20 × 1.20 over the kids' room (light and air #g6.pc(g6.kids-l.g / g6.kids-l.A) of its floor).* R-7: the east lines x 8.45 / x 9.65 · FF-15 (3 Dec 2026): the north zone round the malqaf: the north gallery along the courtyard with its leg west of the malqaf, room 3 full width with its bath north of the malqaf, the family WC's toilet in the south of the bath column with its door from the basin area on the malqaf's north face, open to the leg (FF-17), the kids' room, room 1 with its bath on the malqaf's east face; bedroom 2's bath removed and bedrooms 1 and 2 balanced on y 10.2, bedroom 2 one clean rectangle (FF-19) | furnished test from studies/ff_family.typ, sizes later])
 #let fam-focus = ("Hall (top of the stair)", "North gallery", "Kids' room", "Bedroom 3", "Bedroom 3 bath", "Family WC", "Family WC basin", "East gallery", "Bedroom 1 bath", "Bedroom 1", "Bedroom 2", "Family living")
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), focus: fam-focus, label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, focus: fam-focus, label-at: ff-label-at)
+    rect(q((st-rl.glass.at(0), st-rl.glass.at(1))), q((st-rl.glass.at(2), st-rl.glass.at(3))), stroke: (paint: rgb("#2f5f8a"), thickness: 0.7pt, dash: "dashed")); content(q((6.0, 5.25)), text(5pt, fill: rgb("#2f5f8a"))[R-11: openable roof light 1.20 × 1.20 above])
     dim((4.25, 7.4), (9.65, 7.4), (0, -0.45), [#n2(5.4) m · 1.2 clear]); dim((9.65, 7.4), (14.3, 7.4), (0, -0.45), [#n2(14.3 - 9.65) m · room 1])   // FF-21
     dim((14.3, 4.3), (14.3, 10.2), (1.0, 0), [#n2(5.9) · bedroom 1]); dim((14.3, 10.2), (14.3, 15.0), (1.0, 0), [#n2(4.8) · bedroom 2 · 4.6 clear]); dim((14.3, 15.0), (14.3, 19.25), (1.0, 0), [#n2(4.25) · living])   // FF-18
     scale-bar((5.6, 23.3), m: 2)   // R-3: in the open south court (it lay across the south-west room)
@@ -667,14 +673,14 @@
 
 // ===================================================================================== SHEET 05 · the owner's suite and the loggia (FF-4)
 #pagebreak()
-#sheet-head([First floor / the owner's suite and the loggia], [*R-9 (22 Dec 2026, owner): the suite's wall at x 3.525: the bath and the dressing 3.30 × 2.30 clear each (0.025 narrower), the passage 1.225 on axes, the suite door and the suite bedroom door hinged, 0.85 clear. R-8 (option 1): the two rooms the same size; a linen store off the hall (sheet 25).* R-7: the suite bedroom and the free room to x 4.75, the loggia and the south court 3.70 wide, the folding doors 3.06 (R-10: between the pilasters; R-7: 3.20). V11-idea · FF-5 (1 Dec 2026): the suite on the west band x 0–4.75, entered only from the hall's south end; the loggia over the back liwan with its two doors (the owner's bedroom west, the family living east) | furnished test from studies/ff_family.typ, sizes later])
+#sheet-head([First floor / the owner's suite and the loggia], [*R-9 (22 Dec 2026, owner): the suite's wall at x 3.525: the bath and the dressing 3.30 × 2.30 clear each (0.025 narrower), the passage 1.225 on axes, the suite door and the suite bedroom door hinged, 0.85 clear. R-8 (option 1): the two rooms the same size; a linen store off the hall (sheet 25).* *R-11 (24 Dec 2026, owner): the free room on x 4.25, the gym on x 8.95 (the majlis column lines), the south court 4.70.* R-7: the suite bedroom to x 4.75, the loggia 3.70 wide, the folding doors 3.06 (R-10: between the pilasters; R-7: 3.20). | furnished test from studies/ff_family.typ, sizes later])
 #let l-focus = ("Suite dressing", "Suite bath", "Linen store", "Suite passage", "Suite bedroom", "Loggia (covered terrace)", "Free room", "Gym", "South court (open to the sky)")   // FF-22
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), focus: l-focus, label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, focus: l-focus, label-at: ff-label-at)
     dim((0, 6.9), (0, 7.9), (-1.0, 0), [#n2(1.0)]); dim((0, 7.9), (0, 10.4), (-1.0, 0), [#n2(2.5)]); dim((0, 10.4), (0, 12.9), (-1.0, 0), [#n2(2.5)]); dim((0, 13.6), (3.525, 13.6), (0, 0), [3.525]); dim((3.525, 13.6), (4.75, 13.6), (0, 0), [1.225]); dim((0, 12.9), (0, 19.25), (-1.0, 0), [#n2(19.25 - 12.9)])
-    dim((4.75, 19.8), (8.45, 19.8), (0, 0), [#n2(3.7) m · the loggia (R-7)]); dim((4.75, 16.65), (4.75, 19.25), (-0.5, 0), [#n2(2.6)])
+    dim((4.75, 18.9), (8.45, 18.9), (0, 0), [#n2(3.7) m · the loggia (R-7)]); dim((4.25, 20.9), (8.95, 20.9), (0, 0), [#n2(4.7) m · the south court (R-11)]); dim((4.75, 16.65), (4.75, 19.25), (-0.5, 0), [#n2(2.6)])
     scale-bar((5.6, 23.3), m: 2)   // R-3: in the open south court (it lay across the south-west room)
   }),
   [
@@ -685,7 +691,7 @@
 
       *The loggia* #wd(ff-rooms, "Loggia (covered terrace)") m (#ffa("Loggia (covered terrace)") m²) over the back liwan (its slab +3.6 on the upstand edge beam B3′): a covered terrace between the owner's bedroom (its west door, x 4.75) and the family living (its east door, x 8.45); glazed folding doors to the double-height void on its north side; its south side open onto the *south court* (FF-22).
 
-      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.75 × y 19.25–24) south of the owner's bedroom, its door 1.00 on its east wall (x 4.75, y 19.5–20.5) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.45–14.3) south of the family living, its door 1.00 on its west wall (x 8.45) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym (*R-6, owner:* the majlis roof 0.35 deep, no drop beam in the majlis; the gym: 5 kN/m² + equipment loads + impact, a 15–20 mm rubber / acoustic floating floor, heavy equipment over the wall / beam lines: the structural engineer confirms); the *south court* #ffa("South court (open to the sky)") m² (x 4.75–8.45, R-7: 3.70 wide) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
+      *Over the men's majlis* (FF-22; R-3, 8 Dec 2026): the *free room* #wd(ff-rooms, "Free room") m (#ffa("Free room") m², x 0–4.25 × y 19.25–24, R-11) south of the owner's bedroom, its door 1.00 on its east wall (x 4.25, y 19.5–20.5) from the court right beside the bedroom's loggia door, windows west and south; the *gym* (R-3: the east room, the bigger one) #wd(ff-rooms, "Gym") m (#ffa("Gym") m², x 8.95–14.3) south of the family living, its door 1.00 on its west wall (x 8.95) from the court right beside the living's loggia door, windows east and south, its west wall on the beam B-U over the open majlis (the free room's east wall on B19); the slab under BOTH rooms for the gym load (≈ 5 kN/m², extra reinforcement): either room can take the gym (*R-6, owner:* the majlis roof 0.35 deep, no drop beam in the majlis; the gym: 5 kN/m² + equipment loads + impact, a 15–20 mm rubber / acoustic floating floor, heavy equipment over the wall / beam lines: the structural engineer confirms); the *south court* #ffa("South court (open to the sky)") m² (x 4.25–8.95, R-11: 4.70 wide) between them, OPEN TO THE SKY south of the loggia, which keeps its open south side (the winter sun still reaches it): a roof terrace over the men's majlis with waterproofing, falls to drains and a parapet / railing on its south edge (y 24.25, R-1); an optional light pergola over the strip from the loggia to the two doors (dashed on the study).
 
     ]
     #ar[
@@ -694,7 +700,7 @@
       #ah[اللوجيا]
       #wd(ff-rooms, "Loggia (covered terrace)") م فوق الليوان الخلفي بين غرفة نوم المالك (بابها الغربي) وجلسة العائلة (بابها الشرقي)، بأبواب زجاجية قابلة للطي نحو الفراغ المزدوج شمالًا، ومفتوحة جنوبًا على الفناء الجنوبي (FF-22).
       #ah[فوق مجلس الرجال (FF-22)]
-      الغرفة الحرة #wd(ff-rooms, "Free room") م (#ffa("Free room") م²، x 0–4.75 × y 19.25–24) جنوب غرفة نوم المالك، بابها 0.90 على جدارها الشرقي من الفناء بجانب باب اللوجيا، نوافذها غربًا وجنوبًا؛ والنادي (R-3) #wd(ff-rooms, "Gym") م (#ffa("Gym") م²، x 8.45–14.3) جنوب جلسة العائلة، بابه 0.90 على جداره الغربي من الفناء بجانب باب اللوجيا، نوافذه شرقًا وجنوبًا، جداره الغربي على الجسر B-U (وجدار الغرفة الحرة الشرقي على B19)؛ البلاطة تحت الغرفتين لحمل النادي ≈ 5 كن/م²؛ والفناء الجنوبي #ffa("South court (open to the sky)") م² (x 4.75–8.45) بينهما مفتوح للسماء جنوب اللوجيا (تبقى مفتوحة من جنوبها وتصلها شمس الشتاء): سطح فوق مجلس الرجال بعزل وميول إلى المصارف وسور على حافته الجنوبية (y 24.25)، وبرجولة خفيفة اختيارية من اللوجيا إلى البابين (متقطعة في الدراسة).
+      الغرفة الحرة #wd(ff-rooms, "Free room") م (#ffa("Free room") م²، x 0–4.25 × y 19.25–24) جنوب غرفة نوم المالك، بابها 0.90 على جدارها الشرقي من الفناء بجانب باب اللوجيا، نوافذها غربًا وجنوبًا؛ والنادي (R-3) #wd(ff-rooms, "Gym") م (#ffa("Gym") م²، x 8.95–14.3) جنوب جلسة العائلة، بابه 0.90 على جداره الغربي من الفناء بجانب باب اللوجيا، نوافذه شرقًا وجنوبًا، جداره الغربي على الجسر B-U (وجدار الغرفة الحرة الشرقي على B19)؛ البلاطة تحت الغرفتين لحمل النادي ≈ 5 كن/م²؛ والفناء الجنوبي #ffa("South court (open to the sky)") م² (x 4.25–8.95) بينهما مفتوح للسماء جنوب اللوجيا (تبقى مفتوحة من جنوبها وتصلها شمس الشتاء): سطح فوق مجلس الرجال بعزل وميول إلى المصارف وسور على حافته الجنوبية (y 24.25)، وبرجولة خفيفة اختيارية من اللوجيا إلى البابين (متقطعة في الدراسة).
 
     ]
   ],
@@ -839,7 +845,7 @@
 
 // ===================================================================================== SHEET 11 · roof plan (S-3, 23 Dec 2026: the idea's roof from studies/g7_roof.typ; V11's roof stays in studies/roof.typ)
 #pagebreak()
-#sheet-head([Roof plan / services only, the hatch and the ladder, the attic, the zones], [S-3 (23 Dec 2026): REDRAWN FOR THE IDEA (studies/g7\_roof.typ) on the owner's decisions: a steel ladder + a roof hatch (maintenance only, no stair room), the roof for services only, the south court a first-floor terrace | every position proposed | V11's roof: studies/roof.typ])
+#sheet-head([Roof plan / services only, the hatch and the ladder, the attic, the zones], [*R-11 (24 Dec 2026, owner): Z8, an openable roof light 1.20 × 1.20 m over the kids' room (kerb 0.30, flashing, insect screen, solar-control glass, a blind); the south court 4.70 wide: the wing roofs end at x 4.25 / 8.95.* S-3 (23 Dec 2026): REDRAWN FOR THE IDEA (studies/g7\_roof.typ) on the owner's decisions: a steel ladder + a roof hatch (maintenance only, no stair room), the roof for services only, the south court a first-floor terrace | every position proposed | V11's roof: studies/roof.typ])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   rfi.plan(length: 0.84cm),
   [
@@ -860,7 +866,7 @@
 
 // ===================================================================================== SHEET 12 · elevations (S-3, 23 Dec 2026: the idea's elevations from studies/g7_roof.typ)
 #pagebreak()
-#sheet-head([Elevations / the four fronts and the courtyard's four sides], [S-3 (23 Dec 2026): DRAWN FOR THE IDEA in V11's language (studies/g7\_roof.typ): light sand render, the plinth, the band, the main cornice, the attic set back, the low parapet on the south wing, black steel divided windows, the malqaf head | windows from data/windows\_idea.csv (heights assumed by type) | detail design later])
+#sheet-head([Elevations / the four fronts and the courtyard's four sides], [*R-11 (24 Dec 2026, owner): the south elevation with the 4.70 m south court and the men's majlis's high window 4.00 m long.* S-3 (23 Dec 2026): DRAWN FOR THE IDEA in V11's language (studies/g7\_roof.typ): light sand render, the plinth, the band, the main cornice, the attic set back, the low parapet on the south wing, black steel divided windows, the malqaf head | windows from data/windows\_idea.csv (heights assumed by type) | detail design later])
 #grid(columns: (auto, auto), column-gutter: 22pt, row-gutter: 8pt,
   rfi.elev("N", length: 0.66cm), rfi.elev("S", length: 0.66cm),
   rfi.elev("E", length: 0.56cm), rfi.elev("W", length: 0.56cm),
@@ -977,7 +983,7 @@
 
 // ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 2 · structure / V11.0 against the idea (R-8)], [*R-8 (22 Dec 2026): six FIN columns under the 0.50 m projection, edge beams fin to fin: #g2.f2(g2.sup-len("cant")) m of wall on a cantilever; walls on walls #g2.pct(g2.sup-len("wall")) %, on a wall or a beam #r8.on-beam-pct %; T-01 PASS (the largest roof span #g2.f2(g2.roof-max) m); the suite bath / dressing walls on beams.* R-7: #g2.f1(g2.r7.on-cant) m on the cantilever, T-01 FAIL. R-6: the kitchen ceiling +2.95, the majlis roof 0.35 deep. Every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
+#sheet-head([Group 2 · structure / V11.0 against the idea (R-11)], [*R-11 (24 Dec 2026, owner): #st-added.len() added columns, all hidden in the walls (a column at every wall junction, four in the men's majlis's walls, #g2.planted.len() tie columns; #st-no-column.len() junctions keep none); the lift shaft an RC core, foundation → roof; the free room's and the gym's court walls on the majlis column lines; no roof beam bay over #g2.f2(g2.roof-max) m; every size: engineer to confirm.* *R-8 (22 Dec 2026): six FIN columns under the 0.50 m projection, edge beams fin to fin: #g2.f2(g2.sup-len("cant")) m of wall on a cantilever; walls on walls #g2.pct(g2.sup-len("wall")) %, on a wall or a beam #r8.on-beam-pct %; T-01 PASS (the largest roof span #g2.f2(g2.roof-max) m); the suite bath / dressing walls on beams.* R-7: #g2.f1(g2.r7.on-cant) m on the cantilever, T-01 FAIL. R-6: the kitchen ceiling +2.95, the majlis roof 0.35 deep. Every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
 #grid(columns: (0.62fr, 1.5fr), column-gutter: 10pt,
   [
     #g2.diagram(length: 0.46cm)
@@ -997,9 +1003,7 @@
     #v(1pt)
     #g2.study-table(size: 4.8pt)
     #v(2pt)
-    #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
-    #v(1pt)
-    #g2.flag-table(size: 4.7pt)
+    #text(7pt, fill: soft)[For the engineer (every size is assumed) and the list of the R-11 added columns: sheet 30.]
   ],
 )
 
@@ -1293,6 +1297,40 @@
   ],
 )
 
+// ===================================================================================== SHEET 30 · Group 2 continued · R-11: the added columns, the RC lift core, for the engineer (24 Dec 2026)
+#pagebreak()
+#sheet-head([Group 2 · structure (continued) / R-11: the added columns, the RC lift core, for the engineer], [*R-11 (24 Dec 2026, the owner's decision): a column at every wall junction, four in the men's majlis's walls, the lift shaft an RC core.* All hidden inside the walls, none in a room's floor, none thicker than its wall | studies/structure.typ, studies/g2\_structure.typ | *every size is ASSUMED: the engineer to confirm*])
+#grid(columns: (1.25fr, 1fr), column-gutter: 14pt,
+  [
+    #text(8pt, weight: "bold", fill: accent)[The #st-added.len() added columns (m, on the wall centre lines)]
+    #v(1pt)
+    #{
+      let cell(a) = (text(weight: "bold", a.id), [#a.x], [#a.y], a.size, if a.floors == st-floors.roof [GF → roof] else if a.floors == st-floors.gf [GF → FF slab] else [FF → roof, tie])
+      let n = calc.ceil(st-added.len() / 3)
+      let part(k) = st-added.slice(k * n, calc.min((k + 1) * n, st-added.len()))
+      set text(5.9pt)
+      grid(columns: (1fr, 1fr, 1fr), column-gutter: 5pt,
+        ..range(3).map(k => table(columns: (auto, auto, auto, auto, 1fr), inset: 2pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+          ..([Id], [x], [y], [Size], [Floors]).map(c => text(weight: "bold", fill: accent, c)),
+          ..part(k).map(cell).flatten())))
+    }
+    #v(2pt)
+    #text(6.6pt)[*J* = at a wall junction; *M* = in the men's majlis's walls (they stop under the first-floor slab); *P* = a tie column standing on a beam, first floor to roof (it carries nothing down). #st-added.filter(a => a.floors == st-floors.roof).len() run from the ground to the roof, #st-added.filter(a => a.floors == st-floors.gf).len() from the ground to the first-floor slab, #st-added.filter(a => a.floors == st-floors.ff).len() are tie columns. *The clash check:* #r8.add-line]
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[Junctions left without a column (#st-no-column.len())]
+    #v(1pt)
+    #text(6.4pt)[#for (p, why) in st-no-column [- (#p.at(0), #p.at(1)): #why]]
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[The lift shaft as an RC core]
+    #v(1pt)
+    #text(6.8pt)[Shear walls on the shaft's four sides, x #st-core.box.at(0)–#st-core.box.at(2) × y #st-core.box.at(1)–#st-core.box.at(3) on axes: #calc.round(st-core.t * 100) cm thick, the west side in the #calc.round(st-core.t-west * 100) cm outer wall; from #st-core.from to #st-core.to. The inside clear size stays #calc.round(st-core.clear.at(0), digits: 3) × #calc.round(st-core.clear.at(1), digits: 2) m; the door opening y #st-core.door.at(0).at(1)–#st-core.door.at(1).at(1) in the east wall; a 0.50 m wing wall south-east to the column J11. *Lateral stiffness (note, not a calculation):* the core and every stiff wall are north of y 7.9, so the south half leans on the frames: the engineer to check torsion and add stiff walls south if needed.]
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
+    #v(1pt)
+    #g2.flag-table(size: 5pt)
+  ],
+)
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------
 #let sched-data(rooms, spec) = rooms.filter(r => r.id != "").map(r => { let (x0, y0, x1, y1) = bbox(r.P); (id: r.id, name: r.name, size: if is-rect(r.P) { n2(x1 - x0) + " × " + n2(y1 - y0) } else { "polygon" }, axes: n2(area(r.P)), clear: if r.kind in ("open", "court") { "–" } else { n2(area(clear-poly(r, spec))) }) })
 #metadata((gf: sched-data(gf-rooms, gf-walls), ff: sched-data(ff-rooms, ff-walls), vals: vals, footprint: n2(footprint), gf-area: n2(gf-area), ff-area: n2(ff-area), suite: n2(suite-area), court-clear: court-clear, palms: (n2(palm-gap(T1)), n2(palm-gap(T2))))) <schedules>

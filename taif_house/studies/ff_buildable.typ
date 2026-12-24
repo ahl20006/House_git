@@ -83,8 +83,8 @@
   content(q((11.6, 15.0)), box(width: 4.8 * length, align(center, text(6.5pt, fill: green)[*BUILDABLE*\ the first floor only on the ground floor's roofed area])))
   content(q((6.6, 4.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[north band · buildable\ (the north liwan's roof included, y 5.1–7.9)])))
   content(q((6.6, 18.0)), box(width: 4.4 * length, align(center, text(5.6pt, fill: green)[the south liwan's roof · buildable\ (y 16.65–19.25)])))
-  content(q((2.1, 21.6)), box(width: 3.8 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-7: the free room, x 0–4.75)])))
-  content(q((11.6, 21.6)), box(width: 4.6 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-7: the gym, x 8.45–14.3)])))
+  content(q((2.1, 21.6)), box(width: 3.8 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-11: the free room, x 0–4.25)])))
+  content(q((11.6, 21.6)), box(width: 4.6 * length, align(center, text(5.6pt, fill: green)[over the men's majlis · buildable\ (R-11: the gym, x 8.95–14.3)])))
   // dimensions: outside dims of the outline, the bands' clear widths, the north band's depth
   let dim(a, b, off, label, size: 5.5pt) = {
     let (ax, ay) = a; let (bx, by) = b
@@ -122,7 +122,7 @@
       ..rows.map(((n, a)) => ([#n], [#r2(a)])).flatten())
     #v(4pt)
     - *Buildable (hatched):* everything under the ground floor's outline (0, −1) → (10.775, −1) → (10.775, 4.3) → (14.3, 4.3) → (14.3, 24.25) → (0, 24.25) (N-1: the north wall at y −1.0; N-2: the step wall at y 4.30; R-1: the south wall at y 24.25) except the areas below: the north band (the kids' room, the family living over the *north liwan's roof* y 5.1–7.9, bedroom 1 to the step), the west band over the GF west band and the riwaq (x 0–4.25) *plus the 0.50 m projection to x 4.75 (R-7)*, the east band over the service passage, the maid suite, the kitchen and the dining (x 8.95–14.3) *plus the 0.50 m projection from x 8.45 (R-7)*, and the *south liwan's roof* (x 4.25–8.95 × y 16.65–19.25: the loggia, 3.70 wide between the two projections).
-    - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (*3.7* × 5.1 at the first floor, R-7; 4.7 on the ground); the *double-height void* (*3.7* × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.75–8.45 × y 19.25–24.25, open to the sky (FF-22: a roof terrace between the free room (west) and the gym (east), R-3; the band buildable either side of it).
+    - *Not buildable:* the *malqaf shaft* (1.4 × 1.0 on axes, over its chamber) and the *west service shaft* (1.5 × 1.2); the *courtyard open to the sky* (*3.7* × 5.1 at the first floor, R-7; 4.7 on the ground); the *double-height void* (*3.7* × 3.65, to the south liwan's edge beam B3′); and the *south court* over the men's majlis x 4.25–8.95 × y 19.25–24.25 (R-11, 24 Dec 2026, owner: 4.70 wide again), open to the sky (FF-22: a roof terrace between the free room (west) and the gym (east), R-3; the band buildable either side of it).
     - *Stair and lift:* outlines only, inside the buildable area (R-1 / R-2: x 0–2.75 × y −1.0–6.9: the stair north, arriving at its south end; the lift south of it).
     - *Clear widths* (from the outside wall's face to the courtyard wall's face): the west band #r2(x-court - wall-o - wall-i) m, the east band #r2(14.3 - x-east - wall-o - wall-i) m; the north band #r2(y-north + 1.0 - wall-o - wall-i) m deep (y −1 → 7.9, N-1). Outside dimensions on the drawing (the outline + the 0.25 outer walls).
     #v(4pt)

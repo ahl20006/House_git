@@ -383,8 +383,8 @@
   [
     #text(10pt, weight: "bold", fill: accent)[7 · Seen on the way, outside the 55 findings (for group 6, R-11; not scored here)]
     #v(2pt)
-    - *The men's majlis has one outside window:* W-G20, 2.86 m² of glass for 57.75 m² on axes = #calc.round(2.86 / 57.75 * 100, digits: 1) % of the floor, against the ≥ 8 % of SBC 1101 §303.1 (read in `studies/g5_environment.typ`); V11's majlis has three south windows. #tv in R-11.
-    - *The kids' room has no outside wall:* its only glass is a fixed internal panel onto the north gallery (W-F06), which is not an opening (the same §303.1). #tv in R-11.
+    - *The men's majlis has one outside window:* W-G20. *R-11 (24 Dec 2026, owner): lengthened to 4.00 m (x 4.60–8.60): 4.40 m² of glass, ≥ 8 % of the clear floor and half of it openable (group 6, R-11: met).* S-3 found 2.86 m² = #calc.round(2.86 / 57.75 * 100, digits: 1) % of 57.75 m² on axes against the ≥ 8 % of SBC 1101 §303.1 (read in `studies/g5_environment.typ`); V11's majlis has three south windows.
+    - *The kids' room has no outside wall.* *R-11 (24 Dec 2026, owner): an openable roof light 1.20 × 1.20 m (W-R01) in the roof above it: light and air met (group 6, R-11; a roof light under §303.1: #tv).* S-3: its only glass was a fixed internal panel onto the north gallery (W-F06), which is not an opening.
     - *`studies/site_plan.typ` still places V11's bins inside the idea's maid bath* (x 13.7–14.5, y 5.3–6.1): to move with the S-3 site plan.
     #v(4pt)
     #block(width: 100%, fill: rgb("#f3efe6"), inset: 6pt, radius: 2pt, text(9pt, lang: "ar", dir: rtl)[

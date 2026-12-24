@@ -25,16 +25,16 @@
   ("Bedroom 1", "main part 4.15 × 3.70", (3.925, 3.50), 19.97, "its north arm (x 12.2–14.3) unchanged"),
   ("Bedroom 2", "4.15 × 4.80", (3.925, 4.60), 19.92, ""),
   ("Family living", "5.35 × 4.25", (5.10, 4.05), 22.74, ""),
-  ("Gym", "5.35 × 5.00", (5.10, 4.775), 26.75, ""),
+  ("Gym", "5.35 × 5.00", (5.10, 4.775), 26.75, "R-11 (24 Dec 2026, owner): back on the men's majlis column line x 8.95, as before R-7 (R-7 … R-10: 5.85 × 5.00, 29.25 m²)"),
   ("Suite bedroom", "4.25 × 6.35", (4.00, 6.15), 26.99, ""),
-  ("Free room", "4.25 × 5.00", (4.00, 4.775), 21.25, ""),
+  ("Free room", "4.25 × 5.00", (4.00, 4.775), 21.25, "R-11 (24 Dec 2026, owner): back on the men's majlis column line x 4.25, as before R-7 (R-7 … R-10: 4.75 × 5.00, 23.75 m²)"),
   ("East gallery", "1.20 × 7.10", (0.975, 7.00), 8.52, "the same width, moved 0.50 m west (x 8.45–9.65)"),
   ("Suite passage", "1.50 × 5.00", (1.275, 4.80), 7.50, "SMALLER · R-9: 1.225 on axes, 1.00 between the wall faces (R-8: 1.20, option 1 applied; R-7 left it 2.00 wide)"),
   ("Suite bath", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied; R-9: x 0–3.525 × y 7.9–10.4: 0.775 wider, 0.50 shorter"),
   ("Suite dressing", "2.75 × 3.00", (2.525, 2.80), 8.25, "R-8: option 1 applied; R-9: x 0–3.525 × y 10.4–12.9: the same size as the bath"),
   ("North gallery", "5.90 long × 1.40", (5.70, 1.175), 10.90, "SMALLER: its east end x 10.15 → 9.65"),
   ("Loggia (covered terrace)", "4.70 × 2.60", (4.45, 2.475), 12.22, "SMALLER: 3.70 wide"),
-  ("South court (open to the sky)", "4.70 × 5.00", (4.45, 4.875), 23.50, "SMALLER: 3.70 wide"),
+  ("South court (open to the sky)", "4.70 × 5.00", (4.45, 4.875), 23.50, "R-11 (24 Dec 2026, owner): 4.70 wide again (x 4.25–8.95), as before R-7 (R-7 … R-10: 3.70 wide, 18.50 m²)"),
 )
 #let after-clear(n) = if n == "Bedroom 1" { clear-wd(room(n).parts.at(1)) } else if n == "North gallery" { let (x0, y0, x1, y1) = fam.bbox(room(n).parts.at(0)); (x1 - x0 - 0.2, y1 - y0 - 0.225) } else { clear-wd(room(n).pts) }
 #let after-ax(n) = if n == "Bedroom 1" { let (x0, y0, x1, y1) = fam.bbox(room(n).parts.at(1)); "main part " + wd((x1 - x0, y1 - y0)) } else if n == "North gallery" { let (x0, y0, x1, y1) = fam.bbox(room(n).parts.at(0)); f2(x1 - x0) + " long × " + f2(y1 - y0) } else { wd(ax(n)) }
@@ -121,7 +121,7 @@
 #set page(paper: "a3", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial"), size: 7pt)
 #text(16pt, weight: "bold", fill: accent)[R-7 · the 50 cm inward first-floor projection, east + west (22 Dec 2026) · the record, updated by R-8 (fin columns, option 1 applied)]
-#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · two straight lines y 7.9 → 24.25: the west line x 4.25 → 4.75, the east line x 8.95 → 8.45 · the opening, the void, the loggia and the south court 3.70 wide (were 4.70) · the ground floor plan unchanged]
+#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner · two straight lines y 7.9 → 24.25: the west line x 4.25 → 4.75, the east line x 8.95 → 8.45 · the opening, the void and the loggia 3.70 wide (were 4.70) · the ground floor plan unchanged · *R-11 (24 Dec 2026, owner): south of y 19.25 the two lines are back on x 4.25 / 8.95: the free room, the gym and the south court (4.70) as before R-7*]
 #v(3pt)
 #grid(columns: (1.12fr, 1fr), column-gutter: 12pt,
   [

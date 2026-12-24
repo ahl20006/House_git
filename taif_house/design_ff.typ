@@ -140,7 +140,7 @@
 
 // ---------- PAGE 5: the west projection · the two east–west sections · against the reverted split projection ----------
 #pagebreak()
-#text(15pt, fill: accent, weight: "bold")[First floor · R-8 (22 Dec 2026): the 0.50 m inward projection on BOTH sides on six FIN columns · the page below is V11's record (its rooms and its east wall), the central bay redrawn]
+#text(15pt, fill: accent, weight: "bold")[First floor · R-11 (24 Dec 2026): south of y 19.25 the lines are back on x 4.25 / 8.95 (the south court 4.70) · R-8 (22 Dec 2026): the 0.50 m inward projection on BOTH sides on six FIN columns · the page below is V11's record (its rooms and its east wall), the central bay redrawn]
 #h(8pt) #text(8pt, fill: gray)[sections looking north, CSV x · R-7: the first-floor lines on x #num(sec.pj-edge) and x #num(sec.x-east-ff), 0.50 m in from the ground floor's x #num(sec.x-court) and x #num(sec.x-east); R-8: fin columns 0.30 × 0.55 under them at y 7.9 / 13.0 / 16.65 (drawn beyond the cut)]
 #v(3pt)
 #grid(columns: (1fr, 1fr), column-gutter: 10pt,

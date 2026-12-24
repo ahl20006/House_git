@@ -7,7 +7,7 @@
 // (studies/g3_escape.typ), the sight distances. EVERY POSITION ON THE ROOF IS PROPOSED by this study: nothing here is in the plans yet, nothing in the plans is changed.
 // CSV frame: x east, y south, wall centre lines; levels above the finished ground floor ±0.00.
 #import "@preview/cetz:0.4.2"
-#import "structure.typ": fins, fin, beams-roof, fin-face, fin-clear   // R-10 (23 Dec 2026, owner): the fins 0.72 m out, pilasters proud to the roof (fin.top)
+#import "structure.typ": fins, fin, beams-roof, fin-face, fin-clear, roof-light   // R-10 (23 Dec 2026, owner): the fins 0.72 m out, pilasters proud to the roof (fin.top)
 
 #let ink = rgb("#3d4a45"); #let accent = rgb("#2f6b4f"); #let sky = rgb("#2f5f8a"); #let red = rgb("#b5452f"); #let amber = rgb("#c25b00")
 #let sand = rgb("#f3ead6"); #let sand-d = rgb("#e6dabd"); #let honey = rgb("#d8b47a"); #let steel = rgb("#1f2a30"); #let glass = rgb("#9fcbe0"); #let timber = rgb("#6b4a2b")
@@ -61,10 +61,10 @@
 #let outline = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, 24.25), (0, 24.25))
 #let y-step = 19.25
 #let block-n = ((0, -1.0), (10.775, -1.0), (10.775, 4.3), (14.3, 4.3), (14.3, y-step), (0, y-step))
-#let wing-w = (0, y-step, 4.75, 24.25)
-#let wing-e = (8.45, y-step, 14.3, 24.25)
+#let wing-w = (0, y-step, 4.25, 24.25)
+#let wing-e = (8.95, y-step, 14.3, 24.25)
 #let sky-hole = (4.75, 7.9, 8.45, 13.0)
-#let s-court = (4.75, y-step, 8.45, 24.25)
+#let s-court = (4.25, y-step, 8.95, 24.25)
 #let void-roof = (4.75, 13.0, 8.45, 16.65)
 #let loggia-roof = (4.75, 16.65, 8.45, y-step)
 #let in-off = setback - 0.125
@@ -97,6 +97,14 @@
 #let hatch-edge = (north: kerb.at(1) + 1.125, west: kerb.at(0) + 0.125)
 #let edge-rule = 3.05
 
+// ---------- R-11 (24 Dec 2026, owner) · the kids' room's OPENABLE ROOF LIGHT (structure.typ `roof-light`; data/windows_idea.csv W-R01) ----------
+#let rl = roof-light.glass
+#let rl-kerb = (rl.at(0) - roof-light.kerb-w, rl.at(1) - roof-light.kerb-w, rl.at(2) + roof-light.kerb-w, rl.at(3) + roof-light.kerb-w)
+#let rl-room = (4.25, 2.3, 7.75, 6.5)
+#let rl-top = roof-fin + roof-light.kerb-h
+#let rl-open-top = rl-top + 0.06 + (rl-kerb.at(2) - rl-kerb.at(0)) * calc.sin(17deg)
+#let box-gap(a, b) = { let dx = calc.max(a.at(0) - b.at(2), b.at(0) - a.at(2), 0); let dy = calc.max(a.at(1) - b.at(3), b.at(1) - a.at(3), 0); calc.sqrt(dx * dx + dy * dy) }
+
 // ---------- F-04 · the service zones (owner: services only), all inside the attic ----------
 #let cond-h = 1.2
 #let cond-top = roof-fin + 0.1 + cond-h
@@ -118,7 +126,7 @@
 #let outlets = (
   (1.25, 4.6, "in"), (1.25, 12.2, "in"), (1.25, 18.3, "in"), (6.6, 0.4, "in"), (7.3, 5.9, "in"), (12.95, 8.2, "in"), (12.95, 13.6, "in"), (13.1, 18.95, "in"), (8.15, 18.9, "in"),
   (5.0, -0.6, "strip"), (10.35, 1.6, "strip"), (0.4, 9.3, "strip"), (13.85, 11.8, "strip"), (12.2, 4.72, "strip"),
-  (0.6, 23.7, "wing-w"), (4.2, 19.9, "wing-w"), (13.7, 23.7, "wing-e"), (9.0, 19.9, "wing-e"),
+  (0.6, 23.7, "wing-w"), (3.7, 19.9, "wing-w"), (13.7, 23.7, "wing-e"), (9.5, 19.9, "wing-e"),
 )
 #let n-out(k) = outlets.filter(o => o.at(2) == k).len()
 #let in-area = area(attic) - barea(sky-hole) - barea(tower-out)
@@ -131,7 +139,7 @@
 #let roof-area = drain.map(d => d.at(1)).sum()
 #let per-outlet = roof-area / outlets.len()
 #let v11-per-outlet = (13.311 * 24.0 - 3.15 * 6.5 - 29.34) / 11
-#let free-roof = in-area - equip.map(e => barea(e.at(1))).sum() - barea(kerb) - walk-len * 0.9
+#let free-roof = in-area - equip.map(e => barea(e.at(1))).sum() - barea(kerb) - barea(rl-kerb) - walk-len * 0.9
 // terminals on the roof (proposed): the two stacks' vents and the three bath extracts, each ≥ 3.05 m from the malqaf head (group 4, M-03 check 6: "not placed yet")
 #let terminals = (
   ("stack vent 1 (the chase x 10.3–10.7 · y 3.8–4.2), offset in the strip", (10.3, 0.6)),
@@ -143,6 +151,15 @@
 #let term-rule = 3.05
 #let term-d = terminals.map(t => (t.at(0), t.at(1), box-dist(tower-out, t.at(1))))
 #let ac-head = box-dist(tower-out, (z-ac.at(0), z-ac.at(1)))
+// R-11: the roof light's clear distances (its kerb's outside) to everything else on the roof
+#let rl-clear = (
+  hatch: box-gap(rl-kerb, kerb), head: box-gap(rl-kerb, tower-out),
+  zones: calc.min(..equip.map(e => box-gap(rl-kerb, e.at(1)))),
+  walk: calc.min(..walk.map(P => range(P.len() - 1).map(i => box-gap(rl-kerb, (calc.min(P.at(i).at(0), P.at(i + 1).at(0)), calc.min(P.at(i).at(1), P.at(i + 1).at(1)), calc.max(P.at(i).at(0), P.at(i + 1).at(0)), calc.max(P.at(i).at(1), P.at(i + 1).at(1)))))).flatten()) - 0.45,
+  term: calc.min(..terminals.map(t => box-dist(rl-kerb, t.at(1)))),
+  outlet: calc.min(..outlets.map(o => box-dist(rl-kerb, (o.at(0), o.at(1))))),
+  wall: calc.min(rl-kerb.at(0) - rl-room.at(0), rl-room.at(2) - rl-kerb.at(2), rl-kerb.at(1) - rl-room.at(1), rl-room.at(3) - rl-kerb.at(3)),
+)
 
 // ---------- Sight lines (V11's method): an object `s` behind the facade face, top at `z`, seen from an eye at distance D in front of the facade ----------
 #let ang(D, s, z) = deg((z - eye) / (D + s))
@@ -199,6 +216,7 @@
   ("c", [every outlet on the roof (none in a hole or under equipment); each closed roof area has ≥ 2 outlets], [#outlets.len() outlets: #drain.map(d => str(d.at(2))).join(" + "); one per #r1(per-outlet) m² (V11: 11 outlets, one per #r1(v11-per-outlet) m²)], outlets.all(o => holes.all(h => not in-box((o.at(0), o.at(1)), h)) and equip.all(e => not in-box((o.at(0), o.at(1)), e.at(1)))) and drain.all(d => d.at(2) >= 2)),
   ("d", [the hatch's clear opening], [#r2(hatch.at(2) - hatch.at(0)) × #r2(hatch.at(3) - hatch.at(1)) m clear (≥ 0.61 the least side of a roof hatch, IBC 1011.12.2 (b); that clause's 1.5 m² is for a hatch that replaces a required stair to the roof: not this house; SBC 201 to verify)], calc.min(hatch.at(2) - hatch.at(0), hatch.at(3) - hatch.at(1)) >= 0.61),
   ("e", [the cooler and the head's hatch reached by a walkway; 0.6 m service space round each unit], [the cooler's pad #r2(cooler.at(2) - cooler.at(0)) × #r2(cooler.at(3) - cooler.at(1)) at the head's east face; the walkway ends at it and at the head's west face], walk.at(3).last().at(1) <= cooler.at(3) + 1e-9 and walk.at(1).last().at(0) <= tower-out.at(0)),
+  ("f", [R-11 (owner): the kids' room's openable roof light stands inside the attic, over its room, clear of the ladder hatch, the malqaf head, the service zones and the walkways (≥ 0.6 m), ≥ #r2(term-rule) m from every vent and extract terminal (an openable light is an opening into a room: IPC 903.5 (b), SBC 701 to verify), on a kerb ≥ 0.15 above the finish, its open leaf below the attic's coping], [glass #r2(rl.at(2) - rl.at(0)) × #r2(rl.at(3) - rl.at(1)) m on a #r2(roof-light.kerb-h) kerb (#lv(rl-top)); #r2(rl-clear.hatch) m from the hatch's kerb, #r2(rl-clear.head) m from the head, #r1(rl-clear.zones) m from the nearest zone, #r2(rl-clear.walk) m from the walkway's edge, #r1(rl-clear.term) m from the nearest terminal, #r2(rl-clear.outlet) m from the nearest outlet, #r2(rl-clear.wall) m inside its room's walls; open leaf ≈ #lv(rl-open-top) < #lv(attic-top)], box-in(rl-kerb, attic) and rl-clear.wall >= 0.5 and calc.min(rl-clear.hatch, rl-clear.head, rl-clear.zones, rl-clear.walk) >= 0.6 and rl-clear.term >= term-rule and rl-clear.outlet >= 0.3 and roof-light.kerb-h >= 0.15 and rl-open-top < attic-top),
 )
 #let all-ok = n-fail == 0 and own.all(c => c.at(3))
 
@@ -229,8 +247,8 @@
   R(wing-w, fill: rgb("#e2ddd0")); R(wing-e, fill: rgb("#e2ddd0"))
   // the holes
   R(sky-hole, fill: rgb("#dbe9f4"), stroke: 0.6pt + sky); T((6.6, 10.3), [COURTYARD SKY\ #r2(sky-hole.at(2) - sky-hole.at(0)) × #r2(sky-hole.at(3) - sky-hole.at(1)) (axes)\ kerb + guard 1.10\ coping with drips], fill: sky)
-  R(s-court, fill: rgb("#dbe9f4"), stroke: 0.6pt + sky); T((6.6, 21.6), [SOUTH COURT\ open: the first-floor\ terrace over the\ men's majlis #lv(ff)\ 2 floor drains\ + overflow], fill: sky)
-  line(q((4.75, 24.25)), q((8.45, 24.25)), stroke: 1.6pt + ink); T((6.6, 24.75), [frame beam R8 over the court], size: 3.4pt)
+  R(s-court, fill: rgb("#dbe9f4"), stroke: 0.6pt + sky); T((6.6, 21.6), [SOUTH COURT · R-11: #r2(s-court.at(2) - s-court.at(0)) × #r2(s-court.at(3) - s-court.at(1)) (axes)\ open: the first-floor\ terrace over the\ men's majlis #lv(ff)\ 2 floor drains\ + overflow], fill: sky)
+  line(q((s-court.at(0), 24.25)), q((s-court.at(2), 24.25)), stroke: 1.6pt + ink); T((6.6, 24.75), [frame beam R8 over the court], size: 3.4pt)
   // the roof over the double-height living and the loggia (one flat slab 0.22)
   R(void-roof, stroke: (paint: ink, thickness: 0.4pt, dash: "dotted")); T((6.6, 14.2), [roof over the\ double-height living\ (flat slab 0.22)], size: 3.6pt, fill: gray)
   R(loggia-roof, stroke: (paint: ink, thickness: 0.4pt, dash: "dotted")); T((6.6, 17.6), [roof over the loggia], size: 3.6pt, fill: gray)
@@ -260,17 +278,21 @@
   // the roof hatch and the ladder
   R(kerb, fill: white, stroke: 0.9pt + red); R(hatch, stroke: 0.4pt + red); line(q((hatch.at(0), hatch.at(1))), q((hatch.at(2), hatch.at(3))), stroke: 0.4pt + red); line(q((hatch.at(0), hatch.at(3))), q((hatch.at(2), hatch.at(1))), stroke: 0.4pt + red)
   T((4.2, 2.2), [Z1 · ROOF HATCH #r2(hatch.at(2) - hatch.at(0)) × #r2(hatch.at(3) - hatch.at(1)) · the steel ladder below, in the hall's north end], size: 3.6pt, fill: red, anchor: "west")
+  // R-11 (owner): the kids' room's openable roof light (Z8): the room below dotted, the kerb, the glass
+  R(rl-room, stroke: (paint: sky, thickness: 0.35pt, dash: "dotted")); T((6.0, 6.25), [the kids' room below], size: 2.8pt, fill: sky)
+  R(rl-kerb, fill: white, stroke: 0.9pt + sky); R(rl, fill: glass, stroke: 0.4pt + steel); line(q((rl.at(0), rl.at(1))), q((rl.at(2), rl.at(3))), stroke: 0.3pt + steel)
+  T((6.0, 3.4), [Z8 · ROOF LIGHT #r2(rl.at(2) - rl.at(0)) × #r2(rl.at(3) - rl.at(1)) · openable · kerb #r2(roof-light.kerb-h)], size: 3.2pt, fill: sky)
   // gates, outlets, terminals
   for (g, l) in gates { circle(q(g), radius: 0.16, fill: amber, stroke: none) }
   for o in outlets { circle(q((o.at(0), o.at(1))), radius: 0.13, fill: white, stroke: 0.6pt + sky); line(q((o.at(0) - 0.13, o.at(1))), q((o.at(0) + 0.13, o.at(1))), stroke: 0.3pt + sky) }
   for t in terminals { let p = t.at(1); line(q((p.at(0) - 0.12, p.at(1) - 0.12)), q((p.at(0) + 0.12, p.at(1) + 0.12)), stroke: 0.7pt + red); line(q((p.at(0) - 0.12, p.at(1) + 0.12)), q((p.at(0) + 0.12, p.at(1) - 0.12)), stroke: 0.7pt + red) }
   // falls
   let arrow(a, b) = line(q(a), q(b), stroke: 0.4pt + sky, mark: (end: "stealth", fill: sky, scale: 0.35))
-  for (a, b) in (((2.6, 3.2), (1.5, 4.4)), ((2.6, 13.6), (1.5, 12.5)), ((2.6, 16.8), (1.5, 18.0)), ((5.5, 2.0), (6.4, 0.7)), ((5.6, 4.6), (7.0, 5.7)), ((11.6, 9.6), (12.7, 8.5)), ((11.6, 12.3), (12.7, 13.4)), ((6.0, 15.6), (7.9, 18.6)), ((2.0, 20.4), (0.8, 23.4)), ((12.0, 20.4), (13.5, 23.4)), ((4.4, 9.0), (1.6, 11.9)), ((9.1, 10.5), (12.6, 13.2))) { arrow(a, b) }
+  for (a, b) in (((2.6, 3.2), (1.5, 4.4)), ((2.6, 13.6), (1.5, 12.5)), ((2.6, 16.8), (1.5, 18.0)), ((5.5, 2.0), (6.4, 0.7)), ((6.95, 4.2), (7.25, 5.55)), ((11.6, 9.6), (12.7, 8.5)), ((11.6, 12.3), (12.7, 13.4)), ((6.0, 15.6), (7.9, 18.6)), ((2.0, 20.4), (0.8, 23.4)), ((12.0, 20.4), (13.5, 23.4)), ((4.4, 9.0), (1.6, 11.9)), ((9.1, 10.5), (12.6, 13.2))) { arrow(a, b) }
   T((3.2, 12.9), [falls 1.5 %\ away from the hole], size: 3.2pt, fill: sky)
   // the stepped corner, the projection's edges
   T((12.6, 3.75), [the step (x 10.775 · y 4.3)], size: 3.4pt, fill: gray)
-  line(q((4.75, 7.9)), q((4.75, 24.25)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted")); line(q((8.45, 7.9)), q((8.45, 24.25)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted"))
+  line(q((4.75, 7.9)), q((4.75, y-step)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted")); line(q((8.45, 7.9)), q((8.45, y-step)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted")); line(q((4.25, y-step)), q((4.25, 24.25)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted")); line(q((8.95, y-step)), q((8.95, 24.25)), stroke: (paint: amber, thickness: 0.6pt, dash: "dash-dotted")); T((4.05, 22.9), [R-11: R15 · x 4.25], size: 3pt, fill: amber, angle: 90deg); T((9.15, 22.9), [R-11: R16 · x 8.95], size: 3pt, fill: amber, angle: 90deg)
   T((4.62, 15.0), [roof edge on the projection line x 4.75 (R13)], size: 3pt, fill: amber, angle: 90deg); T((8.58, 15.6), [x 8.45 (R14)], size: 3pt, fill: amber, angle: 90deg)
   for (z, l) in (((-0.6, -1.7), [N]),) { T(z, l, size: 6pt, fill: accent) }
   line(q((-1.0, -1.2)), q((-1.0, -2.0)), stroke: 0.8pt + accent, mark: (end: "stealth", fill: accent, scale: 0.5))
@@ -312,6 +334,32 @@
   for k in range(1, n) { line((a + (b - a) * k / n, z0), (a + (b - a) * k / n, z1), stroke: 0.25pt + steel) }
   if z1 - z0 > 1.25 { line((a, z0 + (z1 - z0) * 0.62), (b, z0 + (z1 - z0) * 0.62), stroke: 0.25pt + steel) }
 }
+// R-11 (owner): the kids' room's roof light: a section looking north (x → right), the ceiling to above the kerb
+#let rooflight-detail(length: 1.6cm) = cetz.canvas(length: length, {
+  import cetz.draw: *
+  let T(p, body, size: 3.6pt, fill: ink, anchor: "center") = content(p, anchor: anchor, text(size, fill: fill, body))
+  let x0 = rl-room.at(0); let x1 = rl-room.at(2); let s0 = roof - roof-slab
+  for x in (x0, x1) { rect((x - 0.1, s0 - 0.45), (x + 0.1, s0), fill: ink, stroke: none) }
+  rect((x0 - 0.1, s0), (rl.at(0), roof), fill: luma(120), stroke: none); rect((rl.at(2), s0), (x1 + 0.1, roof), fill: luma(120), stroke: none)
+  rect((x0 - 0.1, roof), (rl-kerb.at(0), roof-fin), fill: rgb("#d9cfb6"), stroke: none); rect((rl-kerb.at(2), roof), (x1 + 0.1, roof-fin), fill: rgb("#d9cfb6"), stroke: none)
+  rect((rl-kerb.at(0), roof), (rl.at(0), rl-top), fill: luma(120), stroke: none); rect((rl.at(2), roof), (rl-kerb.at(2), rl-top), fill: luma(120), stroke: none)
+  // the flashing up the kerb (membrane + metal cap under the frame's skirt)
+  line((rl-kerb.at(0) - 0.3, roof-fin + 0.015), (rl-kerb.at(0) - 0.015, roof-fin + 0.015), (rl-kerb.at(0) - 0.015, rl-top + 0.015), (rl.at(0), rl-top + 0.015), stroke: 0.9pt + amber)
+  line((rl-kerb.at(2) + 0.3, roof-fin + 0.015), (rl-kerb.at(2) + 0.015, roof-fin + 0.015), (rl-kerb.at(2) + 0.015, rl-top + 0.015), (rl.at(2), rl-top + 0.015), stroke: 0.9pt + amber)
+  // the leaf closed, and open (top-hung on the west side)
+  rect((rl-kerb.at(0) - 0.03, rl-top + 0.03), (rl-kerb.at(2) + 0.03, rl-top + 0.09), fill: glass, stroke: 0.5pt + steel)
+  line((rl-kerb.at(0), rl-top + 0.09), (rl-kerb.at(0) + (rl-kerb.at(2) - rl-kerb.at(0)) * calc.cos(17deg), rl-open-top + 0.03), stroke: (paint: steel, thickness: 0.7pt, dash: "dashed"))
+  // the insect screen and the shade
+  line((rl.at(0), rl-top - 0.04), (rl.at(2), rl-top - 0.04), stroke: (paint: accent, thickness: 0.6pt, dash: "densely-dotted"))
+  line((rl.at(0), s0 - 0.03), (rl.at(2), s0 - 0.03), stroke: (paint: timber, thickness: 0.8pt, dash: "dashed"))
+  T((rl-kerb.at(2) + 0.1, rl-top + 0.3), [open (top-hung, motorised,\ rain sensor) ≈ #lv(rl-open-top)], size: 3pt, fill: steel, anchor: "west")
+  T((rl-kerb.at(2) + 0.36, roof-fin + 0.13), [flashing up the #r2(roof-light.kerb-h) kerb (#lv(rl-top))], size: 3pt, fill: amber, anchor: "west")
+  T((rl-kerb.at(0) - 0.36, roof-fin + 0.13), [roof finish #lv(roof-fin)], size: 3pt, anchor: "east")
+  T(((rl.at(0) + rl.at(2)) / 2, rl-top - 0.16), [insect screen], size: 3pt, fill: accent)
+  T(((rl.at(0) + rl.at(2)) / 2, s0 - 0.17), [shade (blind) at the ceiling · #r2(rl.at(2) - rl.at(0)) clear], size: 3pt, fill: timber)
+  T((x0 + 0.05, s0 - 0.3), [wall\ x 4.25], size: 2.8pt, anchor: "west"); T((x1 - 0.05, s0 - 0.3), [wall\ x 7.75], size: 2.8pt, anchor: "east")
+  T(((x0 + x1) / 2, s0 - 0.62), [R-11 · THE KIDS' ROOM'S ROOF LIGHT · section looking north · solar-control double glazing, the inner pane laminated · 1 m = #r2(length / 1cm) cm], size: 3.2pt, fill: accent)
+})
 #let head-elev(u0, u1, n) = {
   import cetz.draw: *
   let a = calc.min(u0, u1); let b = calc.max(u0, u1)
@@ -342,13 +390,13 @@
   } else if side == "S" {
     attic-behind(ux(in-off), ux(14.3 - in-off)); head-elev(ux(tower-out.at(0)), ux(tower-out.at(2)), 3)
     // beyond the open court: the loggia's opening (y 19.25) under the attic's south wall
-    rect((ux(4.875), ff), (ux(8.325), cornice.z0), fill: sand.darken(14%), stroke: 0.4pt + ink); rect((ux(5.0), ff), (ux(8.2), ff + 2.9), fill: rgb("#8b8f86"), stroke: 0.4pt + ink); T((ux(6.6), ff + 1.6), [the loggia\ beyond], size: 3pt, fill: white)
+    rect((ux(4.375), ff), (ux(8.825), cornice.z0), fill: sand.darken(14%), stroke: 0.4pt + ink); line((ux(4.875), ff), (ux(4.875), cornice.z0), stroke: 0.3pt + ink); line((ux(8.325), ff), (ux(8.325), cornice.z0), stroke: 0.3pt + ink); rect((ux(5.0), ff), (ux(8.2), ff + 2.9), fill: rgb("#8b8f86"), stroke: 0.4pt + ink); T((ux(6.6), ff + 1.6), [the loggia\ beyond], size: 3pt, fill: white)
     body(ux(-0.125), ux(14.425), top: ff)
-    rect((ux(-0.125), ff), (ux(4.875), cornice.z0), fill: sand, stroke: 0.6pt + ink); rect((ux(8.325), ff), (ux(14.425), cornice.z0), fill: sand, stroke: 0.6pt + ink)
+    rect((ux(-0.125), ff), (ux(4.375), cornice.z0), fill: sand, stroke: 0.6pt + ink); rect((ux(8.825), ff), (ux(14.425), cornice.z0), fill: sand, stroke: 0.6pt + ink)
     cap(ux(-0.125), ux(14.425), south-top)
-    rect((ux(4.875), cornice.z0 - 0.3), (ux(8.325), cornice.z0), fill: sand-d, stroke: 0.4pt + ink)
-    for k in range(13) { let x = 4.875 + (8.325 - 4.875) * k / 12; line((ux(x), ff), (ux(x), ff + rail-h), stroke: 0.3pt + steel) }; line((ux(4.875), ff + rail-h), (ux(8.325), ff + rail-h), stroke: 0.8pt + steel)
-    T((ux(6.6), ff + 3.05), [the south court: open · guard 1.10 · the frame R8 above], size: 2.8pt)
+    rect((ux(4.375), cornice.z0 - 0.3), (ux(8.825), cornice.z0), fill: sand-d, stroke: 0.4pt + ink)
+    for k in range(17) { let x = 4.375 + (8.825 - 4.375) * k / 16; line((ux(x), ff), (ux(x), ff + rail-h), stroke: 0.3pt + steel) }; line((ux(4.375), ff + rail-h), (ux(8.825), ff + rail-h), stroke: 0.8pt + steel)
+    T((ux(6.6), ff + 3.05), [the south court: open, 4.70 wide (R-11) · guard 1.10 · the frame R8 above · the loggia 3.70 behind (a 0.50 step each side)], size: 2.8pt)
     T((ux(2.4), south-top + 0.3), [parapet #lv(south-top)], size: 3.2pt); T((ux(11.4), attic-top + 0.3), [attic #lv(attic-top) behind (y 19.25)], size: 3.2pt)
   } else {
     let east = side == "E"
@@ -526,6 +574,7 @@
   ([Z5 · the malqaf head with its cooler], barea(tower-out) + barea(cooler), [V11's head (1.6 × 2.4, #lv(tower-top), slots #lv(slot.sill) … #lv(slot.head)) assumed over the idea's shaft; the evaporative cooler on a pad at its east face: a water point (backflow-protected), a drain to the outlet, an isolator]),
   ([Z6 · the 1.0 m strip in front of the attic], strip-area, [the roof behind the cornice and its coping: a box gutter with its own #n-out("strip") outlets; NO-GO (the coping is 0.35 above the finish): three locked gates, a harness on anchor eyes]),
   ([Z7 · the south wing's two roofs], barea(wing-w) + barea(wing-e), [the free room's and the gym's roofs: nothing on them (the owner: services only), parapet #r2(parapet-vis); NO-GO roofs behind the gates G1 / G2, #(n-out("wing-w") + n-out("wing-e")) outlets]),
+  ([Z8 · the kids' room's roof light (R-11, owner)], barea(rl-kerb), [an OPENABLE roof light #r2(rl.at(2) - rl.at(0)) × #r2(rl.at(3) - rl.at(1)) m of clear glass (W-R01) over the kids' room's middle (x #r2(rl.at(0))–#r2(rl.at(2)) · y #r2(rl.at(1))–#r2(rl.at(3))): an RC upstand kerb #r2(roof-light.kerb-w) wide to #r2(roof-light.kerb-h) above the finish (#lv(rl-top)) with the membrane turned up it and a metal flashing under the frame's skirt (rain-tight); top-hung, motorised, a rain sensor; an insect screen; solar-control double glazing (the inner pane laminated: a person cannot fall through) and a blind at the ceiling; #r2(rl-clear.hatch) m from the hatch, #r2(rl-clear.head) m from the malqaf head, off every zone and walkway]),
 )
 #let zone-table(size: 6.2pt) = tbl((auto, auto, 1fr), ([Zone], [m²], [What and where (proposed)]), zones.map(((n, a, t)) => (n, [#r1(a)], t)), size: size)
 #let check-table(size: 5.8pt) = tbl((auto, 1.25fr, 1.6fr, auto), ([№], [V11's check (studies/roof.typ)], [On the idea's roof], [Result]),
@@ -573,13 +622,14 @@
   [SBC 701 §1106 (b) roof drain sizing by the rainfall rate, §1108 (b) secondary (overflow) drains or scuppers where a parapet can pond water: the rainfall rate for Taif, the outlet sizes and the overflow scuppers through each parapet are the plumbing engineer's],
   [SBC 701 (IPC 903.5 (b)) and SBC 501 (IMC 401.4 / 501.3.1 (b)): vent and exhaust terminals 3.05 m from an air intake: the terminals' places here are proposed; the malqaf head as an "air intake" is this study's reading],
   [the sight distances: D north #r2(D-north) m is V11's 6.09 m less the 1.0 m of N-1; D lane ≈ #r1(D-lane) m is V11's 2.5 m less the 0.99 m the east wall moved: the survey],
+  [R-11: the roof light: that SBC 1101 §303.1 counts an openable roof light as glazing and as an opening to outside air; the kerb's height (0.30 here; a figure from practice, no clause read); the glazing's safety class overhead and against a fall from the roof; the U-value and the solar factor against SBC 602 (the envelope is not designed); the slab opening's trimmers: all to verify],
   [the structure of everything proposed here (the hatch's trimmers, the tank's and the heater's loads, the head's two beams, the AC pads on the ribbed slab): the engineer],
 )
 #let register-rows = (
-  "F-01": (idea_result: "S-3 (23 Dec 2026): the roof study redone on the idea (studies/g7_roof.typ), V11's roofline unchanged (cornice +6.90 … +7.35, coping +7.65, the attic 1.38 m above the finish set back 1.0 m, the south wing's parapet 0.70). V11's list (the register's 14 checks and the 5 added in V10.0) on the idea's roof: " + str(n-pass) + " PASS · " + str(n-fail) + " FAIL · " + str(n-na) + " not applicable (the PV sector check: the owner's list has no PV); the idea's own 5 checks (the vent and extract terminals " + str(term-rule) + " m from the head, the condensers " + r1(ac-head) + " m from it, " + str(outlets.len()) + " outlets, the hatch, the cooler's access): all PASS. The attic's coping is " + str(calc.round(-attic-peek * 1000)) + " mm below the sight line from the north boundary (" + r2(D-north) + " m; V11 162 mm at 6.09 m). To the engineer: the head's two roof beams, the hatch's trimmers, the tank's load", verdict: (if all-ok { "PASS" } else { "FAIL" }) + " (" + str(n-pass) + " / " + str(n-pass + n-fail) + " of V11's checks that apply; the idea's own 5 pass); WINNER: tie (the same roofline, the same result)"),
+  "F-01": (idea_result: "R-11 (24 Dec 2026, owner): the south wing's two roofs end at x 4.25 / 8.95 (the south court 4.70 wide; the roof beams R15 / R16), their outlets moved 0.50 m; an openable roof light over the kids' room (Z8) with its own check (f): " + r2(rl-clear.hatch) + " m from the hatch, " + r2(rl-clear.head) + " m from the malqaf head, " + r1(rl-clear.term) + " m from the nearest terminal, its open leaf below the attic's coping: PASS. S-3 (23 Dec 2026): the roof study redone on the idea (studies/g7_roof.typ), V11's roofline unchanged (cornice +6.90 … +7.35, coping +7.65, the attic 1.38 m above the finish set back 1.0 m, the south wing's parapet 0.70). V11's list (the register's 14 checks and the 5 added in V10.0) on the idea's roof: " + str(n-pass) + " PASS · " + str(n-fail) + " FAIL · " + str(n-na) + " not applicable (the PV sector check: the owner's list has no PV); the idea's own " + str(own.len()) + " checks (R-11: the kids' roof light's place; the vent and extract terminals " + str(term-rule) + " m from the head, the condensers " + r1(ac-head) + " m from it, " + str(outlets.len()) + " outlets, the hatch, the cooler's access): all PASS. The attic's coping is " + str(calc.round(-attic-peek * 1000)) + " mm below the sight line from the north boundary (" + r2(D-north) + " m; V11 162 mm at 6.09 m). To the engineer: the head's two roof beams, the hatch's trimmers, the tank's load", verdict: (if all-ok { "PASS" } else { "FAIL" }) + " (" + str(n-pass) + " / " + str(n-pass + n-fail) + " of V11's checks that apply; the idea's own " + str(own.len()) + " pass); WINNER: tie (the same roofline, the same result)"),
   "F-02": (idea_result: "S-3 (owner: a steel ladder + a roof hatch, maintenance only, no stair room): PROPOSED in the first-floor hall's north end, the dead-end pocket beside the stair's arrival (x 2.85–4.15 · y 2.40–3.375): a fixed steel ladder on bedroom 3's wall, " + r2(lad-climb) + " m climb, " + str(lad.n) + " rungs at " + r2(lad.pitch) + ", behind a locked panel; a hatch " + r2(hatch.at(2) - hatch.at(0)) + " × " + r2(hatch.at(3) - hatch.at(1)) + " m clear on a " + r2(kerb-h) + " kerb in the hall's roof bay between R10 and the wall x 4.25 (no beam cut). It opens INSIDE the attic, " + r2(hatch-edge.north) + " / " + r2(hatch-edge.west) + " m from the roof's edges; the route is the family stair only (V11: an outside ladder in the suite's court, through the owner's suite, onto the gym's parapet roof). Two other places compared (the loggia, the south court). Open: the trimmers (engineer); SBC 501's ladder width (IMC 0.457 m: to verify)", verdict: "PASS (the ladder's and the hatch's geometry; the trimmers and SBC 501's ladder width to verify); WINNER: idea (a shorter route that crosses no private room and arrives inside the guarded zone; its price is a roof opening over the hall)"),
-  "F-03": (idea_result: "R-10 (23 Dec 2026, owner): the fins redrawn 0.72 m out from the wall faces and as pilasters 0.195 m proud of the first-floor walls up to the courtyard kerb's coping (+7.65, assumed) in the courtyard's elevations, the two sections and the roof plan; 3.06 m between them. S-3: the four elevations, the courtyard's four inner elevations (with the six fins and the 0.50 m projection) and two sections drawn for the idea in V11's language (render and paint, the main cornice, the band, the plinth, the attic and the low parapet, black steel divided windows from data/windows_idea.csv). Sight lines: the attic hidden from the north boundary (" + str(calc.round(-attic-peek * 1000)) + " mm under the line), the condensers and the tank hidden from every distance; the malqaf head hidden over the main north front, seen above the step from the north-east. FOUND (reported, not changed): the suite passage's wall onto the courtyard has no window (a blank wall 5.1 × 3.4), the upper part of the living's north wall is not defined in the plans or the schedule, W-G15 crosses the wall line x 2.75", verdict: "PASS (the attic hidden from the north boundary); WINNER: tie (the same language and the same result; three facade items open for the owner)"),
-  "F-04": (idea_result: "S-3 (owner: the roof for services only): seven zones, all equipment inside the attic (a guard ≥ 1.10 m) and off the courtyard's guarded hole: Z1 the hatch, Z2 the AC units " + r1(barea(z-ac)) + " m² over the family living, Z3 the tank " + r1(barea(z-tank)) + " m², Z4 the water heater " + r1(barea(z-heater)) + " m², Z5 the malqaf head with its cooler, Z6 the 1.0 m strip (no-go), Z7 the south wing's two roofs (no-go, nothing on them: V11's set-back guardrail is not needed). " + r1(walk-len) + " m of walkway, five locked gates. No PV zone (the owner's list): " + r1(free-roof) + " m² of the service roof stay free (V11 reserved 30 m²)", verdict: "PASS (every zone closed by guards); WINNER: tie (V11 reserved 30 m² of PV; the idea's roof is simpler: one guarded zone, no equipment on the wing roofs)"),
+  "F-03": (idea_result: "R-11 (24 Dec 2026, owner): the south elevation redrawn: the south court's gap 4.70 m (x 4.25–8.95) with the loggia's 3.70 m opening behind it (a 0.50 m step each side), the men's majlis's high window 4.00 m long (x 4.60–8.60) under the court; the kids' roof light does not show (its open leaf below the attic's coping). R-10 (23 Dec 2026, owner): the fins redrawn 0.72 m out from the wall faces and as pilasters 0.195 m proud of the first-floor walls up to the courtyard kerb's coping (+7.65, assumed) in the courtyard's elevations, the two sections and the roof plan; 3.06 m between them. S-3: the four elevations, the courtyard's four inner elevations (with the six fins and the 0.50 m projection) and two sections drawn for the idea in V11's language (render and paint, the main cornice, the band, the plinth, the attic and the low parapet, black steel divided windows from data/windows_idea.csv). Sight lines: the attic hidden from the north boundary (" + str(calc.round(-attic-peek * 1000)) + " mm under the line), the condensers and the tank hidden from every distance; the malqaf head hidden over the main north front, seen above the step from the north-east. FOUND (reported, not changed): the suite passage's wall onto the courtyard has no window (a blank wall 5.1 × 3.4), the upper part of the living's north wall is not defined in the plans or the schedule, W-G15 crosses the wall line x 2.75", verdict: "PASS (the attic hidden from the north boundary); WINNER: tie (the same language and the same result; three facade items open for the owner)"),
+  "F-04": (idea_result: "R-11 (24 Dec 2026, owner): Z8 added: the kids' room's openable roof light " + r2(rl.at(2) - rl.at(0)) + " × " + r2(rl.at(3) - rl.at(1)) + " m on a " + r2(roof-light.kerb-h) + " m kerb with flashing, an insect screen, solar-control glass and a shade, clear of the service zones, the malqaf head, the ladder hatch and the walkways; Z7's two roofs now " + r1(barea(wing-w) + barea(wing-e)) + " m² (the south court 4.70 wide). S-3 (owner: the roof for services only): eight zones with Z8, all equipment inside the attic (a guard ≥ 1.10 m) and off the courtyard's guarded hole: Z1 the hatch, Z2 the AC units " + r1(barea(z-ac)) + " m² over the family living, Z3 the tank " + r1(barea(z-tank)) + " m², Z4 the water heater " + r1(barea(z-heater)) + " m², Z5 the malqaf head with its cooler, Z6 the 1.0 m strip (no-go), Z7 the south wing's two roofs (no-go, nothing on them: V11's set-back guardrail is not needed). " + r1(walk-len) + " m of walkway, five locked gates. No PV zone (the owner's list): " + r1(free-roof) + " m² of the service roof stay free (V11 reserved 30 m²)", verdict: "PASS (every zone closed by guards); WINNER: tie (V11 reserved 30 m² of PV; the idea's roof is simpler: one guarded zone, no equipment on the wing roofs)"),
   "F-05": (idea_result: "not redone: the roof DXF and the 3D roof still show V11 (tools/make_dxf_roof.py, 3d/): later, after the facades", verdict: "— (later; not scored)"),
 )
 
@@ -587,7 +637,7 @@
 #set page(paper: "a4", flipped: true, margin: 9mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7pt)
 #set par(leading: 0.5em)
-#text(14pt, weight: "bold", fill: accent)[Group 7 · the roof, the elevations, the sections · V11.0 against the idea (S-3, 23 Dec 2026 · R-10: the fins 0.72 m out, proud to the roof)]
+#text(14pt, weight: "bold", fill: accent)[Group 7 · the roof, the elevations, the sections · V11.0 against the idea (S-3, 23 Dec 2026 · R-10: the fins 0.72 m out, proud to the roof · R-11: the south court 4.70, the kids' roof light)]
 #v(1pt)
 #text(7.6pt, fill: gray)[Study only: nothing in the design is changed. The owner's decisions: a steel ladder + a roof hatch (maintenance only, no stair room) · the roof for services only · V11's facade language on the idea's form. Every position on the roof is PROPOSED here; V11's own record stays in studies/roof.typ. #score-line.]
 #v(3pt)
@@ -600,7 +650,8 @@
     - *Falls and drains:* 1.5 % screed falls AWAY from the courtyard's hole and from the hatch; #outlets.len() outlets (one per #r1(per-outlet) m²; V11: one per #r1(v11-per-outlet) m²), the downpipes inside in chases (to coordinate with group 4); the 1.0 m strip is the box gutter of the north block; an overflow scupper through each parapet (to size).
     - *The roof over the double-height living and the loggia:* one flat slab 0.22 (x 4.75–8.45 · y 13.0–#r2(y-step)), part of the service roof: no outlet over the void (its water falls to the outlet over the loggia's south-east corner and to the east band).
     - *The courtyard's edges and the projection:* the roof's edge stands on the first-floor projection lines (0.50 m inside the ground floor's walls): a coping with a drip on both sides, nothing falls into the courtyard; under the projection a *drip groove* along each soffit edge (y 7.9–13.0), so rain does not run back to the ground-floor wall and the fins; drips under the band and every sill.
-    - *The south court* stays a first-floor terrace (#lv(ff)), open to the sky, under the frame beam R8: two floor drains and an overflow through the south guard; it is not part of the roof.
+    - *The south court* stays a first-floor terrace (#lv(ff)), open to the sky, under the frame beam R8; *R-11 (owner): #r2(s-court.at(2) - s-court.at(0)) m wide* (x #r2(s-court.at(0))–#r2(s-court.at(2)), on the men's majlis column lines; the wing roofs end on the roof beams R15 / R16): two floor drains and an overflow through the south guard; it is not part of the roof.
+    - *The kids' room's roof light (R-11, owner; Z8):* #r2(rl.at(2) - rl.at(0)) × #r2(rl.at(3) - rl.at(1)) m of glass, openable, on a kerb #r2(roof-light.kerb-h) above the finish with flashing; the screed falls away from it on all sides (a cricket on its high side); the slab opening's trimmers: the engineer.
     #v(2pt)
     #zone-table()
     #v(2pt)
@@ -614,10 +665,12 @@
   [
     #check-table(size: 5.5pt)
     #v(1pt)
-    #text(6.2pt)[*F-01: #n-pass PASS · #n-fail FAIL · #n-na not applicable* of V11's #checks.len() checks (the register counts the 14 of V8.2; five were added with the malqaf head in V10.0); the idea's own five: #own.filter(c => c.at(3)).len() PASS. *Winner: #winners.at("F-01")* (the same roofline gives the same result; the north wall 1.0 m nearer the boundary hides the attic a little better up close).]
+    #text(6.2pt)[*F-01: #n-pass PASS · #n-fail FAIL · #n-na not applicable* of V11's #checks.len() checks (the register counts the 14 of V8.2; five were added with the malqaf head in V10.0); the idea's own #own.len() (f: the kids' roof light, R-11): #own.filter(c => c.at(3)).len() PASS. *Winner: #winners.at("F-01")* (the same roofline gives the same result; the north wall 1.0 m nearer the boundary hides the attic a little better up close).]
   ],
   [
     #align(center, ladder-detail(length: 0.8cm))
+    #v(1pt)
+    #align(center, rooflight-detail(length: 1.55cm))
     #v(1pt)
     #set text(6pt)
     *F-02 · where the ladder stands.* The owner's decision is a steel ladder under a roof hatch. Three places were tried on the plans (route · where it arrives · does it fit · price):
@@ -690,6 +743,6 @@
 #v(1pt)
 #text(6.4pt, fill: luma(90))[data/windows\_idea.csv, written by tools/window\_schedule.py from the plans (the positions and the widths are the plans'; CSV frame, wall centre lines, metres). *Every sill, head and height is ASSUMED by the window's type* (V11's defaults and its escape window): to confirm with the facades. E-03 (studies/g3\_escape.typ) and R-11 (studies/g6\_rooms.typ) read this file; the elevations above draw it.]
 #v(2pt)
-#window-table()
+#window-table(size: 5.2pt)
 #metadata(register-rows) <register-rows>
 #metadata((group7: score, winners: winners, line: score-line, fails: fail-ids)) <scores>

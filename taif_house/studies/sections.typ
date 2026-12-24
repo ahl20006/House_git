@@ -34,8 +34,10 @@
 #let ys(n) = P-of(n).map(p => p.at(1))
 #let x-court = 4.25                                                            // GF courtyard / living west edge (riwaq east wall)
 #let x-east = 8.95                                                             // GF courtyard / living east edge
-#let x-east-ff = calc.max(..xs("South court (open to the sky)"))
-#let pj-edge = calc.min(..xs("South court (open to the sky)"))   // R-7 (22 Dec 2026, owner): the WEST first-floor line of the central bay, read from the CSV (4.75: 0.50 m in from the riwaq line); x-east-ff is the EAST one (8.45: 0.50 m in from x-east) · before: 4.25 ·                                                            // FF-4 (1 Dec 2026): NO projection: the riwaq line (the old gallery row is gone from the CSV)
+#let x-east-ff = calc.max(..xs("Loggia (covered terrace)"))   // R-11 (24 Dec 2026, owner): read from the LOGGIA (x 4.75–8.45): the south court is back on x 4.25–8.95, 0.50 m wider each side than the loggia
+#let pj-edge = calc.min(..xs("Loggia (covered terrace)"))   // R-11: from the loggia, as x-east-ff · R-7 (22 Dec 2026, owner): the WEST first-floor line of the central bay, read from the CSV (4.75: 0.50 m in from the riwaq line); x-east-ff is the EAST one (8.45: 0.50 m in from x-east) · before: 4.25 ·                                                            // FF-4 (1 Dec 2026): NO projection: the riwaq line (the old gallery row is gone from the CSV)
+#let s-court-x = (calc.min(..xs("South court (open to the sky)")), calc.max(..xs("South court (open to the sky)")))   // R-11 (24 Dec 2026, owner): the south court x 4.25–8.95 (4.70 wide), on the men's majlis column lines
+#assert(calc.abs(s-court-x.at(0) - x-court) < 1e-6 and calc.abs(s-court-x.at(1) - x-east) < 1e-6, message: "ERROR: R-11: the south court in data/rooms_ff.csv is not on the men's majlis column lines x 4.25 / 8.95.")
 #assert(calc.abs(x-east-ff - fam.proj-x-east) < 1e-6 and calc.abs((x-east - x-east-ff) - (pj-edge - x-court)) < 1e-6, message: "ERROR: the east first-floor line in data/rooms_ff.csv and proj-x-east in studies/ff_family.typ differ, or the two projections are not equal.")
 #assert(calc.abs(pj-edge - fam.proj-x) < 1e-6, message: "ERROR: the gallery edge in data/rooms_ff.csv and proj-x in studies/ff_family.typ differ.")
 #let ff-west = calc.min(..ff.map(r => calc.min(..r.P.map(p => p.at(0)))))      // FF west wall
