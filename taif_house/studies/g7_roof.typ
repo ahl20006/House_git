@@ -7,7 +7,7 @@
 // (studies/g3_escape.typ), the sight distances. EVERY POSITION ON THE ROOF IS PROPOSED by this study: nothing here is in the plans yet, nothing in the plans is changed.
 // CSV frame: x east, y south, wall centre lines; levels above the finished ground floor ±0.00.
 #import "@preview/cetz:0.4.2"
-#import "structure.typ": fins, fin, beams-roof
+#import "structure.typ": fins, fin, beams-roof, fin-face, fin-clear   // R-10 (23 Dec 2026, owner): the fins 0.72 m out, pilasters proud to the roof (fin.top)
 
 #let ink = rgb("#3d4a45"); #let accent = rgb("#2f6b4f"); #let sky = rgb("#2f5f8a"); #let red = rgb("#b5452f"); #let amber = rgb("#c25b00")
 #let sand = rgb("#f3ead6"); #let sand-d = rgb("#e6dabd"); #let honey = rgb("#d8b47a"); #let steel = rgb("#1f2a30"); #let glass = rgb("#9fcbe0"); #let timber = rgb("#6b4a2b")
@@ -243,6 +243,8 @@
   T((7.4, 19.0), [attic screen #lv(attic-top) (#r2(attic-vis) above the finish) = the guard], size: 3.4pt)
   // the guard round the courtyard's hole
   R((sky-hole.at(0) - 0.12, sky-hole.at(1) - 0.12, sky-hole.at(2) + 0.12, sky-hole.at(3) + 0.12), stroke: (paint: steel, thickness: 1pt, dash: "dashed"))
+  // R-10: the four pilasters' tops in the courtyard hole (F-W1 / F-E1 / F-W2 / F-E2: 0.195 proud of the wall faces, up to the kerb's coping)
+  for c in fins.filter(c => c.y <= 13.0) { R(c.ff-box, fill: amber, stroke: 0.3pt + ink) }; T((6.6, 12.55), [■ R-10: pilasters to #lv(fin.top) · #r2(fin-clear) between them], size: 2.8pt, fill: amber)
   // walkways
   for P in walk { line(..P.map(q), stroke: (paint: rgb("#b9b39f"), thickness: 0.9 * length * 0.55, cap: "butt")) }
   for P in walk { line(..P.map(q), stroke: (paint: white, thickness: 0.4pt, dash: "dashed")) }
@@ -390,30 +392,31 @@
     rect((c0, roof), (c1, roof-fin + 0.35), fill: sand-d, stroke: 0.4pt + ink); for k in range(18) { let u = c0 + (c1 - c0) * k / 17; line((u, roof-fin + 0.35), (u, guard-top), stroke: 0.25pt + steel) }; line((c0, guard-top), (c1, guard-top), stroke: 0.8pt + steel)
     for w in W.filter(w => (on-x(w, gx) or on-x(w, fx)) and w.a.at(1) >= 5.1 and w.b.at(1) <= 13.0) { opening(U(w.a), U(w.b), zb(w) + w.sill, zb(w) + w.head) }
     if side == "W" { opening(uy(9.1), uy(10.5), 0, 2.4); T((uy(9.8), 2.6), [glass door], size: 2.6pt) } else { rect((uy(6.6), 0), (uy(7.75), 2.4), fill: rgb("#8b8f86"), stroke: 0.4pt + ink) }
-    for c in fins.filter(c => (c.x > 6.6) == (side == "E") and c.y <= 13.0) { rect((uy(c.y) - fin.t / 2, 0), (uy(c.y) + fin.t / 2, eb), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((uy(c.y), -0.35), c.id, size: 2.8pt, fill: amber) }
+    for c in fins.filter(c => (c.x > 6.6) == (side == "E") and c.y <= 13.0) { rect((uy(c.y) - fin.t / 2, 0), (uy(c.y) + fin.t / 2, fin.top), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((uy(c.y), -0.35), c.id, size: 2.8pt, fill: amber) }   // R-10: the pilaster's face, one straight face from the ground to the kerb's coping
     T(((c0 + c1) / 2, eb + 0.25), [edge beam · the 0.50 m projection's soffit with a DRIP GROOVE], size: 2.6pt, fill: amber)
     if side == "W" and court-blank { T(((c0 + c1) / 2, 5.3), [the suite passage's wall:\ NO WINDOW in the plans\ (a blank wall #r2(13.0 - 7.9) × 3.40)], size: 3pt, fill: red) }
     T(((c0 + c1) / 2, guard-top + 0.3), [roof edge: kerb + guard 1.10 (#lv(guard-top)), coping with drips], size: 2.8pt)
   } else if side == "S" {
     let ux(x) = U((x, 0))
     rect((0, 0), (L, roof), fill: sand.darken(10%), stroke: 0.5pt + ink)
-    rect((ux(8.325), 0), (ux(4.875), eb), fill: sand, stroke: 0.5pt + ink)
+    rect((ux(fin-face.e), 0), (ux(fin-face.w), eb), fill: sand, stroke: 0.5pt + ink)
     for w in W.filter(w => on-y(w, 13.0)) { opening(U(w.a), U(w.b), zb(w) + w.sill, zb(w) + w.head) }
     rect((ux(8.45), eb), (ux(4.75), ff), fill: sand-d, stroke: 0.5pt + ink)
-    rect((ux(8.325), ff + 0.22), (ux(4.875), roof - 0.45), fill: glass.lighten(40%), stroke: (paint: red, thickness: 0.6pt, dash: "dashed")); T((L / 2, 5.3), [upper part\ #lv(ff) … #lv(roof - 0.45):\ NOT in the plans:\ glass assumed], size: 2.8pt, fill: red)
+    rect((ux(fin-face.e), ff + 0.22), (ux(fin-face.w), roof - 0.45), fill: glass.lighten(40%), stroke: (paint: red, thickness: 0.6pt, dash: "dashed")); T((L / 2, 5.3), [upper part\ #lv(ff) … #lv(roof - 0.45):\ NOT in the plans:\ glass assumed], size: 2.8pt, fill: red)
     rect((ux(8.45), roof - 0.45), (ux(4.75), roof), fill: sand-d, stroke: 0.4pt + ink)
-    for c in fins.filter(c => c.y == 13.0) { rect((ux(c.box.at(2)), 0), (ux(c.box.at(0)), eb), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((ux(c.x), -0.35), c.id, size: 2.8pt, fill: amber) }
+    for c in fins.filter(c => c.y == 13.0) { rect((ux(c.box.at(2)), 0), (ux(c.box.at(0)), eb), fill: amber.transparentize(55%), stroke: 0.7pt + amber); rect((ux(c.ff-box.at(2)), eb), (ux(c.ff-box.at(0)), fin.top), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((ux(c.x), -0.35), c.id, size: 2.8pt, fill: amber) }
+    T((L / 2, 0.35), [#r2(fin-clear) between the fins], size: 2.6pt, fill: amber)
     rect((ux(8.45), roof), (ux(4.75), roof-fin + 0.35), fill: sand-d, stroke: 0.4pt + ink); line((ux(8.45), guard-top), (ux(4.75), guard-top), stroke: 0.8pt + steel)
     T((L / 2, 1.6), [the living's glass wall (y 13.0)], size: 2.8pt)
   } else {
     let ux(x) = U((x, 0))
     rect((0, 0), (L, roof), fill: sand.darken(10%), stroke: 0.5pt + ink)
-    rect((ux(4.875), 0), (ux(8.325), eb), fill: rgb("#cfc9b8"), stroke: 0.5pt + ink); T((L / 2, 2.2), [the north liwan: open\ (the women's majlis glass beyond, y 5.1)], size: 2.8pt)
+    rect((ux(fin-face.w), 0), (ux(fin-face.e), eb), fill: rgb("#cfc9b8"), stroke: 0.5pt + ink); T((L / 2, 2.2), [the north liwan: open\ (the women's majlis glass beyond, y 5.1)], size: 2.8pt)
     for w in W.filter(w => on-y(w, 5.1)) { opening(U(w.a), U(w.b), w.sill, calc.min(w.head, eb - 0.1)) }
     rect((ux(4.75), eb), (ux(8.45), ff), fill: sand-d, stroke: 0.5pt + ink)
     rect((ux(4.75), ff), (ux(8.45), roof), fill: sand, stroke: 0.6pt + ink)
     for w in W.filter(w => on-y(w, 7.9)) { opening(U(w.a), U(w.b), zb(w) + w.sill, zb(w) + w.head) }
-    for c in fins.filter(c => c.y == 7.9) { rect((ux(c.box.at(0)), 0), (ux(c.box.at(2)), eb), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((ux(c.x), -0.35), c.id, size: 2.8pt, fill: amber) }
+    for c in fins.filter(c => c.y == 7.9) { rect((ux(c.box.at(0)), 0), (ux(c.box.at(2)), eb), fill: amber.transparentize(55%), stroke: 0.7pt + amber); rect((ux(c.ff-box.at(0)), eb), (ux(c.ff-box.at(2)), fin.top), fill: amber.transparentize(55%), stroke: 0.7pt + amber); T((ux(c.x), -0.35), c.id, size: 2.8pt, fill: amber) }
     rect((ux(4.75), roof), (ux(8.45), roof-fin + 0.35), fill: sand-d, stroke: 0.4pt + ink); line((ux(4.75), guard-top), (ux(8.45), guard-top), stroke: 0.8pt + steel)
   }
   for (z, l) in ((ff, lv(ff)), (roof, lv(roof))) { T((L + 0.5, z), l, size: 2.8pt, fill: gray, anchor: "west") }
@@ -442,7 +445,7 @@
   // the east side beyond: the first-floor wall on x 8.45 with its windows, the fins, the kitchen windows
   rect((7.9, ff), (13.0, roof), fill: sand, stroke: 0.4pt + ink); rect((7.9, 0), (13.0, ff - 0.5), fill: sand.darken(10%), stroke: 0.4pt + ink); rect((7.9, ff - 0.5), (13.0, ff), fill: sand-d, stroke: 0.4pt + ink)
   for w in W.filter(w => (on-x(w, 8.45) or on-x(w, 8.95)) and w.a.at(1) >= 7.9 and w.b.at(1) <= 13.0) { opening(w.a.at(1), w.b.at(1), zb(w) + w.sill, zb(w) + w.head) }
-  for c in fins.filter(c => c.x > 6.6) { rect((c.y - fin.t / 2, 0), (c.y + fin.t / 2, ff - 0.5), fill: amber.transparentize(60%), stroke: 0.6pt + amber) }
+  for c in fins.filter(c => c.x > 6.6) { rect((c.y - fin.t / 2, 0), (c.y + fin.t / 2, if c.y < 16 { fin.top } else { roof - 0.22 }), fill: amber.transparentize(60%), stroke: 0.6pt + amber) }   // R-10: proud to the roof (the kerb's coping in the courtyard; the roof's soffit inside the living)
   T((10.45, ff - 0.25), [COURTYARD · the east side beyond], size: 3pt, fill: sky)
   // the glass wall on y 13.0 and the folding doors on y 16.65 (cut)
   line((13.0, 0), (13.0, 3.32), stroke: 2.4pt + rgb("#7fb8d0")); line((13.0, ff + 0.22), (13.0, roof - 0.45), stroke: (paint: red, thickness: 1.6pt, dash: "dashed")); T((13.15, 5.9), [upper part:\ to decide], size: 2.8pt, fill: red, anchor: "west")
@@ -486,7 +489,7 @@
   // beyond (north of the cut): the north liwan's open edge between the fins F-W1 / F-E1, the north gallery's wall with its windows, the malqaf head, the tank
   rect((4.75, ff), (8.45, roof), fill: sand, stroke: 0.4pt + ink)
   for w in W.filter(w => on-y(w, 7.9)) { opening(w.a.at(0), w.b.at(0), zb(w) + w.sill, zb(w) + w.head) }
-  for c in fins.filter(c => c.y == 7.9) { rect((c.box.at(0), 0), (c.box.at(2), ff - 0.5), fill: amber.transparentize(60%), stroke: 0.6pt + amber); T((c.x, 2.0), c.id, size: 2.8pt, fill: amber) }
+  for c in fins.filter(c => c.y == 7.9) { rect((c.box.at(0), 0), (c.box.at(2), ff - 0.5), fill: amber.transparentize(60%), stroke: 0.6pt + amber); rect((c.ff-box.at(0), ff - 0.5), (c.ff-box.at(2), fin.top), fill: amber.transparentize(60%), stroke: 0.6pt + amber); T(((c.box.at(0) + c.box.at(2)) / 2, 2.0), c.id, size: 2.8pt, fill: amber) }
   rect((4.25, ff - 0.5), (8.95, ff - 0.2), fill: sand-d, stroke: 0.4pt + ink)
   rect((tower-out.at(0), roof), (tower-out.at(2), tower-top), fill: rgb("#efe3c8").transparentize(20%), stroke: (paint: ink, thickness: 0.5pt, dash: "dashed"))
   for k in range(3) { let cx = tower-out.at(0) + 1.6 * (k + 0.5) / 3; rect((cx - 0.1, slot.sill), (cx + 0.1, 12.5), fill: steel, stroke: none) }
@@ -498,7 +501,7 @@
   rect((4.625, ff - 0.5), (4.875, ff), fill: ink, stroke: none); rect((8.325, ff - 0.5), (8.575, ff), fill: ink, stroke: none)
   for x in (4.75, 8.45) { rect((x - 0.125, ff), (x + 0.125, roof), fill: none, stroke: 0.5pt + ink); rect((x - 0.125, roof), (x + 0.125, roof-fin + 0.35), fill: ink, stroke: none); line((x, roof-fin + 0.35), (x, roof-fin + rail-h), stroke: 0.9pt + steel) }
   for (x, s) in ((4.875, -1), (8.325, 1)) { circle((x + s * 0.03, ff - 0.5), radius: 0.05, fill: red, stroke: none) }
-  T((6.6, ff - 0.75), [drip groove at each soffit edge · #r2(8.325 - 4.875) m between the fins], size: 3pt, fill: red)
+  T((6.6, ff - 0.75), [drip groove at each soffit edge · R-10: #r2(fin-clear) m between the fins, pilasters #r2(fin.ff-proud) proud to #lv(fin.top)], size: 3pt, fill: red)
   T((6.6, roof + 0.55), [sky #r2(8.45 - 4.75) m (axes) · kerb 0.35 + rail = guard 1.10], size: 3.2pt, fill: sky)
   // outer walls, cornices, copings, attic walls
   for (x, s) in ((xW, -1), (xE, 1)) {
@@ -541,7 +544,7 @@
 // findings of the new drawings (reported, nothing changed)
 #let findings = (
   ([F-03 · the suite passage's wall onto the courtyard (x 4.75, y 7.9–12.9) has NO window in the plans], [the courtyard's west side is a blank wall #r2(13.0 - 7.9) × 3.40 above the fins; V11's gallery had arched windows all round], [two windows like the east gallery's (1.5 and 2.0 wide, sill 1.10): the owner's choice with the facades]),
-  ([F-03 · the upper part of the living's north wall (y 13.0, #lv(ff) … #lv(roof - 0.45)) is neither wall nor glass in the plans; the window schedule has no row for it], [the double-height living's main light (sections: glass to +6.60) is not defined], [add the upper glazing (x 4.875–8.325, fixed, black steel) to the first-floor window list and the schedule]),
+  ([F-03 · the upper part of the living's north wall (y 13.0, #lv(ff) … #lv(roof - 0.45)) is neither wall nor glass in the plans; the window schedule has no row for it], [the double-height living's main light (sections: glass to +6.60) is not defined], [add the upper glazing (between the pilasters, x 5.07–8.13, fixed, black steel) to the first-floor window list and the schedule]),
   ([F-03 · W-G15 (the stair's side light, x 2.4–2.9 on the north wall) crosses the wall line x 2.75], [drawn across the stair / lobby wall], [shorten it to x 2.4–2.65 or move it: with the facades]),
   ([F-01 / M-03 · the malqaf head's south 1.2 m stands on the roof over the gallery's corner and bedroom 1's entry (x 8.95–10.35 · y 6.5–7.7)], [V11's head stood on the shaft and the gallery roof the same way; here no wall is under its east side south of y 6.5], [two short roof beams (x 10.35 and y 7.7, from R4): the engineer]),
   ([F-01 · the head's north wall is #r2(tower-out.at(1) - (4.3 + in-off + 0.1)) m behind the attic's stepped wall (y 5.175) for x 9.9–10.45], [a slot too narrow to waterproof], [one wall there (the attic screen ends at the head): detail design]),
@@ -575,7 +578,7 @@
 #let register-rows = (
   "F-01": (idea_result: "S-3 (23 Dec 2026): the roof study redone on the idea (studies/g7_roof.typ), V11's roofline unchanged (cornice +6.90 … +7.35, coping +7.65, the attic 1.38 m above the finish set back 1.0 m, the south wing's parapet 0.70). V11's list (the register's 14 checks and the 5 added in V10.0) on the idea's roof: " + str(n-pass) + " PASS · " + str(n-fail) + " FAIL · " + str(n-na) + " not applicable (the PV sector check: the owner's list has no PV); the idea's own 5 checks (the vent and extract terminals " + str(term-rule) + " m from the head, the condensers " + r1(ac-head) + " m from it, " + str(outlets.len()) + " outlets, the hatch, the cooler's access): all PASS. The attic's coping is " + str(calc.round(-attic-peek * 1000)) + " mm below the sight line from the north boundary (" + r2(D-north) + " m; V11 162 mm at 6.09 m). To the engineer: the head's two roof beams, the hatch's trimmers, the tank's load", verdict: (if all-ok { "PASS" } else { "FAIL" }) + " (" + str(n-pass) + " / " + str(n-pass + n-fail) + " of V11's checks that apply; the idea's own 5 pass); WINNER: tie (the same roofline, the same result)"),
   "F-02": (idea_result: "S-3 (owner: a steel ladder + a roof hatch, maintenance only, no stair room): PROPOSED in the first-floor hall's north end, the dead-end pocket beside the stair's arrival (x 2.85–4.15 · y 2.40–3.375): a fixed steel ladder on bedroom 3's wall, " + r2(lad-climb) + " m climb, " + str(lad.n) + " rungs at " + r2(lad.pitch) + ", behind a locked panel; a hatch " + r2(hatch.at(2) - hatch.at(0)) + " × " + r2(hatch.at(3) - hatch.at(1)) + " m clear on a " + r2(kerb-h) + " kerb in the hall's roof bay between R10 and the wall x 4.25 (no beam cut). It opens INSIDE the attic, " + r2(hatch-edge.north) + " / " + r2(hatch-edge.west) + " m from the roof's edges; the route is the family stair only (V11: an outside ladder in the suite's court, through the owner's suite, onto the gym's parapet roof). Two other places compared (the loggia, the south court). Open: the trimmers (engineer); SBC 501's ladder width (IMC 0.457 m: to verify)", verdict: "PASS (the ladder's and the hatch's geometry; the trimmers and SBC 501's ladder width to verify); WINNER: idea (a shorter route that crosses no private room and arrives inside the guarded zone; its price is a roof opening over the hall)"),
-  "F-03": (idea_result: "S-3: the four elevations, the courtyard's four inner elevations (with the six fins and the 0.50 m projection) and two sections drawn for the idea in V11's language (render and paint, the main cornice, the band, the plinth, the attic and the low parapet, black steel divided windows from data/windows_idea.csv). Sight lines: the attic hidden from the north boundary (" + str(calc.round(-attic-peek * 1000)) + " mm under the line), the condensers and the tank hidden from every distance; the malqaf head hidden over the main north front, seen above the step from the north-east. FOUND (reported, not changed): the suite passage's wall onto the courtyard has no window (a blank wall 5.1 × 3.4), the upper part of the living's north wall is not defined in the plans or the schedule, W-G15 crosses the wall line x 2.75", verdict: "PASS (the attic hidden from the north boundary); WINNER: tie (the same language and the same result; three facade items open for the owner)"),
+  "F-03": (idea_result: "R-10 (23 Dec 2026, owner): the fins redrawn 0.72 m out from the wall faces and as pilasters 0.195 m proud of the first-floor walls up to the courtyard kerb's coping (+7.65, assumed) in the courtyard's elevations, the two sections and the roof plan; 3.06 m between them. S-3: the four elevations, the courtyard's four inner elevations (with the six fins and the 0.50 m projection) and two sections drawn for the idea in V11's language (render and paint, the main cornice, the band, the plinth, the attic and the low parapet, black steel divided windows from data/windows_idea.csv). Sight lines: the attic hidden from the north boundary (" + str(calc.round(-attic-peek * 1000)) + " mm under the line), the condensers and the tank hidden from every distance; the malqaf head hidden over the main north front, seen above the step from the north-east. FOUND (reported, not changed): the suite passage's wall onto the courtyard has no window (a blank wall 5.1 × 3.4), the upper part of the living's north wall is not defined in the plans or the schedule, W-G15 crosses the wall line x 2.75", verdict: "PASS (the attic hidden from the north boundary); WINNER: tie (the same language and the same result; three facade items open for the owner)"),
   "F-04": (idea_result: "S-3 (owner: the roof for services only): seven zones, all equipment inside the attic (a guard ≥ 1.10 m) and off the courtyard's guarded hole: Z1 the hatch, Z2 the AC units " + r1(barea(z-ac)) + " m² over the family living, Z3 the tank " + r1(barea(z-tank)) + " m², Z4 the water heater " + r1(barea(z-heater)) + " m², Z5 the malqaf head with its cooler, Z6 the 1.0 m strip (no-go), Z7 the south wing's two roofs (no-go, nothing on them: V11's set-back guardrail is not needed). " + r1(walk-len) + " m of walkway, five locked gates. No PV zone (the owner's list): " + r1(free-roof) + " m² of the service roof stay free (V11 reserved 30 m²)", verdict: "PASS (every zone closed by guards); WINNER: tie (V11 reserved 30 m² of PV; the idea's roof is simpler: one guarded zone, no equipment on the wing roofs)"),
   "F-05": (idea_result: "not redone: the roof DXF and the 3D roof still show V11 (tools/make_dxf_roof.py, 3d/): later, after the facades", verdict: "— (later; not scored)"),
 )
@@ -584,7 +587,7 @@
 #set page(paper: "a4", flipped: true, margin: 9mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7pt)
 #set par(leading: 0.5em)
-#text(14pt, weight: "bold", fill: accent)[Group 7 · the roof, the elevations, the sections · V11.0 against the idea (S-3, 23 Dec 2026)]
+#text(14pt, weight: "bold", fill: accent)[Group 7 · the roof, the elevations, the sections · V11.0 against the idea (S-3, 23 Dec 2026 · R-10: the fins 0.72 m out, proud to the roof)]
 #v(1pt)
 #text(7.6pt, fill: gray)[Study only: nothing in the design is changed. The owner's decisions: a steel ladder + a roof hatch (maintenance only, no stair room) · the roof for services only · V11's facade language on the idea's form. Every position on the roof is PROPOSED here; V11's own record stays in studies/roof.typ. #score-line.]
 #v(3pt)

@@ -47,7 +47,7 @@
 
 // ---------- TYPED: the open items ----------
 #let open-engineer = (
-  [the six fin columns (0.30 × 0.55, the owner's figure) and the edge beams fin to fin; the beam B-Z and the columns C10 / C11 at the first floor (T-01)],
+  [the six fin columns (R-10: 0.30 × 0.72, the owner's figure) with their pilasters proud of the first-floor walls to the roof, their footings, and the edge beams fin to fin; the beam B-Z and the columns C10 / C11 at the first floor (T-01)],
   [the men's majlis roof: the 0.35 m ribbed slab under the gym, 5.0 m (T-06); the frame beam R8 over the south court],
   [the roof: the hatch's trimmers, the tank's and the water heater's loads, two short beams under the malqaf head's south part, the AC pads on the ribbed slab],
   [MEP: the malqaf's fan and cooler (water, drain, power, weight at the head); the roof drains and the overflow scuppers (SBC 701 §1106 / §1108, the rainfall rate for Taif); the vent and extract terminals; the stacks' access panels; the LPG sizing and the kitchen's make-up air; the AC units' number and places],
@@ -90,15 +90,15 @@
   v11-rows.map(r => ([*#r.id*], [#r.name], [#(if why-of(r) != "" { why-of(r) } else { head-of(r) })], fix.at(r.id))), size: size)
 #let idea-table(size: 6.2pt) = tbl((auto, 1.1fr, 2.4fr), ([Id], [Row], [Why the idea is better]),
   idea-rows.map(r => ([*#r.id*], [#r.name], [#(if why-of(r) != "" { why-of(r) } else { head-of(r) })])), size: size)
-#let score-line = "Final comparison, groups 1–7 (S-3, 23 Dec 2026): " + str(scored.len()) + " scored rows: idea " + str(tot("idea")) + " · V11 " + str(tot("V11")) + " · tie " + str(tot("tie")) + " (" + groups.keys().map(g => "group " + g + ": " + str(n-of(g, "idea")) + " · " + str(n-of(g, "V11")) + " · " + str(n-of(g, "tie"))).join("; ") + "); open FAILs " + str(fail-rows.len())
+#let score-line = "Final comparison, groups 1–7 (S-3, re-run after R-10, 23 Dec 2026): " + str(scored.len()) + " scored rows: idea " + str(tot("idea")) + " · V11 " + str(tot("V11")) + " · tie " + str(tot("tie")) + " (" + groups.keys().map(g => "group " + g + ": " + str(n-of(g, "idea")) + " · " + str(n-of(g, "V11")) + " · " + str(n-of(g, "tie"))).join("; ") + "); open FAILs " + str(fail-rows.len())
 
 // ====================================================================================== THE DOCUMENT
-#set page(paper: "a4", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"), footer: context text(6.5pt, fill: gray)[Taif / Palm House · the idea against V11 · final comparison (S-3, 23 Dec 2026) · study only, nothing applied #h(1fr) #counter(page).display() / #counter(page).final().first()])
+#set page(paper: "a4", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"), footer: context text(6.5pt, fill: gray)[Taif / Palm House · the idea against V11 · final comparison (S-3, re-run after R-10, 23 Dec 2026) · the S-3 fixes not applied #h(1fr) #counter(page).display() / #counter(page).final().first()])
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7.4pt)
 #set par(leading: 0.52em)
 #text(16pt, weight: "bold", fill: accent)[The idea against V11 · final comparison · groups 1–7]
 #v(1pt)
-#text(8pt, fill: gray)[S-3, 23 Dec 2026 · branch idea-ne-corner, on idea-frozen-6 · read from data/study\_register.csv (#rows.len() rows, #scored.len() scored) · one point per scored row to the better design by V11's own criterion; a tie where the result is the same or still open · study only: no design change, every fix below is NOT applied]
+#text(8pt, fill: gray)[S-3, 23 Dec 2026, re-run after R-10 (the fins 0.72 m out, proud to the roof: no winner changes) · branch idea-ne-corner, on idea-frozen-7 · read from data/study\_register.csv (#rows.len() rows, #scored.len() scored) · one point per scored row to the better design by V11's own criterion; a tie where the result is the same or still open · study only: no design change, every fix below is NOT applied]
 #v(4pt)
 #grid(columns: (1fr, 1.25fr), gutter: 14pt,
   [

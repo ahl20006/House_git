@@ -100,7 +100,7 @@
   D((8.6, 15.0), (9.5, 15.0), [the gallery opens straight into the family living (an opening 0.90, no leaf)], "Family living", (0, 1), open: true),   // FF-12: on y 15.0 · FF-5
   D((8.45, 17.4), (8.45, 18.4), [loggia 1.00, from the family living (its east side)], "Loggia (covered terrace)", (-1, 0), from: "Family living"),   // R-5 (E-05): 0.90 → a 1.00 opening · FF-5
   D((4.75, 17.4), (4.75, 18.4), [loggia 1.00, from the owner's suite bedroom (its west side)], "Loggia (covered terrace)", (1, 0), from: "Suite bedroom"),   // R-5 (E-05): 0.90 → a 1.00 opening · FF-5
-  D((5.0, 16.65), (8.2, 16.65), [glazed folding doors 3.20 (R-7; were 4.20) onto the double-height void (the loggia's north side), a FIXED GUARD +1.10], "Loggia (covered terrace)", (0, -1), from: "Loggia (covered terrace)", open: true),   // R-5 (20 Dec 2026, E-08): a fixed guard to +1.10 above the floor (a glass balustrade, or fixed lower panes of laminated glass): the doors never open onto the 3.60 m drop unguarded; a specification, no plan change
+  D((5.07, 16.65), (8.13, 16.65), [glazed folding doors 3.06 between the pilasters (R-10; R-7: 3.20) onto the double-height void (the loggia's north side), a FIXED GUARD +1.10], "Loggia (covered terrace)", (0, -1), from: "Loggia (covered terrace)", open: true),   // R-10 (23 Dec 2026, owner): the folding doors between the pilasters F-W3 / F-E3 (x 5.07–8.13, 3.06; each jamb 0.07 m in) · before: D((5.0, 16.65), (8.2, 16.65), 3.20 · R-5 (20 Dec 2026, E-08): a fixed guard to +1.10 above the floor (a glass balustrade, or fixed lower panes of laminated glass): the doors never open onto the 3.60 m drop unguarded; a specification, no plan change
   D((5.0, 19.25), (8.2, 19.25), [the loggia's south side open onto the south court (FF-22: the roof terrace over the men's majlis)], "South court (open to the sky)", (0, 1), from: "Loggia (covered terrace)", open: true),
   D((4.75, 19.5), (4.75, 20.5), [free room 1.00, on its east wall from the south court, right beside the suite bedroom's loggia door], "Free room", (-1, 0), from: "South court (open to the sky)"),   // R-3: the same door, the room renamed · FF-22
   D((8.45, 19.5), (8.45, 20.5), [gym 1.00, on its west wall from the south court, right beside the family living's loggia door], "Gym", (1, 0), from: "South court (open to the sky)"),   // R-3: the same door, the room is the gym now · FF-22
@@ -125,11 +125,13 @@
 )
 
 // ---------- Windows (provisional marks: the owner sets the windows with the facades) ----------
+#import "structure.typ": fins as struct-fins   // R-10 (23 Dec 2026, owner): the six pilasters above +3.60 (0.30 along y, from the first-floor wall's face to the fin's face)
+#let pilasters = struct-fins.map(c => c.ff-box)
 #let windows = (
   // FF-6: the office's north window and the gym's east window removed with the rooms (free areas)
   ((9.4, -1.0), (10.3, -1.0)),   // N-1: on the new north wall · bath 3's north window (FF-15: kept as a high window; the bath has an extract anyway)
   ((0.4, -1.0), (1.2, -1.0)), ((1.6, -1.0), (2.4, -1.0)),   // R-1: the stair's two north windows on the north wall (over the arrival strip)
-  ((4.95, 7.9), (6.35, 7.9)), ((6.85, 7.9), (8.25, 7.9)),   // the north gallery (FF-15): glazed to the courtyard on the liwan's edge beam y 7.9
+  ((5.07, 7.9), (6.35, 7.9)), ((6.85, 7.9), (8.13, 7.9)),   // R-10 (23 Dec 2026, owner): the north gallery's two windows onto the courtyard start / end at the pilasters' faces x 5.07 / 8.13 (1.28 each; each outer jamb 0.12 m in) · before: ((4.95, 7.9), (6.35, 7.9)), ((6.85, 7.9), (8.25, 7.9)), 1.40 each · the north gallery (FF-15): glazed to the courtyard on the liwan's edge beam y 7.9
   ((5.0, 6.5), (6.4, 6.5)),   // R-2: the kids' room's old opening onto the gallery kept as a FIXED GLAZED PANEL 1.40 (borrowed daylight from the courtyard glazing: the room has no outside wall); its door is on its east wall now
   ((4.8, -1.0), (6.3, -1.0)), ((6.8, -1.0), (8.3, -1.0)),   // N-1: on the new north wall y −1.0 · bedroom 3 (FF-7): its two windows on the NORTH wall only (the west one its escape casement); no window toward the courtyard (the W2 panes on y 7.9 removed: the free area is there)
   ((0, 8.2), (0, 8.8)), ((0, 11.2), (0, 11.8)),   // R-4b: unchanged, each inside its room · R-3: the bath's (north) and the dressing's (south) · suite dressing and bath: small west windows (high)
@@ -222,11 +224,11 @@
     for r in rooms { poly(r.pts, fill: colours.at(r.col), stroke: 0.6pt + rgb("#3d4a45")); if r.col == "free" { let (x0, y0, x1, y1) = bbox(r.pts); let k = 0.4; while k < (x1 - x0) + (y1 - y0) { line(q((calc.min(x0 + k, x1), y0 + calc.max(0, k - (x1 - x0)))), q((x0 + calc.max(0, k - (y1 - y0)), calc.min(y0 + k, y1))), stroke: 0.3pt + luma(170)); k += 0.4 } } }   // FF-6: the free areas hatched light
     for f in fixed { poly(f.pts, fill: luma(205), stroke: 0.6pt + rgb("#3d4a45")); let (x0, y0, x1, y1) = bbox(f.pts); content(q(((x0 + x1) / 2, (y0 + y1) / 2)), box(width: (x1 - x0) * plan-scale * 0.95, align(center, text(4.6pt, f.name)))) }
     for (x0, y0, x1, y1, l) in furniture { rect(q((x0, y0)), q((x1, y1)), fill: white.transparentize(25%), stroke: (paint: luma(110), thickness: 0.4pt, dash: "dashed")); content(q(((x0 + x1) / 2, (y0 + y1) / 2)), angle: if (y1 - y0) > (x1 - x0) * 1.3 { 90deg } else { 0deg }, text(4pt, fill: luma(80), l)) }
-    for (a, b) in windows { line(q(a), q(b), stroke: 2.4pt + rgb("#1f7a99")) }
+    for (a, b) in windows { line(q(a), q(b), stroke: 2.4pt + rgb("#1f7a99")) }; for p in pilasters { rect(q((p.at(0), p.at(1))), q((p.at(2), p.at(3))), fill: rgb("#c46a1f"), stroke: 0.3pt + rgb("#3d4a45")) }; content(q((6.6, 12.6)), text(4pt, fill: rgb("#c46a1f"))[■ R-10: the six pilasters, 0.195 proud of the walls x 4.75 / 8.45, to the roof])
     for d in doors { line(q(d.a), q(d.b), stroke: (paint: red, thickness: if d.open { 1.2pt } else { 3pt })); if not d.open { let w = dist(d.a, d.b); let (ix, iy) = d.into; line(q(d.a), q((d.a.at(0) + ix * w, d.a.at(1) + iy * w)), stroke: (paint: red, thickness: 0.4pt)) } }
     for (n, P, w) in routes { poly(P, stroke: (paint: green, thickness: 0.5pt, dash: "dotted")) }
     for (a, b) in beams { line(q(a), q(b), stroke: (paint: rgb("#c46a1f"), thickness: 1.4pt, dash: "dashed")) }
-    line(q((5.0, 16.52)), q((8.2, 16.52)), stroke: 1.6pt + rgb("#7a3fa0")); content(q((6.6, 16.25)), text(4pt, fill: rgb("#7a3fa0"))[fixed guard +1.10 (E-08)])
+    line(q((5.07, 16.52)), q((8.13, 16.52)), stroke: 1.6pt + rgb("#7a3fa0")); content(q((6.6, 16.25)), text(4pt, fill: rgb("#7a3fa0"))[fixed guard +1.10 (E-08)])
     for (a, b) in (((4.87, 7.9), (4.87, 13.0)), ((8.33, 7.9), (8.33, 13.0)), ((4.75, 8.02), (8.45, 8.02)), ((4.87, 13.0), (4.87, 16.65)), ((8.33, 13.0), (8.33, 16.65)), ((4.75, 24.13), (8.45, 24.13))) { line(q(a), q(b), stroke: (paint: rgb("#7a3fa0"), thickness: 0.9pt, dash: "dashed")) }
     content(q((6.6, 10.9)), text(4pt, fill: rgb("#7a3fa0"))[guards +1.10 on every edge (R-7)])   // R-5 (E-08): the fixed guard inside the loggia's folding doors
     rect(q((5.0, 19.25)), q((8.2, 20.6)), stroke: (paint: gray, thickness: 0.6pt, dash: "dashed")); content(q((6.6, 19.95)), text(4.6pt, fill: gray)[optional light pergola · loggia → the two doors (FF-22)])   // FF-22   // FF-12: the beams in the GF ceiling under the FF walls
@@ -235,7 +237,7 @@
     line(q((0, 25.2)), q((5, 25.2)), stroke: 1.2pt); content(q((2.5, 25.6)), text(5.5pt)[0 — 5 m])
   }),
   [
-    #set text(6.3pt)
+    #set text(6.2pt)
     #H[Rooms (on axes · ≈ clear, wall centre lines)]
     #table(columns: (auto, auto, auto, auto), stroke: none, inset: 2pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
       [*Room*], [*w × d (m)*], [*m² axes*], [*≈ clear*],
@@ -249,6 +251,7 @@
     #if issues.len() == 0 { text(fill: green, weight: "bold")[✓ Every room inside the buildable zone · no overlaps · no unassigned area · furniture inside its room, not overlapping, out of the routes · door swings clear · every room has a door reached from circulation · routes ≥ 1.0 m clear] } else { block(fill: rgb("#fbe3dd"), inset: 5pt, radius: 2pt)[#text(fill: red, weight: "bold")[WARNING]\ #issues.map(i => [• #i]).join(linebreak())] }
     #v(4pt)
     #H[What moved to fit, and what to look at]
+    - *R-10 (23 Dec 2026, the owner's decision).* The fins continue as *pilasters 0.30 × 0.195 proud of the walls x 4.75 / x 8.45 to the roof* (faces x 5.07 / 8.13: 3.06 m between them); fitted between them: the *folding doors 3.06* (were 3.20) and the *north gallery's two courtyard windows 1.28* (were 1.40). No room changes size.
     - *R-9 (22 Dec 2026, the owner's decision).* The suite bath / dressing east wall moved from x 3.55 to *x 3.525*: the passage is 1.225 on axes = *1.00 between the wall faces*, so the *suite door and the suite bedroom door are normal hinged doors*, 1.00 openings / 0.90 leaves = *0.85 clear (E-05 PASS)*; no sliding leaf. The bath and the dressing stay the same size as each other: *3.30 × 2.30 clear* (0.025 narrower: smaller, left); B-Z under x 3.525. The window on x 4.75 starts at *y 16.80* (0.45 wide), clear of the continued fin column F-W3.
     - *R-8 (22 Dec 2026, the owner's decisions; the wall was at x 3.55).* *Suite (option 1):* the *bath* x 0–3.55 × y 7.9–10.4 and the *dressing* x 0–3.55 × y 10.4–12.9, the SAME size (3.325 × 2.30 clear; were 2.525 × 2.80); a *linen store* x 0–2.75 × y 6.9–7.9 (2.525 × 0.80 clear, a 0.80 door off the hall); the *passage* x 3.55–4.75 (1.20 on axes, 0.975 between the faces). The bath round the SAME stack (west wall, y 9.7): the tub and the shower north, the WC west, the basins south, the door 0.80 from the passage. *It is 2.0 m over the GF powder room, 0.5 m over the office and 0.8 m over the riwaq: full waterproofing (tanked floor and walls, an upstand at the door) and a leak-safe floor (a depressed slab, falls to a floor drain, a flood test before tiling).* The suite door and the bedroom door take the passage's clear width, *0.975: 0.025 short of a 1.00 opening (E-05)*: closed in R-9. *Structure:* a new beam under x 3.55, B13 run on to it; *six fin columns* (x 4.75 / 8.45 at y 7.9, 13.0, 16.65) continue INSIDE the first-floor walls to the roof: no cantilever (studies/structure.typ).
     - *R-7 (22 Dec 2026, the owner's decision): a 50 cm INWARD first-floor projection on the EAST and the WEST side of the central bay, y 7.9–24.25:* the west line x 4.25 → *4.75*, the east line x 8.95 → *8.45*; the courtyard's opening, the void, the loggia and the south court *3.70* wide (were 4.70); the ground floor keeps 4.70. The east gallery x 8.45–9.65 (1.20 on axes); bedrooms 1 and 2 and the north gallery's east end to x 9.65; the family living and the gym from x 8.45; the suite bedroom and the free room to x 4.75; the folding doors 3.20. *Guards +1.10* at every edge onto the courtyard, the void and the south court. The older notes give the state before R-7.

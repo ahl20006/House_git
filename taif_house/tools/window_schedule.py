@@ -1,4 +1,4 @@
-"""window_schedule.py · Taif / Palm House · V11-idea (S-3, 23 Dec 2026)
+"""window_schedule.py · Taif / Palm House · V11-idea (S-3, 23 Dec 2026; R-10: the living's glass and the north gallery's windows at the new fin faces)
 Writes data/windows_idea.csv: the WINDOW SCHEDULE of the idea.
 The windows themselves are READ from the plans (presentation.typ `gf-windows`, studies/ff_family.typ `windows`):
 this tool moves nothing. It adds, per window: the room, what it faces, the width, and the HEIGHTS.
@@ -61,8 +61,8 @@ def kind(room, other, a, b, floor):
         ("GF", 14.3, 7.9): ("escape casement", 1.10, 2.10, 1.0, "V11's maid escape window: one casement, sill 1.10 (SBC 1101 §310 limit)"),
         ("GF", 14.3, 4.6): ("vent window, obscured", 1.60, 2.10, 1.0, "V11: the maid bath's vent window"),
         ("GF", 3.6, 24.25): ("high window", 1.80, 2.90, 0.5, "V11: the men's majlis high south window (privacy from the garden)"),
-        ("GF", 4.875, 13.0): ("fixed glass wall", 0.0, 3.32, 0.0, "V11: the living's glass to the slab underside; R-9: between the fins only"),
-        ("GF", 6.05, 13.0): ("glass wall, sliding door leaf", 0.0, 3.32, 0.5, "V11: the living's glass to the slab underside; R-9: between the fins only"),
+        ("GF", 5.07, 13.0): ("fixed glass wall", 0.0, 3.32, 0.0, "V11: the living's glass to the slab underside; R-10: between the fins' faces x 5.07 / 8.13"),
+        ("GF", 6.05, 13.0): ("glass wall, sliding door leaf", 0.0, 3.32, 0.5, "V11: the living's glass to the slab underside; R-10: between the fins' faces x 5.07 / 8.13"),
         ("GF", 4.25, 10.7): ("fixed glass", 0.0, 2.90, 0.0, "V11: the riwaq's glass onto the courtyard"),
         ("GF", 4.6, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),
         ("GF", 6.85, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),

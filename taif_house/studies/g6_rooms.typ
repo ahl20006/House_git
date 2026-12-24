@@ -317,7 +317,7 @@
   "36": ("C", [the first floor still closed round the courtyard (windows above +1.10 guards), but the two ground-floor liwans are open to it: the north liwan and the service passage are outdoor air (L-02)]),
   "37": ("H", []), "38": ("K", []),      // the cornice and the attic screen are drawn again on the idea's outline in studies/g7_roof.typ (group 7)
   "39": ("V", [no arched heads drawn: casements above fixed guards in the window schedule; V11's language at the facade stage (owner, this stage)]),
-  "40": ("R", [no arcade: 3.45 m between the fins (R-8)]), "41": ("K", []), "42": ("H", []),
+  "40": ("R", [no arcade: 3.06 m between the fins (R-8; R-10)]), "41": ("K", []), "42": ("H", []),
   "43": ("C", [the sink window at y 8.9–10.2 (the kitchen starts at y 7.9), still over the sink and onto the courtyard]), "44": ("H", []), "45": ("H", []), "46": ("H", []), "47": ("H", []),
   "48": ("R", [the free room west, the gym east, the south court between; the office on the ground floor (FF-22 / R-3)]),
   "49": ("C", [the roof by a steel ladder and a 0.90 × 0.90 hatch at the north end of the first-floor hall, maintenance only (owner, this stage; group 7); V11: a ladder in the suite court]),
