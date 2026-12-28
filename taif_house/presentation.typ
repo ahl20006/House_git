@@ -47,7 +47,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-12 (24 Dec 2026, owner): C5 window, RC shear walls in the south half, records, fan 900, DXF / 3D for the idea])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-13 (28 Dec 2026, owner): no outdoor counter / grill, every window checked against every column · THE DESIGN FROZEN])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -424,14 +424,7 @@
 )   // FF-4
 #let gf-label-at = ("Laundry": (9.85, 3.3), "Maid bath": (13.6, 5.0), "Maid room": (13.15, 8.6), "Service passage": (11.8, 4.9), "Courtyard": (7.8, 11.0), "Family lobby + riwaq": (3.5, 4.0), "Living (double height)": (6.6, 14.3), "Back liwan (indoor)": (6.6, 17.6), "Living (normal height) · dining": (11.6, 17.0), "Men's majlis": (8.3, 22.6), "Women's majlis": (6.6, 4.2), "Kitchen": (11.6, 13.4), "Stair": (2.03, 1.9), "Malqaf tower": (9.85, 5.8), "Family powder room (WC · 2 basins)": (1.375, 7.72), "Office": (1.6, 12.1), "Guest WC": (2.9, 18.62))
 #let plan-len = 0.8cm
-#let okit = yaml("3d/params.yaml").outdoor_kitchen   // V8.1: the outdoor kitchen (the counter at the east wall, the grill and tannour apart), drawn on the site and the ground floor
-#let draw-okit(shift: (0, 0), label: true) = {
-  import cetz.draw: *
-  for (b, l) in ((okit.counter, [outdoor counter + sink]), (okit.grill, [grill + tannour])) {
-    rect(q((b.at(0) + shift.at(0), b.at(1) + shift.at(1))), q((b.at(2) + shift.at(0), b.at(3) + shift.at(1))), fill: rgb("#ead9b8"), stroke: 0.6pt + dark)
-    if label { content(q((b.at(2) + shift.at(0) + 0.3, (b.at(1) + b.at(3)) / 2 + shift.at(1))), anchor: "west", text(6.5pt, fill: dark, l)) }
-  }
-}
+// R-13 (28 Dec 2026, the owner's decision): the outdoor counter and the grill are REMOVED from the design: draw-okit and its yaml block are gone
 
 // ===================================================================================== SHEET 01 · site
 #sheet-head([The house on its site · the site and services plan], [Site option Z4 | shift (#n2(shift.at(0)), #n3(shift.at(1))) m, rotation 0° | the first floor stands on the same outline | 250 mm outer / 200 mm inner walls | 17 Nov 2026: the house 1.3 m further south (B1 7.29 m from M1) and the north-east corner as one orthogonal step; V9.1: B1 6.00 m (the owner's car test); the site plan `studies/site_plan.typ` and the whole farm `studies/whole_farm.typ` (the existing buildings approximate, to be measured)])
@@ -471,8 +464,6 @@
     content(q((-2.0, 18)), angle: 90deg, text(8pt, fill: rgb("#2f5f8a"))[DRIVEWAY])
     content(q((3.5, -2.2)), text(8pt, weight: "bold")[NORTH STREET / GATE])
     content(q((7.6, 15.7)), text(8pt, weight: "bold", fill: white)[HOUSE])
-    draw-okit(shift: shift, label: false)
-    content(q((17.9 + shift.at(0), 13.2 + shift.at(1))), anchor: "west", text(6pt, fill: dark)[outdoor\ kitchen])   // S-3 (23 Dec 2026): the label beside the grill (it stood on palm P2)
     north-arrow((22.0, 2.0))
     scale-bar((0, 41.0), m: 10)
   }),
@@ -492,7 +483,7 @@
 
       *Site position (17 Nov 2026):* the house 1.3 m further south along the M line, B1 #n2(calc.sqrt(calc.pow(shift.at(0) - 0.125, 2) + calc.pow(shift.at(1) - 0.125, 2))) m from M1 (V9.1: 6.00 m after the owner's car test), and the north-east corner as one orthogonal step: #n2(deed-gap) m from the deed setback line, #n2(built-gap) m beyond the 2.0 m from the wall as built (the slant had 0.91 / 0.42; the official survey confirms); the car's north strip 1.3 m deeper. Set out again from M1 and D with the six corners of the set-out sheet. The levels (the floor, the plinth, the entrance steps or ramps, the garden, the sewer falls) are set from the survey. *The farm (owner; approximate, to be measured):* the old house with its majlis west of the driveway, its covered parking and the ground tank south of it near peg R, the septic outside the north wall near C1 serving both houses.
 
-      *Site plan (a study):* one 4 m gate; one family car in the north strip; the guest path along the driveway; the service yard reached along the farm's wall; the family garden on the south only; rain separate. *S-3:* redrawn for the idea; its check 15 (the outdoor counter, the grill) FAILS: sheet 15.
+      *Site plan (a study):* one 4 m gate; one family car in the north strip; the guest path along the driveway; the service yard reached along the farm's wall; the family garden on the south only; rain separate. *S-3:* redrawn for the idea. *R-13 (28 Dec 2026, owner): the outdoor counter and the grill are removed from the design (can be added later); the site plan's checks all pass (#sp.checks.len()): sheet 15.*
     ]
     #ar[
       #ah[المنزل]
@@ -565,7 +556,7 @@
 
       *Steps 16–36:* the *women's majlis* on the liwan's width (#gfa("Women's majlis") m²); the *laundry* 1.63 clear (#gfa("Laundry") m²; *R-8: an open opening 0.90, no door*); the *malqaf* in line with the laundry's wall x 10.775; the *step wall* on y 4.30 (N-2); the *maid suite* lengthwise on the east wall (#gfa("Maid room") + #gfa("Maid bath") m²; R-4b: her door north, a single bed south), the *passage* beside it 1.00 clear (#gfa("Service passage") m²); the *east wall one straight line x 14.3*: the *kitchen* #gfa("Kitchen") m² (R-4b: its dining door by the east wall), the *dining* #gfa("Living (normal height) · dining") m², the *men's majlis* #gfa("Men's majlis") m²; the *north liwan* 4.5 × 2.7 clear, its upstand edge beam on y 7.9. *Setback:* the tightest point (14.3, 4.3), #n2(deed-gap) / #n2(built-gap) m (N-2: the set-out test passes).
 
-      *R-10: six fin columns 0.72 m out, proud to the roof: 3.06 m between the fins*, the living's glass between them only (sheet 25). *Courtyard:* level, *no TV*; the open sky x 4.25–8.95 × y 7.9–13 (4.7 × 5.1); the breeze from the chamber's outlet across the liwan, then the *olive* (x 6.0, y 9.9) and the *water trough* 2.1 × 0.95 (y 11.4–12.35). *Outside (V8.3):* the outdoor counter and sink by the kitchen, the grill and tannour apart in the yard's south part (≥ 3 m from every opening, downwind); the yard screen, the gas cabinet (R-9: 0.25 m east), the bins.
+      *R-10: six fin columns 0.72 m out, proud to the roof: 3.06 m between the fins*, the living's glass between them only (sheet 25). *Courtyard:* level, *no TV*; the open sky x 4.25–8.95 × y 7.9–13 (4.7 × 5.1); the breeze from the chamber's outlet across the liwan, then the *olive* (x 6.0, y 9.9) and the *water trough* 2.1 × 0.95 (y 11.4–12.35). *Outside:* the yard screen, the gas cabinet (R-9: 0.25 m east), the bins; *R-13: no outdoor counter, no grill* (removed by the owner; can be added later).
     ]
     #ar[
       #ah[الوسط: مجلس النساء والفناء والصالة]
@@ -1333,7 +1324,7 @@
 )
 // ===================================================================================== SHEET 31 · Group 2 continued · R-12 (24 Dec 2026, owner): the RC shear walls in the south half, the close column pairs, the columns against the openings
 #pagebreak()
-#sheet-head([Group 2 · structure (continued) / R-12: the RC shear walls in the south half, the close column pairs, the columns against the openings], [*R-12 (24 Dec 2026, the owner's decision): clean-up before the design freeze.* No opening cut or moved, no column merged | studies/structure.typ, studies/g2\_structure.typ, studies/r8\_fins.typ | *nothing here is calculated: the engineer to confirm*])
+#sheet-head([Group 2 · structure (continued) / R-12: the RC shear walls in the south half, the close column pairs · R-13: every window against every column], [*R-12 (24 Dec 2026, the owner's decision): clean-up before the design freeze.* No opening cut or moved, no column merged | *R-13 (28 Dec 2026): no window moved; two reported* | studies/structure.typ, studies/g2\_structure.typ, studies/r8\_fins.typ | *nothing here is calculated: the engineer to confirm*])
 #grid(columns: (1.25fr, 1fr), column-gutter: 14pt,
   [
     #text(8pt, weight: "bold", fill: accent)[The #st-sw.len() RC shear walls in the south half (m, on the wall centre lines)]
@@ -1376,13 +1367,15 @@
     #v(2pt)
     #text(6.8pt)[Each pair is an existing column and a column added in R-11 at a wall junction beside it (or two added ones). They stay drawn as two: *the engineer may merge a pair into one wall-column or put both on one footing.*]
     #v(3pt)
-    #text(8pt, weight: "bold", fill: accent)[The existing columns against the doors, openings and windows]
+    #text(8pt, weight: "bold", fill: accent)[The columns against the doors, openings and windows (R-12 · R-13)]
     #v(1pt)
-    #text(6.8pt)[#r8.c-line]
+    #text(6.5pt)[#r8.c-line]
+    #v(1.5pt)
+    #text(6.5pt)[#r8.w-line]
     #v(3pt)
-    #text(8pt, weight: "bold", fill: accent)[Records and tools (R-12, no design change)]
+    #text(8pt, weight: "bold", fill: accent)[Records and tools (R-12) · the outdoor kitchen (R-13)]
     #v(1pt)
-    #text(6.8pt)[*data/decisions.csv:* the 24 decisions that the idea changes or reverses and that still read as V11's are marked, each with the step and the reason (sheet 9; register R-13). *studies/air\_system.typ:* the fan 900 m³/h, as decided in R-8 (its power figure is scaled, assumed: the supplier's data). *The three DXFs* (ground floor, first floor, roof) *and the 3D model* are rebuilt for the idea and are now checked by tools/check\_idea.py (register R-14). *Left open by the owner:* the outdoor counter and the grill (S-04).]
+    #text(6.8pt)[*data/decisions.csv:* the 24 decisions that the idea changes or reverses and that still read as V11's are marked, each with the step and the reason (sheet 9; register R-13). *studies/air\_system.typ:* the fan 900 m³/h, as decided in R-8 (its power figure is scaled, assumed: the supplier's data). *The three DXFs* (ground floor, first floor, roof) *and the 3D model* are rebuilt for the idea and are now checked by tools/check\_idea.py (register R-14). *R-13 (28 Dec 2026, the owner's decision):* the outdoor counter and the grill are removed from the design (they can be added later); the yard screen and the LPG cabinet stay: the site plan passes its #sp.checks.len() checks (S-04) and the check tool reports no problem (R-14). *The design is frozen at this state.*]
   ],
 )
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------

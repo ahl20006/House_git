@@ -1,5 +1,5 @@
 {
- "version": "V11-idea \u00b7 R-12 (24 Dec 2026)",
+ "version": "V11-idea \u00b7 R-13 (28 Dec 2026) \u00b7 design frozen",
  "outline": [
   [
    0.0,
@@ -7595,7 +7595,7 @@
   "The idea's model (R-12): built from the plans' own files; every structural size is ASSUMED (the engineer's), nothing here is calculated",
   "Purple = the RC shear walls SW1\u2013SW8 of the south half (drawn 10 mm proud of their walls so that they show); dark red = the RC lift core; orange = the fins and the added columns",
   "Existing columns C1 \u2026 C41 are drawn as 0.25 \u00d7 0.25 squares on their points: size and direction in studies/structure.typ",
-  "NOT modelled: the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams, furniture, the site and the yard (the outdoor counter and the grill: open item S-04)",
+  "NOT modelled: the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams, furniture, the site and the yard (R-13, 28 Dec 2026: the outdoor counter and the grill are removed from the design)",
   "Door heads 2.10 and opening heads 2.40 are assumed; window sills and heads are those of data/windows_idea.csv (assumed by window type)",
   "The roof's hatch, zones, walkways and outlets are PROPOSED by studies/g7_roof.typ; the walkways, the outlets and the ladder are not modelled"
  ],

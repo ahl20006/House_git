@@ -1,7 +1,7 @@
 # params.yaml · Taif / Palm House · V11-idea (R-12, 24 Dec 2026) · the 3D model's own numbers (everything else is READ from the project's files).
 # R-12: rewritten for the idea. V11's params.yaml (the 1.55 m projection, the colonnade, the suite court's ladder, the enclosure W3, the outdoor
 # kitchen, the character study's settings) is V11's record: branches work / main, tags up to V11.0. Every number here is ASSUMED unless a source is named.
-version: "V11-idea · R-12 (24 Dec 2026)"
+version: "V11-idea · R-13 (28 Dec 2026) · design frozen"
 
 levels:                 # FINISHED levels, as the plans and sections (studies/g7_roof.typ: ff 3.6, roof slab top 7.2, roof finish 7.3)
   gf_floor: 0.0
@@ -75,15 +75,8 @@ roof:
   equipment_height: {"AC outdoor units": 1.2, "water tank": 1.0, "water heater": 1.0, "the cooler": 1.0}   # as studies/g7_roof.typ (cond-h, tank-top), the cooler assumed
   attic_wall: 0.20      # the attic screen wall's thickness (assumed)
 
-# R-12: V11's block, UNCHANGED: presentation.typ still reads outdoor_kitchen.counter / .grill to draw the two yard items. Their places are the
-# open item S-04 (the owner keeps it open): NOT changed here and NOT in the idea's 3D model.
-outdoor_kitchen:        # 3 Nov 2026 (owner; design_gf.typ site outlines, studies/site_plan.typ): the counter and sink against the east wall NEXT TO the kitchen service door (its north end), the grill and tannour a little apart in the yard
-  ground: -0.30         # the ground outside the house
-  counter: [13.45, 8.3, 14.05, 10.1]    # on the east wall face (x 13.436) south of the service door (y 7.2–8.1), under the kitchen window; a canopy over it OPTIONAL (not modelled)
-  counter_top: 0.60     # 0.90 above the ground
-  grill: [16.5, 12.6, 17.6, 13.8]       # a stone platform with the grill and the tannour in the yard's south part: ≥ 3 m from every door, window and the hood outlet, 13 m from the HRV intake, downwind (NW wind) of the house, ≥ 3 m from the gas cabinet
-  platform_top: 0.15
 
+# R-13 (28 Dec 2026, the owner's decision): the outdoor counter and the grill are REMOVED from the design: V11's outdoor_kitchen block is deleted (nothing reads it).
 sun:                    # Taif; true north from base.typ (#let north)
   days: {summer: 172, winter: 355}   # 21 June, 21 December (day of year)
   hours: [9, 12, 15]                 # local solar time

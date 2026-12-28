@@ -156,8 +156,8 @@
 #let c-touch = c-test.filter(t => t.worst > EPS and t.best <= 0.03)
 // the real clashes that remain: REPORTED with the smallest fix, NOT applied (the owner's rule: do not move a door or a window yourself); the brief of R-12 named C5 only
 #let c-fixes = (
-  ("C8", "Window (2.40", [C8 (2.75, −1.0) stands in the family entrance's glazed side light (x 2.40–2.90, north wall): put the side light on the door's east side (x 4.00–4.50, the same 0.50 m), or leave it out]),
-  ("C14", "window (1.00, 24.25)", [C14 (2.75, 24.25) stands in the free room's south window (x 1.00–3.50): two panes either side of it, x 0.70–2.40 and x 3.10–3.90 (the same 2.50 m of glass), or stop C14 under the first-floor slab (the engineer)]),
+  ("C8", "Window (2.40", [C8 (2.75, −1.0) in the family entrance's glazed side light W-G15]),
+  ("C14", "window (1.00, 24.25)", [C14 (2.75, 24.25) in the free room's south window W-F25]),
 )
 #let c-fix-of(t) = { let f = c-fixes.find(f => t.id.contains(f.at(0)) and t.name.contains(f.at(1))); if f == none { none } else { f.at(2) } }
 #assert(c-real.all(t => c-fix-of(t) != none), message: "ERROR: R-12: an existing column stands in an opening and has no typed smallest fix: " + c-real.filter(t => c-fix-of(t) == none).map(t => t.id + " × " + t.name).join("; "))
@@ -171,8 +171,49 @@
   let fls = if w.to == "roof" { ("GF", "FF") } else { ("GF",) }
   (id: w.id, hits: sw-items.filter(i => fls.contains(i.fl) and along-of(..i.seg) == d and calc.abs((if d == "y" { i.seg.at(0).at(0) } else { i.seg.at(0).at(1) }) - c) < 0.13 and calc.min(hi, if d == "y" { calc.max(i.seg.at(0).at(1), i.seg.at(1).at(1)) } else { calc.max(i.seg.at(0).at(0), i.seg.at(1).at(0)) }) - calc.max(lo, if d == "y" { calc.min(i.seg.at(0).at(1), i.seg.at(1).at(1)) } else { calc.min(i.seg.at(0).at(0), i.seg.at(1).at(0)) }) > EPS).map(i => i.fl + " " + i.name)) })
 #assert(sw-hits.all(h => h.hits.len() == 0), message: "ERROR: R-12: an RC shear wall has an opening in it (pick another wall, never cut the opening): " + sw-hits.filter(h => h.hits.len() > 0).map(h => h.id + ": " + h.hits.join(" / ")).join("; "))
-#let c-line = [*R-12 (24 Dec 2026, owner): the EXISTING columns C1–C41* checked against the #c-test.len() doors, openings and windows: *C5 stood in the suite bedroom's west window: the window moved 0.80 m south (y #f2(wf13.at(0).at(1))–#f2(wf13.at(1).at(1)), the same size, #f2(wf13-gap) m clear of the column).* #c-real.len() more stand in a window, *reported with the smallest fix, NOT applied:* #c-real.map(t => c-fix-of(t)).join([; ]). #c-touch.len() jambs only touch a column's face (≤ 25 mm with a 0.25 column in a 0.20 wall: the plaster's). *The #shear-walls.len() RC shear walls of the south half:* no door, window or opening in any of them.]
+#let c-line = [*R-12 (24 Dec 2026, owner): the EXISTING columns C1–C41* checked against the #c-test.len() doors, openings and windows: *C5 stood in the suite bedroom's west window: the window moved 0.80 m south (y #f2(wf13.at(0).at(1))–#f2(wf13.at(1).at(1)), the same size, #f2(wf13-gap) m clear of the column).* #c-real.len() more stand in a window: #c-real.map(t => c-fix-of(t)).join([; ]) (R-13, below). #c-touch.len() jambs only touch a column's face (≤ 25 mm with a 0.25 column in a 0.20 wall: the plaster's). *The #shear-walls.len() RC shear walls of the south half:* no door, window or opening in any of them.]
 #metadata((real: c-real, touch: c-touch, items: c-test.len(), cols: c-cols.len(), wf13: wf13, gap: wf13-gap, sw: sw-hits)) <r12-columns>
+// ---------- R-13 (28 Dec 2026, owner) · THE GENERAL RULE: every window against every column (existing, J- / M- / P-, fins / pilasters, shear walls) ----------
+// A clash = the window's length overlaps a column's (or a shear wall's) length along the window's wall. The rule: shift the window along its wall by the smallest distance that clears the column with ≥ 0.10 m of wall; the same size; never split; if the shift hits a wall corner, another window or a door: REPORT it instead.
+// The existing C columns are taken with their LONG side along the window's wall (the worst case: their orientation is the engineer's).
+#let w-rule = 0.10
+#let win-all = csv("../data/windows_idea.csv", row-type: dictionary); #let win-csv = win-all.filter(r => not r.id.starts-with("W-R")); #let roof-lights = win-all.filter(r => r.id.starts-with("W-R"))   // W-R01 = the kids' roof light: a box in the roof slab, tested apart
+#let w-row(fl, seg) = win-csv.find(r => r.floor == fl and calc.abs(float(r.x0) - seg.at(0).at(0)) + calc.abs(float(r.y0) - seg.at(0).at(1)) + calc.abs(float(r.x1) - seg.at(1).at(0)) + calc.abs(float(r.y1) - seg.at(1).at(1)) < 1e-3)
+#let w-items = items.filter(i => i.kind == "window")
+#assert(w-items.len() == win-csv.len() and w-items.all(i => w-row(i.fl, i.seg) != none), message: "ERROR: R-13: the windows drawn differ from data/windows_idea.csv (run tools/window_schedule.py): " + str(w-items.len()) + " drawn, " + str(win-csv.len()) + " listed; not found: " + w-items.filter(i => w-row(i.fl, i.seg) == none).map(i => i.name).join("; "))
+#let sw-boxes(fl) = shear-walls.filter(w => fl == "GF" or w.to == "roof").map(w => (w.id, seg-box(w.a, w.b, half: w.t / 2)))
+#let w-cols(fl, al) = c-boxes(fl, al, true) + add-on(fl) + (if fl == "GF" { gf-boxes } else { ff-boxes.filter(b => not b.at(0).starts-with("C")) }) + sw-boxes(fl)
+#let w-k(al) = if al == "y" { 1 } else { 0 }
+#let w-span(seg) = { let k = w-k(along-of(..seg)); (calc.min(seg.at(0).at(k), seg.at(1).at(k)), calc.max(seg.at(0).at(k), seg.at(1).at(k))) }
+#let w-on-line(i) = { let al = along-of(..i.seg); let k = w-k(al); let j = 1 - k; w-cols(i.fl, al).filter(((id, F)) => calc.min(i.box.at(j + 2), F.at(j + 2)) - calc.max(i.box.at(j), F.at(j)) > EPS).map(((id, F)) => (id: id, lo: F.at(k), hi: F.at(k + 2))) }
+#let w-gap(lo, hi, c) = calc.max(c.lo - hi, lo - c.hi)
+#let w-test = w-items.map(i => { let (lo, hi) = w-span(i.seg); let L = w-on-line(i); let r = w-row(i.fl, i.seg); (id: r.id, room: r.room, fl: i.fl, seg: i.seg, al: along-of(..i.seg), lo: lo, hi: hi, line: L, clash: L.filter(c => w-gap(lo, hi, c) < -EPS), near: L.filter(c => w-gap(lo, hi, c) >= -EPS and w-gap(lo, hi, c) < w-rule - EPS)) })
+#let w-clash = w-test.filter(t => t.clash.len() > 0)
+#let w-near = w-test.filter(t => t.clash.len() == 0 and t.near.len() > 0)
+// the other doors, openings and windows on the same wall line and floor
+#let w-others(t) = { let k = w-k(t.al); let j = 1 - k; add-items.filter(i => i.seg != none and i.fl == t.fl and along-of(..i.seg) == t.al and calc.abs(i.seg.at(0).at(j) - t.seg.at(0).at(j)) < 0.13).map(i => { let (lo, hi) = w-span(i.seg); let r = if i.kind == "window" { w-row(i.fl, i.seg) } else { none }; (id: if r != none { r.id + " (" + r.room + ")" } else { i.name }, lo: lo, hi: hi) }).filter(o => calc.abs(o.lo - t.lo) + calc.abs(o.hi - t.hi) > EPS) }
+// the free wall on each side of the clashing column: from the column's face + 0.10 to the next column (− 0.10), door, opening or window
+#let w-bays(t) = { let obs = t.line.filter(c => not t.clash.any(x => x.id == c.id)).map(c => (id: c.id, lo: c.lo - w-rule, hi: c.hi + w-rule)) + w-others(t)
+  let c0 = calc.min(..t.clash.map(c => c.lo)) - w-rule; let c1 = calc.max(..t.clash.map(c => c.hi)) + w-rule
+  let below = obs.filter(o => o.lo < c0 - EPS).sorted(key: o => -o.hi); let above = obs.filter(o => o.hi > c1 + EPS).sorted(key: o => o.lo)
+  assert(below.len() > 0 and above.len() > 0, message: "ERROR: R-13: no column, corner or opening found beside the clashing window " + t.id)
+  (w: t.hi - t.lo, c0: c0, c1: c1, down: (by: below.first().id, free: calc.max(0, c0 - below.first().hi), shift: t.hi - c0), up: (by: above.first().id, free: calc.max(0, above.first().lo - c1), shift: c1 - t.lo)) }
+#let w-rep = w-clash.map(t => (: ..t, ..w-bays(t)))
+#let w-fits(r) = r.down.free >= r.w - EPS or r.up.free >= r.w - EPS
+#assert(w-rep.all(r => not w-fits(r)), message: "ERROR: R-13 (the owner's rule): a window that clashes with a column has room beside it: SHIFT it along its wall: " + w-rep.filter(w-fits).map(r => r.id).join(", "))
+#let w-moved = ()   // R-13: no window could be shifted under the rule; none moved
+// the roof light(s): a box in the roof slab against every column that reaches the roof (either orientation of the C columns)
+#let rl-test = roof-lights.map(r => { let Bx = (float(r.x0), float(r.y0), float(r.x1), float(r.y1)); let T = test(Bx, "min", w-cols("FF", "x") + w-cols("FF", "y")); (id: r.id, clash: T.clash, gap: T.gap, col: T.id) })
+#assert(rl-test.all(t => t.clash <= EPS and t.gap >= w-rule - EPS), message: "ERROR: R-13: a roof light stands on a column")
+// the two that cannot be shifted: what the owner can decide (typed; nothing applied)
+#let w-options = (
+  "W-G15": [it is the family entrance's side light and is drawn across the wall line x 2.75 (indicative since V11); the hall's north wall has no free wall left beside the 1.00 m door: leave the side light out, or glaze the door's leaf],
+  "W-F25": [the bay C7–C14 takes at most a 2.00 m window (x 0.40–2.40) and the bay C14–C20 0.80 m: a narrower window, or C14 stopped under the first-floor slab (the engineer); two panes were ruled out by the owner],
+)
+#assert(w-rep.all(r => r.id in w-options), message: "ERROR: R-13: a window that cannot be shifted has no typed note: " + w-rep.filter(r => not (r.id in w-options)).map(r => r.id).join(", "))
+#let w-pos(t) = (if t.al == "x" { "x " } else { "y " }) + f2(t.lo) + "–" + f2(t.hi)
+#let w-line = [*R-13 (28 Dec 2026, the owner's rule): EVERY window (#w-test.len()) against EVERY column:* the existing columns (their long side taken along the window's wall), the #added.len() added J- / M- / P- columns, the six fins and their pilasters, the #shear-walls.len() RC shear walls, on the floors each stands on. *#w-clash.len() windows clash; neither can be shifted along its wall (the same size, #f2(w-rule) m of wall to the column) without hitting a wall corner, a door or another window: REPORTED, NOT MOVED. No window was moved in R-13.* #w-rep.map(r => [*#r.id* (#r.room, #if r.fl == "GF" [ground floor] else [first floor], #w-pos(r), #f2(r.w) m) × #r.clash.map(c => c.id).join(" / "): #f2(r.down.free) m of free wall on one side (then #r.down.by), #f2(r.up.free) m on the other (then #r.up.by); #w-options.at(r.id)]).join([. ]). *#w-near.len() windows have a jamb at the face of a column, a fin or a shear wall* (less than #f2(w-rule) m of wall, no clash: not moved; the engineer confirms the jamb): #w-near.map(t => t.id).join(", "). The roof light #rl-test.map(t => [#t.id is #f2(t.gap) m from the nearest column (#t.col)]).join([; ]).]
+#metadata((windows: w-test.len(), clash: w-rep.map(r => (id: r.id, room: r.room, fl: r.fl, lo: r.lo, hi: r.hi, cols: r.clash.map(c => c.id), down: r.down, up: r.up)), near: w-near.map(t => (id: t.id, cols: t.near.map(c => (c.id, calc.round(w-gap(t.lo, t.hi, c), digits: 3))))), moved: w-moved, roof-lights: rl-test)) <r13-windows>
 #let add-line = [*R-11 (24 Dec 2026, owner): the #added.len() ADDED columns* (every wall junction, the men's majlis's walls, the tie columns) checked against the #add-items.len() doors, openings, windows and benches of the floors each stands on: *#add-clashes.len() clashes*; no opening was moved. Two columns were moved along their walls by this check: J17 0.20 m south (serving door 2), J26 0.10 m north (the dining's opening); #add-near.len() openings have a jamb at or within 0.10 m of a column. *The men's majlis's high south window (R-11: x #f2(mw.at(0).at(0))–#f2(mw.at(1).at(0)))* is #f2(mw-gap.c20) m from C20's and C29's faces and #f2(mw-gap.ms) m from M-S. ]
 
 // ---------- 3 · the suite, the linen store, the laundry ----------
@@ -194,7 +235,7 @@
 ), size: size)
 
 // R-9 (22 Dec 2026, owner): the LPG cabinet moved (M-09); read from studies/g4_services.typ
-#let lpg-line = [*R-9 · the LPG cabinet (M-09):* moved 0.25 m east with its yard screen (the screen x #f2(g4.screen.at(0))–#f2(g4.screen.at(2))): the cabinet *x #f2(g4.lpg.at(0))–#f2(g4.lpg.at(2)), y #f2(g4.lpg.at(1))–#f2(g4.lpg.at(3))*, outdoors on the screen's outer face, open to the air: *#f2(g4.lpg-min.at(1)) m* from #g4.lpg-min.at(0) (≥ #f1(g4.lpg-rule) m; was 1.39 m), #f2(g4.lpg-lane) m from the lane boundary (≥ 1.5), #f1(g4.lpg-grill) m from the grill (≥ 3): #text(fill: accent, weight: "bold")[#if g4.lpg-ok [PASS] else [FAIL]].]
+#let lpg-line = [*R-9 · the LPG cabinet (M-09):* moved 0.25 m east with its yard screen (the screen x #f2(g4.screen.at(0))–#f2(g4.screen.at(2))): the cabinet *x #f2(g4.lpg.at(0))–#f2(g4.lpg.at(2)), y #f2(g4.lpg.at(1))–#f2(g4.lpg.at(3))*, outdoors on the screen's outer face, open to the air: *#f2(g4.lpg-min.at(1)) m* from #g4.lpg-min.at(0) (≥ #f1(g4.lpg-rule) m; was 1.39 m), #f2(g4.lpg-lane) m from the lane boundary (≥ 1.5); R-13: the grill and the outdoor counter are removed from the design: #text(fill: accent, weight: "bold")[#if g4.lpg-ok [PASS] else [FAIL]].]
 
 // ---------- 4 · the structure's numbers (read from studies/g2_structure.typ; R-7 typed there) ----------
 #let on-beam-pct = g2.pct(g2.sup-len("wall") + g2.sup-len("beam"))

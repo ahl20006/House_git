@@ -371,7 +371,7 @@
 #let is-wet(n) = ("Family powder", "Guest WC", "Guest basins", "Maid bath", "Laundry", "Kitchen", "Suite bath", "Bedroom 3 bath", "Bedroom 1 bath", "Family WC").any(k => n.starts-with(k))
 #let is-open(n) = ("Courtyard", "South court").any(k => n.starts-with(k))
 // (number, x, y, what)
-#let valves-gf = ((1, 0.3, 7.25, [powder room]), (2, 3.0, 18.2, [guest WC]), (3, 2.55, 21.15, [guest basins]), (4, 13.1, 5.3, [maid bath]), (5, 9.15, 1.85, [laundry]), (6, 9.2, 9.5, [kitchen · under the sink]), (7, 14.1, 9.7, [outdoor counter and garden taps · inside the kitchen's east wall]))
+#let valves-gf = ((1, 0.3, 7.25, [powder room]), (2, 3.0, 18.2, [guest WC]), (3, 2.55, 21.15, [guest basins]), (4, 13.1, 5.3, [maid bath]), (5, 9.15, 1.85, [laundry]), (6, 9.2, 9.5, [kitchen · under the sink]), (7, 14.1, 9.7, [garden taps · inside the kitchen's east wall]))
 #let valves-ff = ((8, 2.45, 7.15, [suite bath]), (9, 10.55, 0.55, [bath 3]), (10, 9.55, 3.2, [family WC + its basin]), (11, 11.5, 5.3, [bath 1]))
 #let main-valve = (0.0, 9.05)                                   // where the site plan's supply pipe reaches the west wall
 #let risers = ((0.5, 10.0, [west stack]), (10.5, 4.0, [chase]))
@@ -398,7 +398,7 @@
   rect((30.6, -28.6), (31.2, -28.0), fill: blue, stroke: none); content((31.6, -28.3), anchor: "west", text(ts * 3.2pt)[riser])
 })
 #let checks6 = (
-  ([A valve set in each wet room], [one central manifold under the stair], [11 sets (hot + cold), each INSIDE its room on its wet wall, in an access box: ground floor: (1) powder room, (2) guest WC, (3) guest basins, (4) maid bath, (5) laundry, (6) kitchen, (7) outdoor counter and garden taps; first floor: (8) suite bath, (9) bath 3, (10) family WC + basin, (11) bath 1], "PASS"),
+  ([A valve set in each wet room], [one central manifold under the stair], [11 sets (hot + cold), each INSIDE its room on its wet wall, in an access box: ground floor: (1) powder room, (2) guest WC, (3) guest basins, (4) maid bath, (5) laundry, (6) kitchen, (7) garden taps (R-13: no outdoor counter); first floor: (8) suite bath, (9) bath 3, (10) family WC + basin, (11) bath 1], "PASS"),
   ([The house's main valve], [at the manifold], [where the supply pipe reaches the house: the west wall at the powder room (y ≈ 9.0, the site plan's pipe): a ground box outside + a stop valve inside, in the WC compartment's west wall lining], "PASS"),
   ([No water in the electrical room], [the heater and the manifold beside the panel], [none (item 5)], "PASS"),
   ([Risers], [from the manifold], [two, as drawn today: the west stack (powder room ↔ suite bath) and the chase in the family WC's corner (laundry → roof); 10 and 11 sit back to back at the chase (item 7)], "PASS"),

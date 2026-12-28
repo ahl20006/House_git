@@ -1,4 +1,4 @@
-# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026)
+# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026; the design frozen in R-13, 28 Dec 2026)
 
 **R-12 (owner): this folder now holds the model of THE IDEA** (branch `idea-ne-corner`). Until R-12 it held V11's model
 (the 1.55 m projection on a colonnade, the suite court and its ladder, the enclosure W3, the outdoor kitchen, the character
@@ -44,8 +44,8 @@ parapets, the attic screen, the malqaf head, the hatch kerb, the kids' room's ro
 ## Not modelled
 
 The stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams,
-furniture and fixtures, the roof's walkways, outlets and ladder, the site and the yard (the outdoor counter and the
-grill are the open item S-04), the facade's finishes. Two doors stand in a partition inside a room (the under-stair
+furniture and fixtures, the roof's walkways, outlets and ladder, the site and the yard (R-13: the outdoor counter and the
+grill are removed from the design), the facade's finishes. Two doors stand in a partition inside a room (the under-stair
 store, the powder room's WC compartment): the CSVs hold no such wall, so the model draws none (`doors_in_partitions`).
 Existing columns are 0.25 × 0.25 squares on their points; every structural size is assumed: the engineer's.
 

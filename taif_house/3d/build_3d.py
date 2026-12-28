@@ -18,7 +18,7 @@ Nothing is typed in twice: the geometry is READ from the same sources as the pla
 MODELLED: slabs, walls with their door / window openings and glass, room plates, the structure (columns, fins and pilasters, added columns, the core,
 the shear walls), the roofline (copings, the south wings' parapets, the attic screen, the malqaf head, the hatch kerb, the roof light, the zones).
 NOT MODELLED (said in the summary's flags): the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches,
-furniture and fixtures, beams, the site and the yard (the outdoor counter and the grill are the open item S-04), the facade's finishes, the old
+furniture and fixtures, beams, the site and the yard (R-13: the outdoor counter and the grill are removed from the design), the facade's finishes, the old
 character study (3d/character_3d.py, character.yaml: V11's style study, not rebuilt).
 Frames: built in the CSV frame (x east, y south, z up); the GLB is Y-up: X = x, Y = height, Z = y (south). Mesh names: <floor>_<kind>_<id>,
 floor = gf | ff | roof | all (structure); the viewer groups the meshes by these names.
@@ -370,7 +370,7 @@ summary["flags"] = [
     "The idea's model (R-12): built from the plans' own files; every structural size is ASSUMED (the engineer's), nothing here is calculated",
     "Purple = the RC shear walls SW1–SW8 of the south half (drawn 10 mm proud of their walls so that they show); dark red = the RC lift core; orange = the fins and the added columns",
     "Existing columns C1 … C41 are drawn as 0.25 × 0.25 squares on their points: size and direction in studies/structure.typ",
-    "NOT modelled: the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams, furniture, the site and the yard (the outdoor counter and the grill: open item S-04)",
+    "NOT modelled: the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams, furniture, the site and the yard (R-13, 28 Dec 2026: the outdoor counter and the grill are removed from the design)",
     "Door heads 2.10 and opening heads 2.40 are assumed; window sills and heads are those of data/windows_idea.csv (assumed by window type)",
     "The roof's hatch, zones, walkways and outlets are PROPOSED by studies/g7_roof.typ; the walkways, the outlets and the ladder are not modelled",
 ]
