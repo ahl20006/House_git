@@ -614,7 +614,7 @@
 #let fails = ()
 #let fail-ids = fails.map(x => x.at(0))
 #let score = (idea: winners.values().filter(v => v == "idea").len(), v11: winners.values().filter(v => v == "V11").len(), tie: winners.values().filter(v => v == "tie").len())
-#let score-line = "Group 7 (S-3, 23 Dec 2026): " + str(winners.len()) + " scored rows: idea " + str(score.idea) + " · V11 " + str(score.v11) + " · tie " + str(score.tie) + " (F-05, the roof DXF and the 3D roof: later, not scored); open FAILs " + str(fails.len())
+#let score-line = "Group 7 (S-3, 23 Dec 2026): " + str(winners.len()) + " scored rows: idea " + str(score.idea) + " · V11 " + str(score.v11) + " · tie " + str(score.tie) + " (F-05, the roof DXF and the 3D roof: redone in R-12, not scored); open FAILs " + str(fails.len())
 #let to-verify = (
   [SBC 501 (IMC 306.5 (b)): a permanent ladder to roof equipment more than 4.9 m above grade: rungs ≤ 0.356 apart, ≥ 0.457 between the rails, toe ≥ 0.152, side rails 0.76 above the hatch or parapet, 0.76 climbing space: the SBC clause numbers and values to verify; the ladder here follows EN ISO 14122-4 as V11's (pitch 0.28, 0.40 clear, toe 0.20): its clear width 0.40 is BELOW the IMC's 0.457: widen the stiles to 0.56 apart if SBC 501 asks it (the pocket has the room)],
   [SBC 501 (IMC 304.11 (b)): a guard 1.07 m where equipment or a roof hatch is within 3.05 m of a roof edge: met by the attic (1.38) and the 1.10 guard round the courtyard's hole (the AC zone is #r1(z-ac.at(0) - sky-hole.at(2)) m from the hole); number and value to verify],
@@ -630,7 +630,7 @@
   "F-02": (idea_result: "S-3 (owner: a steel ladder + a roof hatch, maintenance only, no stair room): PROPOSED in the first-floor hall's north end, the dead-end pocket beside the stair's arrival (x 2.85–4.15 · y 2.40–3.375): a fixed steel ladder on bedroom 3's wall, " + r2(lad-climb) + " m climb, " + str(lad.n) + " rungs at " + r2(lad.pitch) + ", behind a locked panel; a hatch " + r2(hatch.at(2) - hatch.at(0)) + " × " + r2(hatch.at(3) - hatch.at(1)) + " m clear on a " + r2(kerb-h) + " kerb in the hall's roof bay between R10 and the wall x 4.25 (no beam cut). It opens INSIDE the attic, " + r2(hatch-edge.north) + " / " + r2(hatch-edge.west) + " m from the roof's edges; the route is the family stair only (V11: an outside ladder in the suite's court, through the owner's suite, onto the gym's parapet roof). Two other places compared (the loggia, the south court). Open: the trimmers (engineer); SBC 501's ladder width (IMC 0.457 m: to verify)", verdict: "PASS (the ladder's and the hatch's geometry; the trimmers and SBC 501's ladder width to verify); WINNER: idea (a shorter route that crosses no private room and arrives inside the guarded zone; its price is a roof opening over the hall)"),
   "F-03": (idea_result: "R-11 (24 Dec 2026, owner): the south elevation redrawn: the south court's gap 4.70 m (x 4.25–8.95) with the loggia's 3.70 m opening behind it (a 0.50 m step each side), the men's majlis's high window 4.00 m long (x 4.60–8.60) under the court; the kids' roof light does not show (its open leaf below the attic's coping). R-10 (23 Dec 2026, owner): the fins redrawn 0.72 m out from the wall faces and as pilasters 0.195 m proud of the first-floor walls up to the courtyard kerb's coping (+7.65, assumed) in the courtyard's elevations, the two sections and the roof plan; 3.06 m between them. S-3: the four elevations, the courtyard's four inner elevations (with the six fins and the 0.50 m projection) and two sections drawn for the idea in V11's language (render and paint, the main cornice, the band, the plinth, the attic and the low parapet, black steel divided windows from data/windows_idea.csv). Sight lines: the attic hidden from the north boundary (" + str(calc.round(-attic-peek * 1000)) + " mm under the line), the condensers and the tank hidden from every distance; the malqaf head hidden over the main north front, seen above the step from the north-east. FOUND (reported, not changed): the suite passage's wall onto the courtyard has no window (a blank wall 5.1 × 3.4), the upper part of the living's north wall is not defined in the plans or the schedule, W-G15 crosses the wall line x 2.75", verdict: "PASS (the attic hidden from the north boundary); WINNER: tie (the same language and the same result; three facade items open for the owner)"),
   "F-04": (idea_result: "R-11 (24 Dec 2026, owner): Z8 added: the kids' room's openable roof light " + r2(rl.at(2) - rl.at(0)) + " × " + r2(rl.at(3) - rl.at(1)) + " m on a " + r2(roof-light.kerb-h) + " m kerb with flashing, an insect screen, solar-control glass and a shade, clear of the service zones, the malqaf head, the ladder hatch and the walkways; Z7's two roofs now " + r1(barea(wing-w) + barea(wing-e)) + " m² (the south court 4.70 wide). S-3 (owner: the roof for services only): eight zones with Z8, all equipment inside the attic (a guard ≥ 1.10 m) and off the courtyard's guarded hole: Z1 the hatch, Z2 the AC units " + r1(barea(z-ac)) + " m² over the family living, Z3 the tank " + r1(barea(z-tank)) + " m², Z4 the water heater " + r1(barea(z-heater)) + " m², Z5 the malqaf head with its cooler, Z6 the 1.0 m strip (no-go), Z7 the south wing's two roofs (no-go, nothing on them: V11's set-back guardrail is not needed). " + r1(walk-len) + " m of walkway, five locked gates. No PV zone (the owner's list): " + r1(free-roof) + " m² of the service roof stay free (V11 reserved 30 m²)", verdict: "PASS (every zone closed by guards); WINNER: tie (V11 reserved 30 m² of PV; the idea's roof is simpler: one guarded zone, no equipment on the wing roofs)"),
-  "F-05": (idea_result: "not redone: the roof DXF and the 3D roof still show V11 (tools/make_dxf_roof.py, 3d/): later, after the facades", verdict: "— (later; not scored)"),
+  "F-05": (idea_result: "R-12 (24 Dec 2026, owner): REDONE: the roof DXF (tools/make_dxf_roof.py now reads this study's roof data) and the 3D roof (3d/build_3d.py) show the idea's roof: the holes, the attic, the hatch, the kids' room's roof light, the malqaf head, the service zones; both run and checked by tools/check_idea.py", verdict: "— (redone in R-12; not scored: a tool's output)"),
 )
 
 // ====================================================================================== THE DOCUMENT
@@ -721,7 +721,7 @@
   ],
   [
     #H[The score]
-    #text(7pt)[#score-line. \ F-01 tie · F-02 idea · F-03 tie · F-04 tie · F-05 later.]
+    #text(7pt)[#score-line. \ F-01 tie · F-02 idea · F-03 tie · F-04 tie · F-05 redone in R-12 (not scored).]
     #v(2pt)
     #H[What the roofline settles in other groups]
     #text(6.4pt)[#for c in consequences [- #c]]
@@ -746,3 +746,19 @@
 #window-table(size: 5.2pt)
 #metadata(register-rows) <register-rows>
 #metadata((group7: score, winners: winners, line: score-line, fails: fail-ids)) <scores>
+
+// ---------- R-12 (24 Dec 2026): data for tools/make_dxf_roof.py (typst query studies/g7_roof.typ "<roof-data>") · the IDEA's roof · CSV frame · no page ----------
+#let box-pts(b) = ((b.at(0), b.at(1)), (b.at(2), b.at(1)), (b.at(2), b.at(3)), (b.at(0), b.at(3)))
+#metadata((
+  outline: outline, block-n: block-n, attic: attic, y-step: y-step,
+  holes: (("the courtyard's sky (open)", box-pts(sky-hole)), ("the south court (open first-floor terrace over the men's majlis)", box-pts(s-court))).map(((n, P)) => (name: n, pts: P)),
+  roofs: (("roof over the double-height living", box-pts(void-roof)), ("roof over the loggia", box-pts(loggia-roof)), ("the free room's roof (south wing, west)", box-pts(wing-w)), ("the gym's roof (south wing, east)", box-pts(wing-e))).map(((n, P)) => (name: n, pts: P)),
+  tower: box-pts(tower), tower-out: box-pts(tower-out), shaft: box-pts(shaft),
+  hatch: box-pts(hatch), kerb: box-pts(kerb), ladder: (stiles: lad.stiles, rung-y: lad.rung-y),
+  roof-light: (glass: box-pts(rl), kerb: box-pts(rl-kerb)),
+  zones: equip.map(((n, b)) => (name: n, pts: box-pts(b), area: barea(b))),
+  walkways: walk, gates: gates.enumerate().map(((i, g)) => (at: g.at(0), name: "G" + str(i + 1))),
+  outlets: outlets.map(o => (x: o.at(0), y: o.at(1), zone: o.at(2))),
+  fins: fins.map(f => (id: f.id, box: f.ff-box)),
+  levels: (roof: roof, roof-fin: roof-fin, attic-top: attic-top, coping: coping-top, south: south-top, malqaf: tower-top, cornice: (cornice.z0, cornice.z0 + cornice.h), setback: setback, kerb: roof-fin + kerb-h, light: rl-top, rail: rail-h),
+)) <roof-data>

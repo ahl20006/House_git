@@ -86,7 +86,7 @@
 #let majlis = GF.find(r => r.name == "Men's majlis").area * 0.93
 #let q-majlis = 3.8 * guests + 0.3 * majlis
 #let q-boost = q-normal + q-majlis
-#let fan = (q: 750, dp: 250, w: 160, dba: 38, filters: "ISO Coarse 60 % (G4) washable 500 × 500 × 48 + ISO ePM1 ≥ 50 % (F7 class) 500 × 500 × 292", dp-service: 200)
+#let fan = (q: 900, dp: 250, w: 190, dba: 38, filters: "ISO Coarse 60 % (G4) washable 500 × 500 × 48 + ISO ePM1 ≥ 50 % (F7 class) 500 × 500 × 292", dp-service: 200)   // R-12 (24 Dec 2026, owner; decided in R-8, register M-06): the fan 900 m³/h (was 750: 0.5 % short of the idea's boost since R-7); ≈ 190 W = the 750 unit's 160 W scaled by the air flow at the same pressure (ASSUMED: the supplier's data sheet, with the noise, to verify)
 #let q-hood = 300                               // the kitchen hood's make-up air through its own interlocked inlet (MANDATORY, owner)
 #let heat-loss(q, dT) = 0.34 * q * dT / 1000    // kW for q m³/h
 // the intake and the exhausts (ASHRAE 62.1-2022 Table 5-1 separations; the brief's allowances)

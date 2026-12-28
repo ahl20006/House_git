@@ -1,4 +1,4 @@
-"""make_dxf.py · Taif / Palm House V10.0 · writes the DXF of the ground floor (site, building, rooms, doors, fixtures).
+"""make_dxf.py · Taif / Palm House · V11-idea (R-12, 24 Dec 2026) · writes the DXF of the ground floor (site, building, rooms, doors, windows, fixtures, structure).
 
 Run from anywhere:   python taif_house/tools/make_dxf.py
 Output:              taif_house/output/taif_ground_floor_V11.0.dxf   (units: metres, north up as on the Typst plan)
@@ -6,8 +6,11 @@ The first floor has its own tool: tools/make_dxf_ff.py.
 
 Everything is read from the same sources as the Typst drawing, nothing is typed in twice:
   base.typ            site: land, envelope, driveway, lane, north wall, palms, M pegs, north
-  design_gf.typ       building shift / rotation, outline, the malqaf core, inner boxes, level marks, entries,
-                      and the door / window / opening lines of both blocks (west-lines, east-lines)
+  design_gf.typ       building shift / rotation, the IDEA's outline (outline-csv-gf-floor), the malqaf chamber, inner boxes,
+                      the ceiling beams' marks (level-marks), entries
+  presentation.typ    the IDEA's doors and openings (gf-doors), windows (gf-windows) and loose furniture (gf-furniture):
+                      R-12: design_gf.typ's own west-lines / east-lines still carry V11's north-wall openings and are NOT read
+  studies/structure.typ   <dxf-structure>: columns, fins, added columns, RC walls, the shear walls SW1 … SW8 (tools/dxf_common.py)
   data/rooms_gf.csv   every room (rectangle from x, y, w, d, angle, or corner points from "pts")
   studies/east_wing.typ   fixtures (counters, machines, bed …) and the solid wall of the east block
   studies/guest_wing.typ  fixtures of the west block (hospitality counter, basin counter, trough, shoe cabinet)
@@ -23,8 +26,10 @@ from pathlib import Path
 
 import ezdxf
 
+from dxf_common import STATE, out_dir, shown, draw_structure
+
 ROOT = Path(__file__).resolve().parent.parent          # taif_house
-OUT = ROOT / "output" / "taif_ground_floor_V11.0.dxf"
+OUT = (out_dir() or ROOT / "output") / "taif_ground_floor_V11.0.dxf"   # TAIF_DXF_DIR: another folder (tools/check_idea.py builds there and compares)
 
 
 # ---------- reading the Typst sources ----------
@@ -61,31 +66,37 @@ east = (ROOT / "studies" / "east_wing.typ").read_text(encoding="utf-8")
 site = {k: numbers(base, k) for k in ("land", "env", "drv", "lane", "nwall", "south", "T1", "T2", "Ms", "north")}
 shift = numbers(design, "shift")
 rot = math.radians(float(re.search(r"#let\s+rot\s*=\s*(-?[\d.]+)deg", design).group(1)))
-outline_csv = numbers(design, "outline-csv-gf")
-tower_csv = numbers(design, "tower-csv")   # V10.0: the malqaf's foot chamber (L5)
+outline_csv = numbers(design, "outline-csv-gf-floor")   # R-12: the idea's ground-floor outline (outline-csv-gf is V11's first-floor outline)
+tower_csv = numbers(design, "tower-csv")   # the malqaf's chamber, north-east (the idea, N-3a)
 
 PAIR = r"\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)"
 inner_boxes = [(float(a), float(b), float(c), float(d), clean(l)) for a, b, c, d, l in
                re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", grab(design, "inner-boxes"))]
 level = [((float(a), float(b)), (float(c), float(d)), clean(l)) for a, b, c, d, l in re.findall(
     r"place\(" + PAIR + r"\),\s*place\(" + PAIR + r"\)\),\s*\[(.*?)\]", re.search(r"#let level-marks.*", design).group(0))]
+level = [m for m in level if not any(abs(p[0] - x) < 1e-6 for p in m[:2] for x in (11.275, 13.311))]   # R-12: V11's first-floor outline marks (x 11.275 / 13.311) skipped: the idea's first floor stands on the ground-floor outline
 entries = [((float(a), float(b)), (float(c), float(d)), clean(l)) for a, b, c, d, l in
            re.findall(PAIR + r",\s*" + PAIR + r",\s*\[(.*?)\]", grab(design, "entries"))]
 
 
-def lines_with_comments(name):
-    """((x1, y1), (x2, y2), [label]),  // comment   →  (p1, p2, comment, else label)"""
-    block = grab(design, name)
+def pres_block(name):
+    """The lines of `#let name = (` … `)` in presentation.typ, comments stripped."""
+    L = (ROOT / "presentation.typ").read_text(encoding="utf-8").splitlines()
+    k = next(i for i, l in enumerate(L) if l.startswith(f"#let {name} = ("))
     out = []
-    for line in block.splitlines():
-        m = re.search(PAIR + r",\s*" + PAIR + r",\s*\[(.*?)\]\s*\)\s*,?\s*(?://\s*(.*))?$", line)
-        if m:
-            x1, y1, x2, y2, lab, com = m.groups()
-            out.append(((float(x1), float(y1)), (float(x2), float(y2)), (com or "").strip() or clean(lab)))
-    return out
+    for l in L[k + 1:]:
+        if l.startswith(")"):
+            return "\n".join(out)
+        out.append(l.split("//")[0])
+    raise SystemExit(f"ERROR: presentation.typ {name}: no closing line")
 
 
-openings = lines_with_comments("west-lines") + lines_with_comments("east-lines")
+# R-12: the idea's doors, openings and windows are the presentation's lists (the same lists tools/window_schedule.py and the studies read)
+doors = [((float(a), float(b)), (float(c), float(d)), k) for a, b, c, d, k in
+         re.findall(r"G\(" + PAIR + r",\s*" + PAIR + r",\s*\([^)]*\),\s*\"(\w+)\"\)", pres_block("gf-doors"))]
+windows = [((float(a), float(b)), (float(c), float(d))) for a, b, c, d in re.findall(r"\(" + PAIR + r",\s*" + PAIR + r"\)", pres_block("gf-windows"))]
+if len(doors) < 20 or len(windows) < 15:
+    raise SystemExit(f"ERROR: presentation.typ gf-doors / gf-windows not read ({len(doors)} doors, {len(windows)} windows)")
 EAST = (8.95, 0.0)  # east_wing.typ local → CSV (the east band starts at x 8.95)
 fixtures = [((float(a) + EAST[0], float(b) + EAST[1]), (float(c) + EAST[0], float(d) + EAST[1]), clean(l)) for a, b, c, d, l in
             re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", grab(east, "fixtures"))]
@@ -93,6 +104,8 @@ WEST = (0.0, 10.4)  # guest_wing.typ local → CSV
 west = (ROOT / "studies" / "guest_wing.typ").read_text(encoding="utf-8")
 fixtures += [((float(a) + WEST[0], float(b) + WEST[1]), (float(c) + WEST[0], float(d) + WEST[1]), clean(l)) for a, b, c, d, l in
              re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", grab(west, "fixtures"))]
+fixtures += [((float(a), float(b)), (float(c), float(d)), clean(l)) for a, b, c, d, l in
+             re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", pres_block("gf-furniture"))]   # majlis seating, the U bench, the dining table
 solid = [((float(a) + EAST[0], float(b)), (float(c) + EAST[0], float(d)), clean(l)) for a, b, c, d, l in
          re.findall(PAIR + r",\s*" + PAIR + r",\s*\[(.*?)\]", grab(east, "solid"))]
 
@@ -170,13 +183,13 @@ LAYERS = {   # name: (ACI colour, linetype, description)
     "ROOMS-CIRC": (9, "CONTINUOUS", "circulation"),
     "ROOMS-CORE": (252, "CONTINUOUS", "lift, stair, utility"),
     "ROOM-LABELS": (7, "CONTINUOUS", "room name and area"),
-    "AIR-TOWER": (4, "CONTINUOUS", "the malqaf core at the courtyard's north-west corner (V10.0, L5)"),
+    "AIR-TOWER": (4, "CONTINUOUS", "the malqaf chamber at the north-east (the idea, N-3a): south of the laundry, its outlet in the north liwan"),
     "DOORS": (1, "CONTINUOUS", "doors"),
     "OPENINGS": (6, "CONTINUOUS", "open entrances and openings, no door"),
     "WINDOWS": (4, "CONTINUOUS", "windows"),
-    "WALLS-SPECIAL": (7, "CONTINUOUS", "solid walls, coffee / basins wall, screen wall, living low partition, family / guest line"),
+    "WALLS-SPECIAL": (7, "CONTINUOUS", "solid walls of the east block (studies/east_wing.typ)"),
     "FIXTURES": (8, "DASHED", "counters, machines, bed, wardrobe, shower, WC, basins (east block); hospitality counter, basin counter, trough, shoe cabinet (west block)"),
-    "MARKS": (4, "DASHED", "shaft, under-stair store, the three columns, ceiling-height change, the first-floor edge beam above"),
+    "MARKS": (4, "DASHED", "boxes inside a host room (under-stair store, the liwans, the fins' notes) and the beams in the ground-floor ceiling"),
     "ENTRIES": (30, "CONTINUOUS", "entry arrows"),
     "ANNOTATION": (7, "CONTINUOUS", "title, north arrow, scale bar"),
 }
@@ -234,7 +247,7 @@ for r in rows:
     room_areas[r["name"]] = area(P)
 
 pline([place(p) for p in tower_csv], "AIR-TOWER")
-label(place((5.1, 7.6)), "Malqaf", "AIR-TOWER", h=0.12)
+label(centroid([place(p) for p in tower_csv]), "Malqaf chamber", "AIR-TOWER", h=0.12)
 
 for x0, y0, x1, y1, l in inner_boxes:
     pline([place(p) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], "MARKS")
@@ -243,24 +256,10 @@ for a, b, l in level:   # ceiling-height change, and the first-floor edges above
     seg(place(a), place(b), "MARKS")
     label(place((a[0] + 0.15, (a[1] + b[1]) / 2)), l, "MARKS", h=0.12, attach=4)
 
-for a, b, l in openings:
-    low = l.lower()
-    if "window" in low:
-        layer = "WINDOWS"
-    elif "shelf" in low:
-        layer = "FIXTURES"
-    elif "door" in low and "no door" not in low:
-        layer = "DOORS"
-    elif "partition" in low or "line" in low or "screen wall" in low or "basins wall" in low:
-        layer = "WALLS-SPECIAL"
-    elif re.search(r"\bopen\b", low):
-        layer = "OPENINGS"
-    else:
-        layer = "DOORS"
-    seg(place(a), place(b), layer)
-    if l:
-        m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        label(place((m[0] + 0.1, m[1] + 0.12)), l, layer, h=0.08, attach=1)
+for a, b, k in doors:       # kind: hinged | sliding | double | open
+    seg(place(a), place(b), "OPENINGS" if k == "open" else "DOORS").set_xdata("HOUSE", [(1000, k)])
+for a, b in windows:
+    seg(place(a), place(b), "WINDOWS")
 for a, b, l in solid:
     seg(place(a), place(b), "WALLS-SPECIAL")
 for a, b, l in fixtures:
@@ -273,17 +272,22 @@ for p, d, l in entries:
     seg(tail, tip, "ENTRIES")
     label(tail, l, "ENTRIES", h=0.25, attach=8)
 
+# structure (R-12): columns, fins, added columns, RC walls, the shear walls SW1 … SW8
+n_st = draw_structure(doc, msp, lambda p: dxf(place(p)), "GF")
+
 # annotation: north arrow, scale bar, title
 n = site["north"]           # canvas frame (y up)
 msp.add_line((24, -2), (24 + 2.2 * n[0], -2 + 2.2 * n[1]), dxfattribs={"layer": "ANNOTATION"})
 msp.add_mtext("N", dxfattribs={"layer": "ANNOTATION", "char_height": 0.6}).set_location((24 + 2.6 * n[0], -2 + 2.6 * n[1]))
 msp.add_line((18, -42), (28, -42), dxfattribs={"layer": "ANNOTATION"})
 msp.add_mtext("10 m", dxfattribs={"layer": "ANNOTATION", "char_height": 0.35, "attachment_point": 8}).set_location((23, -41.7))
-title = ("Taif / Palm House · Ground floor V10.0 (the courtyard layout, three columns at x 5.80, site option Z4)\\P"
+title = (f"Taif / Palm House · Ground floor · {STATE} (the courtyard house, six fin columns, RC shear walls SW1–SW8 in the south half)\\P"
          "Units: metres. Origin = peg M1; x east, square to the M line; y along the M line (drawn north up). "
-         "Room outlines on wall centre lines. Generated by tools/make_dxf.py from design_gf.typ, data/rooms_gf.csv, base.typ and studies/.")
+         "Room outlines on wall centre lines. Generated by tools/make_dxf.py from design_gf.typ, presentation.typ (doors, windows), data/rooms_gf.csv, base.typ and studies/. "
+         "Structure: preliminary, NOT calculated (the engineer's).")
 msp.add_mtext(title, dxfattribs={"layer": "ANNOTATION", "char_height": 0.45, "width": 30}).set_location((0, -44))
 
 doc.saveas(OUT)
-print(f"wrote {OUT.relative_to(ROOT.parent)}  · {len(room_areas)} rooms · {len(openings)} door/window lines · {len(fixtures)} fixtures")
+print(f"wrote {shown(OUT)}  · {len(room_areas)} rooms · {len(doors)} doors / openings · {len(windows)} windows · {len(fixtures)} fixtures · "
+      f"{n_st['columns']} columns + {n_st['added']} added + {n_st['fins']} fins · {n_st['shear']} shear walls")
 sys.exit(0)

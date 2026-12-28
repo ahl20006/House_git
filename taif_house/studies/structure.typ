@@ -137,6 +137,28 @@
   ("W4 the step wall (idea, N-2: y 4.3)", ((10.775, 4.3), (14.3, 4.3))),
 )
 
+// R-12 (24 Dec 2026, owner): RC SHEAR WALLS IN THE SOUTH HALF (until now every stiff RC wall stood north of y 7.9). Each one is a SOLID wall stretch with no door, window
+// or opening on any floor it passes (asserted in studies/r8_fins.typ against every door and window; on a wall line of each floor: studies/g2_structure.typ), as thick
+// as the wall drawn (none shows in a room), continuous from the foundation to the highest floor that wall reaches. No opening was cut or moved. All ASSUMED: engineer to confirm.
+// dir: "x" = the wall runs east–west (it resists east–west forces), "y" = north–south. to: "roof" | "ff" (it stops under the first-floor slab: no solid wall above it)
+#let sw-floors = (roof: "foundation → roof", ff: "foundation → first-floor slab")
+#let shear-walls = (
+  (id: "SW1", a: (2.75, 19.25), b: (4.25, 19.25), t: 0.20, to: "roof", line: "y 19.25 · the men's majlis north wall (the guest WC's south wall) · FF: the suite bedroom / free room wall", note: "between C13 and C19 (C40 0.50 m east)"),
+  (id: "SW2", a: (4.25, 19.25), b: (8.95, 19.25), t: 0.20, to: "ff", line: "y 19.25 · the men's majlis north wall = the back liwan's south wall", note: "between C19 and C28 (C40 / C41 inside it); above it the loggia's open side and the south court: it stops under the first-floor slab"),
+  (id: "SW3", a: (8.95, 19.25), b: (11.0, 19.25), t: 0.20, to: "roof", line: "y 19.25 · the men's majlis north wall (the dining's south wall) · FF: the family living / gym wall", note: "from C28 to the jamb of the first-floor window (x 11.0–13.0): the wall's end is its own boundary element"),
+  (id: "SW4", a: (9.65, 15.0), b: (12.95, 15.0), t: 0.20, to: "roof", line: "y 15.0 · the kitchen / dining wall · FF: the bedroom 2 / family living wall", note: "from J15 to the jamb of the kitchen ↔ dining door (x 12.95)"),
+  (id: "SW5", a: (14.3, 14.4), b: (14.3, 16.9), t: 0.25, to: "roof", line: "x 14.3 · the east outer wall: the dining's east wall · FF: bedroom 2 / the family living", note: "between the window jambs y 14.4 and y 16.9; C34 (y 15.0) inside it"),
+  (id: "SW6", a: (14.3, 19.25), b: (14.3, 24.25), t: 0.25, to: "ff", line: "x 14.3 · the east outer wall: the men's majlis east end wall", note: "C35 – M-E – C36; above it the gym's east window (y 20.5–22.5): it stops under the first-floor slab"),
+  (id: "SW7", a: (0, 17.8), b: (0, 20.0), t: 0.25, to: "roof", line: "x 0 · the west outer wall: the guest passage · FF: the suite bedroom / free room", note: "between the window jambs y 17.8 and y 20.0; J17 and C6 inside it"),
+  (id: "SW8", a: (2.75, 19.25), b: (2.75, 22.15), t: 0.20, to: "ff", line: "x 2.75 · the men's majlis west end wall (the guest basins / foyer side)", note: "from C13 to the jamb of the foyer → majlis opening (y 22.15); M-W inside it; nothing on x 2.75 above it"),
+)
+#let sw-dir(w) = if calc.abs(w.a.at(0) - w.b.at(0)) < 1e-6 { "y" } else { "x" }
+#let sw-len(w) = calc.sqrt(calc.pow(w.a.at(0) - w.b.at(0), 2) + calc.pow(w.a.at(1) - w.b.at(1), 2))
+#let sw-total(dir, to: none) = shear-walls.filter(w => sw-dir(w) == dir and (to == none or w.to == to)).map(sw-len).sum(default: 0)
+// R-12 (owner): the column pairs closer than 1.0 m (at least one of the two an ADDED column; columns from the ground only): NOT merged, listed for the engineer ("engineer may merge")
+#let close-pairs = { let out = (); let C = columns.filter(c => not c.at(0).starts-with("F-")); for (i, a) in C.enumerate() { for b in C.slice(i + 1) { let d = calc.sqrt(calc.pow(a.at(1) - b.at(1), 2) + calc.pow(a.at(2) - b.at(2), 2)); if d < 1.0 - 1e-4 and (added.any(x => x.id == a.at(0)) or added.any(x => x.id == b.at(0))) { out.push((a.at(0), b.at(0), d)) } } }; out }
+#let col-of(id) = columns.find(c => c.at(0) == id)
+
 // ---------- beams: (id, a, b, spans, size assumed, kind, carries / note) · kind: drop · hidden · upturned · edge · trimmer ----------
 #let beams-ff = (
   ("B-C", (8.95, 5.5), (10.775, 5.5), "1.83", "0.25×0.45 drop", "drop", "idea-ne-corner (draft): R-2: B-B (y 3.975) is gone (B-O on y 4.30 instead) · carries the FF wall: FF-15 (3 Dec 2026): the family WC's south wall = the malqaf shaft's north wall; on the GF laundry wall x 8.95 and the chamber's east wall x 10.775; no cantilever any more; it props B-E at x 10.35"),
@@ -266,7 +288,7 @@
 #let kind-stroke(k) = if k == "drop" { 2.4pt + blue } else if k == "hidden" { (paint: blue, thickness: 1.2pt, dash: "dashed") } else if k == "edge" { 2pt + orange } else if k == "trimmer" { 1.6pt + red } else if k == "cant" { (paint: orange, thickness: 1.6pt, dash: "dotted") } else { 2pt + blue }
 #let H(t) = text(9pt, weight: "bold", fill: green, t)
 
-#let plan(title, rooms, cols, beams, slabs, voids, scale: 0.5cm, cores: false, show-cols: true, gf-fins: false, ties: false) = cetz.canvas(length: scale, {
+#let plan(title, rooms, cols, beams, slabs, voids, scale: 0.5cm, cores: false, show-cols: true, gf-fins: false, ties: false, sw: ()) = cetz.canvas(length: scale, {
   import cetz.draw: *
   let poly(P, ..a) = line(..P.map(q), close: true, ..a)
   for r in rooms { poly(r.P, fill: rgb("#f3f1ea"), stroke: 0.3pt + luma(170)) }
@@ -290,6 +312,7 @@
     content(q(if vertical { (m.at(0) + 0.3, m.at(1)) } else { (m.at(0), m.at(1) - 0.3) }), angle: if vertical { 90deg } else { 0deg }, text(4pt, weight: "bold", fill: if k == "trimmer" { red } else if k == "edge" { orange } else { blue })[#id · #sp])
   }
   if cores { for (n, P) in rc-walls { if P.len() > 2 { poly(P, fill: luma(90), stroke: none) } else { line(q(P.at(0)), q(P.at(1)), stroke: 4pt + luma(90)) } } }
+  for w in sw { line(q(w.a), q(w.b), stroke: 3.4pt + rgb("#5b2a86")); let m = ((w.a.at(0) + w.b.at(0)) / 2, (w.a.at(1) + w.b.at(1)) / 2); content(q(if sw-dir(w) == "y" { (m.at(0) + (if m.at(0) > 7 { -0.45 } else { 0.45 }), m.at(1)) } else { (m.at(0), m.at(1) + 0.42) }), text(3.6pt, weight: "bold", fill: rgb("#5b2a86"), w.id)) }   // R-12: the RC shear walls of the south half
   if show-cols {
     for (id, x, y, l, s, to, n) in cols {
       let ab = added-box(id); if ab != none { rect(q((ab.at(0), ab.at(1))), q((ab.at(2), ab.at(3))), fill: if to.starts-with("FF") { orange } else { red }, stroke: 0.2pt + ink) } else if gf-fins and id.starts-with("F-") { let b = fin-box(x, y); rect(q((b.at(0), b.at(1) - 0.06)), q((b.at(2), b.at(3) + 0.06)), fill: orange, stroke: 0.4pt + ink) } else if to.starts-with("FF") { circle(q((x, y)), radius: 0.22, fill: orange, stroke: none) } else { rect(q((x - 0.2, y - 0.2)), q((x + 0.2, y + 0.2)), fill: ink, stroke: none) }
@@ -314,18 +337,19 @@
 #assert((slabs-ff + slabs-roof).all(s => calc.abs(s.at(0).at(2) - 13.311) > 1e-6), message: "ERROR: a slab bay still stops at V11's east wall x 13.311.")
 
 // ================= PAGE 1 · approach + ground floor (columns, cores, footings) =================
-#text(14pt, weight: "bold", fill: green)[Preliminary structural study · Taif / Palm House · V11-idea (R-11, 24 Dec 2026: the free room + gym on the majlis column lines, #added.len() added columns, the RC lift core · R-8, 22 Dec 2026: six fin columns under the 0.50 m projection · R-5 redraw)]
+#text(14pt, weight: "bold", fill: green)[Preliminary structural study · Taif / Palm House · V11-idea (R-12, 24 Dec 2026: #shear-walls.len() RC shear walls in the south half · R-11: #added.len() added columns, the RC lift core · R-8: six fin columns · R-5 redraw)]
 #h(6pt) #text(7.5pt, fill: gray)[architectural coordination study · every size ASSUMED, to be calculated by the structural engineer · beam depths are TOTAL depths including the slab · CSV coordinates, north up]
 #v(1pt)
 #block(fill: rgb("#fbe3dd"), inset: 4pt, radius: 2pt, width: 100%)[#text(7.5pt, weight: "bold", fill: red)[ALL CHECKS PASSED means the drawings are consistent; it does not mean strength, deflection or vibration were calculated.]]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 12pt,
-  plan([Ground floor · columns (■ to the roof, ● to the first floor, orange bar = FIN, R-8), RC walls (dark)], GF, columns, (), (), (), cores: true, gf-fins: true),
+  plan([Ground floor · columns (■ to the roof, ● to the first floor, orange bar = FIN), RC walls (dark; purple: R-12)], GF, columns, (), (), (), cores: true, gf-fins: true, sw: shear-walls),
   [
     #H[The idea: a simple RC skeleton, walls on walls]
+    - *R-12 (24 Dec 2026, the owner): #shear-walls.len() RC SHEAR WALLS IN THE SOUTH HALF* (SW1–SW8, purple; listed on the page of the added columns, with the #close-pairs.len() close column pairs, not merged).
     - *R-11 (24 Dec 2026, the owner): #added.len() ADDED COLUMNS, all hidden in the walls, none inside a room's floor.* A column at every wall junction (L and T) of both floors: #added.filter(a => a.floors == col-floors.roof).len() from the footing to the roof where the walls stack, #added.filter(a => a.floors == col-floors.gf).len() from the footing to the first-floor slab where only ground-floor walls meet (four of them, *M-W, M-N, M-S, M-E, in the middle of the men's majlis's walls*: its edge beams B8 / B9 are now ≤ 4.70 m), and #planted.len() *tie columns* at first-floor-only junctions (they stand on the beam under their walls, stiffen the block walls and carry nothing). #no-column.len() junctions keep no column (the page of the added columns says why). *The lift shaft is an RC CORE* (shear walls, foundation → roof; its inside clear size #str(calc.round(core.clear.at(0), digits: 3)) × #str(calc.round(core.clear.at(1), digits: 2)) m unchanged). *The free room and the gym are back on the men's majlis column lines x 4.25 / 8.95* (B19 / B-U; roof beams R15 / R16); the south court is 4.70 m wide. *Every size: engineer to confirm.*
     - A *reinforced-concrete frame* (columns, beams, slabs) with *block infill*, as Saudi contractors build every villa. The #columns.len() columns stand on the wall lines, hidden in the walls: #columns.filter(c => not c.at(5).starts-with("FF")).len() run from the footing to the roof; *C12* (2.75, 14.4) stops under the first-floor slab, because on the first floor that point is inside the suite bedroom; *R-8 (22 Dec 2026, the owner): six FIN COLUMNS (R-10: 0.30 × 0.72, 0.72 m out from the wall face; assumed) stand under the 0.50 m projection at x 4.75 and x 8.45, y 7.9 / 13.0 / 16.65: joined to the walls x 4.25 and x 8.95, and continued to the roof inside the first-floor walls, with a pilaster 0.195 m proud of the first-floor wall's face on the same straight face (R-10); they replace C18, C27 and C37; C40 / C41 are new inside the back liwan's south wall (y 19.25).* *No free-standing column in the courtyard, the liwans, the double-height living or the men's majlis.*
-    - *R-5 (20 Dec 2026, the S-1 fix T-01): this study is redrawn for the idea.* V11's colonnade (C21–C23), cut wall (C31, C32), B2, B3, B5, B6, B7, B20, B21 and the projection's slab bay are gone; *C33–C36 stand on the east wall x 14.3* (y 10.2 at B-F, y 15.0, y 19.25, y 24.25); *C38 and C39* are new at the step's corners (10.775, 4.3) and (14.3, 4.3); B8, B9 and the east slab bays run to x 14.3; *B12 (y 7.9) and B-X (y 12.9) run on to the riwaq line x 4.25* under the two first-floor walls over the riwaq; the roof page is the idea's.
+    - *R-5 (20 Dec 2026, the S-1 fix T-01): this study is redrawn for the idea.* V11's colonnade (C21–C23), cut wall (C31, C32), B2, B3, B5, B6, B7, B20, B21 and the projection's slab bay are gone; *C33–C36 stand on the east wall x 14.3* (y 10.2 at B-F, y 15.0, y 19.25, y 24.25); *C38 and C39* are new at the step's corners (10.775, 4.3) and (14.3, 4.3); B8, B9 and the east slab bays run to x 14.3; *B12 and B-X run on to the riwaq line x 4.25*.
     - *R-8 (22 Dec 2026, the owner's decision): NO CANTILEVER.* The first-floor walls on x 4.75 and x 8.45 stand on *edge beams from fin to fin* (B-H, B-J: 5.10 + 3.65 m; then the flush bands B-Y / B-V, 2.60 m, to C40 / C41); the roof's courtyard lines are *R13 / R14 on the continued fin columns: every roof bay ≤ 6.5 m* (the upstand girders and the columns stopping under the slab are gone). Between the fins the 0.50 m strip under the projection is open: the same floor finish, recessed warm lights (IP65, 2700 K) in the soffit, a drip edge on the outer edge. *The suite bath and the dressing reach x 3.525* (B-Z new under their east wall, B13 run on). · R-7: the 0.50 m inward projection itself (x 4.75 / x 8.45, y 7.9–24.25); B19 / B-U and B-G moved with it.
     - *Spans (R-11): no beam bay over 5.7 m.* The two courtyard lines are propped by the fins (5.10 · 3.65 · 2.60 m; were 6.50 and 6.25): the longest first-floor bay and the longest roof bay are the stair bay on x 2.75 (5.7 m). With the added columns the east wall's bays are 5.0 · 0.9 · 4.8 · 4.25 · 5.0 m at the roof (R-8: 5.9 · 4.8 · 4.25 · 5.0), the men's majlis's edge beams 2.675 + 2.675 m east of x 8.95 (were 5.35).
     - *Slabs:* solid 0.20 m where the spans are small (the west band, the riwaq, the women's majlis roof, the liwans); hollow-block *ribbed 0.30 m* (25+5) for the east band (5.35 m wide, 4.15–4.25 m spans); *the men's majlis roof 0.35 m deep (R-6, owner), 5.0 m, with NO drop beam under it.* The double-height living and the loggia are roofed by one *flat solid slab 0.22 m* with no beam in the void.
@@ -334,7 +358,7 @@
     #H[Balanced stiffness · a proposal, NOT calculated]
     - *West (R-11, owner): the lift shaft is an RC CORE* (W1: shear walls #str(core.t) m, the west one in the #str(core.t-west) outer wall, from #core.from to #core.to; x 0–2.25 · y 4.7–6.9, the door 1.00 m in its east wall, a 0.50 m wing on y 6.9 to the column J11), beside the stair's walls: a stiff core at x 0–2.75.
     - *East, to match it:* the solid laundry wall on x 8.95 (W3) and the step wall on y 4.3 (W4) are proposed as RC walls 0.20 m.
-    - *Why:* the plan is 14.3 × 25.25 m with a notch at the north-east; with stiff elements only on the west, wind and earthquake would tend to twist it. The seismic design category for Taif and the wind case are the engineer's, from SBC 301 (chapters 11–23 and 26–31): *not assessed here*. *R-11 note:* every stiff wall (the core, W3, W4) stands north of y 7.9; the south half (the living, the men's majlis block) is frames only, now with more columns: whether it needs a wall or stiffer frames is the engineer's (g2, T-01 l).
+    - *Why:* the plan is 14.3 × 25.25 m with a notch at the north-east; with stiff elements only on the west, wind and earthquake would tend to twist it. The seismic design category for Taif and the wind case are the engineer's, from SBC 301 (chapters 11–23 and 26–31): *not assessed here*. *R-12 (owner): SW1–SW8 add stiff walls in the south half, in both directions; the balance is a count of wall lengths (g2, T-01 l), NOT a calculation: the engineer's.*
     #v(3pt)
     #H[Column lines and spans]
     #table(columns: (auto, 1fr, auto), stroke: none, inset: 2pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
@@ -360,7 +384,7 @@
 #h(6pt) #text(7pt, fill: gray)[blue = drop beams · dashed = hidden beams (slab depth) · orange = edge beams (upstands, flush soffit) · red = stair trimmers · green arrows = slab span · sizes width × depth, assumed · white = no slab]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 12pt,
-  plan([First-floor slab · #beams-ff.len() beams], FF, columns, beams-ff, slabs-ff, voids-ff, ties: true),
+  plan([First-floor slab · #beams-ff.len() beams], FF, columns, beams-ff, slabs-ff, voids-ff, ties: true, sw: shear-walls),
   [
     #set text(5.6pt)
     #table(columns: (auto, auto, 1fr, 1.6fr), stroke: none, inset: 1.6pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
@@ -382,7 +406,7 @@
 #h(6pt) #text(7pt, fill: gray)[holes (R-7: 3.70 wide): the courtyard sky (x 4.75–8.45 × y 7.9–13.0), the south court (R-11: x 4.25–8.95 × y 19.25–24.25, 4.70 wide), the malqaf shaft and (R-11) a 1.20 × 1.20 m roof-light opening over the kids' room · the double-height living and the loggia under one flat slab, no beam in the void · the roofline, parapets, falls, drainage and the malqaf head: the roof group (studies/roof.typ, S-3)]
 #v(2pt)
 #grid(columns: (auto, 1fr), column-gutter: 12pt,
-  plan([Roof slab · #beams-roof.len() beams], FF, columns.filter(c => not c.at(5).starts-with("FF")), beams-roof, slabs-roof, voids-roof, ties: true),
+  plan([Roof slab · #beams-roof.len() beams], FF, columns.filter(c => not c.at(5).starts-with("FF")), beams-roof, slabs-roof, voids-roof, ties: true, sw: shear-walls.filter(w => w.to == "roof")),
   [
     #set text(5.8pt)
     #table(columns: (auto, auto, 1fr, 1.5fr), stroke: none, inset: 1.8pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
@@ -411,6 +435,18 @@
   ..added.map(a => ([*#a.id*], [#a.x], [#a.y], [#a.size], [#a.floors], [#a.group], [#a.line], [#a.note])).flatten())
 #v(2pt)
 #text(6.2pt)[*Junctions left WITHOUT a column (#no-column.len()):* #no-column.map(((p, why)) => [(#p.at(0), #p.at(1)): #why]).join([ · ])]
+#v(3pt)
+#H[R-12 (24 Dec 2026, owner) · column pairs closer than 1.0 m · #close-pairs.len() · NOT merged · ENGINEER MAY MERGE]
+#set text(5.9pt)
+#table(columns: (auto, auto, auto, auto, auto, 1fr), stroke: none, inset: 1.5pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
+  [*Pair*], [*First (x, y)*], [*Second (x, y)*], [*Apart (centres)*], [*On the wall line*], [*For the engineer*],
+  ..close-pairs.map(((a, b, d)) => { let A = col-of(a); let B = col-of(b); ([*#a – #b*], [#A.at(1), #A.at(2) · #A.at(4).split(" ").first()], [#B.at(1), #B.at(2) · #B.at(4).split(" ").first()], [#str(calc.round(d, digits: 3)) m], [#(if calc.abs(A.at(1) - B.at(1)) < 1e-6 { "x " + str(A.at(1)) } else if calc.abs(A.at(2) - B.at(2)) < 1e-6 { "y " + str(A.at(2)) } else { "across a corner" })], [engineer may merge (one wall-column or one footing); drawn as two]) }).flatten())
+#v(3pt)
+#H[R-12 (24 Dec 2026, owner) · RC shear walls in the south half · #shear-walls.len() · on solid wall stretches, no opening cut or moved · ENGINEER TO CONFIRM]
+#table(columns: (auto, auto, auto, auto, auto, auto, 1.3fr, 1.3fr), stroke: none, inset: 1.5pt, fill: (_, y) => if calc.even(y) { rgb("#efece4") },
+  [*Id*], [*Runs*], [*From – to*], [*Length*], [*Thickness*], [*Floors*], [*The wall*], [*Note*],
+  ..shear-walls.map(w => ([*#w.id*], [#(if sw-dir(w) == "x" { "east–west" } else { "north–south" })], [(#w.a.at(0), #w.a.at(1)) – (#w.b.at(0), #w.b.at(1))], [#str(calc.round(sw-len(w), digits: 2)) m], [#str(w.t) m], [#sw-floors.at(w.to)], [#w.line], [#w.note])).flatten())
+#text(6.2pt)[East–west #str(calc.round(sw-total("x"), digits: 2)) m (#str(calc.round(sw-total("x", to: "roof"), digits: 2)) m of it to the roof), north–south #str(calc.round(sw-total("y"), digits: 2)) m (#str(calc.round(sw-total("y", to: "roof"), digits: 2)) m to the roof). Each is as thick as the wall drawn: nothing shows in a room. Checked: no door, window or opening in any of them on the floors it passes (studies/r8\_fins.typ); each on a wall line of every floor it passes (studies/g2\_structure.typ). No pipe chases in them. The thickness, the steel, the boundary elements, the footings and how many are needed: the engineer.]
 #set text(7.2pt)
 
 // ================= PAGE 4 · sections =================
@@ -655,7 +691,7 @@
     - *Roof openings:* the courtyard sky framed by R1, R2, R13, R14; the south court by R5, R8, R15, R16 (R-11: on x 4.25 / 8.95); the kids' room's roof light (R-11): a 1.20 × 1.20 m opening in the solid bay, trimmers and an RC kerb.
     #v(3pt)
     #H[9 · Lateral system]
-    - *R-11:* the RC lift core W1 (west, 4.40 m of wall north–south and 5.00 m east–west with its wing) against W3 and W4 (east, proposed); every stiff wall north of y 7.9, the south half frames only; a 14.3 × 25.25 m plan with a notch, two openings in the roof diaphragm and a double-height bay: *not assessed* (SBC 301).
+    - *R-12:* north: the RC lift core W1 (west, 4.40 m of wall north–south and 5.00 m east–west with its wing) against W3 and W4 (east, proposed); *south (R-12, owner): the RC shear walls SW1–SW8*, #str(calc.round(sw-total("x"), digits: 2)) m east–west (y 15.0, y 19.25) and #str(calc.round(sw-total("y"), digits: 2)) m north–south (x 0, x 2.75, x 14.3); #shear-walls.filter(w => w.to == "roof").len() of them reach the roof. A 14.3 × 25.25 m plan with a notch, two openings in the roof diaphragm and a double-height bay: *not assessed* (SBC 301); the balance is a count of wall lengths (g2, T-01 l), the engineer confirms.
   ],
 )
 
@@ -673,7 +709,7 @@
   ("X10", "flag", [*The wet rooms over the kitchen and the laundry* (the baths on x 10.15, bath 1, the family WC, bath 3): depressed slab zones inside the ribbed bay and the stacks through B-G's line.]),
   ("X11", "owner decided (R-6)", [*Floor-to-floor 3.60:* the drop beams' soffits are +3.00 … +3.20. *The kitchen's gypsum ceiling is +2.95* (R-6, owner), 0.05 m below B-F and B-G; the other finished rooms keep ≈ +3.05; B4 (+3.10) is on the riwaq line.]),
   ("X12", "open", [*Beam B4* (x 4.25, 0.25 × 0.50): since R-8 it carries no cantilever; it bears on C17, the roots of the fins at y 7.9 / 13.0 / 16.65 and C19 (1.40 + 5.10 + 3.65 + 2.60 m, were 6.50 + 6.25). The fin's section under B4 (through the wall's thickness or beside it) is the engineer's.]),
-  ("X13", "open", [*Which walls are RC:* *R-11 (owner): W1, the lift shaft, IS an RC core (shear walls, foundation → roof).* W3 (the laundry wall x 8.95) and W4 (the step wall y 4.3) stay proposed as RC 0.20 m; the engineer confirms the lateral system, the core's thickness, its openings and its foundation.]),
+  ("X13", "open", [*Which walls are RC:* *R-11 (owner): W1, the lift shaft, IS an RC core (shear walls, foundation → roof).* W3 (the laundry wall x 8.95) and W4 (the step wall y 4.3) stay proposed as RC 0.20 m; *R-12 (owner): SW1–SW8, eight RC shear walls in the south half* (the table on the page of the added columns; no chases for pipes in them: the guest WC's and the basins' pipes in a lining in front of SW1 / SW8); the engineer confirms the lateral system, the core's thickness, its openings and its foundation.]),
   ("X17", "S-3", [*The roofline* (cornice, parapets, the malqaf head, the frame R8 over the south court): loads and details with the roof group; this study only places the roof's beams and bays.]),
   ("X22", "open", [*Slab types:* ribbed 0.30 for the east band, 0.35 for the majlis roof (R-6), solid 0.20 elsewhere, flat 0.22 over the double height; the engineer may unify.]),
   ("X23", "open", [*The stair* (its page): flights 1.21 m clear, 22 risers × 0.1636, goings 0.30, the trimmers 0.20 × 0.40 (soffit +3.20, headroom 2.22 structural / 2.14 finished); the engineer may ask for 0.30 wide trimmers.]),
@@ -681,7 +717,7 @@
   ("X25", "flag", [*B-X* (y 12.9) bears on the hidden beam B10 between C11 and C12 and on the edge beam B-H; the roof beam R10 ends on the wall above it; since R-8 it also carries B-Z's south end (zone 7).]),
   ("X26", "R-5 redraw", [*C12* (2.75, 14.4) stops under the first-floor slab: above it is the suite bedroom. B10 and B14 still bear on it at the first floor.]),
   ("X27", "flag", [*Bedroom 3's roof* (3.3 m) bears on the wall y 2.3, which stands on *B-W* (0.25 × 0.40, 4.70 m, span / 11.8) across the women's majlis ceiling: a roof load on a transfer beam; B-P bears on B-W, B-O and B-Q (a beam on beams).]),
-  ("X28", "flag", [*The EXISTING columns against the windows and doors* (C1–C41: never checked; e.g. C5 (0, 14.4) stands in the suite bedroom's west window W-F13, y 14.0–14.8): not checked in this study (zone 6). *R-11:* the #added.len() ADDED columns ARE checked against every door and window of the floors they stand on (studies/r8\_fins.typ): no clash.]),
+  ("X28", "flag", [*The EXISTING columns against the windows and doors: CHECKED in R-12* (studies/r8\_fins.typ, C1–C41 against every door, opening and window). *C5 (0, 14.4) stood in the suite bedroom's west window W-F13: the window moved 0.80 m south (y 14.80–15.60), the same size, 0.10 m clear of the column (R-12, owner).* Two more stand in a window and are REPORTED WITH THE SMALLEST FIX, NOT APPLIED (the owner decides): *C14 (2.75, 24.25) in the free room's south window* (x 1.00–3.50: two panes either side of it, x 0.70–2.40 and x 3.10–3.90, the same 2.50 m of glass) and *C8 (2.75, −1.0) in the family entrance's glazed side light* (x 2.40–2.90: the side light on the door's east side, x 4.00–4.50, or none). Jambs that only touch a column's face by ≤ 25 mm (a 0.25 column in a 0.20 wall) are the plaster's. *R-11:* the #added.len() ADDED columns are checked against every door and window of the floors they stand on: no clash.]),
   ("X29", "R-8 · the owner's decision", [*The six fin columns* (F-W1–3 on x 4.75, F-E1–3 on x 8.45, at y 7.9 / 13.0 / 16.65): *R-10: 0.30 × 0.72* ASSUMED (the owner's figure: 0.72 m out from the wall face), joined to the walls x 4.25 / x 8.95, continued ≈ 0.25 × 0.30 inside the first-floor walls to the roof *with a pilaster 0.30 × 0.195 proud of the first-floor wall's face to the roof* (structural or a block / render pilaster: the engineer): the change of section at +3.60, the eccentricity between the two, the pilaster's weight on the edge beams, the footings (beside the walls' strip), the bond with the wall: the engineer. F-E3 replaces C37, F-W2 / F-E2 replace C18 / C27.]),
   ("X30", "R-8 · no cantilever", [*The 0.50 m projection on edge beams:* B-H / B-J (0.25 × 0.50, 5.10 + 3.65 m, fin to fin) and the flush bands B-Y / B-V (2.60 m, to C40 / C41) carry the first-floor walls on x 4.75 / x 8.45. The 0.30 downstand is the projection's fascia (the drip edge on its outer edge; recessed IP65 2700 K lights in the 0.50 m soffit). The engineer may ask for an upstand under the windows instead.]),
   ("X31", "CLOSED by R-8", [*The roof's 12.75 m bays are gone:* the roof's courtyard lines are R13 / R14 on the continued fin columns and C40 / C41 (5.10 · 3.65 · 2.60 · 5.00 m); every roof bay ≤ 6.5 m (the longest: the east wall's 5.9 m). *R-11:* south of y 19.25 the lines are R15 / R16 on x 4.25 / 8.95; with the added columns no beam bay is over 5.7 m.]),
@@ -689,7 +725,7 @@
   ("X33", "R-8 · flag", [*B-Z* (x 3.525 since R-9, 5.00 m, 0.25 × 0.45, a downstand in the riwaq's ceiling, soffit +3.15) under the suite bath's and the dressing's east wall: a beam on two beams (B12 at y 7.9, B-X at y 12.9), with B13 on it; B12 (a hidden 0.20 band) now carries the bath's north wall and B-Z's end.]),
   ("X34", "R-8 · flag", [*C10 and C11* (x 2.75, y 7.9 and y 10.4) are no longer in a first-floor wall on x 2.75 (the bath and the dressing reach x 3.525): above the slab they are to be turned into the walls y 7.9 and y 10.4 (0.50 along the wall), or stopped under the slab as C12 (the roof then spans from the west wall to R13).]),
   ("X35", "R-8 · flag", [*The roof (a proposal):* R1's 0.50 m east of F-E1 picks up R4's south end; *R-11:* R13 / R14 END at y 19.25 on C40 / C41 (the roof's south lines are R15 / R16 on the columns C19 – C20 / C28 – C29); the east band's ribs span 5.85 m from R14 to the east wall (0.30 deep: ℓ/16 = 0.37, so 0.35 or continuity); *the bath over the office and the riwaq:* a depressed slab zone, full waterproofing and a leak-safe floor detail (M-01).]),
-  ("X36", "R-11 · the owner's decision", [*The #added.len() added columns* (the page of the added columns): 0.20 × 0.40 in the 0.20 walls, 0.25 × 0.40 in the 0.25 walls, 0.50 long in the men's majlis's walls: ALL ASSUMED, engineer to confirm (the minimum column size of SBC 304: to verify). Pairs closer than 1.0 m (listed in g2, T-01) may be merged into one wall-column. Each needs a footing or a place on the tie beams; the footings of close columns will merge.]),
+  ("X36", "R-11 · the owner's decision", [*The #added.len() added columns* (the page of the added columns): 0.20 × 0.40 in the 0.20 walls, 0.25 × 0.40 in the 0.25 walls, 0.50 long in the men's majlis's walls: ALL ASSUMED, engineer to confirm (the minimum column size of SBC 304: to verify). *R-12 (owner): the #close-pairs.len() pairs closer than 1.0 m are NOT merged: listed on the page of the added columns as "engineer may merge".* Each needs a footing or a place on the tie beams; the footings of close columns will merge.]),
   ("X37", "R-11 · flag", [*The #planted.len() tie columns P1–P12* stand on first-floor beams at first-floor-only wall junctions: stiffeners of the block walls, tied into the roof beams; they are NOT counted as supports of the roof (no span is shortened by them). The engineer may delete them or make them structural (then their beams carry point loads).]),
   ("X38", "R-11 · flag", [*The men's majlis columns M-W, M-N, M-S, M-E* stop under the first-floor slab: above them are the free room's floor (M-W), the gym's glazed panel W-F20 (M-N), the gym's south window W-F27 (M-S) and its east window W-F26 (M-E). The south wall's bay C20 – C29 (4.70 m, B9 under the south court's guard) keeps no column: the high window W-G20 (x 4.60–8.60) fills it, its lintel is B9.]),
   ("X39", "R-11 · the owner's decision", [*The RC lift core:* walls 0.20 m (assumed) on a raft with the lift pit, to the roof slab; the lift head above the roof and the door's RC jambs: the supplier's drawings and the engineer. The stair's trimmers and the slab around the core tie into it.]),
@@ -703,3 +739,14 @@
 #text(6.5pt, fill: gray)[Rules of thumb used (all assumed, V11's): beam depth = TOTAL depth incl. the slab, drop beams ≈ span / 12, hidden beams = slab depth, solid one-way slabs 0.20 for ≤ 5 m, hollow-block ribbed slabs 0.30 for 4–6 m. For comparison only, SBC 304 Table 7.3.1.1 / 9.3.1.1 (minimum depths without a deflection calculation, read from the 2018 edition's numbering, to be verified by the engineer): one-way slabs ℓ/20 simply supported, ℓ/24 one end continuous; beams ℓ/16 and ℓ/18.5.]
 #v(2pt)
 #text(7pt, weight: "bold", fill: green)[✓ Preliminary structural study of the idea · #columns.len() columns · #beams-ff.len() first-floor beams · #beams-roof.len() roof beams · #X.len() items for the engineer · drawing checks passed (columns on wall lines, nothing on V11's east wall)]
+
+// ---------- R-12 (24 Dec 2026): data for the DXF tools (tools/make_dxf.py, make_dxf_ff.py: typst query studies/structure.typ "<dxf-structure>") · CSV frame · no page ----------
+#metadata((
+  columns: columns.map(c => (id: c.at(0), x: c.at(1), y: c.at(2), size: c.at(4), to-roof: c.at(5) == "roof", fin: c.at(0).starts-with("F-"), added: added.any(a => a.id == c.at(0)))),
+  fins: fins.map(f => (id: f.id, box: f.box, ff-box: f.ff-box)),
+  added: added.map(a => (id: a.id, box: a.box, size: a.size, floors: a.floors, gf: a.floors != col-floors.ff, ff: a.floors != col-floors.gf)),
+  core: core.box,
+  rc-walls: rc-walls.map(w => (name: w.at(0), pts: w.at(1))),
+  shear-walls: shear-walls.map(w => (id: w.id, a: w.a, b: w.b, t: w.t, to: w.to, floors: sw-floors.at(w.to))),
+  roof-lights: roof-lights,
+)) <dxf-structure>

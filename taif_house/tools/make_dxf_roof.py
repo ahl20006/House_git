@@ -1,34 +1,26 @@
-"""make_dxf_roof.py · Taif / Palm House V10.0 · writes the DXF of the roof plan (outline, the holes, the attic line, the maintenance ladder, the lift head,
-the malqaf head, the reserved zones, the outlets, the walkways, the guards and the set-back guardrails, the attic doors).
+"""make_dxf_roof.py · Taif / Palm House · V11-idea (R-12, 24 Dec 2026) · writes the DXF of the IDEA's roof plan (outline, the holes, the attic line,
+the hatch and its ladder, the kids' room's roof light, the malqaf head, the service zones, the outlets, the walkways and gates, the fins' pilasters).
 
 Run from anywhere:   python taif_house/tools/make_dxf_roof.py
 Output:              taif_house/output/taif_roof_V11.0.dxf   (units: metres, north up, the same site frame as the floor DXFs)
 
-Nothing is typed in twice: the geometry is the <roof-data> metadata of studies/roof.typ (read with `typst eval`), placed on the site with the
-shift of design_gf.typ; the site from base.typ. Coordinates: the Typst frame has y pointing south; the DXF uses y up, so (x, y) becomes (x, -y).
+Nothing is typed in twice: the geometry is the <roof-data> metadata of studies/g7_roof.typ (the idea's roof study, group 7; read with `typst query`),
+placed on the site with the shift of design_gf.typ; the site from base.typ. (R-12: until now this tool drew V11's roof from studies/roof.typ.)
+Every position on the roof is PROPOSED by the study. Coordinates: the Typst frame has y pointing south; the DXF uses y up, so (x, y) becomes (x, -y).
 Needs: typst on PATH, pip install ezdxf
 """
 import ast
-import json
 import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 import ezdxf
 
-ROOT = Path(__file__).resolve().parent.parent          # taif_house
-OUT = ROOT / "output" / "taif_roof_V11.0.dxf"
+from dxf_common import STATE, out_dir, shown, query
 
-typst = shutil.which("typst")
-if not typst:
-    raise SystemExit("ERROR: typst not found on PATH")
-r = subprocess.run([typst, "eval", "--root", str(ROOT), "--in", str(ROOT / "studies" / "roof.typ"), "query(<roof-data>).first().value"],
-                   capture_output=True, text=True, encoding="utf-8")
-if r.returncode != 0:
-    raise SystemExit("ERROR: typst eval failed: " + r.stderr.strip()[-400:])
-data = json.loads(r.stdout)
+ROOT = Path(__file__).resolve().parent.parent          # taif_house
+OUT = (out_dir() or ROOT / "output") / "taif_roof_V11.0.dxf"   # TAIF_DXF_DIR: another folder (tools/check_idea.py builds there and compares)
+data = query("studies/g7_roof.typ", "roof-data")
 
 
 def grab(text, name):
@@ -66,16 +58,18 @@ msp = doc.modelspace()
 LAYERS = {
     "SITE-LAND": (8, "CONTINUOUS", "plot boundary"), "SITE-ENVELOPE": (3, "CONTINUOUS", "buildable envelope (setback lines)"), "SITE-DRIVEWAY": (5, "CONTINUOUS", "driveway"),
     "SITE-LANE": (7, "CONTINUOUS", "lane edge and north wall"), "SITE-SOUTH": (3, "DASHED", "south line of the plot"), "SITE-PALMS": (94, "CONTINUOUS", "palm trunks and 1 m clear circles"),
-    "ROOF-OUTLINE": (1, "CONTINUOUS", "the outer walls, wall centre lines (the main cornice on their outer face all round)"),
+    "ROOF-OUTLINE": (1, "CONTINUOUS", "the outer walls, wall centre lines (the main cornice on their outer face)"),
     "ROOF-STEP": (1, "DASHED", "the north block / south wing line y 19.25: the attic's south wall, the parapet step"),
-    "ROOF-HOLES": (150, "CONTINUOUS", "the courtyard sky, the suite court, the malqaf shaft"),
+    "ROOF-HOLES": (150, "CONTINUOUS", "open to the sky: the courtyard, the south court (a first-floor terrace over the men's majlis)"),
+    "ROOF-PARTS": (9, "DASHED", "the roofs over the double-height living and the loggia, the free room's and the gym's roofs"),
     "ROOF-ATTIC": (30, "CONTINUOUS", "the attic screen wall's outer face, set back 1.0 m from the facade face"),
-    "ROOF-STAIR": (252, "CONTINUOUS", "the maintenance ladder's pilaster (suite court), the lift shaft (no head above the roof)"),
-    "ROOF-ZONES": (40, "DASHED", "reserved zones: plant, tank, PV"),
-    "ROOF-DRAINS": (4, "CONTINUOUS", "roof outlets"),
-    "ROOF-WALKWAYS": (1, "DASHDOT", "0.9 m maintenance walkways"),
-    "ROOF-GUARDS": (7, "CONTINUOUS", "black steel bar guards 1.10 m"),
-    "DOORS": (1, "CONTINUOUS", "the attic openings"),
+    "ROOF-ACCESS": (252, "CONTINUOUS", "the roof hatch, its kerb and the steel ladder below it (maintenance only: no stair room on the roof)"),
+    "ROOF-LIGHT": (4, "CONTINUOUS", "the kids' room's openable roof light (R-11): glass and kerb"),
+    "ROOF-MALQAF": (5, "CONTINUOUS", "the malqaf head (north-east) and its shaft"),
+    "ROOF-ZONES": (40, "DASHED", "service zones: AC outdoor units, water tank, water heater, the cooler"),
+    "ROOF-DRAINS": (4, "CONTINUOUS", "roof outlets (proposed)"),
+    "ROOF-WALKWAYS": (1, "DASHDOT", "0.9 m maintenance walkways and the gates G1 … G5"),
+    "STRUCT-FINS": (5, "CONTINUOUS", "the six fins' pilasters, proud of the first-floor walls to the roof (R-10)"),
     "LABELS": (7, "CONTINUOUS", "labels"), "ANNOTATION": (7, "CONTINUOUS", "title, scale bar"),
 }
 for name, (colour, ltype, desc) in LAYERS.items():
@@ -104,40 +98,50 @@ for T in (site["T1"], site["T2"]):
 
 lv = data["levels"]
 pline(data["outline"], "ROOF-OUTLINE")
-pline(data["block_s"], "ROOF-STEP")
-for name, P in (("courtyard sky (open) · guard 1.10", data["sky"]), ("suite court (open)", data["court"]), (f"malqaf head +{lv['malqaf']:.2f} (1.6 x 2.4, L5, V10.0)", data["tower"])):
-    pline(P, "ROOF-HOLES")
-    label(centroid(P), name, h=0.14)
+pline(data["block-n"], "ROOF-STEP")
+for h in data["holes"]:
+    pline(h["pts"], "ROOF-HOLES").set_xdata("HOUSE", [(1000, h["name"])])
+    label(centroid(h["pts"]), h["name"], h=0.14)
+for r in data["roofs"]:
+    pline(r["pts"], "ROOF-PARTS").set_xdata("HOUSE", [(1000, r["name"])])
+    label(centroid(r["pts"]), r["name"], h=0.11)
 e = pline(data["attic"], "ROOF-ATTIC")
-e.set_xdata("HOUSE", [(1000, "attic line"), (1040, lv["attic_top"])])
-label((6.6, 1.5), f"attic screen · set back {lv['setback']:.1f} m · coping +{lv['attic_top']:.2f} · north block coping +{lv['coping']:.2f} · south wing parapet +{lv['south']:.2f}", h=0.14)
-if "ladder" in data:                                         # V8.1: the maintenance ladder in the suite court and the set-back guardrails
-    e = pline(data["ladder"]["pilaster"], "ROOF-STAIR")
-    e.set_xdata("HOUSE", [(1000, "maintenance ladder pilaster"), (1040, lv["stile_top"])])
-    label((3.0, 21.3), f"maintenance ladder (in the suite court) · stiles +{lv['stile_top']:.2f} · gate in the court guard", h=0.1)
-    for rl in data.get("rails", []):
-        pline(rl, "ROOF-GUARDS", closed=False)
-pline(data["lift"], "ROOF-STAIR")
-label(centroid(data["lift"]), "lift shaft · no head above the roof", h=0.1)
+e.set_xdata("HOUSE", [(1000, "attic line"), (1040, lv["attic-top"])])
+label((6.6, 1.5), f"attic screen · set back {lv['setback']:.1f} m · coping +{lv['attic-top']:.2f} · the facade coping +{lv['coping']:.2f} · south wing parapet +{lv['south']:.2f}", h=0.14)
+pline(data["tower-out"], "ROOF-MALQAF").set_xdata("HOUSE", [(1000, "malqaf head"), (1040, lv["malqaf"])])
+pline(data["shaft"], "ROOF-MALQAF")
+label(centroid(data["tower-out"]), f"malqaf head +{lv['malqaf']:.2f}", h=0.12)
+pline(data["kerb"], "ROOF-ACCESS")
+pline(data["hatch"], "ROOF-ACCESS").set_xdata("HOUSE", [(1000, "roof hatch"), (1040, lv["kerb"])])
+s0, s1 = data["ladder"]["stiles"]
+pline([(s0, data["ladder"]["rung-y"]), (s1, data["ladder"]["rung-y"])], "ROOF-ACCESS", closed=False)
+label(centroid(data["hatch"]), f"hatch 0.90 × 0.90 · kerb +{lv['kerb']:.2f} · steel ladder below", h=0.09)
+pline(data["roof-light"]["kerb"], "ROOF-LIGHT")
+pline(data["roof-light"]["glass"], "ROOF-LIGHT").set_xdata("HOUSE", [(1000, "roof light W-R01"), (1040, lv["light"])])
+label(centroid(data["roof-light"]["glass"]), f"roof light W-R01 (kids' room) · kerb +{lv['light']:.2f}", h=0.09)
 for z in data["zones"]:
     e = pline(z["pts"], "ROOF-ZONES")
     e.set_xdata("HOUSE", [(1000, z["name"]), (1040, round(z["area"], 4))])
     label(centroid(z["pts"]), f"{z['name']}\\P{z['area']:.1f} m²", h=0.13)
-for p in data["outlets"]:
-    msp.add_circle(dxf(place(p)), 0.15, dxfattribs={"layer": "ROOF-DRAINS"})
+for o in data["outlets"]:
+    msp.add_circle(dxf(place((o["x"], o["y"]))), 0.15, dxfattribs={"layer": "ROOF-DRAINS"})
 for w in data["walkways"]:
     pline(w, "ROOF-WALKWAYS", closed=False)
-for gline in data["guards"]:
-    pline(gline, "ROOF-GUARDS", closed=False)
-for a, b in data["attic_doors"]:
-    msp.add_line(dxf(place(a)), dxf(place(b)), dxfattribs={"layer": "DOORS"})
+for g in data["gates"]:
+    msp.add_circle(dxf(place(g["at"])), 0.25, dxfattribs={"layer": "ROOF-WALKWAYS"})
+    label((g["at"][0] + 0.3, g["at"][1] - 0.3), g["name"], "ROOF-WALKWAYS", h=0.14)
+for f in data["fins"]:
+    b = f["box"]
+    pline([(b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3])], "STRUCT-FINS").set_xdata("HOUSE", [(1000, f["id"])])
 msp.add_line((18, -42), (28, -42), dxfattribs={"layer": "ANNOTATION"})
 msp.add_mtext("10 m", dxfattribs={"layer": "ANNOTATION", "char_height": 0.35, "attachment_point": 8}).set_location((23, -41.7))
-title = ("Taif / Palm House · Roof plan V10.0 (the maintenance ladder in the suite court, the set-back attic, the main cornice, the stepped roofline, the reserved zones)\\P"
+title = (f"Taif / Palm House · Roof plan · {STATE} (services only: hatch and ladder, the set-back attic, the malqaf head, the kids' roof light, the service zones)\\P"
          "Units: metres. Origin = peg M1; x east, square to the M line; y along the M line (drawn north up). The outline on wall centre lines; "
-         f"roof slab +{lv['roof']:.2f}; the main cornice +{lv['cornice'][0]:.2f} … +{lv['cornice'][1]:.2f}. Generated by tools/make_dxf_roof.py from studies/roof.typ and base.typ. All sizes assumed.")
+         f"roof slab +{lv['roof']:.2f}, finish +{lv['roof-fin']:.2f}; the main cornice +{lv['cornice'][0]:.2f} … +{lv['cornice'][1]:.2f}. "
+         "Generated by tools/make_dxf_roof.py from studies/g7_roof.typ and base.typ. Every position PROPOSED; all sizes assumed.")
 msp.add_mtext(title, dxfattribs={"layer": "ANNOTATION", "char_height": 0.45, "width": 30}).set_location((0, -44))
 
 doc.saveas(OUT)
-print(f"wrote {OUT.relative_to(ROOT.parent)}  · {len(data['zones'])} zones · {len(data['outlets'])} outlets · {len(data['walkways'])} walkways · attic line {len(data['attic'])} points")
+print(f"wrote {shown(OUT)}  · {len(data['zones'])} zones · {len(data['outlets'])} outlets · {len(data['walkways'])} walkways · {len(data['gates'])} gates · "
+      f"attic line {len(data['attic'])} points · hatch · roof light")
 sys.exit(0)

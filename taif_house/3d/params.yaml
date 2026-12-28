@@ -1,39 +1,23 @@
-# params.yaml · Taif / Palm House V11.0 · every dimension the 3D model uses (metres). Nothing is hard-coded in build_3d.py.
-# The geometry itself (rooms, outline, voids, projection, doors, windows, stair, columns, beams) is read from the project files;
-# these are only the levels, thicknesses, heights and the view settings. Every value marked "assumed" is to be confirmed.
-version: V11.0
+# params.yaml · Taif / Palm House · V11-idea (R-12, 24 Dec 2026) · the 3D model's own numbers (everything else is READ from the project's files).
+# R-12: rewritten for the idea. V11's params.yaml (the 1.55 m projection, the colonnade, the suite court's ladder, the enclosure W3, the outdoor
+# kitchen, the character study's settings) is V11's record: branches work / main, tags up to V11.0. Every number here is ASSUMED unless a source is named.
+version: "V11-idea · R-12 (24 Dec 2026)"
 
-levels:                 # FINISHED floor levels (the levels of the plans and sections); to confirm with the engineer (docs/OPEN_LIST.md, floor-to-floor)
-  gf_floor: 0.00        # ground floor finished level ±0.00
-  ff_floor: 3.60        # first floor finished level
-  roof: 7.20            # top of the structural roof slab (the roof finish lies above it)
-finish: 0.08            # floor finish (screed + tiles), assumed: top of the structural slab = finished level − finish (GF −0.08, FF +3.52)
-roof_finish: 0.10       # screed, insulation and waterproofing above the roof slab, assumed (finished roof +7.30)
-# Finished levels are used for doors, windows, the stair (risers, arrival) and railing heights; structural levels for slabs and beams.
-
-slab_thickness: 0.20    # the ground slab and the default for the first-floor and roof slabs; V6.3: the first-floor and roof bays take their
-                        # thickness from studies/structure.typ (slabs-ff / slabs-roof: 0.30 ribbed, 0.22 flat over the double-height void,
-                        # 0.20 elsewhere), all ASSUMED; the walls still run to the default underside, the thicker bays hang below it
-
+levels:                 # FINISHED levels, as the plans and sections (studies/g7_roof.typ: ff 3.6, roof slab top 7.2, roof finish 7.3)
+  gf_floor: 0.0
+  ff_floor: 3.6
+  roof: 7.2             # top of the roof slab (structural)
+finish: 0.08            # floor finish; top of the structural slab = finished level − finish (assumed)
+slab_thickness: 0.20    # every slab drawn 0.20 (the thicknesses per bay are the engineer's: studies/structure.typ)
 walls:
-  outer: 0.25           # outer walls, centred on the outline (wall centre lines)
-  inner: 0.20           # all interior walls, incl. the maid-wing partitions (they may become aluminium partitions later)
-  low_partition: 1.20   # height of the living room's low partition to the riwaq (brown in the plans), above the finished floor
-# V11.0: the 100 mm partitions INSIDE a CSV room (not room edges): built as walls at the inner thickness so their doors have a wall (the plans draw them 100 mm)
-partitions:
-  - {floor: GF, a: [0, 14.55], b: [2.75, 14.55], note: "the family powder room's WC compartment (10 Nov 2026)"}
-  - {floor: FF, a: [1.5, 7.9], b: [1.5, 9.2], note: "the family WC's compartment partition (14 Nov 2026)"}
-
-
-railing_height: 1.10    # railings on the gallery edges and the stair well, above the finished floor (assumed)
-plan_cut: 1.50          # the plan views section the walls and columns this high above the finished floor (build_3d.py plan cuts)
-handrail_height: 0.90   # stair balustrades, above the nosing line (assumed)
-headroom_min: 2.10      # required clear height over a stair tread, to the underside of the slab or beam above (checked in check_3d.py)
-stair:
-  waist: 0.15           # flight slab thickness (assumed); the stair geometry itself is read from studies/structure.typ (#let st = ...)
-  balustrade: 0.04      # thickness of the modelled balustrade panels
-
+  outer: 0.25           # on the outline
+  inner: 0.20
+# R-12: `openings` keeps V11's keys below (window, windows, doors …) UNCHANGED because other documents still read them as a fallback
+# (studies/g3_escape.typ and docs/review/design_review.typ: openings.window, openings.windows). The idea's 3D model uses only door_head,
+# open_head and glass; its windows' sills and heads are READ from data/windows_idea.csv.
 openings:               # heights above the FINISHED floor of the storey (assumed; the plans have no heights yet)
+  door_head: 2.10                        # the idea's model: a door's head above the finished floor (assumed)
+  open_head: 2.40                        # the idea's model: the head of an opening without a door, a lintel above (assumed; the arches are not modelled)
   door_height: 2.10
   window: {sill: 0.90, head: 2.10}       # default window
   leaf: 0.05                             # modelled door leaf thickness
@@ -83,57 +67,16 @@ openings:               # heights above the FINISHED floor of the storey (assume
   # W3 (V7.0, enclosure option A): the living's upper courtyard side at y 13.0 east of C22: a wall piece from the ground-floor wall top (+3.32) to the R2 soffit
   # (+6.75) with the window cut in it; with the ground-floor glass to +3.32 it reads as one steel wall ±0.00 … +6.75 (build_3d.py: the void wall)
   enclosure_w3: {at: "6.0 13.0 8.8 13.0", head: 6.60, transom: 3.82}   # V7.1: ONE arched window 2.80 wide (the space between C22's sleeve and the east wall), springing +5.20, crown +6.60; the tilt lites in its lower part
+doors_in_partitions: 2  # doors that stand in a partition INSIDE a room (the under-stair store's door x 1.3875, the powder room's WC compartment door y 8.5): the CSVs hold no such wall, so the model draws none (3d/check_3d.py counts them)
+guard_height: 1.10      # the south court's guard on the south facade, above the finished first floor
+columns:
+  existing: 0.25        # C1 … C41 drawn as a 0.25 × 0.25 square on the column's point (size and direction: studies/structure.typ, the engineer's)
+roof:
+  equipment_height: {"AC outdoor units": 1.2, "water tank": 1.0, "water heater": 1.0, "the cooler": 1.0}   # as studies/g7_roof.typ (cond-h, tank-top), the cooler assumed
+  attic_wall: 0.20      # the attic screen wall's thickness (assumed)
 
-structure:              # the elements taken from studies/structure.typ (phase 3: the stair – colonnade – living zone only); sizes ASSUMED there
-  assumed: [C21, C22, C23, C33, B3, B5, B16, B17, B18, R11, R1, R2, R16, R17, R18]   # V7.0: R1 / R2 (the heads of W2 / W3), R16–R18 (the roof opening over the stair)   # orange in the model: "assumed, not approved by the engineer"
-  unconfirmed: []                                              # v2: R6 removed (studies/structure.typ X5: improved, not verified)                                            # red: proposed load path, NOT verified (X5)
-  unconfirmed_walls:                                           # the first-floor wall over the men's majlis ribs (X5, not verified), red
-    - [10.0, 19.25, 10.0, 24.0]                                # v2: the court / office wall, non-load-bearing, on rib B21 (X5)
-  column_to_roof: [C21, C22, C23]                              # X8 (owner decision): the colonnade continues to the roof
-  edge_beam_upturned: true                                     # B3 option (b), the owner's preference; (a) drop if the engineer decides
-
-suite_court:            # V8.0 · south wing v2 (studies/ff_suite.typ): the court's south side in the first-floor outer wall
-  south_x: [4.25, 10.0]  # between the gym's east wall and the office's west wall
-  base: 1.10             # the solid base (the common base of the three options; the recommended mashrabiya above it is PROPOSED, not built)
-  frame_depth: 0.60      # R8 across the opening (studies/structure.typ), the cornice and the parapet on it
-
-projection:
-  width: 1.55           # the first-floor west projection over the courtyard and the double-height void (V5.0 columns solution; V6.4: +0.20 m, enclosure option A)
-  # its exact edge (x 5.8) is read from studies/ff_family.typ (proj-x) and checked against this width
-
-roof_design:            # V7.0 (studies/roof.typ, owner decisions 31 Oct 2026): the roofline and the stair to the roof, all sizes assumed
-                        # V8.0: the internal stair stops at the first floor; the HRV base under the malqaf. V8.1: the roof by the MAINTENANCE LADDER in the suite court (ladder),
-                        # the attic 1.40 m (V9.2: 1.38) above the roof finish, the south parapet 0.70 with a set-back GUARDRAIL (guardrail_setback)
-  cornice: {z0: 6.90, h: 0.45, proj: 0.30}          # the main honey-stone cornice on the facade edge all round
-  band: {z0: 3.40, h: 0.12, proj: 0.08}             # the thin stone cornice between the floors
-  coping_north: {wall_top: 7.57, top: 7.65, overhang: 0.03}   # the north block: a 0.30 upstand on the cornice with its coping (the facade top)
-  parapet_south: {wall_top: 7.92, top: 8.00, overhang: 0.03}  # the south wing (y ≥ 19.25): V8.1 a low parapet 0.70 above the roof finish (was 1.10 / +8.40); the fall protection is the set-back guardrail
-  attic:                                              # the roof screen on the north block, set back from the facade face; its south wall on the y 19.25 line
-    setback: 1.0
-    thickness: 0.20
-    wall_top: 8.58                                    # V9.2: 1.38 above the roof finish, coping included (2 cm lower: hidden from the north boundary); V8.1 1.40 (was 9.00 / 9.10 = 1.80)
-    top: 8.68
-    overhang: 0.03
-    y_south: 19.25
-    doors: [["3.3 0.875 4.1 0.875", "to the north strip"], ["0.875 12.0 0.875 12.8", "to the west strip"], ["2.1 19.25 2.9 19.25", "to the gym roof"], ["11.0 19.25 11.8 19.25", "to the office roof"]]   # 0.80 openings, full height of the 1.3 m screen (gated and locked to the strip: V8.1 the strip is a no-go zone)
-  ladder:                                             # V8.1 (studies/roof.typ page 2): the maintenance ladder to the roof in the suite court
-    pilaster: [4.35, 20.65, 4.70, 21.95]              # a honey-stone pilaster added on the court face of the gym's east wall (the 0.20 wall is not cut), full height +3.60 … +7.30
-    recess: [4.40, 20.85, 4.70, 21.75]                # 0.90 wide, 0.30 deep; the back a 0.05 lining on the wall face
-    stiles_y: [21.05, 21.55]                          # 0.50 overall, rungs 0.40 clear; manufactured vertical ladder, black matte, non-slip rungs, corrosion-protected, central fall-arrest rail
-    rung_x: 4.60                                      # the rung centre line: 0.20 toe clearance behind
-    rungs: {top: 7.30, pitch: 0.28, count: 13}        # the top rung at the roof finish, the lowest at +3.94
-    foot: 3.60
-    stile_top: 8.40                                   # the stiles 1.10 above the roof finish: the transfer handholds
-    panel: {thickness: 0.04, finish: walnut, hinge: south, open_deg: 180, held_open: "floor drop-bolt", lock: "key cylinder outside; flush and unclimbable when closed"}
-    gate: [4.25, 20.85, 4.25, 21.75]                  # the self-closing gate in the court's west guard, opening west onto the gym roof
-    pad: [3.3, 20.8, 4.15, 21.8]                      # the standing landing on the gym roof, inside the guards
-    light_drain: "IP65 light in the recess head; a slot drain at the pilaster's foot into the court's drain line"
-  guardrail_setback:                                  # V8.1: the continuous 1.10 m black steel guardrail set back 1.0 m from the south wing's west, south and east faces
-    height: 1.10
-    setback: 1.0                                      # from the outer facade face (0.875 from the wall centre lines); the strip outside it is a no-go zone
-    lines: [[[0.875, 19.25], [0.875, 23.125], [4.25, 23.125]], [[12.436, 19.25], [12.436, 23.125], [10.0, 23.125]]]   # from the attic's end walls to the court guards
-  guard: {height: 1.10, post_spacing: 1.5, bar: 0.04}   # black steel bar guards round the courtyard sky hole and the suite court's open edges
-
+# R-12: V11's block, UNCHANGED: presentation.typ still reads outdoor_kitchen.counter / .grill to draw the two yard items. Their places are the
+# open item S-04 (the owner keeps it open): NOT changed here and NOT in the idea's 3D model.
 outdoor_kitchen:        # 3 Nov 2026 (owner; design_gf.typ site outlines, studies/site_plan.typ): the counter and sink against the east wall NEXT TO the kitchen service door (its north end), the grill and tannour a little apart in the yard
   ground: -0.30         # the ground outside the house
   counter: [13.45, 8.3, 14.05, 10.1]    # on the east wall face (x 13.436) south of the service door (y 7.2–8.1), under the kitchen window; a canopy over it OPTIONAL (not modelled)
@@ -141,35 +84,30 @@ outdoor_kitchen:        # 3 Nov 2026 (owner; design_gf.typ site outlines, studie
   grill: [16.5, 12.6, 17.6, 13.8]       # a stone platform with the grill and the tannour in the yard's south part: ≥ 3 m from every door, window and the hood outlet, 13 m from the HRV intake, downwind (NW wind) of the house, ≥ 3 m from the gas cabinet
   platform_top: 0.15
 
-sun:                    # Taif; true north from base.typ (#let north), the plans' north is 21.4° west of true north
-  latitude: 21.4
+sun:                    # Taif; true north from base.typ (#let north)
   days: {summer: 172, winter: 355}   # 21 June, 21 December (day of year)
   hours: [9, 12, 15]                 # local solar time
 
-views:                  # eye-level bookmarks: CSV frame (x east, y south) + height above ±0.00; eye 1.6 m above the floor
-  eye_height: 1.6
+views:                  # eye-level bookmarks: CSV frame (x east, y south) + height above ±0.00
   bookmarks:
-    eye1: {title: "inside the double-height living, looking north to the courtyard", eye: [6.6, 18.6, 1.6], target: [6.6, 9.0, 2.2]}
-    eye2: {title: "from the courtyard, looking west to the colonnade and the gallery above", eye: [8.8, 12.6, 1.6], target: [5.2, 8.0, 2.4]}
-    eye3: {title: "from the stair landing along the first-floor gallery", eye: [4.9, 7.0, 5.2], target: [4.9, 17.0, 4.8]}   # at the gallery's start beside the landing (the family bath wall x 4.25 blocks the view from inside the landing room)
+    eye1: {title: "from the north liwan across the courtyard to the living's glass", eye: [6.6, 6.0, 1.6], target: [6.6, 14.0, 2.4]}
+    eye2: {title: "in the double-height living, looking north to the courtyard, the fins either side", eye: [6.6, 16.2, 1.6], target: [6.6, 8.0, 3.2]}
+    eye3: {title: "on the loggia, looking south over the south court", eye: [6.6, 17.2, 5.2], target: [6.6, 24.0, 4.8]}
 
-sources:                # where build_3d.py reads the geometry (paths from taif_house/)
+sources:                # where build_3d.py reads the geometry (paths from taif_house/); the same sources as the plans and the DXFs
   rooms_gf: data/rooms_gf.csv
   rooms_ff: data/rooms_ff.csv
-  outline: design_gf.typ            # "#let outline-csv-gf = (...)", wall centre lines, CSV frame
-  air_tower: design_gf.typ          # "#let tower-csv = (...)": the malqaf's foot chamber (V10.0, L5), CSV frame
-  projection_edge: studies/ff_family.typ   # "#let proj-x = 5.6"
-  ff_fixed: studies/ff_family.typ   # "#let fixed = (...)": stair, lift shaft, west shaft, air tower on the first floor
-  open_edges: 3d/open_edges.csv
-  gf_openings: presentation.typ     # "#let gf-doors = (...)" and "#let gf-windows = (...)" (the ground-floor doors and windows of the A3 set)
-  ff_openings: [studies/ff_family.typ, studies/ff_suite.typ]   # "#let doors = (...)" and "#let windows = (...)" of the two first-floor studies
-  structure: studies/structure.typ  # "#let st = (...)" (stair), "#let columns", "#let beams-ff", "#let beams-roof", "#let slabs-ff" / "#let slabs-roof" (slab thickness per bay, V6.3)
-  sections: studies/sections.typ    # "#let cl-sill", "#let cl-head" (clerestory levels), "#let latitude"
-  north: base.typ                   # "#let north = (x, y)" true north on the drawing
-  fixtures_east: studies/east_wing.typ   # "#let fixtures" (kitchen counters, for the service door clash check), local + (8.95, 0)
-  air_system: studies/air_system.typ   # "#let air-*": v4 (V10.0, L5): the core, the shaft, the head, the outlet, the door, the dust trap, the fan (all assumed)
+  windows: data/windows_idea.csv        # every window with its sill and head (tools/window_schedule.py)
+  outline: design_gf.typ                # "#let outline-csv-gf-floor = (...)": the idea's outline (both floors), wall centre lines, CSV frame
+  gf_openings: presentation.typ         # "#let gf-doors = (...)", "#let gf-windows = (...)"
+  ff_data: design_ff.typ                # <ff-data>: the first floor's doors, voids, the stair and the lift (from studies/ff_family.typ)
+  wall_lines: studies/g2_structure.typ  # <wall-lines>: the walls of both floors
+  structure: studies/structure.typ      # <dxf-structure>: columns, fins, added columns, RC walls, the shear walls SW1 … SW8
+  roof: studies/g7_roof.typ             # <roof-data>: the idea's roof (every position PROPOSED by that study)
+  sections: studies/sections.typ        # "#let latitude"
+  north: base.typ                       # "#let north = (x, y)" true north on the drawing
 
 output:
-  glb: 3d/output/taif_house_V11.0.glb
-  viewer_data: 3d/output/taif_house_V11.0.js   # the same GLB as base64 + the rooms, flags, sun and bookmarks, so viewer.html works from file://
-  summary: 3d/output/model_summary.json       # what was built, for 3d/check_3d.py
+  glb: 3d/output/taif_house_V11.0.glb          # the file name kept (viewer.html and the DXFs keep theirs too); the content is the idea
+  viewer_data: 3d/output/taif_house_V11.0.js   # the same GLB as base64 + rooms, flags, sun, bookmarks, so viewer.html works from file://
+  summary: 3d/output/model_summary.json        # what was built, for 3d/check_3d.py

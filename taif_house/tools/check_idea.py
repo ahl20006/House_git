@@ -9,14 +9,16 @@ It
   4. compares every room of studies/ff_family.typ with data/rooms_ff.csv, both ways (the idea has one first-floor study; V11 had two, compared in design_ff.typ);
   5. checks that every open item of data/open_items.csv is in docs/OPEN_LIST.md, and that the active files carry no old version label (as V11's check;
      data/study_register.csv is left out of the label scan as data/decisions.csv is: both cite the archived studies by their versions).
-NOT CHECKED HERE (said in the output, counted as "not checked", never as passed):
-  - the DXFs (tools/make_dxf*.py and output/*.dxf): not redrawn for the idea in this stage;
-  - the 3D model (3d/build_3d.py, 3d/check_3d.py): still V11's model (register row T-05).
-It ends with "ALL CHECKS PASSED (the idea: DXF and 3D not checked)" or a list of problems (exit code 1). Needs typst and pdftotext (or pypdf).
+  6. R-12: rebuilds the three DXFs (tools/make_dxf.py, make_dxf_ff.py, make_dxf_roof.py) in the TEMPORARY folder and reads them back: the same rooms and
+     areas as the two CSVs, the same windows as data/windows_idea.csv, the shear walls of studies/structure.typ, the idea's outline on the roof;
+     and compares them, entity by entity, with output/*.dxf (a stale DXF in output/ is a problem);
+  7. R-12: rebuilds the 3D model of the idea (3d/build_3d.py) and runs its own checks (3d/check_3d.py).
+It ends with "ALL CHECKS PASSED" or a list of problems (exit code 1). Needs typst, pdftotext (or pypdf), ezdxf, and the 3D model's packages (3d/README_3D.md).
 """
 import ast
 import csv
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -61,7 +63,7 @@ DOCS = [
     ("presentation.typ", "presentation.pdf", []),
 ]
 PRESENTATION = "presentation.pdf"      # the PDF name of the presentation in DOCS
-PRESENTATION_SHEETS = 30               # the idea's presentation after R-11 (sheet 30: the added columns; S-3: 29; idea-frozen-6: 25; V11: 12)
+PRESENTATION_SHEETS = 31               # the idea's presentation after R-12 (sheet 31: the shear walls, the close pairs; R-11: 30; S-3: 29; idea-frozen-6: 25; V11: 12)
 GF_STUDIES = {"studies/guest_wing.typ": (0.0, 10.4), "studies/east_wing.typ": (8.95, 0.0)}   # local → CSV (dx, dy)
 NOT_ROOMS = {"Malqaf chamber"}         # drawn as a block part in east_wing.typ, not a room of data/rooms_gf.csv (a dry equipment chamber, R-8)
 FF_STUDY = "studies/ff_family.typ"
@@ -309,17 +311,135 @@ if old:
 else:
     ok(f"no old version labels in {len(active)} active files")
 
-# ---------- 6: what this fork leaves out ----------
-print("6. Left out of the idea's check")
-skip("the DXFs (tools/make_dxf.py, make_dxf_ff.py, make_dxf_roof.py; output/*.dxf): not redrawn for the idea")
-skip("the 3D model (3d/build_3d.py, 3d/check_3d.py): still V11's model")
+# ---------- 6: the three DXFs (R-12: redrawn for the idea) ----------
+print("6. DXF (built in the temporary folder, read back, compared with output/)")
+try:
+    import ezdxf
+except ImportError:
+    ezdxf = None
+    bad("ezdxf not installed (pip install ezdxf)")
+sys.path.insert(0, str(ROOT / "tools"))
+dxf_dir = tmp / "dxf"
+dxf_dir.mkdir(exist_ok=True)
+dxf_env = dict(os.environ, TAIF_DXF_DIR=str(dxf_dir), PYTHONIOENCODING="utf-8")
+SHIFT = ast.literal_eval(re.search(r"#let\s+shift\s*=\s*(\([^)]*\))", (ROOT / "design_gf.typ").read_text(encoding="utf-8")).group(1))
+IDEA_OUTLINE = ast.literal_eval(grab((ROOT / "design_gf.typ").read_text(encoding="utf-8"), "outline-csv-gf-floor"))
+
+
+def to_csv(p):
+    """DXF point → CSV frame (the tools write (x + shift, -(y + shift)); rotation 0)."""
+    return (p[0] - SHIFT[0], -p[1] - SHIFT[1])
+
+
+def signature(path):
+    """Every entity of the model space as a sortable tuple: the DXF's content without its handles and dates."""
+    out = []
+    for e in ezdxf.readfile(path).modelspace():
+        k = e.dxftype()
+        if k == "LINE":
+            g = (tuple(round(v, 4) for v in e.dxf.start)[:2], tuple(round(v, 4) for v in e.dxf.end)[:2])
+        elif k == "LWPOLYLINE":
+            g = (tuple((round(p[0], 4), round(p[1], 4)) for p in e.get_points("xy")), bool(e.closed))
+        elif k == "CIRCLE":
+            g = (tuple(round(v, 4) for v in e.dxf.center)[:2], round(e.dxf.radius, 4))
+        elif k == "MTEXT":
+            g = (e.text, tuple(round(v, 4) for v in e.dxf.insert)[:2])
+        else:
+            g = ()
+        out.append((k, e.dxf.layer, repr(g), repr([(c, v) for c, v in e.get_xdata("HOUSE")]) if e.has_xdata("HOUSE") else ""))
+    return sorted(out)
+
+
+def same_seg(s, q, tol=0.006):
+    return all(math.dist(a, b) <= tol for a, b in zip(s, q)) or all(math.dist(a, b) <= tol for a, b in zip(s, q[::-1]))
+
+
+with open(ROOT / "data" / "windows_idea.csv", encoding="utf-8", newline="") as f:
+    WINDOWS = [r for r in csv.DictReader(f) if r.get("id")]
+try:
+    from dxf_common import query as _query
+    SHEAR = _query("studies/structure.typ", "dxf-structure")["shear-walls"]
+except SystemExit as e:
+    SHEAR = None
+    bad(f"studies/structure.typ <dxf-structure> not read: {e}")
+for tool, out, csv_name, floor in (("make_dxf.py", "taif_ground_floor_V11.0.dxf", "rooms_gf.csv", "GF"), ("make_dxf_ff.py", "taif_first_floor_V11.0.dxf", "rooms_ff.csv", "FF"),
+                                   ("make_dxf_roof.py", "taif_roof_V11.0.dxf", None, "roof")):
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / tool)], capture_output=True, text=True, encoding="utf-8", errors="replace", env=dxf_env)
+    if r.returncode != 0:
+        bad(f"{tool} failed: " + (r.stderr.strip() or r.stdout.strip())[-300:])
+        continue
+    ok(f"{tool}: " + r.stdout.strip().split("  · ", 1)[-1])
+    if ezdxf is None:
+        continue
+    ms = ezdxf.readfile(dxf_dir / out).modelspace()
+    if csv_name:
+        want = {r["name"]: area(csv_poly(r)) for r in read_csv(csv_name)}
+        seen = {}
+        for e in ms.query("LWPOLYLINE"):
+            if e.has_xdata("HOUSE") and not e.dxf.layer.startswith("STRUCT-"):
+                seen[e.get_xdata("HOUSE")[0].value] = area([(p[0], -p[1]) for p in e.get_points("xy")])
+        missing = set(want) - set(seen)
+        wrong = [n for n in seen if n in want and abs(seen[n] - want[n]) > 0.005]
+        if missing:
+            bad(f"{out}: rooms missing: {sorted(missing)}")
+        if wrong:
+            bad(f"{out}: areas differ from {csv_name}: {wrong}")
+        if not missing and not wrong:
+            ok(f"{out}: {len(want)} rooms, every area equals {csv_name} ({sum(want.values()):.2f} m²)")
+        # the windows: the schedule's rows of this floor (the roof light is a row of the first floor: it is on the roof DXF)
+        sched = [(w["id"], ((float(w["x0"]), float(w["y0"])), (float(w["x1"]), float(w["y1"])))) for w in WINDOWS if w["floor"] == floor and not w["id"].startswith("W-R")]
+        drawn = [(to_csv(e.dxf.start), to_csv(e.dxf.end)) for e in ms.query('LINE[layer=="WINDOWS"]')]
+        lost = [i for i, s in sched if not any(same_seg(s, d) for d in drawn)]
+        extra = [d for d in drawn if not any(same_seg(s, d) for i, s in sched)]
+        if lost or extra:
+            bad(f"{out}: windows differ from data/windows_idea.csv: missing {lost}, not in the schedule {[tuple((round(a, 3), round(b, 3)) for a, b in d) for d in extra]}")
+        else:
+            ok(f"{out}: {len(drawn)} windows, the same as data/windows_idea.csv ({floor})")
+        if SHEAR is not None:
+            want_sw = sorted(w["id"] for w in SHEAR if floor == "GF" or w["to"] == "roof")
+            got_sw = sorted(e.get_xdata("HOUSE")[0].value for e in ms.query('LWPOLYLINE[layer=="STRUCT-SHEAR-WALLS"]'))
+            if want_sw != got_sw:
+                bad(f"{out}: shear walls {got_sw}, studies/structure.typ has {want_sw} on this floor")
+            else:
+                ok(f"{out}: {len(got_sw)} RC shear walls ({', '.join(got_sw)}), as studies/structure.typ")
+    else:
+        o = [[to_csv(p) for p in e.get_points("xy")] for e in ms.query('LWPOLYLINE[layer=="ROOF-OUTLINE"]')]
+        if len(o) == 1 and same_poly(o[0], IDEA_OUTLINE):
+            ok(f"{out}: the roof's outline is the idea's ({area(o[0]):.2f} m² on axes)")
+        else:
+            bad(f"{out}: the roof's outline is not the idea's outline (design_gf.typ outline-csv-gf-floor)")
+        lights = [w for w in WINDOWS if w["id"].startswith("W-R")]
+        glass = [bbox([to_csv(p) for p in e.get_points("xy")]) for e in ms.query('LWPOLYLINE[layer=="ROOF-LIGHT"]') if e.has_xdata("HOUSE")]
+        for w in lights:
+            b = (float(w["x0"]), float(w["y0"]), float(w["x1"]), float(w["y1"]))
+            if any(all(abs(u - v) < 0.006 for u, v in zip(b, g)) for g in glass):
+                ok(f"{out}: the roof light {w['id']} is where data/windows_idea.csv has it")
+            else:
+                bad(f"{out}: the roof light {w['id']} of data/windows_idea.csv is not drawn there")
+    kept = ROOT / "output" / out
+    if not kept.exists():
+        bad(f"output/{out} is missing: run tools/{tool}")
+    elif signature(kept) != signature(dxf_dir / out):
+        bad(f"output/{out} is not the current drawing: run tools/{tool}")
+    else:
+        ok(f"output/{out}: the same entities as the fresh build")
+
+# ---------- 7: the 3D model (R-12: rebuilt for the idea) ----------
+print("7. 3D model")
+for tool in ("build_3d.py", "check_3d.py"):
+    r = subprocess.run([sys.executable, str(ROOT / "3d" / tool)], capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    last = (r.stdout.strip().splitlines() or [""])[-1]
+    if r.returncode != 0:
+        bad(f"3d/{tool}: {last or r.stderr.strip()[-300:]}")
+        break
+    ok(f"3d/{tool}: {last}")
 
 if not keep:
     shutil.rmtree(tmp, ignore_errors=True)
 print()
 if problems:
-    print(f"{len(problems)} PROBLEM(S) · {len(not_checked)} part(s) not checked")
+    print(f"{len(problems)} PROBLEM(S)" + (f" · {len(not_checked)} part(s) not checked" if not_checked else "") + f" · {len(DOCS)} documents, the DXFs and the 3D model checked")
     for p in problems:
         print("  - " + p)
     sys.exit(1)
-print(f"ALL CHECKS PASSED (the idea: DXF and 3D not checked) · {len(DOCS)} documents")
+print(f"ALL CHECKS PASSED · {len(DOCS)} documents, the three DXFs and the 3D model")

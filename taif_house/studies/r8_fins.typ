@@ -3,7 +3,7 @@
 // and of the first-floor doors and windows (READ from studies/ff_family.typ) against the fins and the continued columns, the suite's rooms, the laundry, and the structure's numbers (READ from studies/g2_structure.typ).
 // R-8: a clash was REPORTED with its smallest fix, nothing moved (the owner's rule). R-9 (22 Dec 2026, the owner's decision): the seven smallest fixes are APPLIED exactly as proposed (the glass between the fins, the bench arms, two openings, one first-floor window); the check below is re-run on the fixed drawings and the table records what was done.
 #import "@preview/cetz:0.4.2"
-#import "structure.typ": fins, fin, columns, fin-face, fin-clear, added, col-floors, no-column
+#import "structure.typ": fins, fin, columns, fin-face, fin-clear, added, col-floors, no-column, shear-walls, sw-dir
 #import "ff_family.typ" as fam
 #import "g2_structure.typ" as g2
 #import "g3_escape.typ" as g3
@@ -145,7 +145,35 @@
 #let mw = gf-windows.find(((a, b)) => a.at(1) == 24.25 and b.at(1) == 24.25)
 #let mw-gap = (c20: mw.at(0).at(0) - (4.25 + 0.25), c29: (8.95 - 0.25) - mw.at(1).at(0), ms: added.find(a => a.id == "M-S").box.at(0) - mw.at(1).at(0))
 #assert(calc.min(mw-gap.c20, mw-gap.c29, mw-gap.ms) >= 0.10 - EPS, message: "ERROR: R-11: the men's majlis's high south window is closer than 0.10 m to a column of its wall")
-#let add-line = [*R-11 (24 Dec 2026, owner): the #added.len() ADDED columns* (every wall junction, the men's majlis's walls, the tie columns) checked against the #add-items.len() doors, openings, windows and benches of the floors each stands on: *#add-clashes.len() clashes*; no opening was moved. Two columns were moved along their walls by this check: J17 0.20 m south (serving door 2), J26 0.10 m north (the dining's opening); #add-near.len() openings have a jamb at or within 0.10 m of a column. *The men's majlis's high south window (R-11: x #f2(mw.at(0).at(0))–#f2(mw.at(1).at(0)))* is #f2(mw-gap.c20) m from C20's and C29's faces and #f2(mw-gap.ms) m from M-S. The existing columns C1–C41 were never checked against the windows (X28).]
+// ---------- R-12 (24 Dec 2026, owner) · the EXISTING columns C1–C41 against every door, opening and window (X28: never checked before) ----------
+// worst = the column's long side ALONG the tested opening's wall; best = a 0.25 × 0.25 square at its centre (the least any orientation takes). A REAL clash: best > 0.03 m.
+// a column that stops under the first-floor slab is tested on the ground floor only
+#let c-size(s) = { let m = s.match(regex("(\d\.\d+)×(\d\.\d+)")); (float(m.captures.at(0)), float(m.captures.at(1))) }
+#let c-cols = columns.filter(c => c.at(0).starts-with("C"))
+#let c-boxes(fl, along, long) = c-cols.filter(c => fl == "GF" or c.at(5) == "roof").map(c => { let (w, d) = c-size(c.at(4)); let h = if long { d / 2 } else { w / 2 }; let (hx, hy) = if along == "y" { (w / 2, h) } else { (h, w / 2) }; (c.at(0), (c.at(1) - hx, c.at(2) - hy, c.at(1) + hx, c.at(2) + hy)) })
+#let c-test = add-items.filter(i => i.seg != none).map(i => { let al = along-of(..i.seg); let W = test(i.box, al, c-boxes(i.fl, al, true)); let B = test(i.box, al, c-boxes(i.fl, al, false)); (name: i.name, fl: i.fl, id: W.id, worst: W.clash, best: B.clash, gap: W.gap) })
+#let c-real = c-test.filter(t => t.best > 0.03)
+#let c-touch = c-test.filter(t => t.worst > EPS and t.best <= 0.03)
+// the real clashes that remain: REPORTED with the smallest fix, NOT applied (the owner's rule: do not move a door or a window yourself); the brief of R-12 named C5 only
+#let c-fixes = (
+  ("C8", "Window (2.40", [C8 (2.75, −1.0) stands in the family entrance's glazed side light (x 2.40–2.90, north wall): put the side light on the door's east side (x 4.00–4.50, the same 0.50 m), or leave it out]),
+  ("C14", "window (1.00, 24.25)", [C14 (2.75, 24.25) stands in the free room's south window (x 1.00–3.50): two panes either side of it, x 0.70–2.40 and x 3.10–3.90 (the same 2.50 m of glass), or stop C14 under the first-floor slab (the engineer)]),
+)
+#let c-fix-of(t) = { let f = c-fixes.find(f => t.id.contains(f.at(0)) and t.name.contains(f.at(1))); if f == none { none } else { f.at(2) } }
+#assert(c-real.all(t => c-fix-of(t) != none), message: "ERROR: R-12: an existing column stands in an opening and has no typed smallest fix: " + c-real.filter(t => c-fix-of(t) == none).map(t => t.id + " × " + t.name).join("; "))
+#assert(not c-real.any(t => t.id.contains("C5")), message: "ERROR: R-12: C5 still stands in a window")
+#let wf13 = fam.windows.find(((a, b)) => a.at(0) == 0 and b.at(0) == 0 and a.at(1) > 14.5 and a.at(1) < 16)
+#let wf13-gap = wf13.at(0).at(1) - (14.4 + c-size(c-cols.find(c => c.at(0) == "C5").at(4)).at(1) / 2)
+#assert(wf13-gap >= 0.10 - EPS, message: "ERROR: R-12: the suite bedroom's west window is closer than 0.10 m to C5")
+// ---------- R-12 (owner) · the RC SHEAR WALLS of the south half (studies/structure.typ `shear-walls`): no door, window or opening in any of them on the floors it passes ----------
+#let sw-items = (items + add-items.filter(i => i.kind == "opening")).filter(i => i.seg != none)
+#let sw-hits = shear-walls.map(w => { let d = sw-dir(w); let c = if d == "y" { w.a.at(0) } else { w.a.at(1) }; let lo = if d == "y" { calc.min(w.a.at(1), w.b.at(1)) } else { calc.min(w.a.at(0), w.b.at(0)) }; let hi = if d == "y" { calc.max(w.a.at(1), w.b.at(1)) } else { calc.max(w.a.at(0), w.b.at(0)) }
+  let fls = if w.to == "roof" { ("GF", "FF") } else { ("GF",) }
+  (id: w.id, hits: sw-items.filter(i => fls.contains(i.fl) and along-of(..i.seg) == d and calc.abs((if d == "y" { i.seg.at(0).at(0) } else { i.seg.at(0).at(1) }) - c) < 0.13 and calc.min(hi, if d == "y" { calc.max(i.seg.at(0).at(1), i.seg.at(1).at(1)) } else { calc.max(i.seg.at(0).at(0), i.seg.at(1).at(0)) }) - calc.max(lo, if d == "y" { calc.min(i.seg.at(0).at(1), i.seg.at(1).at(1)) } else { calc.min(i.seg.at(0).at(0), i.seg.at(1).at(0)) }) > EPS).map(i => i.fl + " " + i.name)) })
+#assert(sw-hits.all(h => h.hits.len() == 0), message: "ERROR: R-12: an RC shear wall has an opening in it (pick another wall, never cut the opening): " + sw-hits.filter(h => h.hits.len() > 0).map(h => h.id + ": " + h.hits.join(" / ")).join("; "))
+#let c-line = [*R-12 (24 Dec 2026, owner): the EXISTING columns C1–C41* checked against the #c-test.len() doors, openings and windows: *C5 stood in the suite bedroom's west window: the window moved 0.80 m south (y #f2(wf13.at(0).at(1))–#f2(wf13.at(1).at(1)), the same size, #f2(wf13-gap) m clear of the column).* #c-real.len() more stand in a window, *reported with the smallest fix, NOT applied:* #c-real.map(t => c-fix-of(t)).join([; ]). #c-touch.len() jambs only touch a column's face (≤ 25 mm with a 0.25 column in a 0.20 wall: the plaster's). *The #shear-walls.len() RC shear walls of the south half:* no door, window or opening in any of them.]
+#metadata((real: c-real, touch: c-touch, items: c-test.len(), cols: c-cols.len(), wf13: wf13, gap: wf13-gap, sw: sw-hits)) <r12-columns>
+#let add-line = [*R-11 (24 Dec 2026, owner): the #added.len() ADDED columns* (every wall junction, the men's majlis's walls, the tie columns) checked against the #add-items.len() doors, openings, windows and benches of the floors each stands on: *#add-clashes.len() clashes*; no opening was moved. Two columns were moved along their walls by this check: J17 0.20 m south (serving door 2), J26 0.10 m north (the dining's opening); #add-near.len() openings have a jamb at or within 0.10 m of a column. *The men's majlis's high south window (R-11: x #f2(mw.at(0).at(0))–#f2(mw.at(1).at(0)))* is #f2(mw-gap.c20) m from C20's and C29's faces and #f2(mw-gap.ms) m from M-S. ]
 
 // ---------- 3 · the suite, the linen store, the laundry ----------
 #let cw(n) = clear-wd(room(n).pts)

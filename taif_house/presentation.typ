@@ -24,7 +24,7 @@
 #import "studies/g5_environment.typ" as g5   // S-2 (21 Dec 2026): group 5 (environment) on idea-frozen-3 and the running score of groups 2–5, study only
 #import "studies/r7_projection.typ" as r7   // R-7 (22 Dec 2026): the 50 cm inward first-floor projection, rooms before / after, the suite bath options
 #import "studies/r8_fins.typ" as r8   // R-8 (22 Dec 2026): the six fin columns, the clash check, the suite bath / dressing (option 1), the laundry open (N-3a option A)
-#import "studies/structure.typ": added as st-added, col-floors as st-floors, roof-light as st-rl, no-column as st-no-column, core as st-core   // R-11 (24 Dec 2026, owner): the added columns (every wall junction, the majlis walls, tie columns) and the kids' roof light
+#import "studies/structure.typ": added as st-added, col-floors as st-floors, roof-light as st-rl, no-column as st-no-column, core as st-core, shear-walls as st-sw, sw-floors as st-sw-floors, sw-dir as st-sw-dir, sw-len as st-sw-len, sw-total as st-sw-total, close-pairs as st-pairs, col-of as st-col-of, rc-walls as st-rc   // R-12 (24 Dec 2026, owner): the RC shear walls of the south half, the close column pairs ·  R-11 (24 Dec 2026, owner): the added columns (every wall junction, the majlis walls, tie columns) and the kids' roof light
 #import "studies/g3_escape.typ" as g3   // S-1 (10 Dec 2026): group 3 (stair / lift / escape) redone on the frozen idea, check and report only
 #import "studies/g1_site.typ" as g1   // Group 1 (3 Dec 2026): site & setback redone on the idea, the setback on every side, the maximum envelope
 #import "studies/register.typ" as reg   // Stage 0 (3 Dec 2026): the study register and the space opportunities (data/study_register.csv, data/space_opportunities.csv)
@@ -35,7 +35,7 @@
 #let paper = rgb("#f9f8f4")
 #let soft = luma(120)
 #let orange = rgb("#c25b00")
-#let sheets-total = 30   // S-3 (23 Dec 2026): + sheets 26–29 (group 6, group 7, the design review re-scored, the final comparison)   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
+#let sheets-total = 31   // S-3 (23 Dec 2026): + sheets 26–29 (group 6, group 7, the design review re-scored, the final comparison)   // R-8: + sheet 25 (the fin columns, the clash check, the suite, the laundry)
 #set page(paper: "a3", flipped: true, margin: (x: 16mm, top: 14mm, bottom: 18mm), fill: paper,
   footer: context {
     line(length: 100%, stroke: 0.5pt + luma(200))
@@ -47,7 +47,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-11 (24 Dec 2026, owner): south rooms on the column lines, added columns, RC lift core, majlis window, kids' roof light])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-12 (24 Dec 2026, owner): C5 window, RC shear walls in the south half, records, fan 900, DXF / 3D for the idea])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -282,7 +282,7 @@
    (b.at(0) - n.at(0) * half, b.at(1) - n.at(1) * half), (a.at(0) - n.at(0) * half, a.at(1) - n.at(1) * half))
 }
 #let lbl-of(l) = lower(repr(l))
-#let draw-floor(rooms, spec, doors, windows, furniture, lowwalls: (), dashed: (), columns: (), fins: (), added: (), acoustic: (), focus: none, labels: true, label-at: (:), shift: (0, 0), mini: false, lsize: 6.8pt) = {
+#let draw-floor(rooms, spec, doors, windows, furniture, lowwalls: (), dashed: (), columns: (), fins: (), added: (), shear: (), acoustic: (), focus: none, labels: true, label-at: (:), shift: (0, 0), mini: false, lsize: 6.8pt) = {
   import cetz.draw: *
   let S(p) = q((p.at(0) + shift.at(0), p.at(1) + shift.at(1)))
   let poly(P, ..args) = line(..P.map(S), close: true, ..args)
@@ -362,7 +362,7 @@
   for (a, b) in acoustic { line(S(a), S(b), stroke: 2.6pt + rgb("#b5452f")) }
   for c in columns { rect(S((c.at(0) - sec.col-half, c.at(1) - sec.col-half)), S((c.at(0) + sec.col-half, c.at(1) + sec.col-half)), fill: dark, stroke: none) }
   for b in fins { rect(S((b.at(0), b.at(1))), S((b.at(2), b.at(3))), fill: orange, stroke: 0.3pt + dark) }   // R-8: the six fin columns (their real boxes)
-  for b in added { rect(S((b.at(0), b.at(1))), S((b.at(2), b.at(3))), fill: rgb("#8e2f1f"), stroke: none) }   // R-11: the added columns' footprints, inside the walls
+  for b in added { rect(S((b.at(0), b.at(1))), S((b.at(2), b.at(3))), fill: rgb("#8e2f1f"), stroke: none) }; for w in shear { let ns = calc.abs(w.a.at(0) - w.b.at(0)) < 1e-6; line(S(w.a), S(w.b), stroke: 2.4pt + rgb("#5b2a86")); if not mini { content(S(((w.a.at(0) + w.b.at(0)) / 2 + (if ns { if w.a.at(0) > 7 { -0.36 } else { 0.36 } } else { 0 }), (w.a.at(1) + w.b.at(1)) / 2 + (if ns { 0 } else { 0.27 }))), box(fill: white, inset: 0.6pt, text(4.6pt, weight: "bold", fill: rgb("#5b2a86"), w.id))) } }   // R-12 (24 Dec 2026, owner): the RC shear walls of the south half, purple   // R-11: the added columns' footprints, inside the walls
   if labels {
     for r in rooms.filter(r => infocus(r) and (r.kind != "core" or r.name.starts-with("Stair") or r.name.starts-with("Utility"))) {
       let cp = clear-poly(r, spec)
@@ -509,11 +509,11 @@
 
 // ===================================================================================== SHEET 02 · ground floor
 #pagebreak()
-#sheet-head([Ground floor], [Room numbers G.. | orange dashed = the ceiling's beams | *R-8: orange = the six fin columns* | *R-11: dark red = #gf-added.len() added columns (sheet 30), the lift an RC core, the majlis's high window 4.00 m* | doors / windows outside the two studied blocks: indicative])
+#sheet-head([Ground floor], [Room numbers G.. | orange dashed = the ceiling's beams | *R-8: orange = the six fin columns* | *R-11: dark red = #gf-added.len() added columns, the RC lift core* | *R-12: purple = shear walls SW1–SW8 (sheet 31)* | doors / windows outside the two studied blocks: indicative])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
-    draw-floor(gf-rooms, gf-walls, gf-doors, gf-windows, gf-furniture, lowwalls: gf-lowwalls, dashed: beam, columns: sec.columns, fins: r8.fins.map(c => c.box), added: gf-added, label-at: gf-label-at)   // R-1: the new column C37 at the back liwan's corner
+    draw-floor(gf-rooms, gf-walls, gf-doors, gf-windows, gf-furniture, lowwalls: gf-lowwalls, dashed: beam, columns: sec.columns, fins: r8.fins.map(c => c.box), added: gf-added, shear: st-sw, label-at: gf-label-at)   // R-1: the new column C37 at the back liwan's corner
     // 10 Nov 2026 (the owner's review): the utility room's low part under the half landing, the shaft drawn black, the malqaf chamber and its courtyard outlet labelled
     // R-4b (9 Dec 2026): the door at y 3.45–4.35; the electrical panel on the west wall under the arrival strip; storage in the low part (no batteries, no inverter); the valve marks
     // R-2 (6 Dec 2026): the utility + storage room UNDER the stair: its partition on the split line (the one door at y 3.3–4.2), the half landing's edge above, labels
@@ -583,11 +583,11 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*R-11 (24 Dec 2026, owner): the free room and the gym on the majlis column lines x 4.25 / 8.95, the south court 4.70; dark red = the added columns in the walls (sheet 30); a roof light over the kids' room (dashed).* *R-9 (22 Dec 2026, owner): the suite's wall at x 3.525, both suite doors hinged, 0.85 clear. R-8: the suite bath and the dressing the same size; a linen store; the fin columns inside the walls x 4.75 / x 8.45; R-10: pilasters 0.195 proud of them to the roof (orange), the folding doors 3.06 (sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
+#sheet-head([First floor], [*R-12 (24 Dec 2026, owner): the suite bedroom's west window 0.80 m south (y 14.80–15.60), clear of the column C5; purple = the RC shear walls that reach the roof (sheet 31).* *R-11: the free room and the gym on x 4.25 / 8.95, the south court 4.70; dark red = the added columns (sheet 30); a roof light over the kids' room (dashed).* *R-8 … R-10: the fin columns in the walls x 4.75 / x 8.45, pilasters to the roof (orange; sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, shear: st-sw.filter(w => w.to == "roof"), label-at: ff-label-at)
     rect(q((st-rl.glass.at(0), st-rl.glass.at(1))), q((st-rl.glass.at(2), st-rl.glass.at(3))), stroke: (paint: rgb("#2f5f8a"), thickness: 0.7pt, dash: "dashed")); content(q((6.0, 5.25)), text(4.6pt, fill: rgb("#2f5f8a"))[R-11: roof light above])
     draw-valves(ff-valves)   // R-4b: a valve set in each wet room
     dim((fx0 - sec.outer-half, 0), (fx1 + sec.outer-half, 0), (0, -1.0), [#n3(fx1 - fx0 + 2 * sec.outer-half) m outside])
@@ -640,7 +640,7 @@
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, focus: fam-focus, label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, shear: st-sw.filter(w => w.to == "roof"), focus: fam-focus, label-at: ff-label-at)
     rect(q((st-rl.glass.at(0), st-rl.glass.at(1))), q((st-rl.glass.at(2), st-rl.glass.at(3))), stroke: (paint: rgb("#2f5f8a"), thickness: 0.7pt, dash: "dashed")); content(q((6.0, 5.25)), text(5pt, fill: rgb("#2f5f8a"))[R-11: openable roof light 1.20 × 1.20 above])
     dim((4.25, 7.4), (9.65, 7.4), (0, -0.45), [#n2(5.4) m · 1.2 clear]); dim((9.65, 7.4), (14.3, 7.4), (0, -0.45), [#n2(14.3 - 9.65) m · room 1])   // FF-21
     dim((14.3, 4.3), (14.3, 10.2), (1.0, 0), [#n2(5.9) · bedroom 1]); dim((14.3, 10.2), (14.3, 15.0), (1.0, 0), [#n2(4.8) · bedroom 2 · 4.6 clear]); dim((14.3, 15.0), (14.3, 19.25), (1.0, 0), [#n2(4.25) · living])   // FF-18
@@ -678,7 +678,7 @@
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: 0.9cm, {
     import cetz.draw: *
-    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, focus: l-focus, label-at: ff-label-at)
+    draw-floor(ff-rooms, ff-walls, ff-doors, ff-windows, ff-furniture, dashed: beam, fins: r8.fins.map(c => c.ff-box), added: ff-added, shear: st-sw.filter(w => w.to == "roof"), focus: l-focus, label-at: ff-label-at)
     dim((0, 6.9), (0, 7.9), (-1.0, 0), [#n2(1.0)]); dim((0, 7.9), (0, 10.4), (-1.0, 0), [#n2(2.5)]); dim((0, 10.4), (0, 12.9), (-1.0, 0), [#n2(2.5)]); dim((0, 13.6), (3.525, 13.6), (0, 0), [3.525]); dim((3.525, 13.6), (4.75, 13.6), (0, 0), [1.225]); dim((0, 12.9), (0, 19.25), (-1.0, 0), [#n2(19.25 - 12.9)])
     dim((4.75, 18.9), (8.45, 18.9), (0, 0), [#n2(3.7) m · the loggia (R-7)]); dim((4.25, 20.9), (8.95, 20.9), (0, 0), [#n2(4.7) m · the south court (R-11)]); dim((4.75, 16.65), (4.75, 19.25), (-0.5, 0), [#n2(2.6)])
     scale-bar((5.6, 23.3), m: 2)   // R-3: in the open south court (it lay across the south-west room)
@@ -818,7 +818,7 @@
 #show table: set par(leading: 0.28em)   // V9.0: tighter lines so the 12 sheets hold every decision
 #table(columns: (auto, auto, 1.3fr, 1fr, 1.15fr), stroke: none, inset: 0.4pt, fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
   ..([Ver.], [Topic], [Decision], [Reason], align(right, text(lang: "ar", dir: rtl)[القرار والسبب])).map(c => text(8.5pt, weight: "bold", fill: accent, c)),
-  ..decisions.map(d => (text(3.7pt)[#d.version], text(3.7pt, weight: "bold")[#d.topic], text(3.7pt)[#fill-in(d.decision)], text(3.7pt)[#fill-in(d.reason)], align(right, text(4.1pt, lang: "ar", dir: rtl)[#fill-in(d.ar)]))).flatten())   // R-8: 3.8 / 4.2 pt → 3.7 / 4.1 pt (the R-8 entry: the log must stay on one sheet)   // R-6 (21 Dec 2026): 3.8 / 4.2 pt so the sheet still holds the rows with the R-6 records · 17 Nov 2026: 3.9 / 4.3 pt, inset 0.4 so the 12 sheets hold the 71 rows (3 Nov 2026: 4.0 / 4.4 pt for 57)
+  ..decisions.map(d => (text(3.5pt)[#d.version], text(3.5pt, weight: "bold")[#d.topic], text(3.5pt)[#fill-in(d.decision)], text(3.5pt)[#fill-in(d.reason)], align(right, text(3.85pt, lang: "ar", dir: rtl)[#fill-in(d.ar)]))).flatten())   // R-12 (24 Dec 2026): 3.7 / 4.1 pt → 3.5 / 3.85 pt (the 24 marked rows are longer; the log stays on one sheet) · R-8: 3.8 / 4.2 pt → 3.7 / 4.1 pt (the R-8 entry: the log must stay on one sheet)   // R-6 (21 Dec 2026): 3.8 / 4.2 pt so the sheet still holds the rows with the R-6 records · 17 Nov 2026: 3.9 / 4.3 pt, inset 0.4 so the 12 sheets hold the 71 rows (3 Nov 2026: 4.0 / 4.4 pt for 57)
 
 // ===================================================================================== SHEET 10 · open items
 #pagebreak()
@@ -983,7 +983,7 @@
 
 // ===================================================================================== SHEET 18 · Group 2 · structure (S-1, 10 Dec 2026; R-5, 20 Dec 2026: the fixes applied and re-checked)
 #pagebreak()
-#sheet-head([Group 2 · structure / V11.0 against the idea (R-11)], [*R-11 (24 Dec 2026, owner): #st-added.len() added columns, all hidden in the walls (a column at every wall junction, four in the men's majlis's walls, #g2.planted.len() tie columns; #st-no-column.len() junctions keep none); the lift shaft an RC core, foundation → roof; the free room's and the gym's court walls on the majlis column lines; no roof beam bay over #g2.f2(g2.roof-max) m; every size: engineer to confirm.* *R-8 (22 Dec 2026): six FIN columns under the 0.50 m projection, edge beams fin to fin: #g2.f2(g2.sup-len("cant")) m of wall on a cantilever; walls on walls #g2.pct(g2.sup-len("wall")) %, on a wall or a beam #r8.on-beam-pct %; T-01 PASS (the largest roof span #g2.f2(g2.roof-max) m); the suite bath / dressing walls on beams.* R-7: #g2.f1(g2.r7.on-cant) m on the cantilever, T-01 FAIL. R-6: the kitchen ceiling +2.95, the majlis roof 0.35 deep. Every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
+#sheet-head([Group 2 · structure / V11.0 against the idea (R-12)], [*R-12 (24 Dec 2026, owner): #st-sw.len() RC shear walls in the south half, in both directions (sheet 31); the lateral balance is a count of wall lengths, not a calculation.* *R-11 (24 Dec 2026, owner): #st-added.len() added columns, all hidden in the walls (a column at every wall junction, four in the men's majlis's walls, #g2.planted.len() tie columns; #st-no-column.len() junctions keep none); the lift shaft an RC core, foundation → roof; the free room's and the gym's court walls on the majlis column lines; no roof beam bay over #g2.f2(g2.roof-max) m; every size: engineer to confirm.* *R-8 (22 Dec 2026): six FIN columns under the 0.50 m projection, edge beams fin to fin: #g2.f2(g2.sup-len("cant")) m of wall on a cantilever; walls on walls #g2.pct(g2.sup-len("wall")) %, on a wall or a beam #r8.on-beam-pct %; T-01 PASS (the largest roof span #g2.f2(g2.roof-max) m); the suite bath / dressing walls on beams.* R-7: #g2.f1(g2.r7.on-cant) m on the cantilever, T-01 FAIL. R-6: the kitchen ceiling +2.95, the majlis roof 0.35 deep. Every check run again, with the Saudi Building Code reference and the winner per row | the same method and thresholds as V11 (data/study_register.csv group 2; docs/STRUCTURE_STUDY.md): consistent drawings · every first-floor wall on a ground-floor wall or a beam · spans ≤ 6.5 m · V11's rules of thumb (drop beams ≈ span / 12, solid slabs 0.20 up to 5 m, ribbed 0.30 for 4–6 m, a drop beam in a finished room above the ≈ +3.05 gypsum ceiling) | every size ASSUMED, NOTHING calculated: strength, deflection and vibration are the engineer's | studies/g2_structure.typ → output/g2_structure.pdf (with every beam of the idea, its spans, size and bearings)])
 #grid(columns: (0.62fr, 1.5fr), column-gutter: 10pt,
   [
     #g2.diagram(length: 0.46cm)
@@ -1323,12 +1323,66 @@
     #v(2pt)
     #text(8pt, weight: "bold", fill: accent)[The lift shaft as an RC core]
     #v(1pt)
-    #text(6.8pt)[Shear walls on the shaft's four sides, x #st-core.box.at(0)–#st-core.box.at(2) × y #st-core.box.at(1)–#st-core.box.at(3) on axes: #calc.round(st-core.t * 100) cm thick, the west side in the #calc.round(st-core.t-west * 100) cm outer wall; from #st-core.from to #st-core.to. The inside clear size stays #calc.round(st-core.clear.at(0), digits: 3) × #calc.round(st-core.clear.at(1), digits: 2) m; the door opening y #st-core.door.at(0).at(1)–#st-core.door.at(1).at(1) in the east wall; a 0.50 m wing wall south-east to the column J11. *Lateral stiffness (note, not a calculation):* the core and every stiff wall are north of y 7.9, so the south half leans on the frames: the engineer to check torsion and add stiff walls south if needed.]
+    #text(6.8pt)[Shear walls on the shaft's four sides, x #st-core.box.at(0)–#st-core.box.at(2) × y #st-core.box.at(1)–#st-core.box.at(3) on axes: #calc.round(st-core.t * 100) cm thick, the west side in the #calc.round(st-core.t-west * 100) cm outer wall; from #st-core.from to #st-core.to. The inside clear size stays #calc.round(st-core.clear.at(0), digits: 3) × #calc.round(st-core.clear.at(1), digits: 2) m; the door opening y #st-core.door.at(0).at(1)–#st-core.door.at(1).at(1) in the east wall; a 0.50 m wing wall south-east to the column J11. *Lateral stiffness (note, not a calculation):* until R-11 the core and every stiff wall stood north of y 7.9; *R-12 adds #st-sw.len() RC shear walls in the south half (sheet 31)*: the engineer to check torsion and the lateral system.]
   ],
   [
     #text(8pt, weight: "bold", fill: accent)[For the engineer (every size is assumed)]
     #v(1pt)
     #g2.flag-table(size: 5pt)
+  ],
+)
+// ===================================================================================== SHEET 31 · Group 2 continued · R-12 (24 Dec 2026, owner): the RC shear walls in the south half, the close column pairs, the columns against the openings
+#pagebreak()
+#sheet-head([Group 2 · structure (continued) / R-12: the RC shear walls in the south half, the close column pairs, the columns against the openings], [*R-12 (24 Dec 2026, the owner's decision): clean-up before the design freeze.* No opening cut or moved, no column merged | studies/structure.typ, studies/g2\_structure.typ, studies/r8\_fins.typ | *nothing here is calculated: the engineer to confirm*])
+#grid(columns: (1.25fr, 1fr), column-gutter: 14pt,
+  [
+    #text(8pt, weight: "bold", fill: accent)[The #st-sw.len() RC shear walls in the south half (m, on the wall centre lines)]
+    #v(1pt)
+    #{
+      set text(6.2pt)
+      table(columns: (auto, auto, auto, auto, auto, auto, 1fr), inset: 2.4pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+        ..([Id], [Runs], [From – to], [Length], [Thick], [Floors], [The wall]).map(c => text(weight: "bold", fill: accent, c)),
+        ..st-sw.map(w => (text(weight: "bold", fill: rgb("#5b2a86"), w.id), if st-sw-dir(w) == "x" [east–west] else [north–south], [(#w.a.at(0), #w.a.at(1)) – (#w.b.at(0), #w.b.at(1))], [#n2(st-sw-len(w))], [#n2(w.t)], [#st-sw-floors.at(w.to)], [#w.line · #w.note])).flatten())
+    }
+    #v(2pt)
+    #text(6.8pt)[*Totals:* east–west #n2(st-sw-total("x")) m (#n2(st-sw-total("x", to: "roof")) m of it to the roof), north–south #n2(st-sw-total("y")) m (#n2(st-sw-total("y", to: "roof")) m to the roof). Each one is a solid wall stretch with no door, window or opening on any floor it passes, as thick as the wall drawn (none shows in a room), continuous from the foundation to the highest floor that wall reaches: #st-sw.filter(w => w.to == "roof").len() to the roof, #st-sw.filter(w => w.to == "ff").len() to the first-floor slab (the loggia's open side, the gym's window and the free room's opening stand above those). No pipe chases in them: the guest WC's and the basins' pipes run in a lining in front of SW1 / SW8.]
+    #v(2pt)
+    #text(8pt, weight: "bold", fill: accent)[The new balance (a count of wall lengths, NOT a calculation)]
+    #v(1pt)
+    #grid(columns: (auto, 1fr), column-gutter: 10pt,
+      cetz.canvas(length: 0.33cm, {
+        import cetz.draw: *
+        let P(p) = (p.at(0), -p.at(1))
+        line(..outline-csv-gf-floor.map(P), close: true, stroke: 0.6pt + dark)
+        line(P((0, 7.9)), P((14.3, 7.9)), stroke: (paint: luma(150), thickness: 0.3pt, dash: "dashed"))
+        content(P((14.5, 7.9)), anchor: "west", text(5.5pt, fill: luma(110))[y 7.9])
+        for (n, pts) in st-rc { line(..pts.map(P), close: pts.len() > 2, stroke: 1.6pt + rgb("#8e2f1f")) }
+        for w in st-sw { line(P(w.a), P(w.b), stroke: 1.8pt + rgb("#5b2a86")); let ns = st-sw-dir(w) == "y"; content(P(((w.a.at(0) + w.b.at(0)) / 2 + (if ns { if w.a.at(0) > 7 { -0.85 } else { 0.85 } } else { 0 }), (w.a.at(1) + w.b.at(1)) / 2 + (if ns { 0 } else if w.a.at(1) < 16 { -0.55 } else { 0.55 }))), text(5.4pt, weight: "bold", fill: rgb("#5b2a86"), w.id)) }
+        let c = g2.bal.plan; line(P((c.at(0) - 0.5, c.at(1))), P((c.at(0) + 0.5, c.at(1))), stroke: 0.6pt + dark); line(P((c.at(0), c.at(1) - 0.5)), P((c.at(0), c.at(1) + 0.5)), stroke: 0.6pt + dark)
+        circle(P(g2.bal.now), radius: 0.3, fill: rgb("#5b2a86"), stroke: none)
+        circle(P(g2.bal.before), radius: 0.3, fill: none, stroke: 0.7pt + rgb("#8e2f1f"))
+      }),
+      text(6.8pt)[Dark red = the RC walls before R-12 (the lift core, W3, W4), all north of y 7.9. Purple = SW1–SW8. The cross = the plan's centre (x #n2(g2.bal.plan.at(0)), y #n2(g2.bal.plan.at(1))). The open ring = the walls' length centre before R-12 (x #n2(g2.bal.before.at(0)), y #n2(g2.bal.before.at(1))): #n2(g2.bal-off("before").at(1)) m north of the plan's centre. The purple dot = the same centre with SW1–SW8 (x #n2(g2.bal.now.at(0)), y #n2(g2.bal.now.at(1))): #n2(g2.bal-off("now").at(0)) m and #n2(g2.bal-off("now").at(1)) m from the plan's centre. \ RC wall lengths at the ground floor: east–west #n2(g2.rc-sum("x", south: false)) m in the north + #n2(g2.rc-sum("x", south: true)) m in the south; north–south #n2(g2.rc-sum("y", south: false)) m + #n2(g2.rc-sum("y", south: true)) m. \ *This counts lengths only* (no stiffness, no mass, no openings' effect, no foundation): *the engineer confirms the lateral system, the walls' thickness and reinforcement, and may move, add or drop any of them.*])
+  ],
+  [
+    #text(8pt, weight: "bold", fill: accent)[Column pairs closer than 1.0 m · #st-pairs.len() · NOT merged · engineer may merge]
+    #v(1pt)
+    #{
+      set text(6.2pt)
+      table(columns: (auto, auto, auto, auto, 1fr), inset: 2.4pt, stroke: 0.4pt + luma(170), fill: (_, y) => if y == 0 { rgb("#e4eedf") } else if calc.even(y) { rgb("#f1efe8") },
+        ..([Pair], [First (x, y)], [Second (x, y)], [Apart], [On]).map(c => text(weight: "bold", fill: accent, c)),
+        ..st-pairs.map(((a, b, d)) => { let A = st-col-of(a); let B = st-col-of(b); (text(weight: "bold")[#a – #b], [#A.at(1), #A.at(2)], [#B.at(1), #B.at(2)], [#n2(d) m], if calc.abs(A.at(1) - B.at(1)) < 1e-6 [the line x #A.at(1)] else if calc.abs(A.at(2) - B.at(2)) < 1e-6 [the line y #A.at(2)] else [across a corner]) }).flatten())
+    }
+    #v(2pt)
+    #text(6.8pt)[Each pair is an existing column and a column added in R-11 at a wall junction beside it (or two added ones). They stay drawn as two: *the engineer may merge a pair into one wall-column or put both on one footing.*]
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[The existing columns against the doors, openings and windows]
+    #v(1pt)
+    #text(6.8pt)[#r8.c-line]
+    #v(3pt)
+    #text(8pt, weight: "bold", fill: accent)[Records and tools (R-12, no design change)]
+    #v(1pt)
+    #text(6.8pt)[*data/decisions.csv:* the 24 decisions that the idea changes or reverses and that still read as V11's are marked, each with the step and the reason (sheet 9; register R-13). *studies/air\_system.typ:* the fan 900 m³/h, as decided in R-8 (its power figure is scaled, assumed: the supplier's data). *The three DXFs* (ground floor, first floor, roof) *and the 3D model* are rebuilt for the idea and are now checked by tools/check\_idea.py (register R-14). *Left open by the owner:* the outdoor counter and the grill (S-04).]
   ],
 )
 // ---------- the two room schedules as data (typst eval --in presentation.typ "query(<schedules>).first().value"; used for docs/PROJECT_V9.md) ----------

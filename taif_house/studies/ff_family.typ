@@ -136,7 +136,7 @@
   ((4.8, -1.0), (6.3, -1.0)), ((6.8, -1.0), (8.3, -1.0)),   // N-1: on the new north wall y −1.0 · bedroom 3 (FF-7): its two windows on the NORTH wall only (the west one its escape casement); no window toward the courtyard (the W2 panes on y 7.9 removed: the free area is there)
   ((0, 8.2), (0, 8.8)), ((0, 11.2), (0, 11.8)),   // R-4b: unchanged, each inside its room · R-3: the bath's (north) and the dressing's (south) · suite dressing and bath: small west windows (high)
   ((4.75, 13.5), (4.75, 16.2)), ((4.75, 16.8), (4.75, 17.25)),   // R-9 (22 Dec 2026, owner): the window on x 4.75 starts at y 16.80 (clear of the continued fin column F-W3, y 16.50–16.80): 0.45 wide · before: ((4.75, 16.75), (4.75, 17.25)) · suite bedroom: onto the void and (FF-5: a small one beside its loggia door) onto the loggia
-  ((0, 14.0), (0, 14.8)), ((0, 17.0), (0, 17.8)),   // suite bedroom: small west windows (afternoon sun)
+  ((0, 14.8), (0, 15.6)), ((0, 17.0), (0, 17.8)),   // R-12 (24 Dec 2026, owner): the suite bedroom's west window W-F13 moved 0.80 m south (was y 14.0–14.8: the column C5 (0, 14.4), 0.25 × 0.60 along the wall, stood in it); the same 0.80 × 1.50 m casement, 0.10 m clear of the column's south face (y 14.70)
   ((8.45, 8.5), (8.45, 10.0)), ((8.45, 10.5), (8.45, 12.5)), ((8.45, 13.3), (8.45, 14.8)),   // east gallery: over the courtyard and the void (FF-12: the gallery ends at y 15.0)
   ((8.45, 15.7), (8.45, 16.5)), ((14.3, 16.9), (14.3, 18.5)), ((11.0, 19.25), (13.0, 19.25)),   // family living (FF-5): onto the void, east, and south over the men's majlis roof
   ((14.3, 5.2), (14.3, 6.8)), ((14.3, 10.6), (14.3, 12.2)), ((14.3, 12.8), (14.3, 14.4)),   // bedrooms 1 and 2 (FF-19): east (the escape casements), bedroom 2 a second one

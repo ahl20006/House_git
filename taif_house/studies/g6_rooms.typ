@@ -223,7 +223,7 @@
 })
 #let hab-fail = hab-rows.filter(r => not r.ok)
 #let majlis-l = hab-rows.find(r => r.names == ("Men's majlis",))
-#let kids-l = hab-rows.find(r => r.names == ("Kids' room",))
+#let kids-l = hab-rows.find(r => r.names == ("Kids' room",)); #let suite-l = hab-rows.find(r => r.names == ("Suite bedroom",))   // R-12: the suite bedroom re-checked after W-F13 moved clear of the column C5
 #let majlis-win = wins.find(w => w.room == "Men's majlis")
 #let majlis-need = calc.max(0.08 * majlis-l.A / float(majlis-win.height), 0.04 * majlis-l.A / (float(majlis-win.height) * float(majlis-win.openable))) - float(majlis-win.width)   // more width of the same window
 #let kids-panel = wins.find(w => w.room == "Kids' room")
@@ -344,17 +344,17 @@
 #let dec-unmarked = dec-changed.filter(d => not d.marked)
 #let short-topic(t) = { let s = t.split(" (").at(0).split(":").at(0); let c = s.clusters(); if c.len() > 44 { c.slice(0, 44).join().trim() + "…" } else { s } }
 
-// ================= R-14 · tools/check_idea.py (run 23 Dec 2026 on this tree) =================
-#let chk = (docs: 29, problems: 2, ok-docs: 27,      // the three numbers of the run: to set again after the last run of the tool
-  problem: "two documents print a CHECKS FAILED block: studies/air_system.typ (\"the fan covers the boost (751 m³/h) with the filters loaded\": the study still carries the 750 m³/h fan and the idea's larger floor needs 751) and studies/site_plan.typ (its check 15, the outdoor counter by the service door: the open FAIL of S-04 in group 1, counted there)",
-  fix: "studies/air_system.typ line 89: the fan's q 750 → 900, the size already decided in R-8 (register M-06): a number in a study, no design change; studies/site_plan.typ: the fix of S-04 (group 1)",
-  left: "the DXFs and the 3D model are not checked (still V11's)")
+// ================= R-14 · tools/check_idea.py (R-12: run 27 Dec 2026 on this tree, with the DXFs and the 3D model) =================
+#let chk = (docs: 29, problems: 1, s04: 1, ok-docs: 28,   // R-12 (24 Dec 2026): s04 = the problems that ARE the open FAIL of S-04 (group 1), which the owner keeps open: counted there, not here      // the three numbers of the run: to set again after the last run of the tool
+  problem: "one document prints a CHECKS FAILED block: studies/site_plan.typ (its check 15, the outdoor counter by the service door: the open FAIL of S-04 in group 1, which the owner keeps open, counted there). R-12: studies/air_system.typ passes with the 900 m³/h fan decided in R-8 (its nine checks)",
+  fix: "studies/site_plan.typ: the fix of S-04 (group 1): the owner's decision on the outdoor counter and the grill",
+  left: "R-12: the three DXFs and the 3D model are REBUILT for the idea and checked by the tool (the DXFs: the rooms and areas of the two CSVs, the windows of data/windows_idea.csv, the shear walls of studies/structure.typ, output/ equal to a fresh build; the 3D: its own checks)")
 #let n-prob = str(chk.problems) + " problem" + if chk.problems != 1 { "s" } else { "" }
 
 // ================= the verdicts, the winners, the FAILs =================
 #let r11-fail = hab-fail.len() > 0
 #let r13-fail = dec-unmarked.len() > 0
-#let r14-fail = chk.problems > 0
+#let r14-fail = chk.problems - chk.s04 > 0   // R-12: a problem that is S-04's open FAIL is counted in group 1
 #let winners = (
   "R-01": "idea", "R-02": "tie", "R-03": "tie", "R-04": "V11", "R-05": "tie", "R-07": "V11", "R-08": "tie", "R-09": "tie",
   "R-10": if rc.met > rc11.met { "idea" } else if rc.met == rc11.met and rc.partly == rc11.partly { "tie" } else { "V11" },
@@ -367,7 +367,7 @@
   "R-05": "bedroom 1 has its own bath in both", "R-07": "the clerestory's light; the idea has none",
   "R-08": "the same decision", "R-09": "reported areas, no threshold: the idea is " + f1(gf-axes - v11.gf) + " + " + f1(ff-axes - v11.ff) + " m² larger on axes",
   "R-10": str(rc11.met) + " met against " + str(rc.met), "R-11": if r11-fail { "an open FAIL on natural light; the energy code is unmet in both" } else { "light and air met in every habitable room since R-11; the energy code is unmet in both" },
-  "R-13": "its log matched its drawings", "R-14": "ALL CHECKS PASSED, with the DXFs and the 3D", "R-15": "a service door in the kitchen and a compact triangle",
+  "R-13": if r13-fail { "its log matched its drawings" } else { "each log matches its own drawings (R-12: the idea's changes and reversals are marked with their reasons)" }, "R-14": "ALL CHECKS PASSED; the idea's check still shows S-04's problem", "R-15": "a service door in the kitchen and a compact triangle",
 )
 #let fails = (
   if not maid-ok { ("R-04 · the maid room", [below the municipal minimum], [—]) },
@@ -393,7 +393,7 @@
   "R-10": "CHECK (" + str(rc.met) + " met, " + str(rc.partly) + " partly, " + str(rc.not-met) + " not met, " + str(rc.nv) + " not verifiable)",
   "R-11": if r11-fail { "FAIL (natural light and air in " + str(hab-fail.len()) + " rooms; the energy code not met, as V11)" } else { "CHECK (the energy code not met, as V11)" },
   "R-13": if r13-fail { "FAIL (the log: " + str(dec-unmarked.len()) + " changed rows not marked)" } else { "CHECK (the reversals listed)" },
-  "R-14": if r14-fail { "FAIL (" + n-prob + "; DXF and 3D not checked)" } else { "PASS (DXF and 3D not checked)" },
+  "R-14": if r14-fail { "FAIL (" + n-prob + ")" } else if chk.problems > 0 { "CHECK (step R-12: the DXFs and the 3D model rebuilt and checked; " + n-prob + " left = S-04's open FAIL, counted in group 1)" } else { "PASS (with the DXFs and the 3D model)" },
   "R-15": "CHECK (3 of V11's 4 points; no service door in the kitchen)",
 )
 // for every row V11 wins: the smallest fix (plain strings, for the final comparison)
@@ -403,7 +403,7 @@
   "R-10": "draw 1.8 m of tall pantry units on the kitchen's south run (R-18) and a TV wall with its sofa in the living (R-22): two furniture items, no wall",
   "R-11": if not r11-fail { "light and air: none needed since R-11 (the majlis window and the kids' roof light are drawn); the energy code: the envelope, at the facade stage, as V11" } else { "the men's majlis: " + f2(majlis-need) + " m more of the same high south window; the kids' room: its gallery panel a permanent opening ≥ " + f1(kids-open-need) + " m²" },
   "R-13": "mark the " + str(dec-unmarked.len()) + " unmarked rows of data/decisions.csv with the step that replaced each (records only)",
-  "R-14": "studies/air_system.typ line 89: fan q 750 → 900 (R-8's decision) and S-04's fix on the site plan; then the DXFs and the 3D for the idea",
+  "R-14": "S-04's fix on the site plan (the owner's decision); R-12 DONE: the fan 900 m³/h, the DXFs and the 3D model for the idea",
   "R-15": "a lockable 0.90 door in the kitchen's east wall south of the hob (x 14.3, about y 14.0–14.9, in place of the east window) straight to the yard",
 )
 
@@ -441,7 +441,7 @@
   ([R-11], [Codes and practice matrix], [the review's § 2: each rule's figure; "to verify" where the text was not read], [SBC 1101 §303.1 ✓ light and air, §305 ✓ ceilings, §310 / §314 ✓ escape and alarms, §311.7 ✓ the stair; SBC 602 Table 5.2 ✓; the 6.5 m² room: to verify (each with where it was read: page 3)], [most met; SBC 602 energy NOT MET; the ratio 48 %],
     [rooms ≥ 6.5 m² ✓ (the least #f2(min-hab)); light and air: #hab-rows.filter(r => r.ok).len() of #hab-rows.len() habitable rooms pass, #if r11-fail [*#hab-fail.len() fail* (#hab-fail.map(r => r.label).join([, ]))] else [*none fails since R-11* (the men's majlis #pc(majlis-l.g / majlis-l.A) / #pc(majlis-l.o / majlis-l.A) with its 4.00 m window, the kids' room #pc(kids-l.g / kids-l.A) / #pc(kids-l.o / kids-l.A) with its openable roof light)]; escape, alarms, the stair ✓ (group 3); plumbing and ventilation on paper (group 4); *SBC 602 NOT MET* as V11; the ratio #pc(ratio)\; accessibility partly (page 3)], [#vd(verdicts.at("R-11"))], [#W(winners.at("R-11"))]),
   ([R-13], [Decisions present in the files], [data/decisions.csv: every dated decision still drawn], [#sbc.nil], [met (#v11.decisions rows)],
-    [#dec.len() rows: *#dn("K").len() still drawn, #dn("C").len() drawn differently, #dn("R").len() REVERSED*, #dn("H").len() history inside V11, #dn("V").len() for the facade stage (page 2). The log records #(dec-changed.len() - dec-unmarked.len()) of the #dec-changed.len() changes; *#dec-unmarked.len() rows still read as V11's*], [#vd(verdicts.at("R-13"))], [#W(winners.at("R-13"))]),
+    [#dec.len() rows: *#dn("K").len() still drawn, #dn("C").len() drawn differently, #dn("R").len() REVERSED*, #dn("H").len() history inside V11, #dn("V").len() for the facade stage (page 2). The log records #(dec-changed.len() - dec-unmarked.len()) of the #dec-changed.len() changes#if r13-fail [; *#dec-unmarked.len() rows still read as V11's*] else [ (R-12, 24 Dec 2026: the last 24 marked, each with its reason)]], [#vd(verdicts.at("R-13"))], [#W(winners.at("R-13"))]),
   ([R-14], [The whole-design consistency check], [tools/check.py: ALL CHECKS PASSED], [#sbc.nil], [PASS (V11.0)],
     [tools/check\_idea.py, a fork (check.py untouched): #chk.docs documents compile, the presentation A3, the three room studies equal the two CSVs, the open items and the labels ✓; *#n-prob:* #chk.problem. #chk.left], [#vd(verdicts.at("R-14"))], [#W(winners.at("R-14"))]),
   ([R-15], [Kitchen: the two runs and the service door], [studies/east\_wing.typ, the decisions of V6.2 and V8.0: two parallel runs, no island, the sink under the courtyard window, a lockable 0.90 service door; the doors clear of the counters], [#sbc.nil · Neufert's clearances as V11's review], [met; the runs #f2(v11.runs-apart) m apart],
@@ -476,7 +476,7 @@
   ([Smoke and heat alarms (SBC 1101 §314 ✓)], [E-03: the marks complete on both plans], "met", v11-C.at(3).at(2)),
   ([Egress and the stair (#sbc.stair)], [E-02 PASS: riser 0.164, going 0.30, flights 1.21, headroom 2.14 with the finish; one open stair: the residual risk as V11], "met", v11-C.at(4).at(2)),
   ([Drainage (#sbc.plumbing)], [M-01, M-08: two inside stacks; waterproofing over the powder room, the office and the riwaq; access panels to draw], "met on paper", v11-C.at(5).at(2)),
-  ([Ventilation (SBC 1101 §303.5 ✓ intakes ≥ 3 m from sources; ASHRAE 62.2 as V11)], [M-06: 368 m³/h normal, 754 with guests, the next fan size 900 m³/h; studies/air\_system.typ still carries 750 (R-14)], "partly", v11-C.at(6).at(2)),
+  ([Ventilation (SBC 1101 §303.5 ✓ intakes ≥ 3 m from sources; ASHRAE 62.2 as V11)], [M-06: 368 m³/h normal, 754 with guests, the fan 900 m³/h (R-8; R-12: studies/air\_system.typ carries it, its checks pass)], "partly", v11-C.at(6).at(2)),
   ([Energy (#sbc.energy)], [nothing specified in either design: no insulation, no glazing specification, no heating], "NOT met", v11-C.at(7).at(2)),
   ([MOMAH: the built ratio ≤ 75 %, the maid room (#sbc.momah)], [the outline on its outer faces #f2(footprint) m² over the envelope #f2(v11.envelope) m² = *#pc(ratio)* (V11 #f2(v11.footprint) m², 48 %); the maid room at the minimum (R-04); the parking as V11], "partly", v11-C.at(9).at(2)),
   ([ISO 21542 / ageing in place: doors 0.85, corridors 1.2, turning 1.5, level showers, a lift], [route doors 0.85 ✓; the baths 0.70 / 0.80 (the owner's sizes); routes 1.0, no spare (V11's gallery 1.405); level showers upstairs only; the lift at construction], "partly", v11-C.at(11).at(2)),
@@ -498,9 +498,9 @@
   "R-08": (idea_result: "S-3: re-checked: no shower on the ground floor (the guest WC keeps its wall mixer of 11 Nov 2026, the maid bath its mixer and drain); the owner's 'not needed' still holds.", verdict: verdicts.at("R-08") + W-txt("R-08")),
   "R-09": (idea_result: "S-3, computed from the two CSVs: GF " + f2(gf-axes) + " m² on axes without the courtyard (" + f1(gf-clear) + " clear; V11 " + f2(v11.gf) + "), FF " + f2(ff-axes) + " without the south court (indoors " + f2(ff-indoor) + ", " + f1(ff-clear) + " clear; V11 " + f2(v11.ff) + "), the suite " + f2(suite) + " (V11 " + f2(v11.suite) + "). tools/schedule.py still reads V11's outline (outline-csv-gf): to point at outline-csv-gf-floor.", verdict: verdicts.at("R-09") + W-txt("R-09")),
   "R-10": (idea_result: "S-3: the 37 requirements re-traced on the idea: " + str(rc.met) + " met, " + str(rc.partly) + " partly, " + str(rc.not-met) + " not met (R-11 covered parking), " + str(rc.nv) + " not verifiable (V11: " + str(rc11.met) + " / " + str(rc11.partly) + " / " + str(rc11.not-met) + " / " + str(rc11.nv) + "). Better than V11: " + (if req-better.len() == 0 { "none" } else { req-better.join(", ") }) + ". Weaker: " + req-worse.join(", ") + ".", verdict: verdicts.at("R-10") + W-txt("R-10")),
-  "R-11": (idea_result: "R-11 (24 Dec 2026, owner): APPLIED: the men's majlis's high south window is 4.00 m long (x 4.60–8.60, sill 1.80, head 2.90, sliding, half openable; it was 2.60 m at x 3.60–6.20 and crossed the column C20; now in the bay between C20 and C29): glazing " + pc(majlis-l.g / majlis-l.A) + " / openable " + pc(majlis-l.o / majlis-l.A) + " of its " + f2(majlis-l.A) + " m² clear (S-3: 5.3 % / 2.6 %). The kids' room has an OPENABLE ROOF LIGHT 1.20 × 1.20 m (W-R01; an RC kerb 0.30 above the roof finish with flashing, an insect screen, solar-control glass and a shade): " + pc(kids-l.g / kids-l.A) + " / " + pc(kids-l.o / kids-l.A) + " of its " + f2(kids-l.A) + " m² clear (S-3: no opening to outside air; a roof light as glazing and as an opening to outside air under SBC 1101 §303.1: to verify). S-3: rooms ≥ 6.5 m²: met (the least " + f2(min-hab) + "). Light ≥ 8 % / openable ≥ 4 % (SBC 1101 §303.1) from data/windows_idea.csv (heights assumed by type): " + str(hab-rows.filter(r => r.ok).len()) + " of " + str(hab-rows.len()) + " habitable rooms pass" + (if r11-fail { " (FAIL: " + str(hab-fail.len()) + " rooms)" } else { "" }) + "; the dining is lit through its " + f2(dining-open) + " m opening only. Escape, alarms, the stair: met (group 3). SBC 701 and ventilation: on paper (group 4). SBC 602 energy: NOT met, as V11. The built ratio " + pc(ratio) + " (≤ 75 %). ISO 21542: partly.", verdict: verdicts.at("R-11") + W-txt("R-11")),
-  "R-13": (idea_result: "S-3: the " + str(dec.len()) + " rows of data/decisions.csv read against the idea: " + str(dn("K").len()) + " still drawn, " + str(dn("C").len()) + " drawn differently, " + str(dn("R").len()) + " REVERSED (rows " + dn("R").map(d => str(d.n)).join(", ") + "), " + str(dn("H").len()) + " history inside V11, " + str(dn("V").len()) + " for the facade stage. " + str(dec-unmarked.len()) + " of the " + str(dec-changed.len()) + " changed rows are not yet marked in the log (rows " + dec-unmarked.map(d => str(d.n)).join(", ") + "): to mark, a record only.", verdict: verdicts.at("R-13") + W-txt("R-13")),
-  "R-14": (idea_result: "S-3: tools/check_idea.py (a fork; tools/check.py untouched) run on " + str(chk.docs) + " documents: all compile, the presentation A3, the three room studies equal the two CSVs, the open items and the labels pass; " + n-prob + ": " + chk.problem + ". Smallest fix (not applied): " + chk.fix + ". " + chk.left + ".", verdict: verdicts.at("R-14") + W-txt("R-14")),
+  "R-11": (idea_result: "R-12 (24 Dec 2026, owner): the suite bedroom RE-CHECKED after its west window W-F13 moved 0.80 m south (now y 14.80–15.60, 0.10 m clear of the column C5 that stood in it): the same 0.80 × 1.50 m casement, the same glass and openable area: glazing " + pc(suite-l.g / suite-l.A) + " / openable " + pc(suite-l.o / suite-l.A) + " of its " + f2(suite-l.A) + " m² clear, " + (if suite-l.ok { "PASS as before" } else { "FAIL" }) + ". R-11 (24 Dec 2026, owner): APPLIED: the men's majlis's high south window is 4.00 m long (x 4.60–8.60, sill 1.80, head 2.90, sliding, half openable; it was 2.60 m at x 3.60–6.20 and crossed the column C20; now in the bay between C20 and C29): glazing " + pc(majlis-l.g / majlis-l.A) + " / openable " + pc(majlis-l.o / majlis-l.A) + " of its " + f2(majlis-l.A) + " m² clear (S-3: 5.3 % / 2.6 %). The kids' room has an OPENABLE ROOF LIGHT 1.20 × 1.20 m (W-R01; an RC kerb 0.30 above the roof finish with flashing, an insect screen, solar-control glass and a shade): " + pc(kids-l.g / kids-l.A) + " / " + pc(kids-l.o / kids-l.A) + " of its " + f2(kids-l.A) + " m² clear (S-3: no opening to outside air; a roof light as glazing and as an opening to outside air under SBC 1101 §303.1: to verify). S-3: rooms ≥ 6.5 m²: met (the least " + f2(min-hab) + "). Light ≥ 8 % / openable ≥ 4 % (SBC 1101 §303.1) from data/windows_idea.csv (heights assumed by type): " + str(hab-rows.filter(r => r.ok).len()) + " of " + str(hab-rows.len()) + " habitable rooms pass" + (if r11-fail { " (FAIL: " + str(hab-fail.len()) + " rooms)" } else { "" }) + "; the dining is lit through its " + f2(dining-open) + " m opening only. Escape, alarms, the stair: met (group 3). SBC 701 and ventilation: on paper (group 4). SBC 602 energy: NOT met, as V11. The built ratio " + pc(ratio) + " (≤ 75 %). ISO 21542: partly.", verdict: verdicts.at("R-11") + W-txt("R-11")),
+  "R-13": (idea_result: "S-3: the " + str(dec.len()) + " rows of data/decisions.csv read against the idea: " + str(dn("K").len()) + " still drawn, " + str(dn("C").len()) + " drawn differently, " + str(dn("R").len()) + " REVERSED (rows " + dn("R").map(d => str(d.n)).join(", ") + "), " + str(dn("H").len()) + " history inside V11, " + str(dn("V").len()) + " for the facade stage. " + str(dec-unmarked.len()) + " of the " + str(dec-changed.len()) + " changed rows are not yet marked in the log" + (if r13-fail { " (rows " + dec-unmarked.map(d => str(d.n)).join(", ") + "): to mark, a record only." } else { ". R-12 (24 Dec 2026, owner): the 24 rows that still read as V11's (2, 10, 15, 18, 19, 20, 21, 25, 27, 28, 30, 33, 35, 36, 40, 43, 50, 58, 59, 60, 61, 66, 70, 71) are MARKED in data/decisions.csv, each with the step that changed it and the reason; the old text kept after the mark; a record only, no design change." }), verdict: verdicts.at("R-13") + W-txt("R-13")),
+  "R-14": (idea_result: "R-12 (24 Dec 2026, owner): tools/check_idea.py (a fork; tools/check.py untouched) run on " + str(chk.docs) + " documents, the three DXFs and the 3D model: all compile, the presentation A3, the three room studies equal the two CSVs, the open items and the labels pass; " + n-prob + ": " + chk.problem + ". Left: " + chk.fix + ". " + chk.left + ".", verdict: verdicts.at("R-14") + W-txt("R-14")),
   "R-15": (idea_result: "S-3: the kitchen " + f2(room(GF, "Kitchen").area) + " m² on axes as drawn in studies/east_wing.typ: two parallel runs (" + f1(run-len(k-west)) + " and " + f1(run-len(k-east)) + " m) " + f2(k-gap) + " m apart (V11 " + f2(v11.runs-apart) + ") and a south run " + f1(k-south.at(2) - k-south.at(0)) + " m; no island; the sink under the courtyard window; both door swings clear of the counters (" + f2(k-door-gap) + " / " + f2(k-dining-gap-e) + " / " + f2(k-dining-gap-s) + " m). NO service door in the kitchen: " + f1(k-to-out) + " m through the service passage to the outside door on the step wall. Sink – hob – fridge " + f1(tri.sum()) + " m.", verdict: verdicts.at("R-15") + W-txt("R-15")),
 )
 
@@ -517,8 +517,8 @@
   *R-09:* الأرضي #f1(gf-axes) م² والأول #f1(ff-axes) م² على المحاور (أكبر من V11 بـ #f1(gf-axes - v11.gf) و #f1(ff-axes - v11.ff) م²). \
   *R-10:* المتطلبات: #rc.met متحققة، #rc.partly جزئيًا، #rc.not-met غير متحقق (V11: #rc11.met / #rc11.partly / #rc11.not-met) ← الفائز V11. \
   *R-11:* الإضاءة والتهوية الطبيعية: كل الغرف المعيشية تحقق 8 % / 4 % بعد R-11: نافذة مجلس الرجال العلوية الجنوبية بطول 4.00 م (#pc(majlis-l.g / majlis-l.A) / #pc(majlis-l.o / majlis-l.A))، ومنور سقف قابل للفتح 1.20 × 1.20 م فوق غرفة الأطفال (#pc(kids-l.g / kids-l.A) / #pc(kids-l.o / kids-l.A))؛ كود الطاقة غير متحقق كما في V11. \
-  *R-13 (FAIL في السجل):* الفكرة تعكس #dn("R").len() قرارًا من قرارات V11 وتغيّر رسم #dn("C").len()؛ #dec-unmarked.len() منها غير مؤشَّر في سجل القرارات. \
-  *R-14 (FAIL):* فحص الفكرة: مشكلتان (دراسة نظام الهواء ما زالت بمروحة 750 م³/س، وفحص المخطط العام رقم 15 المسجَّل في S-04)؛ ملفات DXF والنموذج الثلاثي لم تُفحص. \
+  *R-13:* الفكرة تعكس #dn("R").len() قرارًا من قرارات V11 وتغيّر رسم #dn("C").len()؛ #if r13-fail [#dec-unmarked.len() منها غير مؤشَّر في سجل القرارات (FAIL)] else [R-12: كلها مؤشَّرة الآن في سجل القرارات مع السبب (24 صفًا أُضيفت)]. \
+  *R-14:* فحص الفكرة بعد R-12: المروحة 900 م³/س، وملفات DXF والنموذج الثلاثي أُعيد توليدها للفكرة وتُفحص؛ بقيت مشكلة واحدة هي فحص المخطط العام رقم 15 (S-04، مفتوح بقرار المالك ومحسوب في المجموعة 1). \
   *R-15:* المطبخ: صفّان متوازيان بينهما #f2(k-gap) م، بلا جزيرة، الحوض تحت نافذة الفناء، لكن لا باب خدمة في المطبخ ← الفائز V11. \
   *نتيجة المجموعة:* الفكرة #score.idea · V11 #score.v11 · تعادل #score.tie (R-06 تاريخي و R-12 يُدرس منفردًا). لم يُطبَّق أي إصلاح.]
 }
@@ -527,8 +527,8 @@
 #set page(paper: "a3", flipped: true, margin: 10mm, fill: rgb("#fbfaf6"))
 #set text(font: ("Segoe UI", "Arial", "DejaVu Sans"), size: 7pt)
 #set par(leading: 0.5em)
-#text(16pt, weight: "bold", fill: accent)[Group 6 · rooms · V11.0 against the idea (S-3, 23 Dec 2026)]
-#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner (idea-frozen-6) · STUDY only, no design change: every FAIL is reported with its smallest fix, nothing is applied · V11's own criterion per row · the idea's numbers computed from the project's files · R-12 (the design review) is studied apart]
+#text(16pt, weight: "bold", fill: accent)[Group 6 · rooms · V11.0 against the idea (S-3, 23 Dec 2026 · re-run after R-12, 24 Dec 2026)]
+#h(8pt) #text(8pt, fill: gray)[Taif / Palm House · branch idea-ne-corner (S-3 on idea-frozen-6; the rows re-run on each later stage, the last R-12) · a study: every FAIL is reported with its smallest fix · V11's own criterion per row · the idea's numbers computed from the project's files · R-12 (the design review) is studied apart]
 #v(3pt)
 #H[Study by study (the group-6 rows of the register)]
 #v(2pt)
@@ -585,7 +585,7 @@
     #v(3pt)
     #H[R-14 · tools/check\_idea.py]
     #v(2pt)
-    #text(6.2pt)[A fork of tools/check.py for the idea (check.py itself still describes V11). One DOCS list at its top; it compiles into a temporary folder, never into output/. Parts: (1) every document compiles and shows its own "checks passed" line, a WARNING or CHECKS FAILED block is a problem; (2) the presentation A3 with its expected number of sheets (the constant PRESENTATION\_SHEETS); (3) guest\_wing and east\_wing against data/rooms\_gf.csv; (4) ff\_family against data/rooms\_ff.csv, both ways; (5) the open items and the old labels (the register is left out of the label scan, as decisions.csv is: both cite the archived studies by their versions). *Left out and said so:* the DXFs and the 3D model. *Result (23 Dec 2026):* #chk.ok-docs of #chk.docs documents clean; #n-prob: #chk.problem.]
+    #text(6.2pt)[A fork of tools/check.py for the idea (check.py itself still describes V11). One DOCS list at its top; it compiles into a temporary folder, never into output/. Parts: (1) every document compiles and shows its own "checks passed" line, a WARNING or CHECKS FAILED block is a problem; (2) the presentation A3 with its expected number of sheets (the constant PRESENTATION\_SHEETS); (3) guest\_wing and east\_wing against data/rooms\_gf.csv; (4) ff\_family against data/rooms\_ff.csv, both ways; (5) the open items and the old labels (the register is left out of the label scan, as decisions.csv is: both cite the archived studies by their versions). *R-12:* (6) the three DXFs rebuilt in the temporary folder and read back (rooms and areas = the two CSVs, windows = data/windows\_idea.csv, the shear walls = studies/structure.typ, the roof's outline = the idea's) and compared with output/; (7) the 3D model rebuilt for the idea and its own checks run. *Result (27 Dec 2026):* #chk.ok-docs of #chk.docs documents clean; #n-prob: #chk.problem.]
   ],
 )
 #metadata(score-line) <scores>
