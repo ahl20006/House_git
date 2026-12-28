@@ -67,7 +67,7 @@ def kind(room, other, a, b, floor):
         ("GF", 4.6, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),
         ("GF", 6.85, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),
         ("GF", 0.0, 3.5): ("small window, obscured", 1.50, 2.10, 1.0, "the stair's start strip, west wall (V11's stair window was a high one at the half landing)"),
-        ("GF", 2.4, -1.0): ("side light, obscured", 0.30, 2.10, 0.0, "V11: the family entrance's glazed side light; INDICATIVE: as drawn it crosses the wall line x 2.75"),
+        ("FF", 0.4, 24.25): ("casement", 0.90, 2.40, 1.0, "V11: the habitable rooms' windows (0.90 / 2.40); R-14 (owner): 2.00 m wide (was 2.50 on the column C14), centred in the bay C7–C14, 0.10 m of wall to each column"),
         ("GF", 1.55, -1.0): ("small window, obscured", 1.50, 2.10, 1.0, "the stair, north wall (indicative)"),
     }
     k = special.get((floor, x, y))
@@ -83,13 +83,19 @@ def kind(room, other, a, b, floor):
     if room == "Stair": return ("fixed glass above a guard", 1.10, 2.40, 0.0, "the stair well at first-floor level: fixed, sill at guard height")
     return ("casement", 0.90, 2.40, 1.0, "V11: the habitable rooms' windows (0.90 / 2.40)")
 
+# R-14 (28 Dec 2026, owner): W-G15, the family entrance's side light, is REMOVED (the entrance door has a glazed leaf instead); the other ids keep their numbers
+RETIRED = {("GF", 15)}
+
 def main():
     gf = block("presentation.typ", "#let gf-windows = ("); ff = block("studies/ff_family.typ", "#let windows = (")
     Rg = rooms("data/rooms_gf.csv"); Rf = rooms("data/rooms_ff.csv") + FF_EXTRA
     esc = {("GF", 14.3, 7.9), ("FF", 14.3, 5.2), ("FF", 14.3, 10.6), ("FF", 4.8, -1.0), ("FF", 0.0, 17.0)}
     rows = []
     for floor, L, R in (("GF", gf, Rg), ("FF", ff, Rf)):
-        for n, (x0, y0, x1, y1) in enumerate(L, 1):
+        n = 0
+        for (x0, y0, x1, y1) in L:
+            n += 1
+            while (floor, n) in RETIRED: n += 1   # a removed window's number is not given again
             a, b = (x0, y0), (x1, y1); mx, my = (x0 + x1) / 2, (y0 + y1) / 2
             if x0 == x1: s1, s2 = where((mx - 0.3, my), R), where((mx + 0.3, my), R)
             else: s1, s2 = where((mx, my - 0.3), R), where((mx, my + 0.3), R)

@@ -47,7 +47,7 @@
 #set text(font: ("Segoe UI", "Arial"), size: 10pt, fill: dark)
 
 #let sheet-head(title, subtitle) = {
-  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-13 (28 Dec 2026, owner): no outdoor counter / grill, every window checked against every column · THE DESIGN FROZEN])
+  grid(columns: (1fr, auto), text(11pt, weight: "bold", fill: accent)[TAIF / PALM HOUSE], text(9pt, fill: soft)[V11-idea · R-14 (28 Dec 2026, owner): family entrance door glazed, free room window 2.00 m: no window on a column · THE DESIGN FROZEN])
   v(1pt)
   text(24pt, weight: "bold")[#title]
   linebreak()
@@ -187,7 +187,7 @@
 // ground-floor doors (the studies fix the wash block and the east block; the others are indicative)
 #let G(a, b, into, kind) = (a: a, b: b, into: into, kind: kind)
 #let gf-doors = (
-  G((3.0, -1.0), (4.0, -1.0), (0, 1), "hinged"),         // family entry (N-1: on the new north wall y −1.0)
+  G((3.0, -1.0), (4.0, -1.0), (0, 1), "hinged"),   // R-14 (28 Dec 2026, the owner's decision): the family entrance door has a GLAZED LEAF (an obscure safety-glass panel, privacy kept), the same 1.00 m door; the side light W-G15 (x 2.40–2.90, it clashed with the column C8) is REMOVED from gf-windows         // family entry (N-1: on the new north wall y −1.0)
   G((2.25, 5.3), (2.25, 6.3), (-1, 0), "sliding"),       // lift landing door (the lift is installed at construction, V6.3)
   G((4.25, 0.6), (4.25, 1.6), (1, 0), "hinged"),         // women's majlis (indicative)
   G((2.75, 0.375), (2.75, 4.6), (-1, 0), "open"),         // R-4b: the start strip y 3.375–4.6 (the going 0.30) · R-2 (6 Dec 2026): the open stair FLIPPED: the start strip (y 3.175–4.6, beside the lift) and the lower flight's balustrade on the riwaq
@@ -236,7 +236,7 @@
   ((4.6, 5.1), (6.35, 5.1)), ((6.85, 5.1), (8.6, 5.1)),   // GF step 19: the women's majlis's two panes onto the liwan in the wall y 5.1
   ((5.07, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.13, 13.0)),   // R-10 (23 Dec 2026, owner): the living's glass between the fins' new faces x 5.07–8.13 (3.06) · before (R-9): ((4.875, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.325, 13.0)) · R-9 (22 Dec 2026, owner): the living's glass wall glazed BETWEEN THE FINS only (x 4.875–8.325 = 3.45 m) · before: ((4.45, 13.0), (5.55, 13.0)), ((6.05, 13.0), (8.75, 13.0)) · the living's courtyard glass on y 13 (fixed), either side of column 2
   ((4.25, 10.7), (4.25, 12.7)),      // the riwaq's window onto the courtyard (south of its sliding door)
-  ((0, 3.5), (0, 4.4)), ((1.55, -1.0), (2.25, -1.0)), ((2.4, -1.0), (2.9, -1.0)), ((0, 11.2), (0, 12.4)), ((0, 15.0), (0, 16.2)),   // R-3: the office's two west windows (the hospitality kitchen's window removed) · R-2: + the hospitality kitchen's west window; the stair's north window lights the half landing now, the west one is the utility room's high window ·   // N-1: the side light on the new north wall · the stair's half-landing window (west, small, obscured) and the entrance side light (obscured), flip 2 Nov 2026
+  ((0, 3.5), (0, 4.4)), ((1.55, -1.0), (2.25, -1.0)), ((0, 11.2), (0, 12.4)), ((0, 15.0), (0, 16.2)),   // R-3: the office's two west windows (the hospitality kitchen's window removed) · R-2: + the hospitality kitchen's west window; the stair's north window lights the half landing now, the west one is the utility room's high window ·   // N-1: the side light on the new north wall · the stair's half-landing window (west, small, obscured) and the entrance side light (obscured), flip 2 Nov 2026
   ((4.6, -1.0), (6.35, -1.0)), ((6.85, -1.0), (8.6, -1.0)), ((4.6, 24.25), (8.6, 24.25)),   // N-1: on the new north wall y −1.0 · GF step 30: the majlis's two north windows 1.75 on its liwan panes' axes (the room x 4.25–8.95) · GF step 20: ((4.6, 0), (6.6, 0)), ((7.3, 0), (9.3, 0)) · the majlis's two north windows (x 4.25–9.65) · GF step 2: the majlis's north window shifted 1.0 m west (the maid bath takes x 6.6–8.95) ((7.2, 24), (9.8, 24)), ((10.8, 24), (12.6, 24)), ((13.311, 16.0), (13.311, 18.5)),          // outer (indicative)
 )
 // R-4b (9 Dec 2026, owner; studies/r4a_review.typ item 6): NO central manifold: a main valve set inside each bathroom and the kitchen (7 GF, 4 FF) and the house's main valve on the west wall where the supply enters: (x, y, label, label side)
@@ -500,7 +500,7 @@
 
 // ===================================================================================== SHEET 02 · ground floor
 #pagebreak()
-#sheet-head([Ground floor], [Room numbers G.. | orange dashed = the ceiling's beams | *R-8: orange = the six fin columns* | *R-11: dark red = #gf-added.len() added columns, the RC lift core* | *R-12: purple = shear walls SW1–SW8 (sheet 31)* | doors / windows outside the two studied blocks: indicative])
+#sheet-head([Ground floor], [Room numbers G.. | orange dashed = beams | *R-8: orange = fin columns* | *R-11: dark red = #gf-added.len() added columns, RC lift core* | *R-12: purple = shear walls* | *R-14: family door glazed, no side light* | doors / windows outside the two studied blocks: indicative])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
@@ -574,7 +574,7 @@
 
 // ===================================================================================== SHEET 03 · first floor
 #pagebreak()
-#sheet-head([First floor], [*R-12 (24 Dec 2026, owner): the suite bedroom's west window 0.80 m south (y 14.80–15.60), clear of the column C5; purple = the RC shear walls that reach the roof (sheet 31).* *R-11: the free room and the gym on x 4.25 / 8.95, the south court 4.70; dark red = the added columns (sheet 30); a roof light over the kids' room (dashed).* *R-8 … R-10: the fin columns in the walls x 4.75 / x 8.45, pilasters to the roof (orange; sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
+#sheet-head([First floor], [*R-14 (owner): the free room's south window 2.00 m (x 0.40–2.40), clear of C7 and C14.* *R-12 (owner): the suite bedroom's west window 0.80 m south (y 14.80–15.60), clear of C5; purple = the RC shear walls that reach the roof (sheet 31).* *R-11: the free room and the gym on x 4.25 / 8.95, the south court 4.70; dark red = the added columns (sheet 30); a roof light over the kids' room (dashed).* *R-8 … R-10: the fin columns in the walls x 4.75 / x 8.45, pilasters to the roof (orange; sheet 25).* R-7: the first floor 0.50 m IN on both sides of the central bay (sheet 24). Room numbers F.. | only on the buildable area (sheet 13); the FF east wall on x 14.3 | hatched = open below / to the sky | furniture from studies/ff_family.typ (simple, sizes later)])
 #grid(columns: (auto, 1fr), column-gutter: 18pt,
   cetz.canvas(length: plan-len, {
     import cetz.draw: *
@@ -869,7 +869,7 @@
     #en[
       *New against V11:* the east wall is one straight plane on x 14.3 from the step southwards; the north front is 1.0 m further north with the step 5.30 m behind it; the south front has the open first-floor court between the free room and the gym. *Sight lines:* from the north boundary (#n2(rfi.D-north) m) the attic is hidden (#calc.round(-rfi.attic-peek * 1000) mm under the line); the equipment is below the attic's coping from every distance; the malqaf head is hidden over the main north front and seen above the step from the north-east.
 
-      *Courtyard:* the six fins (R-10: 0.72 m out, pilasters to the kerb's coping) and the 0.50 m projection. *Found (not changed):* the suite passage's wall is blank on the courtyard's west side; the upper part of the living's glass wall is not defined; W-G15 crosses a wall line.
+      *Courtyard:* the six fins (R-10: 0.72 m out, pilasters to the kerb's coping) and the 0.50 m projection. *Found (not changed):* the suite passage's wall is blank on the courtyard's west side; the upper part of the living's glass wall is not defined. *R-14:* no W-G15.
     ]
     #ar[
       #ah[الواجهات]
@@ -1324,7 +1324,7 @@
 )
 // ===================================================================================== SHEET 31 · Group 2 continued · R-12 (24 Dec 2026, owner): the RC shear walls in the south half, the close column pairs, the columns against the openings
 #pagebreak()
-#sheet-head([Group 2 · structure (continued) / R-12: the RC shear walls in the south half, the close column pairs · R-13: every window against every column], [*R-12 (24 Dec 2026, the owner's decision): clean-up before the design freeze.* No opening cut or moved, no column merged | *R-13 (28 Dec 2026): no window moved; two reported* | studies/structure.typ, studies/g2\_structure.typ, studies/r8\_fins.typ | *nothing here is calculated: the engineer to confirm*])
+#sheet-head([Group 2 · structure (continued) / R-12: the RC shear walls in the south half, the close column pairs · R-13: every window against every column], [*R-12 (24 Dec 2026, the owner's decision): clean-up before the design freeze.* No opening cut or moved, no column merged | *R-13 · R-14 (28 Dec 2026): every window checked; none on a column* | studies/structure.typ, studies/g2\_structure.typ, studies/r8\_fins.typ | *nothing here is calculated: the engineer to confirm*])
 #grid(columns: (1.25fr, 1fr), column-gutter: 14pt,
   [
     #text(8pt, weight: "bold", fill: accent)[The #st-sw.len() RC shear walls in the south half (m, on the wall centre lines)]

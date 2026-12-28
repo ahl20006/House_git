@@ -140,7 +140,7 @@
   ((8.45, 8.5), (8.45, 10.0)), ((8.45, 10.5), (8.45, 12.5)), ((8.45, 13.3), (8.45, 14.8)),   // east gallery: over the courtyard and the void (FF-12: the gallery ends at y 15.0)
   ((8.45, 15.7), (8.45, 16.5)), ((14.3, 16.9), (14.3, 18.5)), ((11.0, 19.25), (13.0, 19.25)),   // family living (FF-5): onto the void, east, and south over the men's majlis roof
   ((14.3, 5.2), (14.3, 6.8)), ((14.3, 10.6), (14.3, 12.2)), ((14.3, 12.8), (14.3, 14.4)),   // bedrooms 1 and 2 (FF-19): east (the escape casements), bedroom 2 a second one
-  ((0, 20.0), (0, 21.5)), ((1.0, 24.25), (3.5, 24.25)),   // R-3: the free room · gym (FF-22): west and south
+  ((0, 20.0), (0, 21.5)), ((0.4, 24.25), (2.4, 24.25)),   // R-14 (28 Dec 2026, the owner's decision): the free room's south window W-F25 2.00 m wide (was 2.50, x 1.00–3.50, on the column C14), centred in the bay C7–C14: 0.10 m of wall to each column's face (C7 to x 0.30, C14 from x 2.50); the same height and type ·   // R-3: the free room · gym (FF-22): west and south
   ((14.3, 20.5), (14.3, 22.5)), ((10.0, 24.25), (13.0, 24.25)),   // R-3: the gym · office (FF-22): east and south
 )
 #let escape-windows = (("Bedroom 1", (14.3, 5.2), (14.3, 6.8)), ("Bedroom 2", (14.3, 10.6), (14.3, 12.2)), ("Bedroom 3", (4.8, -1.0), (6.3, -1.0)), ("Suite bedroom", (0, 17.0), (0, 17.8)))

@@ -1,4 +1,4 @@
-# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026; the design frozen in R-13, 28 Dec 2026)
+# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026; the design frozen in R-13 / R-14, 28 Dec 2026)
 
 **R-12 (owner): this folder now holds the model of THE IDEA** (branch `idea-ne-corner`). Until R-12 it held V11's model
 (the 1.55 m projection on a colonnade, the suite court and its ladder, the enclosure W3, the outdoor kitchen, the character
