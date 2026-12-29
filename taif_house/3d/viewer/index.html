@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taif / Palm House · the idea (final-2) · 3D</title>
+<!--
+  The interactive 3D model of the idea (final-2). Opens from the file (file://): no server, no internet.
+  Files: index.html (this page) · data.js (written by build_viewer.py from the frozen project files) · lib/three.min.js, lib/OrbitControls.js (three.js r147, MIT).
+  URL options (used by shots.py): ?view=<preset key> (or &eye=x,y,h&target=x,y,h) &floors=all|gf|ff|roof &roof=0 &labels=0|1 &shadows=1 &cutx=<m> &cuty=<m> &sun=<key> &ui=0 &aa=0|1 (edge smoothing; left off by itself in software drawing) &bench=1 &moving=1 &selftest=1
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8edf0; font: 13px/1.35 "Segoe UI", Tahoma, Arial, sans-serif; color: #2f3b38; }
+  #view { position: absolute; inset: 0; }
+  canvas { display: block; }
+  #panel { position: absolute; top: 10px; left: 10px; width: 262px; max-height: calc(100% - 20px); overflow-y: auto; box-sizing: border-box;
+           background: rgba(252, 251, 247, 0.94); border: 1px solid #cfd3cc; border-radius: 6px; padding: 10px 12px 12px; }
+  #panel h1 { font-size: 14px; margin: 0 0 2px; color: #2f6b4f; }
+  #panel .ver { font-size: 11px; color: #6c7672; margin-bottom: 8px; }
+  #panel h2 { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #6c7672; margin: 10px 0 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px; }
+  button { font: inherit; padding: 4px 8px; border: 1px solid #b9c0b8; border-radius: 4px; background: #fff; color: #2f3b38; cursor: pointer; }
+  button:hover { background: #eef2ea; }
+  button.on { background: #2f6b4f; border-color: #2f6b4f; color: #fff; }
+  #presets button { width: 100%; text-align: left; }
+  label.chk { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; }
+  .slider { display: grid; grid-template-columns: 74px 1fr 46px; align-items: center; gap: 6px; margin: 3px 0; }
+  .slider input { width: 100%; }
+  .slider output { font-variant-numeric: tabular-nums; text-align: right; color: #6c7672; }
+  select { font: inherit; width: 100%; padding: 3px; }
+  #legend div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  #legend i { width: 14px; height: 14px; border: 1px solid #b9c0b8; border-radius: 2px; flex: none; }
+  #help, #notes { font-size: 11px; color: #6c7672; }
+  #notes ul { margin: 4px 0 0; padding-left: 16px; }
+  details summary { cursor: pointer; color: #2f6b4f; margin-top: 8px; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #labels span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; padding: 1px 5px; border-radius: 3px;
+                 background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(60, 74, 69, 0.25); color: #2f3b38; }
+  #labels span.site { background: none; border: none; color: #6b5a40; font-style: italic; }
+  #labels span.north { background: #2f393e; color: #fff; border: none; font-weight: 600; border-radius: 50%; padding: 2px 6px; }
+  #caption { position: absolute; left: 12px; bottom: 10px; font-size: 13px; background: rgba(252, 251, 247, 0.9); border: 1px solid #cfd3cc; border-radius: 4px; padding: 4px 9px; display: none; }
+  #error { position: absolute; right: 10px; top: 10px; max-width: 46%; background: #b5452f; color: #fff; padding: 8px 10px; border-radius: 4px; display: none; white-space: pre-wrap; font-size: 12px; }
+  #toggle { position: absolute; top: 10px; left: 10px; display: none; }
+  body.noui #panel, body.noui #toggle { display: none !important; }
+  body.noui #caption { display: block; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+<div id="caption"></div>
+<div id="error"></div>
+<button id="toggle" title="show the controls">☰ controls</button>
+<div id="panel">
+  <h1>Taif / Palm House · 3D</h1>
+  <div class="ver" id="ver"></div>
+  <div id="help">Drag: orbit · right-drag: move · wheel: zoom</div>
+
+  <h2>Show</h2>
+  <div class="row" id="floors">
+    <button data-f="all" class="on">All</button><button data-f="gf">Ground floor</button><button data-f="ff">First floor</button><button data-f="roof">Roof</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="hideroof"> Hide the roof (look into the first floor)</label>
+  <label class="chk"><input type="checkbox" id="showlabels" checked> Room labels</label>
+  <label class="chk"><input type="checkbox" id="shadows"> Shadows (slower)</label>
+
+  <h2>Section cut</h2>
+  <div class="slider"><span>East–west</span><input type="range" id="cutx" step="0.05"><output id="cutxo">off</output></div>
+  <div class="slider"><span>North–south</span><input type="range" id="cuty" step="0.05"><output id="cutyo">off</output></div>
+  <label class="chk"><input type="checkbox" id="flipx"> keep the east part</label>
+  <label class="chk"><input type="checkbox" id="flipy"> keep the south part</label>
+  <div class="row"><button id="cutoff">Cut off</button></div>
+
+  <h2>Views</h2>
+  <div class="row" id="presets"></div>
+
+  <h2>Sun · Taif</h2>
+  <select id="sun"></select>
+
+  <h2>Floors by use</h2>
+  <div id="legend"></div>
+
+  <details id="notes"><summary>What is not modelled · assumed</summary><ul id="noteslist"></ul></details>
+  <div class="row" style="margin-top:8px"><button id="hide">Hide the controls</button></div>
+</div>
+
+<script>
+// Errors are collected for the page and for shots.py (data-errors on <body>).
+window.__errors = [];
+function reportError(msg) {
+  window.__errors.push(String(msg));
+  document.body.setAttribute("data-errors", String(window.__errors.length));
+  var e = document.getElementById("error");
+  e.style.display = "block";
+  e.textContent = window.__errors.join("\n");
+}
+window.addEventListener("error", function (ev) { reportError((ev.message || "error") + (ev.filename ? " · " + ev.filename.split("/").pop() + ":" + ev.lineno : "")); });
+(function () { var ce = console.error; console.error = function () { reportError(Array.prototype.join.call(arguments, " ")); ce.apply(console, arguments); }; })();
+</script>
+<script src="lib/three.min.js" onerror="reportError('lib/three.min.js did not load')"></script>
+<script src="lib/OrbitControls.js" onerror="reportError('lib/OrbitControls.js did not load')"></script>
+<script src="data.js" onerror="reportError('data.js did not load: run build_viewer.py')"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.TAIF_VIEWER;
+  if (!window.THREE || !D) { reportError("the viewer's files are missing (lib/, data.js)"); return; }
+  var Q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- renderer: light for a laptop without a graphics card ----------
+  // The light is worked out ONCE per face and stored as a colour (no lighting sum per pixel); a frame is drawn only when something changes;
+  // while the model is being turned on a slow machine the picture is drawn coarser and sharpened when the mouse stops.
+  var holder = $("view");
+  var software = false, glName = "";
+  try {   // which graphics the browser gives: a real chip, or the browser's own software drawing
+    var probe = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+    var info = probe && probe.getExtension("WEBGL_debug_renderer_info");
+    glName = probe ? String(info ? probe.getParameter(info.UNMASKED_RENDERER_WEBGL) : probe.getParameter(probe.RENDERER)) : "";
+    software = /swiftshader|llvmpipe|software|basic render/i.test(glName);
+  } catch (err) { glName = ""; }
+  var smooth = Q.has("aa") ? Q.get("aa") !== "0" : !software;   // smoothed edges cost four times the pixels in software drawing
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: smooth, preserveDrawingBuffer: Q.get("ui") === "0", powerPreference: "low-power" });
+  } catch (err) { reportError("WebGL is not available in this browser: " + err.message); return; }
+  var fullRatio = Math.min(window.devicePixelRatio || 1, 1.25), ratio = fullRatio;
+  renderer.setPixelRatio(ratio);
+  renderer.setClearColor(0xe8edf0);
+  renderer.localClippingEnabled = true;
+  renderer.shadowMap.enabled = false;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  holder.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(50, 1, 0.15, 900);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = false;
+  controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.499 + 0.6;   // a little below the horizon is allowed (to look up inside)
+  controls.minDistance = 0.3;
+  controls.maxDistance = 300;
+
+  // ---------- lights: the sky and the sun (Taif) ----------
+  // One rule of light for both ways of drawing: baked per face (default) and by the graphics chip (only with the shadows on).
+  var LIGHT = { ambient: 0.56, hemi: 0.36, sky: new THREE.Color(0xffffff), ground: new THREE.Color(0xe0d9ca), sun: 0.20, sunColour: new THREE.Color(0xfff6e6) };
+  scene.add(new THREE.AmbientLight(0xffffff, LIGHT.ambient));
+  scene.add(new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.hemi));
+  var sun = new THREE.DirectionalLight(LIGHT.sunColour, LIGHT.sun);
+  var EX = D.extent, cx = (EX.x[0] + EX.x[1]) / 2, cz = (EX.y[0] + EX.y[1]) / 2;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.03;
+  var sc = sun.shadow.camera; sc.left = -24; sc.right = 24; sc.top = 24; sc.bottom = -24; sc.near = 1; sc.far = 160;
+  sun.target.position.set(cx, 3, cz);
+  scene.add(sun); scene.add(sun.target);
+  function setSun(key) {
+    var d = D.sun[key] || D.sun[Object.keys(D.sun)[0]];
+    sun.position.set(cx + d[0] * 70, 3 + d[1] * 70, cz + d[2] * 70);
+    sc.updateProjectionMatrix();
+    bake(d);
+    requestRender();
+  }
+
+  // ---------- section planes (the house only; the site is never cut) ----------
+  var planeX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e6);
+  var planeY = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6);
+  var planes = [planeX, planeY];
+
+  // ---------- meshes: one per floor and material ----------
+  function bytes(b64) { var s = atob(b64), n = s.length, a = new Uint8Array(n); for (var i = 0; i < n; i++) a[i] = s.charCodeAt(i); return a.buffer; }
+  var groups = {}, lit = {}, flat = {}, meshes = [], tris = 0;
+  ["site", "gf", "ff", "roof"].forEach(function (g) { groups[g] = new THREE.Group(); groups[g].name = g; scene.add(groups[g]); });
+  D.meshes.forEach(function (m) {
+    var site = m.g === "site", c = D.materials[m.m] || ["#cccccc", 1], glass = c[1] < 1;
+    var key = m.m + (site ? "@site" : ""), fkey = (glass ? m.m : "solid") + (site ? "@site" : "");
+    if (!lit[key]) {     // for the shadows: lit by the graphics chip
+      lit[key] = new THREE.MeshLambertMaterial({ color: c[0], side: THREE.DoubleSide, transparent: glass, opacity: c[1], depthWrite: !glass, clipShadows: true });
+      lit[key].userData.cut = !site;
+    }
+    if (!flat[fkey]) {   // the default: the face's colour as it is (the light is in the colour already); the glass a plain tint
+      flat[fkey] = glass ? new THREE.MeshBasicMaterial({ color: c[0], side: THREE.DoubleSide, transparent: true, opacity: c[1], depthWrite: false })
+                         : new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+      flat[fkey].userData.cut = !site;
+    }
+    var geo = new THREE.BufferGeometry();
+    var pos = new Float32Array(bytes(m.v));
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.computeVertexNormals();        // flat faces: every triangle has its own three corners, so its own normal
+    if (!glass) geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(pos.length), 3));
+    var mesh = new THREE.Mesh(geo, flat[fkey]);
+    mesh.name = m.g + ":" + m.m;
+    mesh.userData = { lit: lit[key], flat: flat[fkey], base: new THREE.Color(c[0]), glass: glass };
+    mesh.castShadow = !glass && !site;
+    mesh.receiveShadow = !glass;
+    if (glass) mesh.renderOrder = 2;
+    groups[m.g].add(mesh);
+    meshes.push(mesh);
+    tris += m.nt;
+  });
+  function bake(d) {   // the colour of every face under the sky and the sun d (the same sum as the lit materials: ambient + sky / ground + sun)
+    var sx = d[0], sy = d[1], sz = d[2], L = LIGHT;
+    meshes.forEach(function (mesh) {
+      if (mesh.userData.glass) return;
+      var n = mesh.geometry.attributes.normal.array, col = mesh.geometry.attributes.color.array, b = mesh.userData.base;
+      for (var i = 0; i < n.length; i += 3) {
+        var up = n[i + 1] * 0.5 + 0.5, dot = Math.max(0, n[i] * sx + n[i + 1] * sy + n[i + 2] * sz);
+        col[i] = Math.min(1, b.r * (L.ambient + L.hemi * (L.ground.r + (L.sky.r - L.ground.r) * up) + L.sun * L.sunColour.r * dot));
+        col[i + 1] = Math.min(1, b.g * (L.ambient + L.hemi * (L.ground.g + (L.sky.g - L.ground.g) * up) + L.sun * L.sunColour.g * dot));
+        col[i + 2] = Math.min(1, b.b * (L.ambient + L.hemi * (L.ground.b + (L.sky.b - L.ground.b) * up) + L.sun * L.sunColour.b * dot));
+      }
+      mesh.geometry.attributes.color.needsUpdate = true;
+    });
+  }
+  function allMaterials(fn) { Object.keys(lit).forEach(function (k) { fn(lit[k]); }); Object.keys(flat).forEach(function (k) { fn(flat[k]); }); }
+
+  // ---------- labels (plain HTML over the canvas) ----------
+  var labelBox = $("labels"), labels = [];
+  D.labels.forEach(function (l) {
+    var s = document.createElement("span");
+    s.textContent = l.t;
+    if (l.use === "site") s.className = "site";
+    if (l.use === "north") s.className = "north";
+    labelBox.appendChild(s);
+    labels.push({ el: s, g: l.g, p: new THREE.Vector3(l.p[0], l.p[1], l.p[2]) });
+  });
+  var state = { floors: "all", hideRoof: false, labels: true, shadows: false, view: "" };
+  function labelGroup() {   // the labels of the storey that is seen from above
+    if (groups.roof.visible) return "roof";
+    if (groups.ff.visible) return "ff";
+    return "gf";
+  }
+  var v3 = new THREE.Vector3();
+  function placeLabels() {
+    var w = holder.clientWidth, h = holder.clientHeight, lg = labelGroup();
+    for (var i = 0; i < labels.length; i++) {
+      var L = labels[i], show = state.labels && (L.g === "site" || L.g === lg);
+      if (show && L.g !== "site" && (planeX.distanceToPoint(L.p) < 0 || planeY.distanceToPoint(L.p) < 0)) show = false;
+      if (show) {
+        v3.copy(L.p).project(camera);
+        if (v3.z < -1 || v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) show = false;
+        else { L.el.style.left = ((v3.x + 1) / 2 * w).toFixed(1) + "px"; L.el.style.top = ((1 - v3.y) / 2 * h).toFixed(1) + "px"; }
+      }
+      L.el.style.display = show ? "" : "none";
+    }
+  }
+
+  // ---------- one frame, only when asked ----------
+  var pending = false, frames = 0, moving = false, slow = software, slowCount = 0, sharpen = 0;
+  function requestRender() { if (!pending) { pending = true; requestAnimationFrame(draw); } }
+  function setRatio(r) {
+    if (Math.abs(r - ratio) < 1e-3) return;
+    ratio = r;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(holder.clientWidth, holder.clientHeight, false);
+  }
+  function draw() {
+    pending = false;
+    setRatio(moving && slow ? fullRatio * 0.5 : fullRatio);
+    if (moving && !slow) {                    // a slow machine is noticed by itself: three frames in a row that hold the next one back
+      var t0 = performance.now();
+      requestAnimationFrame(function () { slowCount = performance.now() - t0 > 60 ? slowCount + 1 : 0; if (slowCount >= 3) slow = true; });
+    }
+    renderer.render(scene, camera);
+    placeLabels();
+    frames++;
+    document.body.setAttribute("data-frames", String(frames));
+  }
+  controls.addEventListener("change", requestRender);
+  function endMove() { moving = false; requestRender(); }      // the mouse has stopped: one sharp frame
+  controls.addEventListener("start", function () { moving = true; slowCount = 0; clearTimeout(sharpen); });
+  controls.addEventListener("end", function () { clearTimeout(sharpen); sharpen = setTimeout(endMove, 180); });
+  function resize() {
+    var w = holder.clientWidth, h = holder.clientHeight;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px";
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    requestRender();
+  }
+  window.addEventListener("resize", resize);
+
+  // ---------- floors ----------
+  function applyFloors() {
+    var f = state.floors;
+    groups.gf.visible = f === "all" || f === "gf";
+    groups.ff.visible = f === "all" || f === "ff";
+    groups.roof.visible = f === "roof" || (f === "all" && !state.hideRoof);
+    Array.prototype.forEach.call($("floors").children, function (b) { b.classList.toggle("on", b.dataset.f === f); });
+    $("hideroof").checked = state.hideRoof;
+    requestRender();
+  }
+  $("floors").addEventListener("click", function (e) { if (e.target.dataset.f) { state.floors = e.target.dataset.f; applyFloors(); } });
+  $("hideroof").addEventListener("change", function (e) { state.hideRoof = e.target.checked; if (state.hideRoof && state.floors !== "all") state.floors = "all"; applyFloors(); });
+  $("showlabels").addEventListener("change", function (e) { state.labels = e.target.checked; requestRender(); });
+
+  // ---------- shadows ----------
+  function applyShadows() {
+    renderer.shadowMap.enabled = state.shadows;
+    sun.castShadow = state.shadows;
+    meshes.forEach(function (mesh) { mesh.material = state.shadows ? mesh.userData.lit : mesh.userData.flat; });
+    allMaterials(function (m) { m.needsUpdate = true; });
+    $("shadows").checked = state.shadows;
+    requestRender();
+  }
+  $("shadows").addEventListener("change", function (e) { state.shadows = e.target.checked; applyShadows(); });
+
+  // ---------- the section cut ----------
+  var cutx = $("cutx"), cuty = $("cuty");
+  cutx.min = EX.x[0]; cutx.max = EX.x[1] + 0.05; cuty.min = EX.y[0]; cuty.max = EX.y[1] + 0.05;
+  function applyCut() {
+    var fx = $("flipx").checked, fy = $("flipy").checked;
+    var x = parseFloat(cutx.value), y = parseFloat(cuty.value);
+    var offX = fx ? x <= parseFloat(cutx.min) + 1e-6 : x >= parseFloat(cutx.max) - 1e-6;
+    var offY = fy ? y <= parseFloat(cuty.min) + 1e-6 : y >= parseFloat(cuty.max) - 1e-6;
+    planeX.normal.set(fx ? 1 : -1, 0, 0); planeX.constant = offX ? 1e6 : (fx ? -x : x);
+    planeY.normal.set(0, 0, fy ? 1 : -1); planeY.constant = offY ? 1e6 : (fy ? -y : y);
+    var active = offX && offY ? null : planes;      // no cut: the materials carry no cutting test at all (lighter)
+    allMaterials(function (m) { if (m.userData.cut && m.clippingPlanes !== active) { m.clippingPlanes = active; m.needsUpdate = true; } });
+    $("cutxo").textContent = offX ? "off" : "x " + x.toFixed(2);
+    $("cutyo").textContent = offY ? "off" : "y " + y.toFixed(2);
+    requestRender();
+  }
+  function cutOff() {
+    cutx.value = $("flipx").checked ? cutx.min : cutx.max;
+    cuty.value = $("flipy").checked ? cuty.min : cuty.max;
+    applyCut();
+  }
+  [cutx, cuty].forEach(function (s) { s.addEventListener("input", applyCut); });
+  $("flipx").addEventListener("change", cutOff);
+  $("flipy").addEventListener("change", cutOff);
+  $("cutoff").addEventListener("click", cutOff);
+
+  // ---------- preset views (data: x east, y south, height) ----------
+  function setView(p) {
+    var eye = new THREE.Vector3(p.eye[0], p.eye[2], p.eye[1]), tgt = new THREE.Vector3(p.target[0], p.target[2], p.target[1]);
+    if (p.inside) {   // inside the house: turn around a point 3 m ahead, so that dragging looks around
+      var dir = tgt.clone().sub(eye).normalize();
+      tgt = eye.clone().addScaledVector(dir, 3);
+    }
+    camera.position.copy(eye);
+    controls.target.copy(tgt);
+    controls.update();
+    state.view = p.key;
+    $("caption").textContent = p.title + " · " + D.version;
+    document.body.setAttribute("data-view", p.key);
+    Array.prototype.forEach.call($("presets").children, function (b) { b.classList.toggle("on", b.dataset.k === p.key); });
+    requestRender();
+  }
+  D.presets.forEach(function (p) {
+    var b = document.createElement("button");
+    b.textContent = p.title; b.dataset.k = p.key;
+    b.addEventListener("click", function () { state.floors = "all"; state.hideRoof = false; applyFloors(); cutOff(); setView(p); });
+    $("presets").appendChild(b);
+  });
+  controls.addEventListener("start", function () { Array.prototype.forEach.call($("presets").children, function (b) { b.classList.remove("on"); }); });
+
+  // ---------- the sun's list, the legend, the notes ----------
+  var names = { summer: "21 June", winter: "21 December" };
+  Object.keys(D.sun).forEach(function (k) {
+    var o = document.createElement("option"), parts = k.split("-"), info = D.sun_info[k];
+    o.value = k; o.textContent = (names[parts[0]] || parts[0]) + " · " + parts[1] + ":00 solar time · sun " + info[1].toFixed(0) + "° high";
+    $("sun").appendChild(o);
+  });
+  $("sun").addEventListener("change", function (e) { setSun(e.target.value); });
+  D.legend.forEach(function (l) {
+    var d = document.createElement("div"), i = document.createElement("i");
+    i.style.background = D.materials[l[0]][0]; d.appendChild(i); d.appendChild(document.createTextNode(l[1])); $("legend").appendChild(d);
+  });
+  D.notes.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; $("noteslist").appendChild(li); });
+  D.assumed.forEach(function (t) { var li = document.createElement("li"); li.textContent = "Assumed: " + t; $("noteslist").appendChild(li); });
+  $("ver").textContent = D.version + " · true north " + D.true_north_deg + "° east of plan north";
+  $("hide").addEventListener("click", function () { $("panel").style.display = "none"; $("toggle").style.display = "block"; });
+  $("toggle").addEventListener("click", function () { $("panel").style.display = ""; $("toggle").style.display = "none"; });
+
+  // ---------- start (URL options) ----------
+  if (Q.get("ui") === "0") document.body.classList.add("noui");
+  if (Q.get("floors")) state.floors = Q.get("floors");
+  if (Q.get("roof") === "0") state.hideRoof = true;
+  state.labels = Q.has("labels") ? Q.get("labels") === "1" : Q.get("ui") !== "0";
+  $("showlabels").checked = state.labels;
+  state.shadows = Q.get("shadows") === "1";
+  var sunKey = Q.get("sun") && D.sun[Q.get("sun")] ? Q.get("sun") : "summer-09";
+  $("sun").value = sunKey;
+  cutx.value = cutx.max; cuty.value = cuty.max;
+  if (Q.get("cutx")) cutx.value = Q.get("cutx");
+  if (Q.get("cuty")) cuty.value = Q.get("cuty");
+  resize();
+  applyFloors();
+  applyShadows();
+  applyCut();
+  setSun(sunKey);
+  var first = D.presets.filter(function (p) { return p.key === Q.get("view"); })[0];
+  if (Q.get("view") && !first) reportError("unknown view: " + Q.get("view"));
+  if (Q.get("eye") && Q.get("target")) {   // a free view: eye=x,y,height&target=x,y,height (x east, y south)
+    first = { key: "free", title: "free view", eye: Q.get("eye").split(",").map(Number), target: Q.get("target").split(",").map(Number) };
+  }
+  setView(first || D.presets[D.presets.length - 1]);
+  draw();   // the first frame at once
+  if (Q.get("bench") === "1") {   // shots.py: the time of one frame while turning (milliseconds, the mean of 20)
+    var gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now();   // reading a pixel back waits for the frame to be really drawn
+    if (Q.get("moving") === "1") { moving = true; slow = true; setRatio(fullRatio * 0.5); }   // as while turning on a slow machine
+    for (var k = 0; k < 20; k++) { camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.02); controls.update(); renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+    document.body.setAttribute("data-frame-ms", ((performance.now() - t0) / 20).toFixed(1));
+    document.body.setAttribute("data-canvas", renderer.domElement.width + "x" + renderer.domElement.height);
+  }
+  if (Q.get("selftest") === "1") {   // shots.py: the mouse wheel moves the camera, the picture goes coarse while moving on a slow machine and sharp again
+    var d0 = camera.position.distanceTo(controls.target);
+    for (var w = 0; w < 5; w++) renderer.domElement.dispatchEvent(new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }));
+    var moved = Math.abs(camera.position.distanceTo(controls.target) - d0) > 1e-3, wasMoving = moving;
+    slow = true; draw();
+    var coarse = ratio;
+    clearTimeout(sharpen); endMove(); draw();
+    document.body.setAttribute("data-selftest", moved && wasMoving && coarse < fullRatio && ratio === fullRatio && !moving ? "ok"
+      : "failed: moved " + moved + ", moving " + wasMoving + ", coarse " + coarse + ", sharp " + ratio);
+  }
+  document.body.setAttribute("data-status", "ready");
+  document.body.setAttribute("data-meshes", String(D.meshes.length));
+  document.body.setAttribute("data-triangles", String(tris));
+  document.body.setAttribute("data-gl", renderer.getContext().getParameter(renderer.getContext().VERSION));
+  document.body.setAttribute("data-graphics", (software ? "software: " : "") + glName);
+  if (!document.body.hasAttribute("data-errors")) document.body.setAttribute("data-errors", "0");
+})();
+</script>
+</body>
+</html>

@@ -15,6 +15,12 @@ python taif_house/tools/check_idea.py # runs both, with the documents and the DX
 Open `3d/viewer.html` in a browser (it works from the file, no server). Needs: `pip install trimesh shapely numpy pyyaml
 mapbox_earcut`, and `typst` on PATH.
 
+## The interactive viewer (final-2, 29 Dec 2026)
+
+`3d/viewer/index.html`: the owner's orbit model (floors, hide roof, section cuts, labels, eight preset views, the sun for Taif),
+built from the same frozen files by `3d/viewer/build_viewer.py`; checked and photographed by `3d/viewer/shots.py`
+(`3d/viewer/shots/`). See `3d/viewer/README.md`. `3d/viewer.html` (below) stays the plain check model.
+
 ## Nothing is typed in twice
 
 `build_3d.py` reads the same sources as the plans and the DXFs (listed in `params.yaml`, `sources`):
