@@ -53,5 +53,5 @@ python taif_house/3d/viewer/shots.py          # ends with "VIEWER CHECK PASSED"
 The page lists these under *What is not modelled · assumed*; the list is `NOTES` and `ASSUMED` in `build_viewer.py`.
 Since R-15 (29 Dec 2026, the owner's decisions) the viewer no longer differs from the plans: the back liwan is open to the
 double height in the wall lines themselves (`VIEWER["open_edges"]` is empty), the solid wall with three tall windows above
-the living's glazed doors, the north liwan's bench (north piece + west arm) and the back liwan's TV-lift cabinet come from
+the living's glazed doors, the north liwan's near-U bench (R-15b) and the back liwan's TV-lift cabinet come from
 the same files as the plans.

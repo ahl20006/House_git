@@ -261,7 +261,7 @@
   ("R-20", "met", [the yard, its screen and the LPG cabinet as V11, moved with the east wall (M-09 PASS)]),
   ("R-21", "partly", [three linked spaces, #f2(living-axes) m² on axes = #f1(living-clear) clear (50–57 asked; V11 53.46): the dining is a room of its own through a #f2(dining-open) m opening, not one room; a table for 10 drawn]),
   ("R-22", "partly", [the west wall solid with the arched entrance; the TV niche removed; R-15: a TV-lift cabinet at the back liwan's north edge, facing the U bench; no sofa drawn; the double-height part is #f1(wd(room(GF, "Living (double")).at(0) - 0.2) × #f1(wd(room(GF, "Living (double")).at(1) - 0.125) m clear]),
-  ("R-23", "partly", [the open sky 4.7 × 5.1 m and the north liwan with its bench (R-15: north + west); no TV; the other furniture, the drainage and the lighting are to re-plan (L-03 CHECK)]),
+  ("R-23", "partly", [the open sky 4.7 × 5.1 m and the north liwan with its bench (R-15b: a near-U); no TV; the other furniture, the drainage and the lighting are to re-plan (L-03 CHECK)]),
   ("R-24", "partly", [level floor kept; no outdoor TV, the malqaf outlet at the liwan's north-east corner, the water and the tree not re-planned (L-03)]),
   ("R-25", "partly", [as V11 in concept (the filtered supply fan, the next size 900 m³/h: M-06); weaker: the north liwan and the service passage are outdoor air inside the plan (L-02)]),
   ("R-26", "met", [#f2(room(GF, "Office").clear) m² clear on the ground floor (≥ 12; V11 13.96 upstairs), a desk, a visitors' sofa, a bookcase; a family door and a guest door]),

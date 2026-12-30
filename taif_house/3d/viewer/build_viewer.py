@@ -447,7 +447,7 @@ LABELS.append({"g": "ff", "t": "Stair (arrival)", "p": [round((st_s["x0"] + st_s
 
 # ---------- the back liwan's U bench · the courtyard's trough and olive ----------
 benches = boxes_with(text("presentation.typ"), "gf-furniture", "bench")
-assert len(benches) == 5, f"the liwans' benches: {len(benches)} boxes found, 5 expected (the back liwan's U: 3; the north liwan's, R-15: 2)"
+assert len(benches) == 6, f"the liwans' benches: {len(benches)} boxes found, 6 expected (the back liwan's U: 3; the north liwan's near-U, R-15b: 3)"
 cabinets = boxes_with(text("presentation.typ"), "gf-furniture", "TV-lift cabinet")
 assert len(cabinets) == 1, "the back liwan's TV-lift cabinet (R-15) was not found in gf-furniture"
 for b, _ in cabinets:
@@ -563,7 +563,7 @@ PRESETS = [
 NOTES = [
     "Arches: every door and opening is drawn with a straight head (door heads 2.10, opening heads 2.40: assumed in the frozen model).",
     "Door leaves, window frames and bars, furniture, fixtures, beams, the lift car, handrails: not in the data as 3D, not drawn.",
-    "The north liwan's bench (R-15): the north piece and the west arm as in the plans; NO east arm (the malqaf's outlet and the passage's opening stand there).",
+    "The north liwan's bench (R-15b): a near-U as in the plans: the north piece, the west arm and a short east arm 0.68 m, 0.20 m off the east wall (the malqaf's outlet), the passage's opening free.",
     "The back liwan's TV-lift cabinet (R-15) is a plain closed box; its floor box (power + HDMI + data) is not drawn.",
     "The three tall windows above the living's glazed doors (R-15): plain glass, no frames; the lintel beam under them is drawn as wall.",
     "The partition and door under the stair (the utility room) and the powder room's WC compartment are not in the rooms' files: not drawn.",

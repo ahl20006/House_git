@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # taif_house
-STATE = "V11-idea · R-15 (29 Dec 2026) · design frozen"
+STATE = "V11-idea · R-15b (30 Dec 2026) · design frozen"
 
 STRUCT_LAYERS = {   # name: (ACI colour, linetype, description)
     "STRUCT-COLUMNS": (1, "CONTINUOUS", "existing columns C1 … C41: a 0.30 m marker on the column's point (size and direction: studies/structure.typ)"),

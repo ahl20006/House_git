@@ -64,7 +64,7 @@
 )
 #let open-owner = (
   [the window heights: all assumed by type in data/windows\_idea.csv],
-  [the suite passage's wall onto the courtyard (no window); R-15: the north liwan's bench has no east arm (the outlet, the opening): an L, or close the opening],
+  [the suite passage's wall onto the courtyard (no window)],
   [a PV zone on the roof: none in the owner's list (V11 reserved 30 m²; 150 m² of the service roof stay free)],
   [the kids' room: a playroom, never a bedroom (the condition of E-03): to record as a decision (its light and air: met by the roof light, R-11)],
   [the 1.00 m galleries as an exception or 1.20 m (E-06)],
