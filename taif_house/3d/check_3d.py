@@ -11,7 +11,7 @@ It reads the GLB and model_summary.json and compares them with the project's fil
      the roof light is where the schedule has it;
   5. the doors: every door of the plans is an opening in a wall (the doors in a partition inside a room, which the CSVs do not hold, are listed
      and counted against 3d/params.yaml), no opening is wider than its wall stretch;
-  6. the walls: every stretch lies on an edge of a room or of the outline; no first-floor wall stands inside an open void;
+  6. the walls: every stretch lies on an edge of a room, of the outline or of the courtyard's sky (R-15); no first-floor wall stands inside an open void;
   7. the structure: the columns, the fins, the added columns and the shear walls of studies/structure.typ, each on its floors; no door, window or
      opening in a shear wall on a floor it passes; the suite bedroom's window W-F13 clear of the column C5 (R-12);
   8. the files: the GLB loads with the meshes of the summary, every mesh has a volume; the viewer's data file embeds the same GLB.
@@ -223,6 +223,9 @@ for fl in ("GF", "FF"):
     for poly in list(ROOMS[fl].values()) + [outline]:
         c = list(poly.exterior.coords)
         edges[fl] += [LineString([c[i], c[i + 1]]) for i in range(len(c) - 1)]
+# R-15 (29 Dec 2026, owner): the solid wall above the living's glazed doors (y 13.0, three tall windows) stands on the SOUTH EDGE OF THE COURTYARD'S SKY,
+# between two open holes (no room on either side): the sky's edges count as edges for the first floor
+_c = list(court_sky.exterior.coords); edges["FF"] += [LineString([_c[i], _c[i + 1]]) for i in range(len(_c) - 1)]
 stray = []
 for w in M["walls"]:
     a, b = ((w["at"], w["from"]), (w["at"], w["to"])) if w["vertical"] else ((w["from"], w["at"]), (w["to"], w["at"]))
@@ -230,7 +233,7 @@ for w in M["walls"]:
     on = unary_union([e for e in edges[w["floor"]] if e.distance(seg) < TOL])
     if on.is_empty or seg.difference(on.buffer(0.01)).length > 0.02:
         stray.append(w["name"])
-check(not stray, f"{len(M['walls'])} wall stretches, each on an edge of a room or of the outline", f"wall stretches on no room edge: {stray}")
+check(not stray, f"{len(M['walls'])} wall stretches, each on an edge of a room, of the outline or of the courtyard's sky", f"wall stretches on no room edge: {stray}")
 voids = unary_union([court_sky.buffer(-0.3)] + [p.buffer(-0.3) for n, p in ROOMS["FF"].items() if "void" in n.lower()])
 inside = [w["name"] for w in M["walls"] if w["floor"] == "FF" and voids.intersects(
     LineString([(w["at"], w["from"]), (w["at"], w["to"])] if w["vertical"] else [(w["from"], w["at"]), (w["to"], w["at"])]))]

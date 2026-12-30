@@ -142,6 +142,7 @@
   ((14.3, 5.2), (14.3, 6.8)), ((14.3, 10.6), (14.3, 12.2)), ((14.3, 12.8), (14.3, 14.4)),   // bedrooms 1 and 2 (FF-19): east (the escape casements), bedroom 2 a second one
   ((0, 20.0), (0, 21.5)), ((0.4, 24.25), (2.4, 24.25)),   // R-14 (28 Dec 2026, the owner's decision): the free room's south window W-F25 2.00 m wide (was 2.50, x 1.00–3.50, on the column C14), centred in the bay C7–C14: 0.10 m of wall to each column's face (C7 to x 0.30, C14 from x 2.50); the same height and type ·   // R-3: the free room · gym (FF-22): west and south
   ((14.3, 20.5), (14.3, 22.5)), ((10.0, 24.25), (13.0, 24.25)),   // R-3: the gym · office (FF-22): east and south
+  ((5.4975, 13.0), (5.9475, 13.0)), ((6.375, 13.0), (6.825, 13.0)), ((7.2525, 13.0), (7.7025, 13.0)),   // R-15 (29 Dec 2026, the owner's decision): W-F28 … W-F30: THREE TALL NARROW WINDOWS in the solid wall above the living's glazed doors (y 13.0, between the pilasters x 5.07 / 8.13): each 0.45 wide × 3.00 high (+3.75 … +6.75, under the roof edge beam R2), four equal walls of 0.4275 m; top-hung, openable (stack ventilation); listed LAST so the other windows keep their numbers
 )
 #let escape-windows = (("Bedroom 1", (14.3, 5.2), (14.3, 6.8)), ("Bedroom 2", (14.3, 10.6), (14.3, 12.2)), ("Bedroom 3", (4.8, -1.0), (6.3, -1.0)), ("Suite bedroom", (0, 17.0), (0, 17.8)))
 

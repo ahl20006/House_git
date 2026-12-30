@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461403.845648148
+2461405.709814815
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461403.8456944446
+2461405.709849537
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-246
+24D
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{C20E7B36-C804-40F7-A877-B2314BF71BBD}
+{71BEE143-23E3-4BEA-96A6-742E4ED78210}
   9
 $VERSIONGUID
   2
-{24511650-2FA9-47F6-A3F6-C9CC6A674B55}
+{2EF9F68A-97DE-4605-9371-34AE294646C4}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -3007,7 +3007,7 @@ title, north arrow, scale bar
   0
 LAYER
   5
-190
+197
 330
 1
 100
@@ -3037,7 +3037,7 @@ existing columns C1 … C41: a 0.30 m marker on the column's point (size and dir
   0
 LAYER
   5
-191
+198
 330
 1
 100
@@ -3067,7 +3067,7 @@ columns added in R-11, inside the walls, drawn to size (sizes ASSUMED: the engin
   0
 LAYER
   5
-192
+199
 330
 1
 100
@@ -3097,7 +3097,7 @@ the six fin columns (R-8 / R-10): 0.30 × 0.72 at the ground floor, a pilaster a
   0
 LAYER
   5
-193
+19A
 330
 1
 100
@@ -3127,7 +3127,7 @@ RC walls: the lift core W1 (R-11), W3, W4
   0
 LAYER
   5
-194
+19B
 330
 1
 100
@@ -3983,7 +3983,7 @@ AcAecLayerStandard
   0
 APPID
   5
-243
+24A
 330
 3
 100
@@ -3997,7 +3997,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-244
+24B
 330
 3
 100
@@ -8419,9 +8419,11 @@ AcDbMText
  71
 5
   3
-BACK LIWAN (indoor) · 4.5 × 2.5 clear · R-4b: the WALL to the dining BACK (x 8.95, y 16.65–19.25, 0.20) · R-8: the fin F-E3 in the column C37's place · slab +3.6 over it, UPSTAND edge beam B3′ on y 16.65 · flush soffit +3.40, no downstand · U bench 0
+BACK LIWAN (indoor) · 4.5 × 2.5 clear · R-15: OPEN to the double height (no wall on y 16.65); a TV-lift cabinet 1.40 × 0.75 high on a floor box (power + HDMI + data) at the middle of its north edge · R-4b: the WALL to the dining BACK (x 8.95, y 16.65
+  3
+–19.25, 0.20) · R-8: the fin F-E3 in the column C37's place · slab +3.6 over it, UPSTAND edge beam B3′ on y 16.65 · flush soffit +3.40, no downstand · U bench 0.72 (R-10; furniture: south, west and east walls; its arms' front edges on the fins' faces
   1
-.72 (R-10; furniture: south, west and east walls; its arms' front edges on the fins' faces) · the south wall y 19.25 solid + acoustic (the men's majlis)
+) · the south wall y 19.25 solid + acoustic (the men's majlis)
   0
 LWPOLYLINE
   5
@@ -8813,9 +8815,9 @@ AcDbMText
  71
 5
   3
-NORTH LIWAN · 4.5 × 2.7 clear · UPSTAND edge beam on y 7.9 · flush soffit +3.40, no downstand · the malqaf outlet in its east wall (R-8: y 5.6–6.4, 0.8 × 1.4 high), the passage opening south of it (R-9: y 6.6–7.75, 1.15) · bench: to re-plan · single-
+NORTH LIWAN · 4.5 × 2.7 clear · UPSTAND edge beam on y 7.9 · flush soffit +3.40, no downstand · the malqaf outlet in its east wall (R-8: y 5.6–6.4, 0.8 × 1.4 high), the passage opening south of it (R-9: y 6.6–7.75, 1.15) · R-15: a bench 0.72 like the
   1
-storey slab (first floor above: next step)
+ back liwan's (north piece + west arm; the east arm not drawn: the outlet and the opening) · single-storey slab (first floor above: next step)
   0
 LWPOLYLINE
   5
@@ -9497,6 +9499,34 @@ LINE
 100
 AcDbEntity
   8
+OPENINGS
+100
+AcDbLine
+ 10
+5.98
+ 20
+-24.0234
+ 30
+0.0
+ 11
+9.040000000000001
+ 21
+-24.0234
+ 31
+0.0
+1001
+HOUSE
+1000
+open
+  0
+LINE
+  5
+118
+330
+17
+100
+AcDbEntity
+  8
 DOORS
 100
 AcDbLine
@@ -9519,7 +9549,7 @@ hinged
   0
 LINE
   5
-118
+119
 330
 17
 100
@@ -9547,7 +9577,7 @@ hinged
   0
 LINE
   5
-119
+11A
 330
 17
 100
@@ -9575,7 +9605,7 @@ hinged
   0
 LINE
   5
-11A
+11B
 330
 17
 100
@@ -9603,7 +9633,7 @@ hinged
   0
 LINE
   5
-11B
+11C
 330
 17
 100
@@ -9631,7 +9661,7 @@ hinged
   0
 LINE
   5
-11C
+11D
 330
 17
 100
@@ -9659,7 +9689,7 @@ open
   0
 LINE
   5
-11D
+11E
 330
 17
 100
@@ -9687,7 +9717,7 @@ open
   0
 LINE
   5
-11E
+11F
 330
 17
 100
@@ -9715,7 +9745,7 @@ hinged
   0
 LINE
   5
-11F
+120
 330
 17
 100
@@ -9739,7 +9769,7 @@ AcDbLine
   0
 LINE
   5
-120
+121
 330
 17
 100
@@ -9763,7 +9793,7 @@ AcDbLine
   0
 LINE
   5
-121
+122
 330
 17
 100
@@ -9787,7 +9817,7 @@ AcDbLine
   0
 LINE
   5
-122
+123
 330
 17
 100
@@ -9811,7 +9841,7 @@ AcDbLine
   0
 LINE
   5
-123
+124
 330
 17
 100
@@ -9835,7 +9865,7 @@ AcDbLine
   0
 LINE
   5
-124
+125
 330
 17
 100
@@ -9859,7 +9889,7 @@ AcDbLine
   0
 LINE
   5
-125
+126
 330
 17
 100
@@ -9883,7 +9913,7 @@ AcDbLine
   0
 LINE
   5
-126
+127
 330
 17
 100
@@ -9907,7 +9937,7 @@ AcDbLine
   0
 LINE
   5
-127
+128
 330
 17
 100
@@ -9931,7 +9961,7 @@ AcDbLine
   0
 LINE
   5
-128
+129
 330
 17
 100
@@ -9955,7 +9985,7 @@ AcDbLine
   0
 LINE
   5
-129
+12A
 330
 17
 100
@@ -9979,7 +10009,7 @@ AcDbLine
   0
 LINE
   5
-12A
+12B
 330
 17
 100
@@ -10003,7 +10033,7 @@ AcDbLine
   0
 LINE
   5
-12B
+12C
 330
 17
 100
@@ -10027,7 +10057,7 @@ AcDbLine
   0
 LINE
   5
-12C
+12D
 330
 17
 100
@@ -10051,7 +10081,7 @@ AcDbLine
   0
 LINE
   5
-12D
+12E
 330
 17
 100
@@ -10075,7 +10105,7 @@ AcDbLine
   0
 LINE
   5
-12E
+12F
 330
 17
 100
@@ -10099,7 +10129,7 @@ AcDbLine
   0
 LINE
   5
-12F
+130
 330
 17
 100
@@ -10123,7 +10153,7 @@ AcDbLine
   0
 LINE
   5
-130
+131
 330
 17
 100
@@ -10147,7 +10177,7 @@ AcDbLine
   0
 LINE
   5
-131
+132
 330
 17
 100
@@ -10171,7 +10201,7 @@ AcDbLine
   0
 LINE
   5
-132
+133
 330
 17
 100
@@ -10195,7 +10225,7 @@ AcDbLine
   0
 LINE
   5
-133
+134
 330
 17
 100
@@ -10219,7 +10249,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-134
+135
 330
 17
 100
@@ -10251,7 +10281,7 @@ AcDbPolyline
   0
 MTEXT
   5
-135
+136
 330
 17
 100
@@ -10275,7 +10305,7 @@ sink · d/w · under the window
   0
 LWPOLYLINE
   5
-136
+137
 330
 17
 100
@@ -10307,7 +10337,7 @@ AcDbPolyline
   0
 MTEXT
   5
-137
+138
 330
 17
 100
@@ -10331,7 +10361,7 @@ counter 0.6 on the courtyard / living wall
   0
 LWPOLYLINE
   5
-138
+139
 330
 17
 100
@@ -10363,7 +10393,7 @@ AcDbPolyline
   0
 MTEXT
   5
-139
+13A
 330
 17
 100
@@ -10387,7 +10417,7 @@ counter 0.6
   0
 LWPOLYLINE
   5
-13A
+13B
 330
 17
 100
@@ -10419,7 +10449,7 @@ AcDbPolyline
   0
 MTEXT
   5
-13B
+13C
 330
 17
 100
@@ -10443,7 +10473,7 @@ hob + hood · blank wall · extract through the east wall
   0
 LWPOLYLINE
   5
-13C
+13D
 330
 17
 100
@@ -10475,7 +10505,7 @@ AcDbPolyline
   0
 MTEXT
   5
-13D
+13E
 330
 17
 100
@@ -10499,7 +10529,7 @@ counter 0.6
   0
 LWPOLYLINE
   5
-13E
+13F
 330
 17
 100
@@ -10531,7 +10561,7 @@ AcDbPolyline
   0
 MTEXT
   5
-13F
+140
 330
 17
 100
@@ -10555,7 +10585,7 @@ counter 0.6 · south run 3.20
   0
 LWPOLYLINE
   5
-140
+141
 330
 17
 100
@@ -10587,7 +10617,7 @@ AcDbPolyline
   0
 MTEXT
   5
-141
+142
 330
 17
 100
@@ -10611,7 +10641,7 @@ fridge
   0
 LWPOLYLINE
   5
-142
+143
 330
 17
 100
@@ -10643,7 +10673,7 @@ AcDbPolyline
   0
 MTEXT
   5
-143
+144
 330
 17
 100
@@ -10667,7 +10697,7 @@ ovens · tall
   0
 LWPOLYLINE
   5
-144
+145
 330
 17
 100
@@ -10699,7 +10729,7 @@ AcDbPolyline
   0
 MTEXT
   5
-145
+146
 330
 17
 100
@@ -10723,7 +10753,7 @@ bed 1.0 × 2.0
   0
 LWPOLYLINE
   5
-146
+147
 330
 17
 100
@@ -10755,7 +10785,7 @@ AcDbPolyline
   0
 MTEXT
   5
-147
+148
 330
 17
 100
@@ -10779,7 +10809,7 @@ wardrobe 1.0 × 0.6
   0
 LWPOLYLINE
   5
-148
+149
 330
 17
 100
@@ -10811,7 +10841,7 @@ AcDbPolyline
   0
 MTEXT
   5
-149
+14A
 330
 17
 100
@@ -10835,7 +10865,7 @@ desk 0.6 × 1.0
   0
 LWPOLYLINE
   5
-14A
+14B
 330
 17
 100
@@ -10867,7 +10897,7 @@ AcDbPolyline
   0
 MTEXT
   5
-14B
+14C
 330
 17
 100
@@ -10891,7 +10921,7 @@ WC
   0
 LWPOLYLINE
   5
-14C
+14D
 330
 17
 100
@@ -10923,7 +10953,7 @@ AcDbPolyline
   0
 MTEXT
   5
-14D
+14E
 330
 17
 100
@@ -10947,7 +10977,7 @@ basin
   0
 LWPOLYLINE
   5
-14E
+14F
 330
 17
 100
@@ -10979,7 +11009,7 @@ AcDbPolyline
   0
 MTEXT
   5
-14F
+150
 330
 17
 100
@@ -11003,7 +11033,7 @@ mixer · drain
   0
 LWPOLYLINE
   5
-150
+151
 330
 17
 100
@@ -11035,7 +11065,7 @@ AcDbPolyline
   0
 MTEXT
   5
-151
+152
 330
 17
 100
@@ -11059,7 +11089,7 @@ washer
   0
 LWPOLYLINE
   5
-152
+153
 330
 17
 100
@@ -11091,7 +11121,7 @@ AcDbPolyline
   0
 MTEXT
   5
-153
+154
 330
 17
 100
@@ -11115,7 +11145,7 @@ dryer
   0
 LWPOLYLINE
   5
-154
+155
 330
 17
 100
@@ -11147,7 +11177,7 @@ AcDbPolyline
   0
 MTEXT
   5
-155
+156
 330
 17
 100
@@ -11171,7 +11201,7 @@ sink
   0
 LWPOLYLINE
   5
-156
+157
 330
 17
 100
@@ -11203,7 +11233,7 @@ AcDbPolyline
   0
 MTEXT
   5
-157
+158
 330
 17
 100
@@ -11227,7 +11257,7 @@ folding counter 0.6
   0
 LWPOLYLINE
   5
-158
+159
 330
 17
 100
@@ -11259,7 +11289,7 @@ AcDbPolyline
   0
 MTEXT
   5
-159
+15A
 330
 17
 100
@@ -11283,7 +11313,7 @@ counter
   0
 LWPOLYLINE
   5
-15A
+15B
 330
 17
 100
@@ -11315,7 +11345,7 @@ AcDbPolyline
   0
 MTEXT
   5
-15B
+15C
 330
 17
 100
@@ -11339,7 +11369,7 @@ basin
   0
 LWPOLYLINE
   5
-15C
+15D
 330
 17
 100
@@ -11371,7 +11401,7 @@ AcDbPolyline
   0
 MTEXT
   5
-15D
+15E
 330
 17
 100
@@ -11395,7 +11425,7 @@ basin
   0
 LWPOLYLINE
   5
-15E
+15F
 330
 17
 100
@@ -11427,7 +11457,7 @@ AcDbPolyline
   0
 MTEXT
   5
-15F
+160
 330
 17
 100
@@ -11451,7 +11481,7 @@ WC
   0
 LWPOLYLINE
   5
-160
+161
 330
 17
 100
@@ -11483,7 +11513,7 @@ AcDbPolyline
   0
 MTEXT
   5
-161
+162
 330
 17
 100
@@ -11507,7 +11537,7 @@ basin
   0
 LWPOLYLINE
   5
-162
+163
 330
 17
 100
@@ -11539,7 +11569,7 @@ AcDbPolyline
   0
 MTEXT
   5
-163
+164
 330
 17
 100
@@ -11563,7 +11593,7 @@ bookcase
   0
 LWPOLYLINE
   5
-164
+165
 330
 17
 100
@@ -11595,7 +11625,7 @@ AcDbPolyline
   0
 MTEXT
   5
-165
+166
 330
 17
 100
@@ -11619,7 +11649,7 @@ desk
   0
 LWPOLYLINE
   5
-166
+167
 330
 17
 100
@@ -11651,7 +11681,7 @@ AcDbPolyline
   0
 MTEXT
   5
-167
+168
 330
 17
 100
@@ -11675,7 +11705,7 @@ sofa · visitors
   0
 LWPOLYLINE
   5
-168
+169
 330
 17
 100
@@ -11707,7 +11737,7 @@ AcDbPolyline
   0
 MTEXT
   5
-169
+16A
 330
 17
 100
@@ -11731,7 +11761,7 @@ shower mixer (on the wall)
   0
 LWPOLYLINE
   5
-16A
+16B
 330
 17
 100
@@ -11763,7 +11793,7 @@ AcDbPolyline
   0
 MTEXT
   5
-16B
+16C
 330
 17
 100
@@ -11787,7 +11817,7 @@ WC · hand spray
   0
 LWPOLYLINE
   5
-16C
+16D
 330
 17
 100
@@ -11819,7 +11849,7 @@ AcDbPolyline
   0
 MTEXT
   5
-16D
+16E
 330
 17
 100
@@ -11843,7 +11873,7 @@ trough · 3 taps · mirror
   0
 LWPOLYLINE
   5
-16E
+16F
 330
 17
 100
@@ -11875,7 +11905,7 @@ AcDbPolyline
   0
 MTEXT
   5
-16F
+170
 330
 17
 100
@@ -11899,7 +11929,7 @@ shoes · hooks
   0
 LWPOLYLINE
   5
-170
+171
 330
 17
 100
@@ -11931,7 +11961,7 @@ AcDbPolyline
   0
 MTEXT
   5
-171
+172
 330
 17
 100
@@ -11955,7 +11985,7 @@ majlis seating
   0
 LWPOLYLINE
   5
-172
+173
 330
 17
 100
@@ -11987,7 +12017,7 @@ AcDbPolyline
   0
 MTEXT
   5
-173
+174
 330
 17
 100
@@ -12011,7 +12041,7 @@ majlis seating
   0
 LWPOLYLINE
   5
-174
+175
 330
 17
 100
@@ -12043,7 +12073,7 @@ AcDbPolyline
   0
 MTEXT
   5
-175
+176
 330
 17
 100
@@ -12067,7 +12097,7 @@ majlis seating
   0
 LWPOLYLINE
   5
-176
+177
 330
 17
 100
@@ -12099,7 +12129,7 @@ AcDbPolyline
   0
 MTEXT
   5
-177
+178
 330
 17
 100
@@ -12123,7 +12153,7 @@ majlis seating
   0
 LWPOLYLINE
   5
-178
+179
 330
 17
 100
@@ -12155,7 +12185,7 @@ AcDbPolyline
   0
 MTEXT
   5
-179
+17A
 330
 17
 100
@@ -12179,7 +12209,7 @@ majlis seating
   0
 LWPOLYLINE
   5
-17A
+17B
 330
 17
 100
@@ -12211,7 +12241,7 @@ AcDbPolyline
   0
 MTEXT
   5
-17B
+17C
 330
 17
 100
@@ -12235,7 +12265,7 @@ U bench 0.72 · south
   0
 LWPOLYLINE
   5
-17C
+17D
 330
 17
 100
@@ -12267,7 +12297,7 @@ AcDbPolyline
   0
 MTEXT
   5
-17D
+17E
 330
 17
 100
@@ -12291,7 +12321,7 @@ bench · west
   0
 LWPOLYLINE
   5
-17E
+17F
 330
 17
 100
@@ -12323,7 +12353,7 @@ AcDbPolyline
   0
 MTEXT
   5
-17F
+180
 330
 17
 100
@@ -12347,7 +12377,7 @@ bench · east
   0
 LWPOLYLINE
   5
-180
+181
 330
 17
 100
@@ -12379,7 +12409,7 @@ AcDbPolyline
   0
 MTEXT
   5
-181
+182
 330
 17
 100
@@ -12403,7 +12433,175 @@ low table
   0
 LWPOLYLINE
   5
-182
+183
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+6.8100000000000005
+ 20
+-23.8734
+ 10
+8.209999999999999
+ 20
+-23.8734
+ 10
+8.209999999999999
+ 20
+-24.2734
+ 10
+6.8100000000000005
+ 20
+-24.2734
+  0
+MTEXT
+  5
+184
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbMText
+ 10
+7.51
+ 20
+-24.0734
+ 30
+0.0
+ 40
+0.07
+ 71
+5
+  1
+TV-lift cabinet · floor box
+  0
+LWPOLYLINE
+  5
+185
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.26
+ 20
+-12.5734
+ 10
+9.76
+ 20
+-12.5734
+ 10
+9.76
+ 20
+-13.2934
+ 10
+5.26
+ 20
+-13.2934
+  0
+MTEXT
+  5
+186
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbMText
+ 10
+7.51
+ 20
+-12.9334
+ 30
+0.0
+ 40
+0.07
+ 71
+5
+  1
+U bench 0.72 · north
+  0
+LWPOLYLINE
+  5
+187
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.26
+ 20
+-13.2934
+ 10
+5.98
+ 20
+-13.2934
+ 10
+5.98
+ 20
+-15.1234
+ 10
+5.26
+ 20
+-15.1234
+  0
+MTEXT
+  5
+188
+330
+17
+100
+AcDbEntity
+  8
+FIXTURES
+100
+AcDbMText
+ 10
+5.62
+ 20
+-14.208400000000001
+ 30
+0.0
+ 40
+0.07
+ 71
+5
+  1
+bench · west
+  0
+LWPOLYLINE
+  5
+189
 330
 17
 100
@@ -12435,7 +12633,7 @@ AcDbPolyline
   0
 MTEXT
   5
-183
+18A
 330
 17
 100
@@ -12459,7 +12657,7 @@ dining table
   0
 LWPOLYLINE
   5
-184
+18B
 330
 17
 100
@@ -12491,7 +12689,7 @@ AcDbPolyline
   0
 MTEXT
   5
-185
+18C
 330
 17
 100
@@ -12515,7 +12713,7 @@ AcDbMText
   0
 LWPOLYLINE
   5
-186
+18D
 330
 17
 100
@@ -12547,7 +12745,7 @@ AcDbPolyline
   0
 MTEXT
   5
-187
+18E
 330
 17
 100
@@ -12571,7 +12769,7 @@ AcDbMText
   0
 LWPOLYLINE
   5
-188
+18F
 330
 17
 100
@@ -12603,7 +12801,7 @@ AcDbPolyline
   0
 MTEXT
   5
-189
+190
 330
 17
 100
@@ -12627,7 +12825,7 @@ AcDbMText
   0
 LWPOLYLINE
   5
-18A
+191
 330
 17
 100
@@ -12659,7 +12857,7 @@ AcDbPolyline
   0
 MTEXT
   5
-18B
+192
 330
 17
 100
@@ -12683,7 +12881,7 @@ AcDbMText
   0
 LINE
   5
-18C
+193
 330
 17
 100
@@ -12707,7 +12905,7 @@ AcDbLine
   0
 MTEXT
   5
-18D
+194
 330
 17
 100
@@ -12731,7 +12929,7 @@ Family entry
   0
 LINE
   5
-18E
+195
 330
 17
 100
@@ -12755,7 +12953,7 @@ AcDbLine
   0
 MTEXT
   5
-18F
+196
 330
 17
 100
@@ -12779,222 +12977,6 @@ Guest entry
   0
 LWPOLYLINE
   5
-195
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-0.7599999999999998
- 20
--6.2234
- 10
-1.0600000000000005
- 20
--6.2234
- 10
-1.0600000000000005
- 20
--6.5234000000000005
- 10
-0.7599999999999998
- 20
--6.5234000000000005
-1001
-HOUSE
-1000
-C1
-  0
-MTEXT
-  5
-196
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-1.08
- 20
--6.2034
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C1
-  0
-LWPOLYLINE
-  5
-197
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-0.7599999999999998
- 20
--11.9234
- 10
-1.0600000000000005
- 20
--11.9234
- 10
-1.0600000000000005
- 20
--12.223400000000002
- 10
-0.7599999999999998
- 20
--12.223400000000002
-1001
-HOUSE
-1000
-C2
-  0
-MTEXT
-  5
-198
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-1.08
- 20
--11.903400000000001
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C2
-  0
-LWPOLYLINE
-  5
-199
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-0.7599999999999998
- 20
--15.1234
- 10
-1.0600000000000005
- 20
--15.1234
- 10
-1.0600000000000005
- 20
--15.4234
- 10
-0.7599999999999998
- 20
--15.4234
-1001
-HOUSE
-1000
-C3
-  0
-MTEXT
-  5
-19A
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-1.08
- 20
--15.1034
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C3
-  0
-LWPOLYLINE
-  5
-19B
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-0.7599999999999998
- 20
--17.6234
- 10
-1.0600000000000005
- 20
--17.6234
- 10
-1.0600000000000005
- 20
--17.9234
- 10
-0.7599999999999998
- 20
--17.9234
-1001
-HOUSE
-1000
-C4
-  0
-MTEXT
-  5
 19C
 330
 17
@@ -13003,21 +12985,33 @@ AcDbEntity
   8
 STRUCT-COLUMNS
 100
-AcDbMText
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-1.08
+0.7599999999999998
  20
--17.6034
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C4
+-6.2234
+ 10
+1.0600000000000005
+ 20
+-6.2234
+ 10
+1.0600000000000005
+ 20
+-6.5234000000000005
+ 10
+0.7599999999999998
+ 20
+-6.5234000000000005
+1001
+HOUSE
+1000
+C1
   0
-LWPOLYLINE
+MTEXT
   5
 19D
 330
@@ -13027,6 +13021,210 @@ AcDbEntity
   8
 STRUCT-COLUMNS
 100
+AcDbMText
+ 10
+1.08
+ 20
+-6.2034
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C1
+  0
+LWPOLYLINE
+  5
+19E
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.7599999999999998
+ 20
+-11.9234
+ 10
+1.0600000000000005
+ 20
+-11.9234
+ 10
+1.0600000000000005
+ 20
+-12.223400000000002
+ 10
+0.7599999999999998
+ 20
+-12.223400000000002
+1001
+HOUSE
+1000
+C2
+  0
+MTEXT
+  5
+19F
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+1.08
+ 20
+-11.903400000000001
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C2
+  0
+LWPOLYLINE
+  5
+1A0
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.7599999999999998
+ 20
+-15.1234
+ 10
+1.0600000000000005
+ 20
+-15.1234
+ 10
+1.0600000000000005
+ 20
+-15.4234
+ 10
+0.7599999999999998
+ 20
+-15.4234
+1001
+HOUSE
+1000
+C3
+  0
+MTEXT
+  5
+1A1
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+1.08
+ 20
+-15.1034
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C3
+  0
+LWPOLYLINE
+  5
+1A2
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.7599999999999998
+ 20
+-17.6234
+ 10
+1.0600000000000005
+ 20
+-17.6234
+ 10
+1.0600000000000005
+ 20
+-17.9234
+ 10
+0.7599999999999998
+ 20
+-17.9234
+1001
+HOUSE
+1000
+C4
+  0
+MTEXT
+  5
+1A3
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+1.08
+ 20
+-17.6034
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C4
+  0
+LWPOLYLINE
+  5
+1A4
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
 AcDbPolyline
  90
 4
@@ -13055,7 +13253,7 @@ C5
   0
 MTEXT
   5
-19E
+1A5
 330
 17
 100
@@ -13079,7 +13277,7 @@ C5
   0
 LWPOLYLINE
   5
-19F
+1A6
 330
 17
 100
@@ -13115,7 +13313,7 @@ C6
   0
 MTEXT
   5
-1A0
+1A7
 330
 17
 100
@@ -13139,7 +13337,7 @@ C6
   0
 LWPOLYLINE
   5
-1A1
+1A8
 330
 17
 100
@@ -13175,7 +13373,7 @@ C7
   0
 MTEXT
   5
-1A2
+1A9
 330
 17
 100
@@ -13199,7 +13397,7 @@ C7
   0
 LWPOLYLINE
   5
-1A3
+1AA
 330
 17
 100
@@ -13235,7 +13433,7 @@ C8
   0
 MTEXT
   5
-1A4
+1AB
 330
 17
 100
@@ -13259,7 +13457,7 @@ C8
   0
 LWPOLYLINE
   5
-1A5
+1AC
 330
 17
 100
@@ -13295,7 +13493,7 @@ C9
   0
 MTEXT
   5
-1A6
+1AD
 330
 17
 100
@@ -13319,7 +13517,7 @@ C9
   0
 LWPOLYLINE
   5
-1A7
+1AE
 330
 17
 100
@@ -13355,7 +13553,7 @@ C10
   0
 MTEXT
   5
-1A8
+1AF
 330
 17
 100
@@ -13379,7 +13577,7 @@ C10
   0
 LWPOLYLINE
   5
-1A9
+1B0
 330
 17
 100
@@ -13415,7 +13613,7 @@ C11
   0
 MTEXT
   5
-1AA
+1B1
 330
 17
 100
@@ -13439,7 +13637,7 @@ C11
   0
 LWPOLYLINE
   5
-1AB
+1B2
 330
 17
 100
@@ -13475,7 +13673,7 @@ C12
   0
 MTEXT
   5
-1AC
+1B3
 330
 17
 100
@@ -13499,222 +13697,6 @@ C12
   0
 LWPOLYLINE
   5
-1AD
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-3.5100000000000002
- 20
--26.4734
- 10
-3.81
- 20
--26.4734
- 10
-3.81
- 20
--26.7734
- 10
-3.5100000000000002
- 20
--26.7734
-1001
-HOUSE
-1000
-C13
-  0
-MTEXT
-  5
-1AE
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-3.83
- 20
--26.4534
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C13
-  0
-LWPOLYLINE
-  5
-1AF
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-3.5100000000000002
- 20
--31.4734
- 10
-3.81
- 20
--31.4734
- 10
-3.81
- 20
--31.7734
- 10
-3.5100000000000002
- 20
--31.7734
-1001
-HOUSE
-1000
-C14
-  0
-MTEXT
-  5
-1B0
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-3.83
- 20
--31.4534
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C14
-  0
-LWPOLYLINE
-  5
-1B1
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5.01
- 20
--6.2234
- 10
-5.3100000000000005
- 20
--6.2234
- 10
-5.3100000000000005
- 20
--6.5234000000000005
- 10
-5.01
- 20
--6.5234000000000005
-1001
-HOUSE
-1000
-C15
-  0
-MTEXT
-  5
-1B2
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbMText
- 10
-5.33
- 20
--6.2034
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C15
-  0
-LWPOLYLINE
-  5
-1B3
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-COLUMNS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5.01
- 20
--10.2234
- 10
-5.3100000000000005
- 20
--10.2234
- 10
-5.3100000000000005
- 20
--10.5234
- 10
-5.01
- 20
--10.5234
-1001
-HOUSE
-1000
-C16
-  0
-MTEXT
-  5
 1B4
 330
 17
@@ -13723,21 +13705,33 @@ AcDbEntity
   8
 STRUCT-COLUMNS
 100
-AcDbMText
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-5.33
+3.5100000000000002
  20
--10.2034
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-C16
+-26.4734
+ 10
+3.81
+ 20
+-26.4734
+ 10
+3.81
+ 20
+-26.7734
+ 10
+3.5100000000000002
+ 20
+-26.7734
+1001
+HOUSE
+1000
+C13
   0
-LWPOLYLINE
+MTEXT
   5
 1B5
 330
@@ -13747,6 +13741,210 @@ AcDbEntity
   8
 STRUCT-COLUMNS
 100
+AcDbMText
+ 10
+3.83
+ 20
+-26.4534
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C13
+  0
+LWPOLYLINE
+  5
+1B6
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+3.5100000000000002
+ 20
+-31.4734
+ 10
+3.81
+ 20
+-31.4734
+ 10
+3.81
+ 20
+-31.7734
+ 10
+3.5100000000000002
+ 20
+-31.7734
+1001
+HOUSE
+1000
+C14
+  0
+MTEXT
+  5
+1B7
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+3.83
+ 20
+-31.4534
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C14
+  0
+LWPOLYLINE
+  5
+1B8
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.01
+ 20
+-6.2234
+ 10
+5.3100000000000005
+ 20
+-6.2234
+ 10
+5.3100000000000005
+ 20
+-6.5234000000000005
+ 10
+5.01
+ 20
+-6.5234000000000005
+1001
+HOUSE
+1000
+C15
+  0
+MTEXT
+  5
+1B9
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+5.33
+ 20
+-6.2034
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C15
+  0
+LWPOLYLINE
+  5
+1BA
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.01
+ 20
+-10.2234
+ 10
+5.3100000000000005
+ 20
+-10.2234
+ 10
+5.3100000000000005
+ 20
+-10.5234
+ 10
+5.01
+ 20
+-10.5234
+1001
+HOUSE
+1000
+C16
+  0
+MTEXT
+  5
+1BB
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
+AcDbMText
+ 10
+5.33
+ 20
+-10.2034
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+C16
+  0
+LWPOLYLINE
+  5
+1BC
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-COLUMNS
+100
 AcDbPolyline
  90
 4
@@ -13775,7 +13973,7 @@ C17
   0
 MTEXT
   5
-1B6
+1BD
 330
 17
 100
@@ -13799,7 +13997,7 @@ C17
   0
 LWPOLYLINE
   5
-1B7
+1BE
 330
 17
 100
@@ -13835,7 +14033,7 @@ C19
   0
 MTEXT
   5
-1B8
+1BF
 330
 17
 100
@@ -13859,7 +14057,7 @@ C19
   0
 LWPOLYLINE
   5
-1B9
+1C0
 330
 17
 100
@@ -13895,7 +14093,7 @@ C20
   0
 MTEXT
   5
-1BA
+1C1
 330
 17
 100
@@ -13919,7 +14117,7 @@ C20
   0
 LWPOLYLINE
   5
-1BB
+1C2
 330
 17
 100
@@ -13955,7 +14153,7 @@ C24
   0
 MTEXT
   5
-1BC
+1C3
 330
 17
 100
@@ -13979,7 +14177,7 @@ C24
   0
 LWPOLYLINE
   5
-1BD
+1C4
 330
 17
 100
@@ -14015,7 +14213,7 @@ C25
   0
 MTEXT
   5
-1BE
+1C5
 330
 17
 100
@@ -14039,7 +14237,7 @@ C25
   0
 LWPOLYLINE
   5
-1BF
+1C6
 330
 17
 100
@@ -14075,7 +14273,7 @@ C26
   0
 MTEXT
   5
-1C0
+1C7
 330
 17
 100
@@ -14099,7 +14297,7 @@ C26
   0
 LWPOLYLINE
   5
-1C1
+1C8
 330
 17
 100
@@ -14135,7 +14333,7 @@ C28
   0
 MTEXT
   5
-1C2
+1C9
 330
 17
 100
@@ -14159,7 +14357,7 @@ C28
   0
 LWPOLYLINE
   5
-1C3
+1CA
 330
 17
 100
@@ -14195,7 +14393,7 @@ C29
   0
 MTEXT
   5
-1C4
+1CB
 330
 17
 100
@@ -14219,7 +14417,7 @@ C29
   0
 LWPOLYLINE
   5
-1C5
+1CC
 330
 17
 100
@@ -14255,7 +14453,7 @@ C30
   0
 MTEXT
   5
-1C6
+1CD
 330
 17
 100
@@ -14279,7 +14477,7 @@ C30
   0
 LWPOLYLINE
   5
-1C7
+1CE
 330
 17
 100
@@ -14315,7 +14513,7 @@ C38
   0
 MTEXT
   5
-1C8
+1CF
 330
 17
 100
@@ -14339,7 +14537,7 @@ C38
   0
 LWPOLYLINE
   5
-1C9
+1D0
 330
 17
 100
@@ -14375,7 +14573,7 @@ C39
   0
 MTEXT
   5
-1CA
+1D1
 330
 17
 100
@@ -14399,7 +14597,7 @@ C39
   0
 LWPOLYLINE
   5
-1CB
+1D2
 330
 17
 100
@@ -14435,7 +14633,7 @@ C33
   0
 MTEXT
   5
-1CC
+1D3
 330
 17
 100
@@ -14459,7 +14657,7 @@ C33
   0
 LWPOLYLINE
   5
-1CD
+1D4
 330
 17
 100
@@ -14495,7 +14693,7 @@ C34
   0
 MTEXT
   5
-1CE
+1D5
 330
 17
 100
@@ -14519,7 +14717,7 @@ C34
   0
 LWPOLYLINE
   5
-1CF
+1D6
 330
 17
 100
@@ -14555,7 +14753,7 @@ C35
   0
 MTEXT
   5
-1D0
+1D7
 330
 17
 100
@@ -14579,7 +14777,7 @@ C35
   0
 LWPOLYLINE
   5
-1D1
+1D8
 330
 17
 100
@@ -14615,7 +14813,7 @@ C36
   0
 MTEXT
   5
-1D2
+1D9
 330
 17
 100
@@ -14639,7 +14837,7 @@ C36
   0
 LWPOLYLINE
   5
-1D3
+1DA
 330
 17
 100
@@ -14675,7 +14873,7 @@ C40
   0
 MTEXT
   5
-1D4
+1DB
 330
 17
 100
@@ -14699,7 +14897,7 @@ C40
   0
 LWPOLYLINE
   5
-1D5
+1DC
 330
 17
 100
@@ -14735,7 +14933,7 @@ C41
   0
 MTEXT
   5
-1D6
+1DD
 330
 17
 100
@@ -14759,7 +14957,7 @@ C41
   0
 LWPOLYLINE
   5
-1D7
+1DE
 330
 17
 100
@@ -14795,7 +14993,7 @@ J1
   0
 MTEXT
   5
-1D8
+1DF
 330
 17
 100
@@ -14819,7 +15017,7 @@ J1
   0
 LWPOLYLINE
   5
-1D9
+1E0
 330
 17
 100
@@ -14855,7 +15053,7 @@ J2
   0
 MTEXT
   5
-1DA
+1E1
 330
 17
 100
@@ -14879,7 +15077,7 @@ J2
   0
 LWPOLYLINE
   5
-1DB
+1E2
 330
 17
 100
@@ -14915,7 +15113,7 @@ J3
   0
 MTEXT
   5
-1DC
+1E3
 330
 17
 100
@@ -14939,7 +15137,7 @@ J3
   0
 LWPOLYLINE
   5
-1DD
+1E4
 330
 17
 100
@@ -14975,7 +15173,7 @@ J4
   0
 MTEXT
   5
-1DE
+1E5
 330
 17
 100
@@ -14999,7 +15197,7 @@ J4
   0
 LWPOLYLINE
   5
-1DF
+1E6
 330
 17
 100
@@ -15035,7 +15233,7 @@ J5
   0
 MTEXT
   5
-1E0
+1E7
 330
 17
 100
@@ -15059,7 +15257,7 @@ J5
   0
 LWPOLYLINE
   5
-1E1
+1E8
 330
 17
 100
@@ -15095,7 +15293,7 @@ J6
   0
 MTEXT
   5
-1E2
+1E9
 330
 17
 100
@@ -15119,7 +15317,7 @@ J6
   0
 LWPOLYLINE
   5
-1E3
+1EA
 330
 17
 100
@@ -15155,7 +15353,7 @@ J7
   0
 MTEXT
   5
-1E4
+1EB
 330
 17
 100
@@ -15179,7 +15377,7 @@ J7
   0
 LWPOLYLINE
   5
-1E5
+1EC
 330
 17
 100
@@ -15215,7 +15413,7 @@ J8
   0
 MTEXT
   5
-1E6
+1ED
 330
 17
 100
@@ -15239,7 +15437,7 @@ J8
   0
 LWPOLYLINE
   5
-1E7
+1EE
 330
 17
 100
@@ -15275,7 +15473,7 @@ J9
   0
 MTEXT
   5
-1E8
+1EF
 330
 17
 100
@@ -15299,7 +15497,7 @@ J9
   0
 LWPOLYLINE
   5
-1E9
+1F0
 330
 17
 100
@@ -15335,7 +15533,7 @@ J10
   0
 MTEXT
   5
-1EA
+1F1
 330
 17
 100
@@ -15359,7 +15557,7 @@ J10
   0
 LWPOLYLINE
   5
-1EB
+1F2
 330
 17
 100
@@ -15395,7 +15593,7 @@ J11
   0
 MTEXT
   5
-1EC
+1F3
 330
 17
 100
@@ -15419,7 +15617,7 @@ J11
   0
 LWPOLYLINE
   5
-1ED
+1F4
 330
 17
 100
@@ -15455,7 +15653,7 @@ J12
   0
 MTEXT
   5
-1EE
+1F5
 330
 17
 100
@@ -15479,7 +15677,7 @@ J12
   0
 LWPOLYLINE
   5
-1EF
+1F6
 330
 17
 100
@@ -15515,7 +15713,7 @@ J13
   0
 MTEXT
   5
-1F0
+1F7
 330
 17
 100
@@ -15539,7 +15737,7 @@ J13
   0
 LWPOLYLINE
   5
-1F1
+1F8
 330
 17
 100
@@ -15575,7 +15773,7 @@ J14
   0
 MTEXT
   5
-1F2
+1F9
 330
 17
 100
@@ -15599,7 +15797,7 @@ J14
   0
 LWPOLYLINE
   5
-1F3
+1FA
 330
 17
 100
@@ -15635,7 +15833,7 @@ J15
   0
 MTEXT
   5
-1F4
+1FB
 330
 17
 100
@@ -15659,7 +15857,7 @@ J15
   0
 LWPOLYLINE
   5
-1F5
+1FC
 330
 17
 100
@@ -15695,7 +15893,7 @@ J16
   0
 MTEXT
   5
-1F6
+1FD
 330
 17
 100
@@ -15719,7 +15917,7 @@ J16
   0
 LWPOLYLINE
   5
-1F7
+1FE
 330
 17
 100
@@ -15755,7 +15953,7 @@ J17
   0
 MTEXT
   5
-1F8
+1FF
 330
 17
 100
@@ -15779,7 +15977,7 @@ J17
   0
 LWPOLYLINE
   5
-1F9
+200
 330
 17
 100
@@ -15815,7 +16013,7 @@ J18
   0
 MTEXT
   5
-1FA
+201
 330
 17
 100
@@ -15839,7 +16037,7 @@ J18
   0
 LWPOLYLINE
   5
-1FB
+202
 330
 17
 100
@@ -15875,7 +16073,7 @@ J19
   0
 MTEXT
   5
-1FC
+203
 330
 17
 100
@@ -15899,7 +16097,7 @@ J19
   0
 LWPOLYLINE
   5
-1FD
+204
 330
 17
 100
@@ -15935,7 +16133,7 @@ J20
   0
 MTEXT
   5
-1FE
+205
 330
 17
 100
@@ -15959,7 +16157,7 @@ J20
   0
 LWPOLYLINE
   5
-1FF
+206
 330
 17
 100
@@ -15995,7 +16193,7 @@ J21
   0
 MTEXT
   5
-200
+207
 330
 17
 100
@@ -16019,7 +16217,7 @@ J21
   0
 LWPOLYLINE
   5
-201
+208
 330
 17
 100
@@ -16055,7 +16253,7 @@ J22
   0
 MTEXT
   5
-202
+209
 330
 17
 100
@@ -16079,7 +16277,7 @@ J22
   0
 LWPOLYLINE
   5
-203
+20A
 330
 17
 100
@@ -16115,7 +16313,7 @@ J23
   0
 MTEXT
   5
-204
+20B
 330
 17
 100
@@ -16139,7 +16337,7 @@ J23
   0
 LWPOLYLINE
   5
-205
+20C
 330
 17
 100
@@ -16175,7 +16373,7 @@ J24
   0
 MTEXT
   5
-206
+20D
 330
 17
 100
@@ -16199,7 +16397,7 @@ J24
   0
 LWPOLYLINE
   5
-207
+20E
 330
 17
 100
@@ -16235,7 +16433,7 @@ J25
   0
 MTEXT
   5
-208
+20F
 330
 17
 100
@@ -16259,7 +16457,7 @@ J25
   0
 LWPOLYLINE
   5
-209
+210
 330
 17
 100
@@ -16295,7 +16493,7 @@ J26
   0
 MTEXT
   5
-20A
+211
 330
 17
 100
@@ -16319,7 +16517,7 @@ J26
   0
 LWPOLYLINE
   5
-20B
+212
 330
 17
 100
@@ -16355,7 +16553,7 @@ J27
   0
 MTEXT
   5
-20C
+213
 330
 17
 100
@@ -16379,7 +16577,7 @@ J27
   0
 LWPOLYLINE
   5
-20D
+214
 330
 17
 100
@@ -16415,7 +16613,7 @@ J28
   0
 MTEXT
   5
-20E
+215
 330
 17
 100
@@ -16439,7 +16637,7 @@ J28
   0
 LWPOLYLINE
   5
-20F
+216
 330
 17
 100
@@ -16475,7 +16673,7 @@ J29
   0
 MTEXT
   5
-210
+217
 330
 17
 100
@@ -16499,7 +16697,7 @@ J29
   0
 LWPOLYLINE
   5
-211
+218
 330
 17
 100
@@ -16535,7 +16733,7 @@ J30
   0
 MTEXT
   5
-212
+219
 330
 17
 100
@@ -16559,7 +16757,7 @@ J30
   0
 LWPOLYLINE
   5
-213
+21A
 330
 17
 100
@@ -16595,7 +16793,7 @@ J31
   0
 MTEXT
   5
-214
+21B
 330
 17
 100
@@ -16619,7 +16817,7 @@ J31
   0
 LWPOLYLINE
   5
-215
+21C
 330
 17
 100
@@ -16655,7 +16853,7 @@ J32
   0
 MTEXT
   5
-216
+21D
 330
 17
 100
@@ -16679,7 +16877,7 @@ J32
   0
 LWPOLYLINE
   5
-217
+21E
 330
 17
 100
@@ -16715,7 +16913,7 @@ M-W
   0
 MTEXT
   5
-218
+21F
 330
 17
 100
@@ -16739,7 +16937,7 @@ M-W
   0
 LWPOLYLINE
   5
-219
+220
 330
 17
 100
@@ -16775,7 +16973,7 @@ M-N
   0
 MTEXT
   5
-21A
+221
 330
 17
 100
@@ -16799,7 +16997,7 @@ M-N
   0
 LWPOLYLINE
   5
-21B
+222
 330
 17
 100
@@ -16835,7 +17033,7 @@ M-S
   0
 MTEXT
   5
-21C
+223
 330
 17
 100
@@ -16859,7 +17057,7 @@ M-S
   0
 LWPOLYLINE
   5
-21D
+224
 330
 17
 100
@@ -16895,7 +17093,7 @@ M-E
   0
 MTEXT
   5
-21E
+225
 330
 17
 100
@@ -16919,222 +17117,6 @@ M-E
   0
 LWPOLYLINE
   5
-21F
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5.260000000000001
- 20
--15.1234
- 10
-5.98
- 20
--15.1234
- 10
-5.98
- 20
--15.4234
- 10
-5.260000000000001
- 20
--15.4234
-1001
-HOUSE
-1000
-F-W1
-  0
-MTEXT
-  5
-220
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbMText
- 10
-5.260000000000001
- 20
--15.0734
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-F-W1
-  0
-LWPOLYLINE
-  5
-221
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5.260000000000001
- 20
--20.223399999999998
- 10
-5.98
- 20
--20.223399999999998
- 10
-5.98
- 20
--20.523400000000002
- 10
-5.260000000000001
- 20
--20.523400000000002
-1001
-HOUSE
-1000
-F-W2
-  0
-MTEXT
-  5
-222
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbMText
- 10
-5.260000000000001
- 20
--20.1734
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-F-W2
-  0
-LWPOLYLINE
-  5
-223
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5.260000000000001
- 20
--23.8734
- 10
-5.98
- 20
--23.8734
- 10
-5.98
- 20
--24.173399999999997
- 10
-5.260000000000001
- 20
--24.173399999999997
-1001
-HOUSE
-1000
-F-W3
-  0
-MTEXT
-  5
-224
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbMText
- 10
-5.260000000000001
- 20
--23.8234
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-F-W3
-  0
-LWPOLYLINE
-  5
-225
-330
-17
-100
-AcDbEntity
-  8
-STRUCT-FINS
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-9.04
- 20
--15.1234
- 10
-9.76
- 20
--15.1234
- 10
-9.76
- 20
--15.4234
- 10
-9.04
- 20
--15.4234
-1001
-HOUSE
-1000
-F-E1
-  0
-MTEXT
-  5
 226
 330
 17
@@ -17143,21 +17125,33 @@ AcDbEntity
   8
 STRUCT-FINS
 100
-AcDbMText
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-9.04
+5.260000000000001
  20
--15.0734
- 30
-0.0
- 40
-0.09
- 71
-7
-  1
-F-E1
+-15.1234
+ 10
+5.98
+ 20
+-15.1234
+ 10
+5.98
+ 20
+-15.4234
+ 10
+5.260000000000001
+ 20
+-15.4234
+1001
+HOUSE
+1000
+F-W1
   0
-LWPOLYLINE
+MTEXT
   5
 227
 330
@@ -17167,6 +17161,210 @@ AcDbEntity
   8
 STRUCT-FINS
 100
+AcDbMText
+ 10
+5.260000000000001
+ 20
+-15.0734
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+F-W1
+  0
+LWPOLYLINE
+  5
+228
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.260000000000001
+ 20
+-20.223399999999998
+ 10
+5.98
+ 20
+-20.223399999999998
+ 10
+5.98
+ 20
+-20.523400000000002
+ 10
+5.260000000000001
+ 20
+-20.523400000000002
+1001
+HOUSE
+1000
+F-W2
+  0
+MTEXT
+  5
+229
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbMText
+ 10
+5.260000000000001
+ 20
+-20.1734
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+F-W2
+  0
+LWPOLYLINE
+  5
+22A
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5.260000000000001
+ 20
+-23.8734
+ 10
+5.98
+ 20
+-23.8734
+ 10
+5.98
+ 20
+-24.173399999999997
+ 10
+5.260000000000001
+ 20
+-24.173399999999997
+1001
+HOUSE
+1000
+F-W3
+  0
+MTEXT
+  5
+22B
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbMText
+ 10
+5.260000000000001
+ 20
+-23.8234
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+F-W3
+  0
+LWPOLYLINE
+  5
+22C
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+9.04
+ 20
+-15.1234
+ 10
+9.76
+ 20
+-15.1234
+ 10
+9.76
+ 20
+-15.4234
+ 10
+9.04
+ 20
+-15.4234
+1001
+HOUSE
+1000
+F-E1
+  0
+MTEXT
+  5
+22D
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
+AcDbMText
+ 10
+9.04
+ 20
+-15.0734
+ 30
+0.0
+ 40
+0.09
+ 71
+7
+  1
+F-E1
+  0
+LWPOLYLINE
+  5
+22E
+330
+17
+100
+AcDbEntity
+  8
+STRUCT-FINS
+100
 AcDbPolyline
  90
 4
@@ -17195,7 +17393,7 @@ F-E2
   0
 MTEXT
   5
-228
+22F
 330
 17
 100
@@ -17219,7 +17417,7 @@ F-E2
   0
 LWPOLYLINE
   5
-229
+230
 330
 17
 100
@@ -17255,7 +17453,7 @@ F-E3
   0
 MTEXT
   5
-22A
+231
 330
 17
 100
@@ -17279,7 +17477,7 @@ F-E3
   0
 LWPOLYLINE
   5
-22B
+232
 330
 17
 100
@@ -17315,7 +17513,7 @@ W1 the LIFT CORE (R-11: RC shear walls, foundation → roof; R-1: beside the sta
   0
 LWPOLYLINE
   5
-22C
+233
 330
 17
 100
@@ -17343,7 +17541,7 @@ W3 laundry wall x 8.95
   0
 LWPOLYLINE
   5
-22D
+234
 330
 17
 100
@@ -17371,7 +17569,7 @@ W4 the step wall (idea, N-2: y 4.3)
   0
 LWPOLYLINE
   5
-22E
+235
 330
 17
 100
@@ -17411,7 +17609,7 @@ foundation → roof
   0
 MTEXT
   5
-22F
+236
 330
 17
 100
@@ -17435,7 +17633,7 @@ SW1 · RC 0.20 · foundation → roof
   0
 LWPOLYLINE
   5
-230
+237
 330
 17
 100
@@ -17475,7 +17673,7 @@ foundation → first-floor slab
   0
 MTEXT
   5
-231
+238
 330
 17
 100
@@ -17499,7 +17697,7 @@ SW2 · RC 0.20 · foundation → first-floor slab
   0
 LWPOLYLINE
   5
-232
+239
 330
 17
 100
@@ -17539,7 +17737,7 @@ foundation → roof
   0
 MTEXT
   5
-233
+23A
 330
 17
 100
@@ -17563,7 +17761,7 @@ SW3 · RC 0.20 · foundation → roof
   0
 LWPOLYLINE
   5
-234
+23B
 330
 17
 100
@@ -17603,7 +17801,7 @@ foundation → roof
   0
 MTEXT
   5
-235
+23C
 330
 17
 100
@@ -17627,7 +17825,7 @@ SW4 · RC 0.20 · foundation → roof
   0
 LWPOLYLINE
   5
-236
+23D
 330
 17
 100
@@ -17667,7 +17865,7 @@ foundation → roof
   0
 MTEXT
   5
-237
+23E
 330
 17
 100
@@ -17691,7 +17889,7 @@ SW5 · RC 0.25 · foundation → roof
   0
 LWPOLYLINE
   5
-238
+23F
 330
 17
 100
@@ -17731,7 +17929,7 @@ foundation → first-floor slab
   0
 MTEXT
   5
-239
+240
 330
 17
 100
@@ -17755,7 +17953,7 @@ SW6 · RC 0.25 · foundation → first-floor slab
   0
 LWPOLYLINE
   5
-23A
+241
 330
 17
 100
@@ -17795,7 +17993,7 @@ foundation → roof
   0
 MTEXT
   5
-23B
+242
 330
 17
 100
@@ -17819,7 +18017,7 @@ SW7 · RC 0.25 · foundation → roof
   0
 LWPOLYLINE
   5
-23C
+243
 330
 17
 100
@@ -17859,7 +18057,7 @@ foundation → first-floor slab
   0
 MTEXT
   5
-23D
+244
 330
 17
 100
@@ -17883,7 +18081,7 @@ SW8 · RC 0.20 · foundation → first-floor slab
   0
 LINE
   5
-23E
+245
 330
 17
 100
@@ -17907,7 +18105,7 @@ AcDbLine
   0
 MTEXT
   5
-23F
+246
 330
 17
 100
@@ -17931,7 +18129,7 @@ N
   0
 LINE
   5
-240
+247
 330
 17
 100
@@ -17955,7 +18153,7 @@ AcDbLine
   0
 MTEXT
   5
-241
+248
 330
 17
 100
@@ -17979,7 +18177,7 @@ AcDbMText
   0
 MTEXT
   5
-242
+249
 330
 17
 100
@@ -18001,7 +18199,7 @@ AcDbMText
  71
 1
   3
-Taif / Palm House · Ground floor · V11-idea · R-14 (28 Dec 2026) · design frozen (the courtyard house, six fin columns, RC shear walls SW1–SW8 in the south half)\PUnits: metres. Origin = peg M1; x east, square to the M line; y along the M line (drawn
+Taif / Palm House · Ground floor · V11-idea · R-15 (29 Dec 2026) · design frozen (the courtyard house, six fin columns, RC shear walls SW1–SW8 in the south half)\PUnits: metres. Origin = peg M1; x east, square to the M line; y along the M line (drawn
   1
  north up). Room outlines on wall centre lines. Generated by tools/make_dxf.py from design_gf.typ, presentation.typ (doors, windows), data/rooms_gf.csv, base.typ and studies/. Structure: preliminary, NOT calculated (the engineer's).
   0
@@ -19095,7 +19293,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-245
+24C
   0
 DICTIONARYVAR
   5
@@ -19107,7 +19305,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-28T17:17:44.491758+00:00
+1.4.4 @ 2026-12-30T14:02:08.763078+00:00
   0
 VISUALSTYLE
   5
@@ -19811,7 +20009,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-245
+24C
 330
 2D
 100
@@ -19819,7 +20017,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-28T17:17:48.342991+00:00
+1.4.4 @ 2026-12-30T14:02:11.382683+00:00
   0
 ENDSEC
   0

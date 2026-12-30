@@ -1,4 +1,4 @@
-"""shots.py · Taif / Palm House · the idea (final-2) · checks the interactive viewer and takes one PNG per preset view.
+"""shots.py · Taif / Palm House · the idea (final-3) · checks the interactive viewer and takes one PNG per preset view.
 
 Run from anywhere:   python taif_house/3d/viewer/shots.py            (or with preset keys to do only those)
 For every preset view of data.js it opens 3d/viewer/index.html from the FILE (file://, no server) in headless Edge / Chrome (software WebGL,

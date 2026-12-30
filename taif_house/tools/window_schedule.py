@@ -1,4 +1,4 @@
-"""window_schedule.py · Taif / Palm House · V11-idea (S-3, 23 Dec 2026; R-10: the living's glass and the north gallery's windows at the new fin faces; R-11: the majlis window 4.00 m, the kids' roof light)
+"""window_schedule.py · Taif / Palm House · V11-idea (S-3, 23 Dec 2026; R-15: the three tall windows above the living's glazed doors; R-10: the living's glass and the north gallery's windows at the new fin faces; R-11: the majlis window 4.00 m, the kids' roof light)
 Writes data/windows_idea.csv: the WINDOW SCHEDULE of the idea.
 The windows themselves are READ from the plans (presentation.typ `gf-windows`, studies/ff_family.typ `windows`):
 this tool moves nothing. It adds, per window: the room, what it faces, the width, and the HEIGHTS.
@@ -69,6 +69,8 @@ def kind(room, other, a, b, floor):
         ("GF", 0.0, 3.5): ("small window, obscured", 1.50, 2.10, 1.0, "the stair's start strip, west wall (V11's stair window was a high one at the half landing)"),
         ("FF", 0.4, 24.25): ("casement", 0.90, 2.40, 1.0, "V11: the habitable rooms' windows (0.90 / 2.40); R-14 (owner): 2.00 m wide (was 2.50 on the column C14), centred in the bay C7–C14, 0.10 m of wall to each column"),
         ("GF", 1.55, -1.0): ("small window, obscured", 1.50, 2.10, 1.0, "the stair, north wall (indicative)"),
+        # R-15 (29 Dec 2026, owner): the three tall narrow windows in the solid wall above the living's glazed doors (y 13.0): sill and head above the first floor +3.60 (= +3.75 … +6.75)
+        **{("FF", x, 13.0): ("tall narrow window, top-hung (motorised)", 0.15, 3.15, 1.0, "R-15 (owner): three tall narrow windows 0.45 × 3.00 in the solid wall above the living's glazed doors, between the pilasters (four equal walls of 0.4275 m): +3.75 to +6.75 under the roof edge beam R2; top-hung, openable for stack ventilation (the whole leaf counted as openable, as for the roof light; the real free area depends on the opening angle: actuators to detail)") for x in (5.4975, 6.375, 7.2525)},
     }
     k = special.get((floor, x, y))
     if k: return k
@@ -103,6 +105,7 @@ def main():
             if s1 in open_side or "Loggia" in s1 or "South court" in s1: room, other = s2, s1
             elif s2 in open_side or "Loggia" in s2 or "South court" in s2: room, other = s1, s2
             else: room, other = (s1, s2) if "gallery" in s2 or "living" in s2.lower() and "Family" not in s1 else (s2, s1)
+            if floor == "FF" and y0 == y1 == 13.0: room, other = "Living (double height)", "the courtyard (open to the sky)"   # R-15: the tall windows light the ground-floor living through its double height
             typ, sill, head, op, basis = kind(room, other, a, b, floor)
             w = round(abs(x1 - x0) + abs(y1 - y0), 3)
             faces = (side_name(a, b) + " · outside") if other == "outside" else other

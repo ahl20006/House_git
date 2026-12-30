@@ -201,7 +201,7 @@
 // ================= R-11 · light and ventilation per habitable room (data/windows_idea.csv; the floor = the clear area) =================
 #let hab = (
   ("GF", [Women's majlis], ("Women's majlis",), [two of its four panes face the covered north liwan]),
-  ("GF", [Living: the double height + the back liwan + the dining (one space through the #f2(dining-open) m opening)], living-names, [the dining has no window of its own]),
+  ("GF", [Living: the double height + the back liwan + the dining (one space through the #f2(dining-open) m opening)], living-names, [the dining has no window of its own; R-15: + W-F28 … W-F30]),
   ("GF", [Men's majlis], ("Men's majlis",), [R-11 (owner): the high south window 4.00 m long (x 4.60–8.60; was 2.60 m), in the bay between the columns C20 and C29]),
   ("GF", [Office], ("Office",), []),
   ("GF", [Kitchen], ("Kitchen",), []),
@@ -218,7 +218,8 @@
 #let hab-rows = hab.map(((fl, label, names, note)) => {
   let L = if fl == "GF" { GF } else { FF }
   let A = L.filter(r => r.name in names).map(r => r.clear).sum()
-  let g = glass-of(fl, names); let o = open-of(fl, names); let b = borrowed-of(fl, names)
+  let tall = if names == living-names { ("Living (double height)",) } else { () }   // R-15 (29 Dec 2026, owner): the three tall windows above the living's glazed doors are listed at first-floor level (W-F28 … W-F30) and light the ground-floor living
+  let g = glass-of(fl, names) + glass-of("FF", tall); let o = open-of(fl, names) + open-of("FF", tall); let b = borrowed-of(fl, names)
   (fl: fl, label: label, names: names, note: note, A: A, g: g, o: o, b: b, ok: g / A >= 0.08 - 1e-9 and o / A >= 0.04 - 1e-9)
 })
 #let hab-fail = hab-rows.filter(r => not r.ok)
@@ -259,8 +260,8 @@
   ("R-19", "partly", [no service door in the kitchen: #f1(k-to-out) m from the kitchen door through the passage to the one outside door on the step wall. R-13 (28 Dec 2026, owner): the outdoor counter and the grill are removed from the design (not needed; can be added later): taken as given; the site plan passes (S-04)]),
   ("R-20", "met", [the yard, its screen and the LPG cabinet as V11, moved with the east wall (M-09 PASS)]),
   ("R-21", "partly", [three linked spaces, #f2(living-axes) m² on axes = #f1(living-clear) clear (50–57 asked; V11 53.46): the dining is a room of its own through a #f2(dining-open) m opening, not one room; a table for 10 drawn]),
-  ("R-22", "partly", [the west wall solid with the arched entrance; the TV niche removed ("TV later"), no sofa drawn; the double-height part is #f1(wd(room(GF, "Living (double")).at(0) - 0.2) × #f1(wd(room(GF, "Living (double")).at(1) - 0.225) m clear]),
-  ("R-23", "partly", [the open sky 4.7 × 5.1 m and the north liwan with its seat; no TV; the furniture, the drainage and the lighting are to re-plan (L-03 CHECK)]),
+  ("R-22", "partly", [the west wall solid with the arched entrance; the TV niche removed; R-15: a TV-lift cabinet at the back liwan's north edge, facing the U bench; no sofa drawn; the double-height part is #f1(wd(room(GF, "Living (double")).at(0) - 0.2) × #f1(wd(room(GF, "Living (double")).at(1) - 0.125) m clear]),
+  ("R-23", "partly", [the open sky 4.7 × 5.1 m and the north liwan with its bench (R-15: north + west); no TV; the other furniture, the drainage and the lighting are to re-plan (L-03 CHECK)]),
   ("R-24", "partly", [level floor kept; no outdoor TV, the malqaf outlet at the liwan's north-east corner, the water and the tree not re-planned (L-03)]),
   ("R-25", "partly", [as V11 in concept (the filtered supply fan, the next size 900 m³/h: M-06); weaker: the north liwan and the service passage are outdoor air inside the plan (L-02)]),
   ("R-26", "met", [#f2(room(GF, "Office").clear) m² clear on the ground floor (≥ 12; V11 13.96 upstairs), a desk, a visitors' sofa, a bookcase; a family door and a guest door]),
@@ -310,7 +311,7 @@
   "25": ("R", [no colonnade: six fin columns rise to the roof in the walls (R-8)]), "26": ("K", []),
   "27": ("C", [no x 5.6 edge beam: the edge beams B-H / B-J fin to fin under the 0.50 m projections, guards to +1.10 (R-7, R-8)]),
   "28": ("R", [REMOVED (GF step 1): the service side's one outside door is the 1.00 opening on the step wall, through the service passage]), "29": ("H", []),
-  "30": ("C", [the west wall solid with the arched entrance (1.35); the TV niche removed ("TV later"); a U bench in the back liwan]), "31": ("K", []),
+  "30": ("C", [the west wall solid with the arched entrance (1.35); the TV niche removed; a U bench in the back liwan; R-15: a TV-lift cabinet at its open north edge]), "31": ("K", []),
   "32": ("C", [room and route doors 1.00 / 0.90; the main baths 0.80, the other baths and WCs 0.70: the owner's sizes (R-5), E-05 PASS on the routes]),
   "33": ("R", [moot: the suite bath is on the west with a 0.60 west window]), "34": ("H", []),
   "35": ("C", [the maid suite lengthwise on the east wall: #f2(maid-w) × #f2(maid-d) clear = #f2(maid.clear) m², the minimum kept with nothing to spare (GF steps 34–35)]),
@@ -328,7 +329,7 @@
   "56": ("C", [the parking bay kept; NO batteries and NO inverter in the house (R-4b)]), "57": ("H", []),
   "58": ("R", [bedroom 2 has no bath (FF-19); the family WC with basins at the north-east]),
   "59": ("C", [both stacks inside, none on the east wall; access panels to draw (M-08)]),
-  "60": ("C", [level floor kept; no TV; two liwans; the furniture, the water and the drains to re-plan (L-03)]),
+  "60": ("C", [level floor kept; no TV; two liwans (R-15: a bench in the north one); the water and the drains to re-plan (L-03)]),
   "61": ("R", [R-13 (28 Dec 2026, owner): the outdoor counter and the grill REMOVED from the design (can be added later; S-04 passes); no kitchen service door; the yard's screen, bins and LPG cabinet moved east with the wall and stay (M-09)]), "62": ("K", []),
   "63": ("C", [a new layout: 2.75 × 3.0 south of the lift, open to the riwaq, a WC compartment with a hinged 0.80 door (R-3 / R-4b / R-6); still no shower]),
   "64": ("K", []), "65": ("K", []),

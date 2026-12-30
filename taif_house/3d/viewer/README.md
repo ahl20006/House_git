@@ -1,9 +1,9 @@
-# Interactive 3D viewer · Taif / Palm House · the idea (final-2)
+# Interactive 3D viewer · Taif / Palm House · the idea (final-3)
 
 Open **`index.html`** in a browser (double-click: Edge or Chrome). It works from the file: no server, no internet.
 Drag to orbit, right-drag to move, wheel to zoom.
 
-No design change: the model is built from the frozen files (`idea-final-2`). Nothing is typed in twice.
+No design change: the model is built from the frozen files (`idea-final-3`). Nothing is typed in twice.
 
 ## Controls
 
@@ -48,9 +48,10 @@ python taif_house/3d/viewer/shots.py          # ends with "VIEWER CHECK PASSED"
 - Measured by `shots.py` in pure software drawing (no graphics chip at all), 1376 × 808: about 40 ms a frame for the
   bird's eye, 90 ms inside the courtyard; 20 and 40 ms while turning. With the shadows on: about 0.5 s a frame.
 
-## What differs from the plans, what is not modelled, what is assumed
+## What is not modelled, what is assumed
 
 The page lists these under *What is not modelled · assumed*; the list is `NOTES` and `ASSUMED` in `build_viewer.py`.
-The one difference from the frozen wall lines: the plans, the DXF and `3d/build_3d.py` draw a wall line between the living
-and the back liwan (y 16.65); the design describes the back liwan as open to the living, and the viewer shows it open
-(`VIEWER["open_edges"]`). No design file is changed: the owner to confirm.
+Since R-15 (29 Dec 2026, the owner's decisions) the viewer no longer differs from the plans: the back liwan is open to the
+double height in the wall lines themselves (`VIEWER["open_edges"]` is empty), the solid wall with three tall windows above
+the living's glazed doors, the north liwan's bench (north piece + west arm) and the back liwan's TV-lift cabinet come from
+the same files as the plans.

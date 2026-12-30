@@ -1,4 +1,4 @@
-"""build_viewer.py · Taif / Palm House · the idea (final-2) · writes 3d/viewer/data.js for the interactive viewer 3d/viewer/index.html.
+"""build_viewer.py · Taif / Palm House · the idea (final-3) · writes 3d/viewer/data.js for the interactive viewer 3d/viewer/index.html.
 
 Run from anywhere:   python taif_house/3d/viewer/build_viewer.py
 NO DESIGN CHANGE: nothing is typed in twice. The geometry is READ from the frozen files:
@@ -9,7 +9,7 @@ NO DESIGN CHANGE: nothing is typed in twice. The geometry is READ from the froze
   studies/g7_roof.typ                     the facade language: plinth, band, cornice, the malqaf's slots, the ground level (#let lines)
   studies/structure.typ <dxf-structure>   the six fins and their pilasters, the columns, the RC lift core; `st`: the stair's riser and going
   studies/r4a_review.typ `st`             the stair's place in its well (half landing, first riser)
-  presentation.typ gf-furniture           the back liwan's U bench
+  presentation.typ gf-furniture           the two liwans' benches, the back liwan's TV-lift cabinet (R-15)
   design_gf.typ inner-boxes               the courtyard's olive pot and water trough
   base.typ, design_gf.typ                 the site: the land's boundary, the lane, the driveway, the placement of the house (shift)
 The viewer's own numbers (colours, assumed heights of the bench, the trough and the pot, the preset views) are in VIEWER below, each marked ASSUMED.
@@ -41,7 +41,8 @@ NUM = r"(-?\d+(?:\.\d+)?)"
 
 # ---------- the viewer's own numbers ----------
 VIEWER = {
-    "bench_height": 0.45,        # ASSUMED: the back liwan's U bench (the plans give its depth 0.72 only)
+    "bench_height": 0.45,        # ASSUMED: the liwans' benches (the plans give their depth 0.72 only)
+    "cabinet_height": 0.75,      # R-15 (owner): the back liwan's TV-lift cabinet, about 0.75 high (its depth 0.40 is assumed in the plans)
     "trough_height": 0.45,       # ASSUMED: the courtyard's water trough (plan size 2.1 × 0.95 from design_gf.typ)
     "pot_height": 0.60,          # ASSUMED: the olive's fixed pot (Ø 1.0 from design_gf.typ); the crown is a plain ball
     "glass_guard": 0.02,
@@ -51,8 +52,7 @@ VIEWER = {
     "malqaf_slots": {"short": 3, "long": 4},   # studies/g7_roof.typ draws 3 slots on the 1.6 m face; 4 on the 2.4 m face is ASSUMED
     # Edges that the frozen wall lines (and so the plans, the DXF and 3d/build_3d.py) draw as a WALL, but that the design describes as OPEN.
     # The viewer shows them open and says so in its notes; the design files are NOT changed (the owner to confirm).
-    "open_edges": [{"floor": "GF", "a": (4.25, 16.65), "b": (8.95, 16.65),
-                    "why": "the back liwan is open to the double-height living between the fins F-W3 / F-E3 (design_gf.typ, presentation.typ: 'at its south end the back liwan'; studies/g5_environment.typ L-03: 'the living is open to the back liwan'; the view from the bench)"}],
+    "open_edges": [],            # none since R-15 (29 Dec 2026): the owner opened the back liwan to the double height in the plans themselves
 }
 COLOURS = {   # light and calm, V11's facade language: off-white walls, a light stone base, light grey paving, light blue glass
     "wall": ["#f4f1ea", 1], "slab": ["#eeebe3", 1], "base": ["#e0d6c2", 1], "paving": ["#d2d2ce", 1], "roof": ["#cdcdc8", 1],
@@ -308,6 +308,7 @@ SNAP = 0.02
 n_open = {"door": 0, "opening": 0, "window": 0}
 wall_fp = {"GF": [], "FF": []}
 n_opened = 0
+n_lintel = 0
 for w in M["walls"]:
     fl, grp = w["floor"], w["floor"].lower()
     z0, z1, t, at, vert, lo, hi = w["z0"], w["z1"], w["t"], w["at"], w["vertical"], w["from"], w["to"]
@@ -346,6 +347,13 @@ for w in M["walls"]:
         n_open[o["kind"]] += 1
         cur = max(cur, u1)
     piece(cur, hi + t / 2, z0, z1, "wall")
+    if fl == "FF" and not vert and abs(at - 13.0) < SNAP:
+        # R-15: the solid wall above the living's glazed doors stands over a void on both sides (no slab edge closes the gap between the
+        # ground-floor wall's head and the first-floor wall's foot): the lintel / transfer beam B-N of studies/structure.typ, drawn as wall
+        gf_head = next(g_["z1"] for g_ in M["walls"] if g_["floor"] == "GF" and not g_["vertical"] and abs(g_["at"] - at) < SNAP)
+        add(box(lo - t / 2, at - t / 2, hi + t / 2, at + t / 2), gf_head, z0, "ff", "wall")
+        n_lintel = 1
+assert n_lintel == 1, "the wall above the living's glazed doors (y 13.0, first floor) was not found in the frozen model"
 assert n_opened == len(VIEWER["open_edges"]), "an open edge of VIEWER was not found among the frozen wall stretches"
 loose = [o for o in M["openings"] if not o.get("wall")]
 g = M["roof"].get("court_guard")
@@ -439,7 +447,11 @@ LABELS.append({"g": "ff", "t": "Stair (arrival)", "p": [round((st_s["x0"] + st_s
 
 # ---------- the back liwan's U bench · the courtyard's trough and olive ----------
 benches = boxes_with(text("presentation.typ"), "gf-furniture", "bench")
-assert len(benches) == 3, f"the back liwan's bench: {len(benches)} boxes found, 3 expected"
+assert len(benches) == 5, f"the liwans' benches: {len(benches)} boxes found, 5 expected (the back liwan's U: 3; the north liwan's, R-15: 2)"
+cabinets = boxes_with(text("presentation.typ"), "gf-furniture", "TV-lift cabinet")
+assert len(cabinets) == 1, "the back liwan's TV-lift cabinet (R-15) was not found in gf-furniture"
+for b, _ in cabinets:
+    add(rect(b), FIN["GF"], FIN["GF"] + VIEWER["cabinet_height"], "gf", "bench")
 for b, _ in benches:
     add(rect(b), FIN["GF"], FIN["GF"] + VIEWER["bench_height"], "gf", "bench")
 for b, _ in boxes_with(gf_typ, "inner-boxes", "water trough"):
@@ -452,6 +464,11 @@ for b, _ in boxes_with(gf_typ, "inner-boxes", "olive"):
     crown = trimesh.creation.icosphere(subdivisions=1, radius=0.6)
     crown.apply_translation([cx, cy, FIN["GF"] + 2.1])
     add_mesh(crown, "gf", "plant")
+    olive_at = [round(cx, 3), round(cy, 3), round(rad, 3)]
+# the loose items as plain boxes (x0, y0, x1, y1, height), for the renders (renders/render_final.py dresses them: cushions, a tree)
+FURNITURE = {"benches": [b + [VIEWER["bench_height"]] for b, _ in benches], "cabinet": [b + [VIEWER["cabinet_height"]] for b, _ in cabinets],
+             "low_table": [b for b, _ in boxes_with(text("presentation.typ"), "gf-furniture", "low table")],
+             "trough": [b + [VIEWER["trough_height"]] for b, _ in boxes_with(gf_typ, "inner-boxes", "water trough")], "olive": olive_at}
 
 # ---------- the roof (studies/g7_roof.typ: every position PROPOSED by that study) ----------
 north = box(-5, -5, 30, RF["y-step"])
@@ -546,16 +563,16 @@ PRESETS = [
 NOTES = [
     "Arches: every door and opening is drawn with a straight head (door heads 2.10, opening heads 2.40: assumed in the frozen model).",
     "Door leaves, window frames and bars, furniture, fixtures, beams, the lift car, handrails: not in the data as 3D, not drawn.",
-    "DIFFERS FROM THE PLANS: the plans, the DXF and the frozen 3D model draw a wall line between the living and the back liwan (y 16.65, between the fins); the design describes the back liwan as open to the living, so the viewer shows it OPEN. The owner to confirm; no design file is changed.",
-    "The living's upper glass wall onto the courtyard (first floor, y 13.0 between the fins) is not defined in the plans: drawn OPEN.",
-    "The north liwan has NO bench in the data (\"bench: to re-plan\"): only the back liwan's U bench is drawn.",
+    "The north liwan's bench (R-15): the north piece and the west arm as in the plans; NO east arm (the malqaf's outlet and the passage's opening stand there).",
+    "The back liwan's TV-lift cabinet (R-15) is a plain closed box; its floor box (power + HDMI + data) is not drawn.",
+    "The three tall windows above the living's glazed doors (R-15): plain glass, no frames; the lintel beam under them is drawn as wall.",
     "The partition and door under the stair (the utility room) and the powder room's WC compartment are not in the rooms' files: not drawn.",
     "Columns inside the walls and the RC shear walls are not seen (the walls cover them); the lift core's walls are tinted grey.",
     "The roof's walkways, outlets, the ladder and the equipment itself: the service zones are plain boxes at the study's heights.",
     "The site: only the land's boundary (a low kerb), the lane's line and the driveway; no boundary walls, gate, palms, old house or yard items.",
 ]
 ASSUMED = [
-    f"bench height {VIEWER['bench_height']} m, water trough {VIEWER['trough_height']} m, the olive's pot {VIEWER['pot_height']} m and its crown",
+    f"bench height {VIEWER['bench_height']} m, the TV-lift cabinet {VIEWER['cabinet_height']} m high (owner) and 0.40 m deep, water trough {VIEWER['trough_height']} m, the olive's pot {VIEWER['pot_height']} m and its crown",
     "the parapets on the south court's three inner sides (at the south wings' parapet level)",
     "the malqaf head's cap and the slots on its four faces (the study draws one face)",
     "window sills and heads: from data/windows_idea.csv (assumed there by window type)",
@@ -576,13 +593,13 @@ for (group, mat), parts in sorted(BUF.items()):
     meshes.append({"g": group, "m": mat, "nv": int(len(V)), "nt": int(len(F)), "v": b64(np.round(V, 4))})
 ext = outer_face.bounds
 data = {
-    "version": M["version"], "title": "Taif / Palm House · the idea (final-2) · interactive 3D",
+    "version": M["version"], "title": "Taif / Palm House · the idea (final-3) · interactive 3D",
     "materials": COLOURS, "legend": LEGEND, "meshes": meshes, "labels": LABELS, "presets": PRESETS,
     "sun": {k: v["dir"] for k, v in M["sun"]["positions"].items()}, "sun_info": {k: [v["azimuth"], v["elevation"]] for k, v in M["sun"]["positions"].items()},
     "latitude": M["sun"]["latitude"], "true_north_deg": tn_deg,
     "extent": {"x": [ext[0], ext[2]], "y": [ext[1], ext[3]], "z": [GROUND, RLV["malqaf"]]},
     "levels": {"GF": FIN["GF"], "FF": FIN["FF"], "roof": RLV["roof-fin"], "ground": GROUND},
-    "notes": NOTES, "assumed": ASSUMED,
+    "notes": NOTES, "assumed": ASSUMED, "furniture": FURNITURE,
     "counts": {"walls": len(M["walls"]), "doors": n_open["door"], "openings": n_open["opening"], "windows": n_open["window"],
                "open_edges": len(loose), "rooms": len(GF) + len(FF), "free_columns": n_free, "triangles": tris, "draw_calls": len(meshes)},
 }
