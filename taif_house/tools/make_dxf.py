@@ -105,7 +105,15 @@ west = (ROOT / "studies" / "guest_wing.typ").read_text(encoding="utf-8")
 fixtures += [((float(a) + WEST[0], float(b) + WEST[1]), (float(c) + WEST[0], float(d) + WEST[1]), clean(l)) for a, b, c, d, l in
              re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", grab(west, "fixtures"))]
 fixtures += [((float(a), float(b)), (float(c), float(d)), clean(l)) for a, b, c, d, l in
-             re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", pres_block("gf-furniture"))]   # majlis seating, the U bench, the dining table
+             re.findall(r"\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*(-?[\d.]+),\s*\[(.*?)\]\s*\)", pres_block("gf-furniture"))]   # majlis seating, the north liwan's bench, the dining table
+# R-16 (30 Dec 2026, owner): the loose furniture (presentation.typ `gf-loose`, one line): a curved sofa, a round table, two armchairs, a rug, the chandelier's centre, the spare floor box
+_lm = re.search(r"^#let gf-loose = (.*)$", (ROOT / "presentation.typ").read_text(encoding="utf-8"), re.M)
+if not _lm: raise SystemExit("ERROR: presentation.typ gf-loose not found")
+_n = lambda pat: [float(v) for v in re.search(pat, _lm.group(1)).groups()]
+_sc = _n(r"sofa: \(c: \(([\d.]+), ([\d.]+)\), r: ([\d.]+), ri: ([\d.]+)\)"); _tb = _n(r"table: \(c: \(([\d.]+), ([\d.]+)\), r: ([\d.]+)\)")
+_ch = _n(r"chairs: \(\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\), \(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)\)"); _rg = _n(r"rug: \(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)")
+LOOSE = {"sofa_c": (_sc[0], _sc[1]), "sofa_r": _sc[2], "sofa_ri": _sc[3], "table_c": (_tb[0], _tb[1]), "table_r": _tb[2], "chandelier": tuple(_n(r"chandelier: \(([\d.]+), ([\d.]+)\)")), "box": tuple(_n(r"box: \(([\d.]+), ([\d.]+)\)"))}
+loose_boxes = [((_ch[0], _ch[1]), (_ch[2], _ch[3]), "armchair (loose)"), ((_ch[4], _ch[5]), (_ch[6], _ch[7]), "armchair (loose)"), ((_rg[0], _rg[1]), (_rg[2], _rg[3]), "")]
 solid = [((float(a) + EAST[0], float(b)), (float(c) + EAST[0], float(d)), clean(l)) for a, b, c, d, l in
          re.findall(PAIR + r",\s*" + PAIR + r",\s*\[(.*?)\]", grab(east, "solid"))]
 
@@ -189,6 +197,7 @@ LAYERS = {   # name: (ACI colour, linetype, description)
     "WINDOWS": (4, "CONTINUOUS", "windows"),
     "WALLS-SPECIAL": (7, "CONTINUOUS", "solid walls of the east block (studies/east_wing.typ)"),
     "FIXTURES": (8, "DASHED", "counters, machines, bed, wardrobe, shower, WC, basins (east block); hospitality counter, basin counter, trough, shoe cabinet (west block)"),
+    "FURNITURE-LOOSE": (9, "DASHED", "R-16: loose furniture, indicative (the back liwan's curved sofa and round table, the double height's two armchairs and rug, the chandelier's centre, the spare floor box under the rug)"),
     "MARKS": (4, "DASHED", "boxes inside a host room (under-stair store, the liwans, the fins' notes) and the beams in the ground-floor ceiling"),
     "ENTRIES": (30, "CONTINUOUS", "entry arrows"),
     "ANNOTATION": (7, "CONTINUOUS", "title, north arrow, scale bar"),
@@ -265,6 +274,19 @@ for a, b, l in solid:
 for a, b, l in fixtures:
     pline([place(p) for p in ((a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1]))], "FIXTURES")
     label(place(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)), l, "FIXTURES", h=0.07)
+# R-16 (30 Dec 2026, owner): the loose furniture of the back liwan and the double height (presentation.typ `gf-loose`), dashed, indicative
+for a, b, l in loose_boxes:
+    pline([place(p) for p in ((a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1]))], "FURNITURE-LOOSE")
+    label(place(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)), l, "FURNITURE-LOOSE", h=0.07)
+_arc = lambda c, r, n=24: [(c[0] + r * math.cos(math.pi * k / n), c[1] + r * math.sin(math.pi * k / n)) for k in range(n + 1)]
+pline([place(p) for p in _arc(LOOSE["sofa_c"], LOOSE["sofa_r"]) + _arc(LOOSE["sofa_c"], LOOSE["sofa_ri"])[::-1]], "FURNITURE-LOOSE")
+label(place((LOOSE["sofa_c"][0], LOOSE["sofa_c"][1] + (LOOSE["sofa_r"] + LOOSE["sofa_ri"]) / 2)), "curved sofa 4.0 x 2.0 (loose)", "FURNITURE-LOOSE", h=0.07)
+msp.add_circle(dxf(place(LOOSE["table_c"])), LOOSE["table_r"], dxfattribs={"layer": "FURNITURE-LOOSE"})
+label(place(LOOSE["table_c"]), "round table 1.0 dia", "FURNITURE-LOOSE", h=0.06)
+msp.add_circle(dxf(place(LOOSE["chandelier"])), 0.25, dxfattribs={"layer": "FURNITURE-LOOSE"})
+label(place((LOOSE["chandelier"][0], LOOSE["chandelier"][1] - 0.4)), "chandelier above (note)", "FURNITURE-LOOSE", h=0.06)
+msp.add_circle(dxf(place(LOOSE["box"])), 0.08, dxfattribs={"layer": "FURNITURE-LOOSE"})
+label(place((LOOSE["box"][0], LOOSE["box"][1] - 0.2)), "floor box: power, HDMI, data (spare, under the rug)", "FURNITURE-LOOSE", h=0.06)
 
 for p, d, l in entries:
     tip = place(p)

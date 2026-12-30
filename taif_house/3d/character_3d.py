@@ -1,4 +1,4 @@
-"""character_3d.py · Taif / Palm House · THE IDEA (final-3) · the CHARACTER STUDY (STYLE STUDY, PROVISIONAL).
+"""character_3d.py · Taif / Palm House · THE IDEA (final-4, R-16) · the CHARACTER STUDY (STYLE STUDY, PROVISIONAL).
 Ported from V11's character study (30 Dec 2026): the same palette and language (cream plaster, the honey-tone render of the bands, the copings
 and the plinth, sand outdoor porcelain, light marble-look porcelain inside, walnut timber, black steel divided-lite windows, the sun and its
 shadows), on the idea's model. Called by build_3d.py after the model is built; reads 3d/character.yaml and the model's own data and adds the
@@ -283,8 +283,8 @@ def build(g):
     gft = (ROOT / P["sources"]["outline"]).read_text(encoding="utf-8")
     fu = C["furnishing"]
     benches = boxes_with(pres, "gf-furniture", "bench")
-    if len(benches) != 6:
-        raise SystemExit(f"ERROR: the liwans' benches: {len(benches)} boxes in gf-furniture, 6 expected (the back liwan's U: 3; the north liwan's near-U: 3)")
+    if len(benches) != 3:   # R-16 (30 Dec 2026, owner): the back liwan's built-in U bench is removed (loose furniture); the north liwan's near-U stays
+        raise SystemExit(f"ERROR: the liwans' benches: {len(benches)} boxes in gf-furniture, 3 expected (the north liwan's near-U; none in the back liwan since R-16)")
     bh, cu = fu["bench_height"], fu["cushion"]
     seats, backs_c, bases = [], [], []
     for x0, y0, x1, y1 in benches:
@@ -308,22 +308,47 @@ def build(g):
     emit("props", "honey", "liwan_benches", bases, boxes=len(benches), height=bh)
     emit("props", "sand", "bench_seat_cushions", seats)
     emit("props", "cushion", "bench_back_cushions", backs_c)
-    cabinets = boxes_with(pres, "gf-furniture", "TV-lift cabinet")
-    emit("props", "timber", "tv_lift_cabinet", [m for b_ in cabinets for m in parts(rect(b_), gf, gf + fu["cabinet_height"])], boxes=cabinets, height=fu["cabinet_height"], note="closed; the TV hidden inside")
-    lows = boxes_with(pres, "gf-furniture", "low table")
-    low = []
-    for b_ in lows:
-        low += parts(rect(b_).buffer(-0.12, join_style=2), gf + fu["low_table"] - 0.05, gf + fu["low_table"]) + parts(rect(b_).buffer(-0.3, join_style=2), gf, gf + fu["low_table"] - 0.05)
-    emit("props", "timber", "back_liwan_low_table", low)
-    # the double height: a large rug, a low coffee table, the chandelier
+    # R-16 (30 Dec 2026, owner): NO TV-lift cabinet, no built-in bench and no low table in the back liwan: LOOSE furniture, READ from presentation.typ `gf-loose`
+    # (a curved sofa, a round marble table, two armchairs, one rug over both zones); simple blocks, heights assumed (character.yaml furnishing.loose)
+    lm = re.search(r"^#let gf-loose = (.*)$", pres, re.M)
+    if not lm:
+        raise SystemExit("ERROR: presentation.typ gf-loose (the loose furniture, R-16) not found")
+    num = lambda pat: [float(v) for v in re.search(pat, lm.group(1)).groups()]
+    sx, sy, sr, sri = num(r"sofa: \(c: \(([\d.]+), ([\d.]+)\), r: ([\d.]+), ri: ([\d.]+)\)")
+    tx, ty, tr_ = num(r"table: \(c: \(([\d.]+), ([\d.]+)\), r: ([\d.]+)\)")
+    chs = num(r"chairs: \(\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\), \(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)\)")
+    rug = num(r"rug: \(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)")
+    lo = fu["loose"]
+    south = box(sx - sr - 0.1, sy, sx + sr + 0.1, sy + sr + 0.1)                      # the sofa is the SOUTH half of the ring: open to the north, to the double height
+    ring_ = lambda r0, r1: disc((sx, sy), r1, 12).difference(disc((sx, sy), r0, 12)).intersection(south)
+    emit("props", "sand", "curved_sofa", parts(ring_(sri, sr), gf, gf + lo["seat"] - 0.12), centre=[sx, sy], radius=[sri, sr], note="loose furniture (R-16), indicative")
+    emit("props", "cushion", "curved_sofa_cushions", parts(ring_(sri + 0.03, sr - lo["back_t"]), gf + lo["seat"] - 0.12, gf + lo["seat"]) + parts(ring_(sr - lo["back_t"], sr), gf + lo["seat"] - 0.12, gf + lo["back"]))
+    emit("props", "porcelain", "round_table", parts(disc((tx, ty), tr_, 12), gf + lo["table"] - 0.04, gf + lo["table"]) + parts(disc((tx, ty), tr_ * 0.4, 8), gf, gf + lo["table"] - 0.04), centre=[tx, ty], radius=tr_, note="marble (R-16)")
+    seats_l, cush_l = [], []
+    for x0, y0, x1, y1 in (chs[0:4], chs[4:8]):                                        # the two armchairs face SOUTH (the back liwan): the back on the north side, an arm each side
+        seats_l += parts(box(x0, y0, x1, y1), gf, gf + lo["seat"] - 0.12) + parts(box(x0, y0, x0 + 0.16, y1), gf + lo["seat"] - 0.12, gf + lo["arm"]) + parts(box(x1 - 0.16, y0, x1, y1), gf + lo["seat"] - 0.12, gf + lo["arm"])
+        cush_l += parts(box(x0 + 0.16, y0 + lo["back_t"], x1 - 0.16, y1 - 0.02), gf + lo["seat"] - 0.12, gf + lo["seat"]) + parts(box(x0 + 0.16, y0, x1 - 0.16, y0 + lo["back_t"]), gf + lo["seat"] - 0.12, gf + lo["back"])
+    emit("props", "sand", "armchairs", seats_l, boxes=[chs[0:4], chs[4:8]])
+    emit("props", "cushion", "armchair_cushions", cush_l)
+    # the double height: one large rug joining both zones (gf-loose), the chandelier
     dh = next(r for r in g["GF"] if r["name"].startswith("Living (double height)"))
     dpoly = Polygon(dh["pts"])
     cx, cy = dpoly.centroid.x, dpoly.centroid.y
-    rg, ct, ch = fu["rug"], fu["coffee_table"], fu["chandelier"]
-    emit("props", "rug", "double_height_rug", parts(box(cx - rg["size"][0] / 2, cy - rg["size"][1] / 2, cx + rg["size"][0] / 2, cy + rg["size"][1] / 2), gf, gf + 0.015), size=rg["size"])
-    emit("props", "sand", "double_height_rug_field", parts(box(cx - rg["size"][0] / 2 + rg["border"], cy - rg["size"][1] / 2 + rg["border"], cx + rg["size"][0] / 2 - rg["border"], cy + rg["size"][1] / 2 - rg["border"]), gf + 0.015, gf + 0.02))
-    tb = box(cx - ct["size"][0] / 2, cy - ct["size"][1] / 2, cx + ct["size"][0] / 2, cy + ct["size"][1] / 2)
-    emit("props", "timber", "coffee_table", parts(tb, gf + ct["height"] - 0.05, gf + ct["height"]) + parts(tb.buffer(-0.15, join_style=2), gf + 0.02, gf + ct["height"] - 0.05), size=ct["size"], height=ct["height"])
+    rg, ch = fu["rug"], fu["chandelier"]
+    emit("props", "rug", "double_height_rug", parts(box(*rug), gf, gf + 0.015), box=rug)
+    emit("props", "sand", "double_height_rug_field", parts(box(rug[0] + rg["border"], rug[1] + rg["border"], rug[2] - rg["border"], rug[3] - rg["border"]), gf + 0.015, gf + 0.02))
+    # R-16 (owner): the living's face on the courtyard (y 13.0) as ONE glazed composition: a BLACK spandrel panel on the edge beam between the lower glazing's head and the
+    # tall windows' sill, and the fixed screen's mullions under the tall windows' jambs (data/windows_idea.csv)
+    import csv as _csv
+    wrows = list(_csv.DictReader((ROOT / "data" / "windows_idea.csv").open(encoding="utf-8-sig", newline="")))
+    low = next(r for r in wrows if r["floor"] == "GF" and r["y0"] == "13.0" and r["y1"] == "13.0")
+    talls = [r for r in wrows if r["floor"] == "FF" and r["y0"] == "13.0" and r["y1"] == "13.0"]
+    if len(talls) != 3:
+        raise SystemExit(f"ERROR: the living's tall windows: {len(talls)} in data/windows_idea.csv, 3 expected")
+    x_a, x_b, head = float(low["x0"]), float(low["x1"]), float(low["head"])
+    sill_t = min(float(r["sill"]) for r in talls) + STOREY["FF"][0] + 0.08            # the tall windows' sill above ±0.00 (the schedule gives it above the first floor +3.60)
+    emit("base", "steel", "spandrel_panel", parts(box(x_a, 13.0 - 0.125 - 0.03, x_b, 13.0 - 0.125), head, sill_t), x=[x_a, x_b], z=[head, round(sill_t, 3)], note="black glass / black metal, the frames' colour (R-16)")
+    emit("base", "steel", "screen_mullions", [m for r in talls for x in (float(r["x0"]), float(r["x1"])) for m in parts(box(x - 0.025, 13.0 - 0.05, x + 0.025, 13.0 + 0.05), gf, head)], n=2 * len(talls))
     soffit = STOREY["FF"][1]
     zc = gf + ch["height"]
     rods = parts(disc((cx, cy), 0.012, 4), zc, soffit)
@@ -352,7 +377,7 @@ def build(g):
             s_.apply_translation([ox + dx, oy + dy, gf + dz])
             crowns.append(s_)
         emit("props", "foliage", f"olive_crown_{k}", crowns, at=[round(ox, 3), round(oy, 3)])
-    rec["furnishing"] = {"benches": benches, "cabinets": cabinets, "low_tables": lows, "double_height_centre": [round(cx, 3), round(cy, 3)], "chandelier": lights[0]}
+    rec["furnishing"] = {"benches": benches, "loose": {"sofa": [sx, sy, sr, sri], "table": [tx, ty, tr_], "chairs": [chs[0:4], chs[4:8]], "rug": rug}, "double_height_centre": [round(cx, 3), round(cy, 3)], "chandelier": lights[0]}
 
     # ---------- the site (V11's site frame: origin peg M1, the house = CSV + shift; the placement is unchanged): the existing farm, the driveway, the paths, the garden ----------
     st_site = C.get("site")
@@ -396,7 +421,7 @@ def build(g):
     rec["flags"] = [
         "Character study (3d/character.yaml), THE IDEA: a STYLE STUDY, PROVISIONAL: V11's palette and language on the idea's model (cream plaster; the honey-tone render of the plinth, "
         "the band, the main cornice, the copings, the quoins, the fins and the pilasters; sand outdoor porcelain; marble-look porcelain inside; walnut; black steel divided-lite windows); flat colours, the sun and its shadows",
-        "Character study: simple blocks for the two liwan benches with their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, "
+        "Character study: simple blocks for the north liwan's bench with its cushions, the LOOSE furniture of R-16 (the back liwan's curved sofa and round table, the double height's two armchairs, the rug, the chandelier), the black spandrel panel and the screen's mullions on y 13.0, the olive and the water trough, "
         "the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
         "Character study: the site's elements are V11's (the same placement on the site): the existing farm approximate, the paths and the garden proposals of studies/site_plan.typ",
     ]

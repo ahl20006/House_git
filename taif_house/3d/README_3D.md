@@ -1,4 +1,4 @@
-# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026; the design frozen in R-13 / R-14, 28 Dec 2026; the owner's decisions of R-15 / R-15b, 29–30 Dec 2026; the character study ported to the idea, 30 Dec 2026)
+# 3D model · Taif / Palm House · V11-idea (R-12, 24 Dec 2026; the design frozen in R-13 / R-14, 28 Dec 2026; the owner's decisions of R-15 / R-15b, 29–30 Dec 2026; the character study ported to the idea, 30 Dec 2026; R-16, 30 Dec 2026: the model data only, see the note below)
 
 **R-12 (owner): this folder now holds the model of THE IDEA** (branch `idea-ne-corner`). Until R-12 it held V11's model
 (the 1.55 m projection on a colonnade, the suite court and its ladder, the enclosure W3, the outdoor kitchen, V11's character
@@ -15,13 +15,17 @@ python taif_house/tools/check_idea.py # runs both, with the documents and the DX
 Open `3d/viewer.html` in a browser (it works from the file, no server). Needs: `pip install trimesh shapely numpy pyyaml
 mapbox_earcut`, and `typst` on PATH.
 
-## The interactive viewer (final-3, 29 Dec 2026)
+## The interactive viewer (data: final-4, R-16, 30 Dec 2026; its screenshots: final-3)
 
 `3d/viewer/index.html`: the owner's orbit model (floors, hide roof, section cuts, labels, eight preset views, the sun for Taif),
 built from the same frozen files by `3d/viewer/build_viewer.py`; checked and photographed by `3d/viewer/shots.py`
 (`3d/viewer/shots/`). See `3d/viewer/README.md`. `3d/viewer.html` (below) stays the plain check model.
 
 ## The character study (style views) · now THE IDEA
+
+> **R-16 (30 Dec 2026):** the model data (the GLB, `model_summary.json`, the viewer's `data.js`) is rebuilt for R-16, but NO image was
+> re-shot (the owner's instruction). The ten `char_*.png`, `char_sheet.png` and the viewer's `shots/` still show the R-15b state: the back
+> liwan's U bench and TV-lift cabinet, the living's two lower panes with a pier, no spandrel panel.
 
 `3d/character_3d.py` + `3d/character.yaml`, ported from V11's on 30 Dec 2026: **a style study, provisional, not a design decision.**
 The palette and the language are V11's, kept exactly: cream plaster; the honey-tone render of the plinth, the band, the main
@@ -30,10 +34,11 @@ divided-lite windows; the sun (21 December, noon) and its shadows. `build_3d.py`
 plain model in the same GLB and `viewer.html` shows them only with **character** on.
 
 - **The idea's own elements, simple blocks:** the six fins and their first-floor pilasters in the honey render; the three tall
-  narrow windows of the double height in black steel; both liwan benches (the back U, the north near-U) with seat and back
-  cushions; in the double height a rug, a low coffee table and a hanging chandelier (a point light at night) and the closed
-  TV-lift cabinet at the back liwan's north edge; the olive and the water trough in the courtyard; the malqaf head with timber
-  louvres. The benches, the cabinet, the low table, the trough and the pot are read from the plans; the heights and the loose
+  narrow windows of the double height in black steel; the north liwan's near-U bench with seat and back
+  cushions; since R-16 the LOOSE furniture (the back liwan's curved sofa and round table, the double height's two armchairs,
+  one rug over both zones) and a hanging chandelier (a point light at night), the black spandrel panel and the fixed screen's
+  mullions on the living's courtyard face (no TV cabinet, no built-in bench in the back liwan); the olive and the water trough in the courtyard; the malqaf head with timber
+  louvres. The bench, the loose furniture's places, the trough and the pot are read from the plans; the heights and the loose
   items are in `character.yaml` (assumed).
 - **Dropped with V11's house:** the projection's colonnade, arcade and soffit, the arched windows and W3, the suite court,
   the pergola, the sunken seating and the courtyard's furniture, the outdoor TV, the enclosure, the outdoor kitchen, the TV

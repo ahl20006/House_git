@@ -59,8 +59,8 @@
   Dg("Powder room · WC compartment (hinged, a 0.80 leaf, opens out: R-6)", (0.15, 8.5), (1.05, 8.5), "hinged", "bath", ox: true),   // R-6 (21 Dec 2026, owner): no sliding door (R-5: (0.95, 8.5)–(1.75, 8.5), sliding)
   Dg("Powder room ← riwaq (opening, no door)", (2.75, 8.3), (2.75, 9.65), "open", "opening"),
   Dg("Courtyard glass door ← riwaq (sliding, indicative)", (4.25, 9.1), (4.25, 10.5), "glass", "route", note: "panels not in the files"),
-  Dg("Office ← riwaq (family door)", (2.75, 10.8), (2.75, 11.8), "hinged", "room"),
-  Dg("Office ← serving passage (guest door)", (0.2, 16.6), (1.2, 16.6), "hinged", "room"),
+  // R-16 (30 Dec 2026, the owner's decision): the office's family door from the riwaq REMOVED: a solid wall; the office keeps ONE door (the next row) · before: Dg("Office ← riwaq (family door)", (2.75, 10.8), (2.75, 11.8), "hinged", "room")
+  Dg("Office ← serving passage (its one door, R-16)", (0.2, 16.6), (1.2, 16.6), "hinged", "room"),
   Dg("Serving door 1 ← riwaq", (2.75, 16.75), (2.75, 17.75), "hinged", "route"),
   Dg("Serving door 2 ← guest passage", (0.1, 18.0), (1.15, 18.0), "hinged", "route"),
   Dg("Guest WC ← basins room", (1.65, 19.25), (2.55, 19.25), "hinged", "bath", v11x: true),
@@ -176,7 +176,7 @@
   ("Family lobby + riwaq", ((3.5, 18.0), X-fam), [family entry (from its south end)]),
   ("Stair", ((1.3875, 3.9), (2.07, 3.9875), (3.5, 3.9875), X-fam), [the start strip → riwaq → family entry]),
   ("Family powder room", ((2.75, 8.975), (3.5, 8.975), X-fam), [riwaq → family entry]),
-  ("Office", ((0.65, 16.6), (0.625, 18.0), (0.75, 21.4), (0.75, 22.2), X-guest), [serving passage → guest entrance (family door → family entry: #f1(plen(((2.75, 11.25), (3.5, 11.25), X-fam))) m)]),
+  ("Office", ((0.65, 16.6), (0.625, 18.0), (0.75, 21.4), (0.75, 22.2), X-guest), [serving passage → guest entrance; or serving passage → riwaq → family entry (R-16: ONE door, from the serving passage; the family door from the riwaq removed)]),
   ("Courtyard", ((8.95, 7.2), (11.45, 7.2), X-serv), [north liwan → service passage → outside door (glass door → riwaq → family entry: #f1(plen(((4.25, 9.8), (3.5, 9.8), X-fam))) m)]),
   ("Living (double height)", ((4.25, 13.8), (3.5, 13.8), X-fam), [the arch → riwaq → family entry]),
   ("Back liwan (indoor)", ((6.6, 16.65), (4.6, 13.8), (4.25, 13.8), (3.5, 13.8), X-fam), [living → riwaq → family entry]),

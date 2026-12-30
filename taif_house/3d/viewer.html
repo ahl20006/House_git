@@ -81,7 +81,7 @@
   const rgb = c => new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
   if (CH) {
     $('pergola').checked = !!CH.defaults.pergola; $('sunken').checked = !!CH.defaults.sunken;
-    $('chrnote').textContent = 'THE IDEA (final-3): V11\'s palette and language on the idea\'s model: cream plaster, the honey-tone render (plinth, band, cornice, copings, quoins, the six fins and their pilasters), sand outdoor porcelain, marble-look porcelain inside, walnut, black steel divided-lite windows; simple blocks for the two liwan benches and their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head\'s timber louvres. A STYLE STUDY, PROVISIONAL.';
+    $('chrnote').textContent = 'THE IDEA (final-4, R-16): V11\'s palette and language on the idea\'s model: cream plaster, the honey-tone render (plinth, band, cornice, copings, quoins, the six fins and their pilasters), sand outdoor porcelain, marble-look porcelain inside, walnut, black steel divided-lite windows; simple blocks for the north liwan\'s bench and its cushions, the loose furniture of R-16 (a curved sofa, a round table, two armchairs, a rug), the chandelier, the black spandrel panel on the living\'s courtyard face, the olive and the water trough, the malqaf head\'s timber louvres. A STYLE STUDY, PROVISIONAL.';
     $('chrlegend').innerHTML = Object.keys(CH.palette).filter(k => k !== 'lantern').map(k => '<span style="background:rgb(' + CH.palette[k].slice(0, 3).join(',') + ')"></span>' + k.replace('_', ' ') + ' &nbsp;').join('');
   } else { $('chrbox').style.display = 'none'; document.querySelectorAll('.chr').forEach(b => b.style.display = 'none'); }
 

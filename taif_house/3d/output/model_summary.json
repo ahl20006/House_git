@@ -1,5 +1,5 @@
 {
- "version": "V11-idea \u00b7 R-15b (30 Dec 2026) \u00b7 design frozen",
+ "version": "V11-idea \u00b7 R-16 (30 Dec 2026) \u00b7 design frozen",
  "outline": [
   [
    0.0,
@@ -644,34 +644,16 @@
    "name": "gf_wall_011_u1",
    "z0": -0.08,
    "z1": 0.0,
-   "volume": 0.00768
+   "volume": 0.04896
   },
   {
    "name": "gf_glass_W-G10",
    "z0": 0.0,
    "z1": 3.32,
-   "volume": 0.03187
+   "volume": 0.20318
   },
   {
    "name": "gf_wall_011_s1",
-   "z0": -0.08,
-   "z1": 3.32,
-   "volume": 0.34
-  },
-  {
-   "name": "gf_wall_011_u2",
-   "z0": -0.08,
-   "z1": 0.0,
-   "volume": 0.03328
-  },
-  {
-   "name": "gf_glass_W-G11",
-   "z0": 0.0,
-   "z1": 3.32,
-   "volume": 0.13811
-  },
-  {
-   "name": "gf_wall_011_s2",
    "z0": -0.08,
    "z1": 3.32,
    "volume": 0.6256
@@ -1034,7 +1016,7 @@
    "name": "gf_wall_022_s1",
    "z0": -0.08,
    "z1": 3.32,
-   "volume": 0.782
+   "volume": 4.828
   },
   {
    "name": "gf_wall_022_u2",
@@ -1050,24 +1032,6 @@
   },
   {
    "name": "gf_wall_022_s2",
-   "z0": -0.08,
-   "z1": 3.32,
-   "volume": 3.366
-  },
-  {
-   "name": "gf_wall_022_u3",
-   "z0": -0.08,
-   "z1": 0.0,
-   "volume": 0.016
-  },
-  {
-   "name": "gf_wall_022_h3",
-   "z0": 2.1,
-   "z1": 3.32,
-   "volume": 0.244
-  },
-  {
-   "name": "gf_wall_022_s3",
    "z0": -0.08,
    "z1": 3.32,
    "volume": 0.238
@@ -3588,8 +3552,7 @@
    "z0": -0.08,
    "z1": 3.32,
    "openings": [
-    "W-G10",
-    "W-G11"
+    "W-G10"
    ]
   },
   {
@@ -3759,7 +3722,6 @@
    "z1": 3.32,
    "openings": [
     "open",
-    "hinged",
     "hinged"
    ]
   },
@@ -4642,22 +4604,6 @@
    "kind": "door",
    "id": "hinged",
    "a": [
-    2.75,
-    10.8
-   ],
-   "b": [
-    2.75,
-    11.8
-   ],
-   "sill": 0.0,
-   "head": 2.1,
-   "wall": "gf_wall_022"
-  },
-  {
-   "floor": "GF",
-   "kind": "door",
-   "id": "hinged",
-   "a": [
     0.2,
     16.6
    ],
@@ -5107,22 +5053,6 @@
    "id": "W-G10",
    "a": [
     5.07,
-    13.0
-   ],
-   "b": [
-    5.55,
-    13.0
-   ],
-   "sill": 0.0,
-   "head": 3.32,
-   "wall": "gf_wall_011"
-  },
-  {
-   "floor": "GF",
-   "kind": "window",
-   "id": "W-G11",
-   "a": [
-    6.05,
     13.0
    ],
    "b": [
@@ -7698,7 +7628,7 @@
   "Door heads 2.10 and opening heads 2.40 are assumed; window sills and heads are those of data/windows_idea.csv (assumed by window type)",
   "The roof's hatch, zones, walkways and outlets are PROPOSED by studies/g7_roof.typ; the walkways, the outlets and the ladder are not modelled",
   "Character study (3d/character.yaml), THE IDEA: a STYLE STUDY, PROVISIONAL: V11's palette and language on the idea's model (cream plaster; the honey-tone render of the plinth, the band, the main cornice, the copings, the quoins, the fins and the pilasters; sand outdoor porcelain; marble-look porcelain inside; walnut; black steel divided-lite windows); flat colours, the sun and its shadows",
-  "Character study: simple blocks for the two liwan benches with their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
+  "Character study: simple blocks for the north liwan's bench with its cushions, the LOOSE furniture of R-16 (the back liwan's curved sofa and round table, the double height's two armchairs, the rug, the chandelier), the black spandrel panel and the screen's mullions on y 13.0, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
   "Character study: the site's elements are V11's (the same placement on the site): the existing farm approximate, the paths and the garden proposals of studies/site_plan.typ"
  ],
  "sun": {
@@ -7953,7 +7883,7 @@
      24.2,
      6.75
     ],
-    "windows": 49
+    "windows": 48
    },
    {
     "name": "chr_base_steel_window_lites",
@@ -7967,7 +7897,7 @@
      24.1925,
      5.95
     ],
-    "bars": 76
+    "bars": 75
    },
    {
     "name": "chr_base_timber_door_leaves",
@@ -7981,7 +7911,7 @@
      22.9,
      5.7
     ],
-    "doors": 32
+    "doors": 31
    },
    {
     "name": "chr_base_glass_door_glass",
@@ -8066,11 +7996,11 @@
      4.35,
      5.2,
      0.0,
-     8.85,
-     19.15,
+     8.65,
+     7.75,
      0.45
     ],
-    "boxes": 6,
+    "boxes": 3,
     "height": 0.45
    },
    {
@@ -8081,8 +8011,8 @@
      4.365,
      5.215,
      0.45,
-     8.835,
-     19.135,
+     8.635,
+     7.735,
      0.55
     ]
    },
@@ -8094,45 +8024,103 @@
      4.35,
      5.2,
      0.55,
-     8.85,
-     19.15,
+     8.635,
+     7.735,
      0.95
     ]
    },
    {
-    "name": "chr_props_timber_tv_lift_cabinet",
+    "name": "chr_props_sand_curved_sofa",
     "group": "props",
-    "material": "timber",
+    "material": "sand",
     "bounds": [
-     5.9,
-     16.5,
+     4.6,
+     17.05,
      0.0,
-     7.3,
-     16.9,
-     0.75
+     8.6,
+     19.05,
+     0.32
+    ],
+    "centre": [
+     6.6,
+     17.05
+    ],
+    "radius": [
+     1.05,
+     2.0
+    ],
+    "note": "loose furniture (R-16), indicative"
+   },
+   {
+    "name": "chr_props_cushion_curved_sofa_cushions",
+    "group": "props",
+    "material": "cushion",
+    "bounds": [
+     4.6,
+     17.05,
+     0.32,
+     8.6,
+     19.05,
+     0.86
+    ]
+   },
+   {
+    "name": "chr_props_porcelain_round_table",
+    "group": "props",
+    "material": "porcelain",
+    "bounds": [
+     6.1,
+     16.65,
+     0.0,
+     7.1,
+     17.65,
+     0.4
+    ],
+    "centre": [
+     6.6,
+     17.15
+    ],
+    "radius": 0.5,
+    "note": "marble (R-16)"
+   },
+   {
+    "name": "chr_props_sand_armchairs",
+    "group": "props",
+    "material": "sand",
+    "bounds": [
+     5.4,
+     14.75,
+     0.0,
+     7.8,
+     15.7,
+     0.62
     ],
     "boxes": [
      [
-      5.9,
-      16.5,
-      7.3,
-      16.9
+      5.4,
+      14.75,
+      6.35,
+      15.7
+     ],
+     [
+      6.85,
+      14.75,
+      7.8,
+      15.7
      ]
-    ],
-    "height": 0.75,
-    "note": "closed; the TV hidden inside"
+    ]
    },
    {
-    "name": "chr_props_timber_back_liwan_low_table",
+    "name": "chr_props_cushion_armchair_cushions",
     "group": "props",
-    "material": "timber",
+    "material": "cushion",
     "bounds": [
-     6.02,
-     17.32,
-     0.0,
-     7.18,
-     17.98,
-     0.35
+     5.56,
+     14.75,
+     0.32,
+     7.64,
+     15.68,
+     0.86
     ]
    },
    {
@@ -8140,16 +8128,18 @@
     "group": "props",
     "material": "rug",
     "bounds": [
-     5.0,
-     13.675,
+     5.1,
+     14.5,
      0.0,
-     8.2,
-     15.975,
+     8.1,
+     18.2,
      0.015
     ],
-    "size": [
-     3.2,
-     2.3
+    "box": [
+     5.1,
+     14.5,
+     8.1,
+     18.2
     ]
    },
    {
@@ -8157,31 +8147,49 @@
     "group": "props",
     "material": "sand",
     "bounds": [
-     5.18,
-     13.855,
+     5.28,
+     14.68,
      0.015,
-     8.02,
-     15.795,
+     7.92,
+     18.02,
      0.02
     ]
    },
    {
-    "name": "chr_props_timber_coffee_table",
-    "group": "props",
-    "material": "timber",
+    "name": "chr_base_steel_spandrel_panel",
+    "group": "base",
+    "material": "steel",
     "bounds": [
-     5.95,
-     14.45,
-     0.02,
-     7.25,
-     15.2,
-     0.36
+     5.07,
+     12.845,
+     3.32,
+     8.13,
+     12.875,
+     3.75
     ],
-    "size": [
-     1.3,
-     0.75
+    "x": [
+     5.07,
+     8.13
     ],
-    "height": 0.36
+    "z": [
+     3.32,
+     3.75
+    ],
+    "note": "black glass / black metal, the frames' colour (R-16)"
+   },
+   {
+    "name": "chr_base_steel_screen_mullions",
+    "group": "base",
+    "material": "steel",
+    "bounds": [
+     5.4725,
+     12.95,
+     0.0,
+     7.7275,
+     13.05,
+     3.32
+    ],
+    "n": 6
    },
    {
     "name": "chr_light_brass_chandelier_frame",
@@ -8613,34 +8621,16 @@
    }
   ],
   "recessed_windows": 29,
-  "frames": 49,
-  "lites": 76,
-  "door_leaves": 32,
+  "frames": 48,
+  "lites": 75,
+  "door_leaves": 31,
   "flags": [
    "Character study (3d/character.yaml), THE IDEA: a STYLE STUDY, PROVISIONAL: V11's palette and language on the idea's model (cream plaster; the honey-tone render of the plinth, the band, the main cornice, the copings, the quoins, the fins and the pilasters; sand outdoor porcelain; marble-look porcelain inside; walnut; black steel divided-lite windows); flat colours, the sun and its shadows",
-   "Character study: simple blocks for the two liwan benches with their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
+   "Character study: simple blocks for the north liwan's bench with its cushions, the LOOSE furniture of R-16 (the back liwan's curved sofa and round table, the double height's two armchairs, the rug, the chandelier), the black spandrel panel and the screen's mullions on y 13.0, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
    "Character study: the site's elements are V11's (the same placement on the site): the existing farm approximate, the paths and the garden proposals of studies/site_plan.typ"
   ],
   "furnishing": {
    "benches": [
-    [
-     4.35,
-     18.43,
-     8.85,
-     19.15
-    ],
-    [
-     4.35,
-     16.8,
-     5.07,
-     18.43
-    ],
-    [
-     8.13,
-     16.8,
-     8.85,
-     18.43
-    ],
     [
      4.35,
      5.2,
@@ -8660,22 +8650,39 @@
      6.6
     ]
    ],
-   "cabinets": [
-    [
-     5.9,
-     16.5,
-     7.3,
-     16.9
+   "loose": {
+    "sofa": [
+     6.6,
+     17.05,
+     2.0,
+     1.05
+    ],
+    "table": [
+     6.6,
+     17.15,
+     0.5
+    ],
+    "chairs": [
+     [
+      5.4,
+      14.75,
+      6.35,
+      15.7
+     ],
+     [
+      6.85,
+      14.75,
+      7.8,
+      15.7
+     ]
+    ],
+    "rug": [
+     5.1,
+     14.5,
+     8.1,
+     18.2
     ]
-   ],
-   "low_tables": [
-    [
-     5.9,
-     17.2,
-     7.3,
-     18.1
-    ]
-   ],
+   },
    "double_height_centre": [
     6.6,
     14.825

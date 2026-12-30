@@ -289,10 +289,10 @@ check(set(meshes) | set(chr_meshes) == set(scene.geometry.keys()) and not set(me
 check(CHR.get("enabled") and all(n.startswith("chr_") and m["material"] in CHR["palette"] and m["group"] in ("base", "props", "light", "site") for n, m in chr_meshes.items())
       and not any(n.startswith("chr_") for n in meshes),
       f"the character study: {len(chr_meshes)} meshes chr_*, each with a material of its palette; the plain model's {len(meshes)} meshes untouched", "the character study's meshes are not as character.yaml names them")
-need = ("liwan_benches", "bench_seat_cushions", "bench_back_cushions", "tv_lift_cabinet", "double_height_rug", "coffee_table", "chandelier", "olive_crown_0", "water_trough_0", "malqaf_louvres", "window_frames", "window_lites", "plinth", "band", "cornice", "copings")
+need = ("liwan_benches", "bench_seat_cushions", "bench_back_cushions", "curved_sofa", "round_table", "armchairs", "double_height_rug", "chandelier", "spandrel_panel", "screen_mullions", "olive_crown_0", "water_trough_0", "malqaf_louvres", "window_frames", "window_lites", "plinth", "band", "cornice", "copings")
 missing = [k for k in need if not any(n.endswith("_" + k) for n in chr_meshes)]
-check(not missing and len(CHR.get("furnishing", {}).get("benches", [])) == 6 and CHR.get("frames") == sum(1 for o in M["openings"] if o["kind"] == "window" and o.get("wall")),
-      f"the character study: the six bench boxes of the plans with their cushions, the cabinet, the rug, the table, the chandelier, the olive, the trough, the malqaf louvres; steel frames on {CHR.get('frames')} windows",
+check(not missing and len(CHR.get("furnishing", {}).get("benches", [])) == 3 and CHR.get("frames") == sum(1 for o in M["openings"] if o["kind"] == "window" and o.get("wall")),
+      f"the character study: the three bench boxes of the plans (the north liwan) with their cushions, the loose furniture of R-16 (the curved sofa, the round table, the two armchairs, the rug), the chandelier, the black spandrel panel, the olive, the trough, the malqaf louvres; steel frames on {CHR.get('frames')} windows",
       f"the character study lacks {missing} or its benches / window frames do not match the plans")
 hidden = set(CHR.get("hide", []))
 check(hidden <= set(meshes) and len(hidden) == CHR.get("recessed_windows"), f"the character study hides only the {len(hidden)} outer windows' centre-line glass it replaces (set back in the reveal)", "the character study hides a mesh that does not exist")

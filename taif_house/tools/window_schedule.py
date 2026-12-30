@@ -61,8 +61,7 @@ def kind(room, other, a, b, floor):
         ("GF", 14.3, 7.9): ("escape casement", 1.10, 2.10, 1.0, "V11's maid escape window: one casement, sill 1.10 (SBC 1101 §310 limit)"),
         ("GF", 14.3, 4.6): ("vent window, obscured", 1.60, 2.10, 1.0, "V11: the maid bath's vent window"),
         ("GF", 4.6, 24.25): ("high window", 1.80, 2.90, 0.5, "V11: the men's majlis high south window (privacy from the garden); R-11 (owner): 4.00 m long (was 2.60), in the bay between the columns C20 and C29"),
-        ("GF", 5.07, 13.0): ("fixed glass wall", 0.0, 3.32, 0.0, "V11: the living's glass to the slab underside; R-10: between the fins' faces x 5.07 / 8.13"),
-        ("GF", 6.05, 13.0): ("glass wall, sliding door leaf", 0.0, 3.32, 0.5, "V11: the living's glass to the slab underside; R-10: between the fins' faces x 5.07 / 8.13"),
+        ("GF", 5.07, 13.0): ("fixed glazed screen, black frame, 7 lites", 0.0, 3.32, 0.0, "R-16 (owner): ONE fixed glazed screen fin to fin (x 5.07–8.13), no door leaf (the courtyard is entered from the riwaq); its six mullions on the jamb lines of the three tall windows above (x 5.4975, 5.9475, 6.375, 6.825, 7.2525, 7.7025: lites 0.4275 and 0.45 m); above it the edge beam B-N clad with a black glass / black metal spandrel panel (+3.32 to +3.75), the frames' colour: one glazed composition with W-F28–30, floor to ceiling. V11: the living's glass to the slab underside; R-10: between the fins' faces"),
         ("GF", 4.25, 10.7): ("fixed glass", 0.0, 2.90, 0.0, "V11: the riwaq's glass onto the courtyard"),
         ("GF", 4.6, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),
         ("GF", 6.85, 5.1): ("glass pane, sliding", 0.0, 2.90, 0.5, "V11: the women's majlis glass (then onto the courtyard, now onto the north liwan)"),
@@ -70,7 +69,7 @@ def kind(room, other, a, b, floor):
         ("FF", 0.4, 24.25): ("casement", 0.90, 2.40, 1.0, "V11: the habitable rooms' windows (0.90 / 2.40); R-14 (owner): 2.00 m wide (was 2.50 on the column C14), centred in the bay C7–C14, 0.10 m of wall to each column"),
         ("GF", 1.55, -1.0): ("small window, obscured", 1.50, 2.10, 1.0, "the stair, north wall (indicative)"),
         # R-15 (29 Dec 2026, owner): the three tall narrow windows in the solid wall above the living's glazed doors (y 13.0): sill and head above the first floor +3.60 (= +3.75 … +6.75)
-        **{("FF", x, 13.0): ("tall narrow window, top-hung (motorised)", 0.15, 3.15, 1.0, "R-15 (owner): three tall narrow windows 0.45 × 3.00 in the solid wall above the living's glazed doors, between the pilasters (four equal walls of 0.4275 m): +3.75 to +6.75 under the roof edge beam R2; top-hung, openable for stack ventilation (the whole leaf counted as openable, as for the roof light; the real free area depends on the opening angle: actuators to detail)") for x in (5.4975, 6.375, 7.2525)},
+        **{("FF", x, 13.0): ("tall narrow window, top-hung (motorised)", 0.15, 3.15, 1.0, "R-15 (owner): three tall narrow windows 0.45 × 3.00 in the solid wall above the living's glazing (R-16: a fixed screen whose mullions stand under these windows' jambs, a black spandrel panel on the edge beam between), between the pilasters (four equal walls of 0.4275 m): +3.75 to +6.75 under the roof edge beam R2; top-hung, openable for stack ventilation (the whole leaf counted as openable, as for the roof light; the real free area depends on the opening angle: actuators to detail)") for x in (5.4975, 6.375, 7.2525)},
     }
     k = special.get((floor, x, y))
     if k: return k
@@ -86,7 +85,8 @@ def kind(room, other, a, b, floor):
     return ("casement", 0.90, 2.40, 1.0, "V11: the habitable rooms' windows (0.90 / 2.40)")
 
 # R-14 (28 Dec 2026, owner): W-G15, the family entrance's side light, is REMOVED (the entrance door has a glazed leaf instead); the other ids keep their numbers
-RETIRED = {("GF", 15)}
+# R-16 (30 Dec 2026, owner): W-G11 (the living's east pane with its sliding leaf) is merged into W-G10: one fixed screen
+RETIRED = {("GF", 15), ("GF", 11)}
 
 def main():
     gf = block("presentation.typ", "#let gf-windows = ("); ff = block("studies/ff_family.typ", "#let windows = (")
