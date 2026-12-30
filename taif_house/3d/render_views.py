@@ -4,10 +4,9 @@ Run from anywhere:   python taif_house/3d/render_views.py            (or with fi
 Writes to 3d/output/:
   the plain model (character=0): view_nw.png, view_se.png (overviews), plan_gf.png, plan_ff.png, plan_air.png (orthographic plans with the
   room names), eye1.png … eye3.png (eye-level bookmarks, 1.6 m above the floor), sun_summer_09.png … sun_winter_15.png (plans with shadows);
-  the character study (style study, provisional; the sun and its shadows from character.yaml): char_eye2 (the courtyard looking west
-  to the colonnade), char_living (inside the double-height living looking to the TV wall's opposite, the courtyard and the sunken
-  seating), char_night (the courtyard at night). Other views (street, north, aerial_sw, eye1, eye3) can be rendered by name:
-  python render_views.py char_street.png (name = char_<view>.png).
+  the character study of THE IDEA (style study, provisional; the sun and its shadows from character.yaml): char_<view>.png for the ten views
+  of 3d/character.yaml (aerial_ne, aerial_sw, street_north, street_west, courtyard, north_liwan, back_liwan, double_height, gallery, night);
+  3d/char_sheet.py then puts them on one contact sheet, output/char_sheet.png.
 Needs Edge (or Chrome: set BROWSER below). The viewer renders from the embedded GLB, so no server is needed.
 """
 import re
@@ -25,10 +24,9 @@ for season in ("summer", "winter"):
     for hour in ("09", "12", "15"):
         VIEWS[f"sun_{season}_{hour}.png"] = f"view=top&sun={season}-{hour}&labels=0"
 VIEWS = {k: v + "&character=0" for k, v in VIEWS.items()}          # the plain phase-3 model
-VIEWS.update({"char_north.png": "view=north&character=1", "char_aerial_se.png": "view=aerial_se&character=1", "char_suite_court_sw.png": "view=suite_court_sw&character=1"})   # V8.1: the three release
-VIEWS.update({"char_lobby.png": "view=lobby&character=1", "char_court_screen.png": "view=court_screen&character=1", "char_aerial_sw.png": "view=aerial_sw&character=1"})   # V8.2: the three release views (the lobby and the stair start, the court through the mashrabiya, the aerial from the south-west with the garden and the paths)
-VIEWS.update({"char_living.png": "view=living&character=1", "char_gate.png": "view=gate&character=1"})   # V9.0: the four release views are char_aerial_sw.png (the house, the driveway, the old house, the palms), char_gate.png (the north facade from the gate), char_living.png (the main courtyard from the living) and char_court_screen.png (the suite court with the mashrabiya)
-VIEWS_V9 = ("char_aerial_sw.png", "char_gate.png", "char_living.png", "char_court_screen.png")   # V8.3: the two release views are char_living.png (the courtyard from the living) and char_lobby.png (the family entrance and the stair) views (others by name: char_<view>.png, e.g. char_courtyard.png, char_tv.png)
+# the character study of THE IDEA (30 Dec 2026): ten views of 3d/character.yaml (level cameras; the sun and its shadows; the last one at night)
+CHAR_VIEWS = ("aerial_ne", "aerial_sw", "street_north", "street_west", "courtyard", "north_liwan", "back_liwan", "double_height", "gallery", "night")
+VIEWS.update({f"char_{v}.png": f"view={v}&character=1" for v in CHAR_VIEWS})
 only = sys.argv[1:]          # optional: render only these files (any char_<view>[_arches].png name works, e.g. char_street.png, char_eye1_arches.png)
 for name in only:
     m = re.fullmatch(r"char_(\w+)\.png", name)

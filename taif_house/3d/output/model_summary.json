@@ -7696,7 +7696,10 @@
   "Existing columns C1 \u2026 C41 are drawn as 0.25 \u00d7 0.25 squares on their points: size and direction in studies/structure.typ",
   "NOT modelled: the stair's flights and the lift car (their wells are open in the first-floor slab), door leaves, arches, beams, furniture, the site and the yard (R-13, 28 Dec 2026: the outdoor counter and the grill are removed from the design)",
   "Door heads 2.10 and opening heads 2.40 are assumed; window sills and heads are those of data/windows_idea.csv (assumed by window type)",
-  "The roof's hatch, zones, walkways and outlets are PROPOSED by studies/g7_roof.typ; the walkways, the outlets and the ladder are not modelled"
+  "The roof's hatch, zones, walkways and outlets are PROPOSED by studies/g7_roof.typ; the walkways, the outlets and the ladder are not modelled",
+  "Character study (3d/character.yaml), THE IDEA: a STYLE STUDY, PROVISIONAL: V11's palette and language on the idea's model (cream plaster; the honey-tone render of the plinth, the band, the main cornice, the copings, the quoins, the fins and the pilasters; sand outdoor porcelain; marble-look porcelain inside; walnut; black steel divided-lite windows); flat colours, the sun and its shadows",
+  "Character study: simple blocks for the two liwan benches with their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
+  "Character study: the site's elements are V11's (the same placement on the site): the existing farm approximate, the paths and the garden proposals of studies/site_plan.typ"
  ],
  "sun": {
   "latitude": 21.4,
@@ -7757,5 +7760,1227 @@
     ]
    }
   }
+ },
+ "character": {
+  "note": "style study, provisional: materials and character elements from 3d/character.yaml, for comparison; not a design decision",
+  "meshes": [
+   {
+    "name": "chr_base_porcelain_floor_gf",
+    "group": "base",
+    "material": "porcelain",
+    "bounds": [
+     0.0,
+     -1.0,
+     -0.08,
+     14.3,
+     24.25,
+     0.0
+    ],
+    "level": 0.0
+   },
+   {
+    "name": "chr_base_sand_floor_gf_outdoor",
+    "group": "base",
+    "material": "sand",
+    "bounds": [
+     4.25,
+     5.1,
+     -0.08,
+     8.95,
+     13.0,
+     0.0
+    ],
+    "level": 0.0
+   },
+   {
+    "name": "chr_base_porcelain_floor_ff",
+    "group": "base",
+    "material": "porcelain",
+    "bounds": [
+     0.0,
+     -1.0,
+     3.52,
+     14.3,
+     24.25,
+     3.6
+    ],
+    "level": 3.6
+   },
+   {
+    "name": "chr_base_sand_floor_ff_outdoor",
+    "group": "base",
+    "material": "sand",
+    "bounds": [
+     4.25,
+     16.65,
+     3.52,
+     8.95,
+     24.25,
+     3.6
+    ],
+    "level": 3.6
+   },
+   {
+    "name": "chr_base_honey_plinth",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     -0.165,
+     -1.165,
+     -0.3,
+     14.465,
+     24.415,
+     0.6
+    ],
+    "height": 0.6
+   },
+   {
+    "name": "chr_base_honey_band",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     -0.205,
+     -1.205,
+     3.4,
+     14.505,
+     24.455,
+     3.52
+    ],
+    "z": [
+     3.4,
+     3.52
+    ],
+    "proj": 0.08
+   },
+   {
+    "name": "chr_base_honey_cornice",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     -0.425,
+     -1.425,
+     6.9,
+     14.725,
+     24.675,
+     7.35
+    ],
+    "z": [
+     6.9,
+     7.3500000000000005
+    ],
+    "proj": 0.3
+   },
+   {
+    "name": "chr_base_honey_quoins",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     -0.155,
+     -1.155,
+     0.6,
+     14.455,
+     24.405,
+     6.9
+    ],
+    "corners": 6
+   },
+   {
+    "name": "chr_base_plaster_roof_kerbs",
+    "group": "base",
+    "material": "plaster",
+    "bounds": [
+     4.15,
+     7.775,
+     7.0,
+     9.05,
+     24.125,
+     8.0
+    ],
+    "note": "the courtyard's kerb to the coping; the south court's three inner parapets (assumed)"
+   },
+   {
+    "name": "chr_base_honey_copings",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     -0.165,
+     -1.165,
+     7.65,
+     14.465,
+     24.415,
+     8.74
+    ],
+    "height": 0.06,
+    "overhang": 0.04
+   },
+   {
+    "name": "chr_base_steel_roof_guards",
+    "group": "base",
+    "material": "steel",
+    "bounds": [
+     4.73,
+     7.88,
+     7.71,
+     8.47,
+     13.02,
+     8.4
+    ],
+    "top": 8.4
+   },
+   {
+    "name": "chr_base_glass_recessed_glazing",
+    "group": "base",
+    "material": "glass",
+    "bounds": [
+     0.065,
+     -0.935,
+     0.9,
+     14.235,
+     24.185,
+     6.0
+    ],
+    "windows": 29
+   },
+   {
+    "name": "chr_base_steel_window_frames",
+    "group": "base",
+    "material": "steel",
+    "bounds": [
+     0.05,
+     -0.95,
+     0.0,
+     14.25,
+     24.2,
+     6.75
+    ],
+    "windows": 49
+   },
+   {
+    "name": "chr_base_steel_window_lites",
+    "group": "base",
+    "material": "steel",
+    "bounds": [
+     0.0575,
+     -0.9425,
+     0.05,
+     14.2425,
+     24.1925,
+     5.95
+    ],
+    "bars": 76
+   },
+   {
+    "name": "chr_base_timber_door_leaves",
+    "group": "base",
+    "material": "timber",
+    "bounds": [
+     -0.025,
+     0.6,
+     0.0,
+     14.05,
+     22.9,
+     5.7
+    ],
+    "doors": 32
+   },
+   {
+    "name": "chr_base_glass_door_glass",
+    "group": "base",
+    "material": "glass",
+    "bounds": [
+     2.24,
+     -1.01,
+     0.1,
+     4.26,
+     10.4,
+     2.0
+    ]
+   },
+   {
+    "name": "chr_base_steel_door_frames",
+    "group": "base",
+    "material": "steel",
+    "bounds": [
+     2.225,
+     -1.025,
+     0.0,
+     4.275,
+     10.5,
+     2.1
+    ]
+   },
+   {
+    "name": "chr_base_bronze_malqaf_openings",
+    "group": "base",
+    "material": "bronze",
+    "bounds": [
+     8.84,
+     5.39,
+     11.2,
+     10.46,
+     7.81,
+     12.6
+    ],
+    "z": [
+     11.2,
+     12.6
+    ]
+   },
+   {
+    "name": "chr_base_timber_malqaf_louvres",
+    "group": "base",
+    "material": "timber",
+    "bounds": [
+     8.8,
+     5.35,
+     11.245,
+     10.5,
+     7.85,
+     12.555
+    ],
+    "z": [
+     11.2,
+     12.6
+    ],
+    "pitch": 0.14
+   },
+   {
+    "name": "chr_base_honey_malqaf_bands",
+    "group": "base",
+    "material": "honey",
+    "bounds": [
+     8.8,
+     5.35,
+     10.8,
+     10.5,
+     7.85,
+     13.35
+    ],
+    "top": 13.35
+   },
+   {
+    "name": "chr_props_honey_liwan_benches",
+    "group": "props",
+    "material": "honey",
+    "bounds": [
+     4.35,
+     5.2,
+     0.0,
+     8.85,
+     19.15,
+     0.45
+    ],
+    "boxes": 6,
+    "height": 0.45
+   },
+   {
+    "name": "chr_props_sand_bench_seat_cushions",
+    "group": "props",
+    "material": "sand",
+    "bounds": [
+     4.365,
+     5.215,
+     0.45,
+     8.835,
+     19.135,
+     0.55
+    ]
+   },
+   {
+    "name": "chr_props_cushion_bench_back_cushions",
+    "group": "props",
+    "material": "cushion",
+    "bounds": [
+     4.35,
+     5.2,
+     0.55,
+     8.85,
+     19.15,
+     0.95
+    ]
+   },
+   {
+    "name": "chr_props_timber_tv_lift_cabinet",
+    "group": "props",
+    "material": "timber",
+    "bounds": [
+     5.9,
+     16.5,
+     0.0,
+     7.3,
+     16.9,
+     0.75
+    ],
+    "boxes": [
+     [
+      5.9,
+      16.5,
+      7.3,
+      16.9
+     ]
+    ],
+    "height": 0.75,
+    "note": "closed; the TV hidden inside"
+   },
+   {
+    "name": "chr_props_timber_back_liwan_low_table",
+    "group": "props",
+    "material": "timber",
+    "bounds": [
+     6.02,
+     17.32,
+     0.0,
+     7.18,
+     17.98,
+     0.35
+    ]
+   },
+   {
+    "name": "chr_props_rug_double_height_rug",
+    "group": "props",
+    "material": "rug",
+    "bounds": [
+     5.0,
+     13.675,
+     0.0,
+     8.2,
+     15.975,
+     0.015
+    ],
+    "size": [
+     3.2,
+     2.3
+    ]
+   },
+   {
+    "name": "chr_props_sand_double_height_rug_field",
+    "group": "props",
+    "material": "sand",
+    "bounds": [
+     5.18,
+     13.855,
+     0.015,
+     8.02,
+     15.795,
+     0.02
+    ]
+   },
+   {
+    "name": "chr_props_timber_coffee_table",
+    "group": "props",
+    "material": "timber",
+    "bounds": [
+     5.95,
+     14.45,
+     0.02,
+     7.25,
+     15.2,
+     0.36
+    ],
+    "size": [
+     1.3,
+     0.75
+    ],
+    "height": 0.36
+   },
+   {
+    "name": "chr_light_brass_chandelier_frame",
+    "group": "light",
+    "material": "brass",
+    "bounds": [
+     6.05,
+     14.275,
+     4.5,
+     7.15,
+     15.375,
+     7.0
+    ]
+   },
+   {
+    "name": "chr_light_lantern_chandelier",
+    "group": "light",
+    "material": "lantern",
+    "bounds": [
+     5.98,
+     14.205,
+     4.192,
+     7.22,
+     15.445,
+     4.5
+    ],
+    "at": [
+     6.6,
+     14.825
+    ],
+    "height": 4.5,
+    "lamps": 9
+   },
+   {
+    "name": "chr_props_honey_water_trough_0",
+    "group": "props",
+    "material": "honey",
+    "bounds": [
+     4.95,
+     11.4,
+     0.0,
+     7.05,
+     12.35,
+     0.45
+    ],
+    "box": [
+     4.95,
+     11.4,
+     7.05,
+     12.35
+    ],
+    "height": 0.45
+   },
+   {
+    "name": "chr_props_water_water_0",
+    "group": "props",
+    "material": "water",
+    "bounds": [
+     5.05,
+     11.5,
+     0.32,
+     6.95,
+     12.25,
+     0.37
+    ]
+   },
+   {
+    "name": "chr_props_honey_olive_pot_0",
+    "group": "props",
+    "material": "honey",
+    "bounds": [
+     5.5,
+     9.4,
+     0.0,
+     6.5,
+     10.4,
+     0.6
+    ],
+    "radius": 0.5,
+    "height": 0.6
+   },
+   {
+    "name": "chr_props_trunk_olive_trunk_0",
+    "group": "props",
+    "material": "trunk",
+    "bounds": [
+     5.58,
+     9.48,
+     0.48,
+     6.42,
+     10.32,
+     2.5
+    ]
+   },
+   {
+    "name": "chr_props_foliage_olive_crown_0",
+    "group": "props",
+    "material": "foliage",
+    "bounds": [
+     5.05,
+     9.0,
+     2.35,
+     6.85,
+     10.8,
+     3.95
+    ],
+    "at": [
+     6.0,
+     9.9
+    ]
+   },
+   {
+    "name": "chr_site_concrete_driveway",
+    "group": "site",
+    "material": "concrete",
+    "bounds": [
+     -4.86,
+     -7.3734,
+     -0.31,
+     -0.91,
+     32.2166,
+     -0.288
+    ],
+    "kind": "slab",
+    "note": "the existing driveway 3.95 m west of the M line (stays)",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_path-family",
+    "group": "site",
+    "material": "honey",
+    "bounds": [
+     -1.91,
+     -5.2734,
+     -0.305,
+     4.0,
+     -1.175,
+     -0.27
+    ],
+    "kind": "path",
+    "note": "the family entrance path from the driveway",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_path-guest",
+    "group": "site",
+    "material": "honey",
+    "bounds": [
+     -2.51,
+     21.6,
+     -0.305,
+     -0.175,
+     32.2266,
+     -0.27
+    ],
+    "kind": "path",
+    "note": "the guest path in honey stone along the driveway's east edge to the guest entrance",
+    "existing": false
+   },
+   {
+    "name": "chr_site_sand_parking-bay",
+    "group": "site",
+    "material": "sand",
+    "bounds": [
+     4.29,
+     -5.6034,
+     -0.3,
+     9.29,
+     -3.1034,
+     -0.28
+    ],
+    "kind": "box",
+    "note": "the uncovered family car in the north strip (kept, owner 2 Nov 2026)",
+    "existing": false
+   },
+   {
+    "name": "chr_site_foliage_garden",
+    "group": "site",
+    "material": "foliage",
+    "bounds": [
+     -0.01,
+     15.775,
+     -0.31,
+     25.83,
+     31.3266,
+     -0.288
+    ],
+    "kind": "slab",
+    "note": "the family garden on the south only, round the palms",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_garden-wall",
+    "group": "site",
+    "material": "honey",
+    "bounds": [
+     -0.46,
+     24.125,
+     -0.3,
+     -0.16,
+     31.3266,
+     0.9
+    ],
+    "kind": "wall",
+    "note": "the 1.2 m honey-stone wall between the garden and the guest path",
+    "existing": false
+   },
+   {
+    "name": "chr_site_foliage_hedge",
+    "group": "site",
+    "material": "foliage",
+    "bounds": [
+     14.475,
+     14.375,
+     -0.3,
+     21.29,
+     14.975,
+     1.5
+    ],
+    "kind": "hedge",
+    "note": "the 1.8 m hedge between the service yard and the garden",
+    "existing": false
+   },
+   {
+    "name": "chr_site_plaster_old-house",
+    "group": "site",
+    "material": "plaster",
+    "bounds": [
+     -19.11,
+     -1.8034,
+     -0.3,
+     -6.88,
+     21.1366,
+     3.5
+    ],
+    "kind": "block",
+    "note": "the old house (one-storey RC, the old majlis inside it) from the deed sketch, \u00b1 1\u20133 m: to be measured (SITE_SETOUT.md \u00a7 8, W1\u2013W4)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_old-annex",
+    "group": "site",
+    "material": "plaster",
+    "bounds": [
+     -11.8596,
+     9.1266,
+     -0.3,
+     -4.6403,
+     21.3866,
+     1.9
+    ],
+    "kind": "wall",
+    "note": "the old house's annex (the yard wall / dakka) from the deed sketch: to be measured (A1\u2013A4)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_steel_old-carport",
+    "group": "site",
+    "material": "steel",
+    "bounds": [
+     -10.91,
+     21.8266,
+     -0.3,
+     -5.41,
+     27.3266,
+     2.3
+    ],
+    "kind": "canopy",
+    "note": "the existing covered parking for two cars south of the old house, open to the driveway (assumed 5.5 \u00d7 5.5; P1\u2013P4 to be measured)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_concrete_old-tank",
+    "group": "site",
+    "material": "concrete",
+    "bounds": [
+     -8.41,
+     28.3266,
+     -0.3,
+     -5.41,
+     30.8266,
+     0.0
+    ],
+    "kind": "box",
+    "note": "the existing ground tank (its lid above the ground), near peg R (assumed 3 \u00d7 2.5; K0\u2013K2 to be measured); the reserved tank beside it (west) not drawn",
+    "existing": true
+   },
+   {
+    "name": "chr_site_concrete_old-septic",
+    "group": "site",
+    "material": "concrete",
+    "bounds": [
+     -11.41,
+     -9.2734,
+     -0.3,
+     -7.41,
+     -6.8734,
+     -0.15
+    ],
+    "kind": "box",
+    "note": "the existing septic outside the north wall near C1 (approximate; it serves the old house and takes the new house's drains)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_farm-wall-north",
+    "group": "site",
+    "material": "plaster",
+    "bounds": [
+     -17.6327,
+     -6.7663,
+     -0.3,
+     -4.8373,
+     -4.1705,
+     2.1
+    ],
+    "kind": "wall",
+    "note": "the farm's north boundary wall from corner C1 to the gate's west post (height assumed)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_farm-wall-north-east",
+    "group": "site",
+    "material": "plaster",
+    "bounds": [
+     -0.9326,
+     -9.0863,
+     -0.3,
+     26.2806,
+     27.8096,
+     2.1
+    ],
+    "kind": "wall",
+    "note": "the farm's north wall from the gate's east post M1 and the lane wall (on the deed line here; the wall as built stands 0.62 m inside it at the cut wall)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_honey_gate-post-west",
+    "group": "site",
+    "material": "honey",
+    "bounds": [
+     -5.06,
+     -6.8434,
+     -0.3,
+     -4.66,
+     -6.4434,
+     2.3
+    ],
+    "kind": "box",
+    "note": "the 4 m main gate's west post (the gate drawn open)",
+    "existing": true
+   },
+   {
+    "name": "chr_site_honey_gate-post-east",
+    "group": "site",
+    "material": "honey",
+    "bounds": [
+     -1.11,
+     -7.5734,
+     -0.3,
+     -0.71,
+     -7.1734,
+     2.3
+    ],
+    "kind": "box",
+    "note": "the gate's east post = peg M1, the origin of the set-out",
+    "existing": true
+   },
+   {
+    "name": "chr_site_foliage_palm-1-crown",
+    "group": "site",
+    "material": "foliage",
+    "bounds": [
+     17.09,
+     18.1166,
+     7.53,
+     22.29,
+     23.3166,
+     9.87
+    ],
+    "kind": "palm_crown",
+    "existing": true
+   },
+   {
+    "name": "chr_site_trunk_palm-1",
+    "group": "site",
+    "material": "trunk",
+    "bounds": [
+     19.425,
+     20.4516,
+     -0.3,
+     19.955,
+     20.9816,
+     8.7
+    ],
+    "kind": "palm",
+    "note": "palm P1 (base.typ, v2 survey), height assumed",
+    "existing": true
+   },
+   {
+    "name": "chr_site_foliage_palm-2-crown",
+    "group": "site",
+    "material": "foliage",
+    "bounds": [
+     18.08,
+     22.0966,
+     6.62,
+     22.88,
+     26.8966,
+     8.78
+    ],
+    "kind": "palm_crown",
+    "existing": true
+   },
+   {
+    "name": "chr_site_trunk_palm-2",
+    "group": "site",
+    "material": "trunk",
+    "bounds": [
+     20.215,
+     24.2316,
+     -0.3,
+     20.745,
+     24.7616,
+     7.7
+    ],
+    "kind": "palm",
+    "note": "palm P2 (base.typ, v2 survey), height assumed",
+    "existing": true
+   }
+  ],
+  "recessed_windows": 29,
+  "frames": 49,
+  "lites": 76,
+  "door_leaves": 32,
+  "flags": [
+   "Character study (3d/character.yaml), THE IDEA: a STYLE STUDY, PROVISIONAL: V11's palette and language on the idea's model (cream plaster; the honey-tone render of the plinth, the band, the main cornice, the copings, the quoins, the fins and the pilasters; sand outdoor porcelain; marble-look porcelain inside; walnut; black steel divided-lite windows); flat colours, the sun and its shadows",
+   "Character study: simple blocks for the two liwan benches with their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head's timber louvres; heights and loose items are in character.yaml (assumed, not design decisions)",
+   "Character study: the site's elements are V11's (the same placement on the site): the existing farm approximate, the paths and the garden proposals of studies/site_plan.typ"
+  ],
+  "furnishing": {
+   "benches": [
+    [
+     4.35,
+     18.43,
+     8.85,
+     19.15
+    ],
+    [
+     4.35,
+     16.8,
+     5.07,
+     18.43
+    ],
+    [
+     8.13,
+     16.8,
+     8.85,
+     18.43
+    ],
+    [
+     4.35,
+     5.2,
+     8.65,
+     5.92
+    ],
+    [
+     4.35,
+     5.92,
+     5.07,
+     7.75
+    ],
+    [
+     7.93,
+     5.92,
+     8.65,
+     6.6
+    ]
+   ],
+   "cabinets": [
+    [
+     5.9,
+     16.5,
+     7.3,
+     16.9
+    ]
+   ],
+   "low_tables": [
+    [
+     5.9,
+     17.2,
+     7.3,
+     18.1
+    ]
+   ],
+   "double_height_centre": [
+    6.6,
+    14.825
+   ],
+   "chandelier": [
+    6.6,
+    14.825,
+    4.39
+   ]
+  },
+  "site": [
+   {
+    "name": "chr_site_concrete_driveway",
+    "label": "driveway",
+    "kind": "slab",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_path-family",
+    "label": "path-family",
+    "kind": "path",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_path-guest",
+    "label": "path-guest",
+    "kind": "path",
+    "existing": false
+   },
+   {
+    "name": "chr_site_sand_parking-bay",
+    "label": "parking-bay",
+    "kind": "box",
+    "existing": false
+   },
+   {
+    "name": "chr_site_foliage_garden",
+    "label": "garden",
+    "kind": "slab",
+    "existing": false
+   },
+   {
+    "name": "chr_site_honey_garden-wall",
+    "label": "garden-wall",
+    "kind": "wall",
+    "existing": false
+   },
+   {
+    "name": "chr_site_foliage_hedge",
+    "label": "hedge",
+    "kind": "hedge",
+    "existing": false
+   },
+   {
+    "name": "chr_site_plaster_old-house",
+    "label": "old-house",
+    "kind": "block",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_old-annex",
+    "label": "old-annex",
+    "kind": "wall",
+    "existing": true
+   },
+   {
+    "name": "chr_site_steel_old-carport",
+    "label": "old-carport",
+    "kind": "canopy",
+    "existing": true
+   },
+   {
+    "name": "chr_site_concrete_old-tank",
+    "label": "old-tank",
+    "kind": "box",
+    "existing": true
+   },
+   {
+    "name": "chr_site_concrete_old-septic",
+    "label": "old-septic",
+    "kind": "box",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_farm-wall-north",
+    "label": "farm-wall-north",
+    "kind": "wall",
+    "existing": true
+   },
+   {
+    "name": "chr_site_plaster_farm-wall-north-east",
+    "label": "farm-wall-north-east",
+    "kind": "wall",
+    "existing": true
+   },
+   {
+    "name": "chr_site_honey_gate-post-west",
+    "label": "gate-post-west",
+    "kind": "box",
+    "existing": true
+   },
+   {
+    "name": "chr_site_honey_gate-post-east",
+    "label": "gate-post-east",
+    "kind": "box",
+    "existing": true
+   },
+   {
+    "name": "chr_site_trunk_palm-1",
+    "label": "palm-1",
+    "kind": "palm",
+    "existing": true
+   },
+   {
+    "name": "chr_site_trunk_palm-2",
+    "label": "palm-2",
+    "kind": "palm",
+    "existing": true
+   }
+  ],
+  "enabled": true,
+  "hide": [
+   "gf_glass_W-G01",
+   "gf_glass_W-G02",
+   "gf_glass_W-G03",
+   "gf_glass_W-G04",
+   "gf_glass_W-G06",
+   "gf_glass_W-G13",
+   "gf_glass_W-G14",
+   "gf_glass_W-G16",
+   "gf_glass_W-G17",
+   "gf_glass_W-G18",
+   "gf_glass_W-G19",
+   "gf_glass_W-G20",
+   "ff_glass_W-F01",
+   "ff_glass_W-F02",
+   "ff_glass_W-F03",
+   "ff_glass_W-F07",
+   "ff_glass_W-F08",
+   "ff_glass_W-F09",
+   "ff_glass_W-F10",
+   "ff_glass_W-F13",
+   "ff_glass_W-F14",
+   "ff_glass_W-F19",
+   "ff_glass_W-F21",
+   "ff_glass_W-F22",
+   "ff_glass_W-F23",
+   "ff_glass_W-F24",
+   "ff_glass_W-F25",
+   "ff_glass_W-F26",
+   "ff_glass_W-F27"
+  ],
+  "palette": {
+   "plaster": [
+    240,
+    233,
+    216,
+    255
+   ],
+   "honey": [
+    214,
+    182,
+    128,
+    255
+   ],
+   "sand": [
+    226,
+    214,
+    190,
+    255
+   ],
+   "porcelain": [
+    236,
+    233,
+    226,
+    255
+   ],
+   "timber": [
+    96,
+    66,
+    44,
+    255
+   ],
+   "steel": [
+    34,
+    36,
+    40,
+    255
+   ],
+   "brass": [
+    176,
+    138,
+    76,
+    255
+   ],
+   "bronze": [
+    48,
+    44,
+    40,
+    255
+   ],
+   "glass": [
+    120,
+    185,
+    225,
+    110
+   ],
+   "concrete": [
+    205,
+    200,
+    190,
+    255
+   ],
+   "ground": [
+    222,
+    214,
+    198,
+    255
+   ],
+   "foliage": [
+    104,
+    138,
+    76,
+    255
+   ],
+   "trunk": [
+    122,
+    94,
+    64,
+    255
+   ],
+   "lantern": [
+    255,
+    196,
+    120,
+    255
+   ],
+   "water": [
+    96,
+    150,
+    172,
+    215
+   ],
+   "cushion": [
+    198,
+    176,
+    142,
+    255
+   ],
+   "rug": [
+    178,
+    150,
+    116,
+    255
+   ]
+  },
+  "assign": [
+   [
+    "all_col_F-",
+    "honey"
+   ],
+   [
+    "all_col_",
+    "plaster"
+   ],
+   [
+    "_outer",
+    "plaster"
+   ],
+   [
+    "_wall_",
+    "plaster"
+   ],
+   [
+    "_low_",
+    "plaster"
+   ],
+   [
+    "_slab$",
+    "plaster"
+   ],
+   [
+    "roof_attic|roof_parapet|roof_coping|roof_hatch|roof_light_kerb",
+    "plaster"
+   ],
+   [
+    "roof_malqaf_head",
+    "plaster"
+   ],
+   [
+    "roof_zone",
+    "concrete"
+   ]
+  ],
+  "views": [
+   "aerial_ne",
+   "aerial_sw",
+   "street_north",
+   "street_west",
+   "courtyard",
+   "north_liwan",
+   "back_liwan",
+   "double_height",
+   "gallery",
+   "night"
+  ]
  }
 }

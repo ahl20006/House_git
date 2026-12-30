@@ -44,14 +44,14 @@
   <div id="chrbox">
     <label><input type="checkbox" id="character" checked> <b>character</b> · style study, provisional (3d/character.yaml)</label>
     <label class="sub" style="display:none"><input type="checkbox" id="pergola"> pergola (removed by the owner)</label>
-    <label class="sub"><input type="checkbox" id="sunken"> courtyard layout (3 Nov 2026: level floor, movable furniture, the enclosure at the kitchen wall)</label>
-    <label class="sub"><input type="checkbox" id="night"> night (lanterns and warm room lights)</label>
+    <label class="sub" style="display:none"><input type="checkbox" id="sunken"> courtyard layout (V11 only)</label>
+    <label class="sub"><input type="checkbox" id="night"> night (the chandelier and warm room lights)</label>
     <div class="small" id="chrnote"></div>
   </div>
   <div class="views">
     <button data-view="nw">north-west</button><button data-view="se">south-east</button><button data-view="top_gf">plan GF</button><button data-view="top_ff">plan FF</button><button data-view="top_air">air system (underground)</button><br>
     <button class="eye" data-view="eye1">eye 1 · living → courtyard</button><button class="eye" data-view="eye2">eye 2 · courtyard → colonnade</button><button class="eye" data-view="eye3">eye 3 · landing → gallery</button><br>
-    <button class="chr" data-view="north">north facade</button><button class="chr" data-view="aerial_se">aerial SE</button><button class="chr" data-view="courtyard">courtyard → arcade</button><button class="chr" data-view="suite_court_sw">suite court → ladder</button><button class="chr" data-view="suite_court">suite court → north</button><button class="chr" data-view="living">living → courtyard</button><button class="chr" data-view="tv">living → TV wall</button><button class="chr" data-view="w3">living → arched window W3</button><button class="chr" data-view="street">street · guest entrance</button><button class="chr" data-view="aerial_sw">aerial SW</button><button class="chr" data-view="night">courtyard at night</button>
+    <button class="chr" data-view="aerial_ne">aerial NE</button><button class="chr" data-view="aerial_sw">aerial SW</button><button class="chr" data-view="street_north">north facade · entrance</button><button class="chr" data-view="street_west">west facade · driveway</button><button class="chr" data-view="courtyard">north liwan → courtyard</button><button class="chr" data-view="north_liwan">courtyard → north liwan</button><button class="chr" data-view="back_liwan">double height → back liwan</button><button class="chr" data-view="double_height">back liwan → double height</button><button class="chr" data-view="gallery">east gallery → courtyard</button><button class="chr" data-view="night">double height at night</button>
   </div>
   <label>sun (Taif, true north from base.typ): <select id="sun"><option value="">off</option></select></label>
   <div id="legend"><span style="background:#ebb032"></span>assumed, not approved by the engineer &nbsp; <span style="background:#cd372d"></span>unconfirmed load path (X5) &nbsp; <span style="background:#78b9e1"></span>glass &nbsp; <span style="background:#464650"></span>railings<br>
@@ -81,7 +81,7 @@
   const rgb = c => new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
   if (CH) {
     $('pergola').checked = !!CH.defaults.pergola; $('sunken').checked = !!CH.defaults.sunken;
-    $('chrnote').textContent = 'V10.0: the malqaf at L5 (the courtyard\'s north-west corner: the foot chamber with the outlet in the first arch, the shaft at the gallery\'s end, the head 1.6 × 2.4 on the roof; no HRV; render and paint, porcelain floors, no stone); V9.3: the malqaf tower (the north-east corner, a slim shaft along the cut wall, a honey-stone tower on the attic\'s corner with 4 slender arched openings per face 3.5 m above the attic and a Hijazi cornice; the HRV in a hidden plant room behind the attic); V9.2: small fixes: the air tower back to a rectangle (0.90 m² clear; the wedge beside it to the maid bath and bedroom 1), the HRV base at its V9.0 footprint, the attic 2 cm lower (hidden from the north boundary); V9.1: the final site position, B1 6.00 m from M1 (the owner\'s car test: a full forward turn into the north strip), the cut wall a further 0.24 m out (0.42 m from the wall as built), the parking bay on the turning line, the soakaways moved; V9.0 (layout freeze): the house set out on site, the cut wall 0.12 m further out, the existing farm round it (the old house, its covered parking, the tank, the septic, the walls, the gate, the two palms: approximate, to be measured); V8.3: the level courtyard with movable seating, the water + tree enclosure in front of the kitchen window, the outdoor kitchen by the service door. A STYLE STUDY, PROVISIONAL.';
+    $('chrnote').textContent = 'THE IDEA (final-3): V11\'s palette and language on the idea\'s model: cream plaster, the honey-tone render (plinth, band, cornice, copings, quoins, the six fins and their pilasters), sand outdoor porcelain, marble-look porcelain inside, walnut, black steel divided-lite windows; simple blocks for the two liwan benches and their cushions, the rug, the low table and the chandelier of the double height, the closed TV-lift cabinet, the olive and the water trough, the malqaf head\'s timber louvres. A STYLE STUDY, PROVISIONAL.';
     $('chrlegend').innerHTML = Object.keys(CH.palette).filter(k => k !== 'lantern').map(k => '<span style="background:rgb(' + CH.palette[k].slice(0, 3).join(',') + ')"></span>' + k.replace('_', ' ') + ' &nbsp;').join('');
   } else { $('chrbox').style.display = 'none'; document.querySelectorAll('.chr').forEach(b => b.style.display = 'none'); }
 
@@ -143,7 +143,7 @@
       if (n.startsWith('ff_plancut')) groups.plancut_ff.push(o);
     });
     scene.add(gltf.scene);
-    const bb = new THREE.Box3().setFromObject(gltf.scene);
+    const bb = new THREE.Box3(); groups.base.forEach(o => bb.expandByObject(o));   // the plain model only: the character study's site reaches far beyond the house
     centre = bb.getCenter(new THREE.Vector3());
     const grid = new THREE.GridHelper(60, 60, 0xcfd3d0, 0xe3e5e0); grid.position.set(centre.x, -0.29, centre.z); scene.add(grid);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.3 }));
@@ -197,7 +197,7 @@
     const dg = scene.getObjectByName('dayground'); if (dg) dg.visible = chrOn && !night && mode !== 'top';
     const gr = scene.getObjectByName('grid'); if (gr) gr.visible = !(chrOn && mode !== 'top');
     $('study').style.display = chrOn ? 'block' : 'none';
-    $('study').textContent = 'STYLE STUDY · provisional · character from 3d/character.yaml' + (chrOn ? ($('pergola').checked ? ' · pergola' : '') + (sunken ? ' · courtyard layout' : '') + (night ? ' · night' : (s ? ' · sun ' + k.replace('-', ' ') + ':00' : '')) : '') + (currentTitle ? ' · ' + currentTitle : '');
+    $('study').textContent = 'STYLE STUDY · provisional · the idea · character from 3d/character.yaml' + (chrOn ? ((night ? ' · night' : (s ? ' · sun ' + k.replace('-', ' ') + ':00' : ''))) : '') + (currentTitle ? ' · ' + currentTitle : '');
     note();
   }
   function note() {

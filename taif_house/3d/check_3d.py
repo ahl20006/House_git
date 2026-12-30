@@ -151,7 +151,9 @@ for n, s in slabs.items():
 
 # ---------- 3: the outline and the levels ----------
 print("3. Outline and levels")
-(x0, y0, z0), (x1, y1, z1) = scene.bounds          # glTF: X east, Y up, Z south
+import numpy as np   # noqa: E402
+plain = [g_.bounds for n_, g_ in scene.geometry.items() if not n_.startswith("chr_")]   # the plain model only: the character study adds the plinth, the site and the malqaf's cap around it
+(x0, y0, z0), (x1, y1, z1) = np.min([b[0] for b in plain], axis=0), np.max([b[1] for b in plain], axis=0)          # glTF: X east, Y up, Z south
 ob = outer_face.bounds
 check(abs(x0 - ob[0]) < 0.02 and abs(x1 - ob[2]) < 0.02 and abs(z0 - ob[1]) < 0.02 and abs(z1 - ob[3]) < 0.02,
       f"the model's plan extent {x1 - x0:.2f} × {z1 - z0:.2f} m = the outline's outer face ({ob[2] - ob[0]:.2f} × {ob[3] - ob[1]:.2f})",
@@ -279,7 +281,21 @@ check("all_col_core" in scene.geometry and abs(st["core"]["z1"] - top_of["roof"]
 
 # ---------- 8: the files ----------
 print("8. Files")
-check(set(meshes) == set(scene.geometry.keys()), f"the GLB holds the {len(meshes)} meshes of the summary", f"the GLB has {len(scene.geometry)} meshes, the summary {len(meshes)}")
+CHR = M.get("character", {})
+chr_meshes = {m["name"]: m for m in CHR.get("meshes", [])}
+check(set(meshes) | set(chr_meshes) == set(scene.geometry.keys()) and not set(meshes) & set(chr_meshes), f"the GLB holds the {len(meshes)} meshes of the summary and the {len(chr_meshes)} meshes of the character study",
+      f"the GLB has {len(scene.geometry)} meshes, the summary {len(meshes)} + {len(chr_meshes)} (character)")
+# the character study (3d/character.yaml): a style study beside the plain model; its meshes are named chr_<group>_<material>_<label> and never replace a model mesh
+check(CHR.get("enabled") and all(n.startswith("chr_") and m["material"] in CHR["palette"] and m["group"] in ("base", "props", "light", "site") for n, m in chr_meshes.items())
+      and not any(n.startswith("chr_") for n in meshes),
+      f"the character study: {len(chr_meshes)} meshes chr_*, each with a material of its palette; the plain model's {len(meshes)} meshes untouched", "the character study's meshes are not as character.yaml names them")
+need = ("liwan_benches", "bench_seat_cushions", "bench_back_cushions", "tv_lift_cabinet", "double_height_rug", "coffee_table", "chandelier", "olive_crown_0", "water_trough_0", "malqaf_louvres", "window_frames", "window_lites", "plinth", "band", "cornice", "copings")
+missing = [k for k in need if not any(n.endswith("_" + k) for n in chr_meshes)]
+check(not missing and len(CHR.get("furnishing", {}).get("benches", [])) == 6 and CHR.get("frames") == sum(1 for o in M["openings"] if o["kind"] == "window" and o.get("wall")),
+      f"the character study: the six bench boxes of the plans with their cushions, the cabinet, the rug, the table, the chandelier, the olive, the trough, the malqaf louvres; steel frames on {CHR.get('frames')} windows",
+      f"the character study lacks {missing} or its benches / window frames do not match the plans")
+hidden = set(CHR.get("hide", []))
+check(hidden <= set(meshes) and len(hidden) == CHR.get("recessed_windows"), f"the character study hides only the {len(hidden)} outer windows' centre-line glass it replaces (set back in the reveal)", "the character study hides a mesh that does not exist")
 empty = [n for n, g in scene.geometry.items() if abs(float(g.volume)) < 1e-7]
 check(not empty, "every mesh has a volume", f"meshes without volume: {empty[:8]}")
 js = (ROOT / P["output"]["viewer_data"]).read_text(encoding="utf-8")
